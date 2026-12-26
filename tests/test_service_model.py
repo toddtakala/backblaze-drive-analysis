@@ -46,7 +46,7 @@ def test_columns_are_fixed_by_the_model_not_the_request():
     gappy = te.copy()
     gappy.loc[1:, "command_timeout"] = np.nan            # the same row inside a frame that has gaps
     gappy.iloc[0] = one.iloc[0]
-    assert sm.score(m, one)[0] == sm.score(m, gappy)[0]
+    assert sm.score(m, one)[0] == pytest.approx(sm.score(m, gappy)[0], rel=1e-12)   # equal up to rounding
 
 
 def test_other_manufacturer_is_the_all_zero_one_hot():
