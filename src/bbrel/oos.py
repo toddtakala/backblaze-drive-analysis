@@ -33,7 +33,12 @@ def score_forecast(fleet: dict, models: list[dict], actual: pd.Series) -> dict:
     t["actual"] = t.model.map(actual).fillna(0).astype(int)
     t["inside"] = t.actual.between(t.pi_disp_lo, t.pi_disp_hi)
     total = int(t.actual.sum())
-    return {"expected": fleet["expected"], "pi": [fleet["pi_disp_lo"], fleet["pi_disp_hi"]], "actual": total,
+    cal = {}
+    if "calibrated" in fleet:   # the full-history set's backtest-calibrated interval
+        c = fleet["calibrated"]
+        cal = {"pi_calibrated": [c["pi_cal_lo"], c["pi_cal_hi"]],
+               "inside_pi_calibrated": bool(c["pi_cal_lo"] <= total <= c["pi_cal_hi"])}
+    return {**cal, "expected": fleet["expected"], "pi": [fleet["pi_disp_lo"], fleet["pi_disp_hi"]], "actual": total,
             "actual_over_expected": total / fleet["expected"],
             "inside_pi": bool(fleet["pi_disp_lo"] <= total <= fleet["pi_disp_hi"]),
             "models": int(len(t)), "model_coverage": float(t.inside.mean()),

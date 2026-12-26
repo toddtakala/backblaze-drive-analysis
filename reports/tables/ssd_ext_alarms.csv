@@ -1,0 +1,9 @@
+group,rule,drives,failures,drives_alarmed,catch,false_alarm_rate,lead_median_d
+HP S700 batch,HDD rule,110,108,102,0.5555555555555556,3.456092776367413,18.5
+HP S700 batch,flash-error rule,110,108,0,0.0,0.0,
+SSD,HDD rule,3406,212,820,0.018867924528301886,0.05434278481412573,7.0
+SSD,flash-error rule,3406,212,29,0.018867924528301886,0.0015434545639275794,16.5
+boot HDD,HDD rule,2045,975,730,0.1671794871794872,0.05783602568347998,9.0
+boot HDD,flash-error rule,2045,975,0,0.0,0.0,
+mirrored SSD (Dell BOSS),HDD rule,438,6,0,0.0,0.0,
+mirrored SSD (Dell BOSS),flash-error rule,438,6,0,0.0,0.0,

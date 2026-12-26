@@ -34,16 +34,19 @@ no more than half the P-F interval, so the short end of the curve sets the polli
 from __future__ import annotations
 
 import duckdb
+
+from . import DUCKDB_MEMORY, DUCKDB_THREADS
 import numpy as np
 import pandas as pd
 
 HORIZON = 30
 PCTS = (0.90, 0.98)
+LEAD_CAP = 365  # lead time = first alarm within this many days before the failure, so leads compare across years
 
 
 def connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
-    con.execute("SET memory_limit='16GB'; SET threads=6; SET preserve_insertion_order=false")
+    con.execute(f"SET memory_limit='{DUCKDB_MEMORY}'; SET threads={DUCKDB_THREADS}; SET preserve_insertion_order=false")
     return con
 
 
@@ -56,7 +59,8 @@ def build(con, drive_days, drives, min_model_days: int = 1_000_000) -> None:
                coalesce(d.reallocated_sectors, 0) + coalesce(d.pending_sectors, 0)
                  + coalesce(d.offline_uncorrectable, 0) AS crit,
                CASE WHEN m.event THEN (m.last_date - DATE '1970-01-01')::INT END AS fail_day
-        FROM '{drive_days}' d JOIN '{drives}' m USING (serial_number)""")
+        FROM '{drive_days}' d JOIN '{drives}' m USING (serial_number)
+        WHERE d.date <= m.last_date  -- a drive's record ends at its first failure (prep.py)""")
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE limits AS
         SELECT model, count(*) AS drive_days,
@@ -98,7 +102,7 @@ def score(con, level: str, limit_source: str = "model", by_model: bool = False) 
           FROM a GROUP BY 1),
         fails AS (
           SELECT grp, serial_number, any_value(fail_day) AS fail_day,
-                 min(day) FILTER (WHERE alarm AND day < fail_day) AS first_alarm,
+                 min(day) FILTER (WHERE alarm AND day < fail_day AND day >= fail_day - {LEAD_CAP}) AS first_alarm,
                  bool_or(alarm AND fail_day - day BETWEEN 1 AND {HORIZON}) AS caught
           FROM a WHERE fail_day IS NOT NULL GROUP BY 1, 2),
         failscore AS (
@@ -114,6 +118,51 @@ def score(con, level: str, limit_source: str = "model", by_model: bool = False) 
                f.caught::DOUBLE / f.failures AS recall_30d,
                f.failures, f.caught, f.median_lead_days
         FROM dayscore s LEFT JOIN failscore f USING (grp) ORDER BY s.grp""").df()
+
+
+def score_by_year(con, years, min_model_days: int = 1_000_000) -> pd.DataFrame:
+    """Out-of-sample alarm limits: for each study year Y (Oct-Sep), YELLOW / RED limits per model from the
+    drive-days before Y only (models with at least min_model_days of them), scored on Y: flag rate and 30-day
+    precision on Y's drive-days (outcome known: at least HORIZON days before the end of the data), recall and
+    lead time (first alarm within LEAD_CAP days) on Y's failures. con holds build()'s dd table."""
+    rows = []
+    for y in years:
+        y0 = int(np.datetime64(f"{y}-10-01", "D").astype(np.int64))
+        y1 = int(np.datetime64(f"{y + 1}-10-01", "D").astype(np.int64)) - 1
+        con.execute(f"""
+            CREATE OR REPLACE TEMP TABLE ylim AS
+            SELECT model, quantile_disc(crit, {PCTS[0]}) AS p90, quantile_disc(crit, {PCTS[1]}) AS p98
+            FROM dd WHERE day < {y0} GROUP BY 1 HAVING count(*) >= {min_model_days}""")
+        for level, col in (("yellow", "p90"), ("red", "p98")):
+            r = con.execute(f"""
+                WITH a AS (SELECT d.serial_number, d.day, d.fail_day, d.crit > l.{col} AS alarm
+                           FROM dd d JOIN ylim l USING (model)
+                           WHERE d.day BETWEEN {y0} - {LEAD_CAP} AND {y1}),
+                s AS (SELECT count(*) FILTER (WHERE day >= {y0}) AS days,
+                             count(*) FILTER (WHERE day >= {y0} AND alarm) AS alarm_days,
+                             count(*) FILTER (WHERE day >= {y0} AND day <= (SELECT d1 FROM span) - {HORIZON}) AS days_scored,
+                             count(*) FILTER (WHERE day >= {y0} AND day <= (SELECT d1 FROM span) - {HORIZON}
+                                              AND fail_day - day BETWEEN 1 AND {HORIZON}) AS base_hits,
+                             count(*) FILTER (WHERE alarm AND day >= {y0} AND day <= (SELECT d1 FROM span) - {HORIZON}) AS alarm_scored,
+                             count(*) FILTER (WHERE alarm AND day >= {y0} AND day <= (SELECT d1 FROM span) - {HORIZON}
+                                              AND fail_day - day BETWEEN 1 AND {HORIZON}) AS hits FROM a),
+                f AS (SELECT serial_number, any_value(fail_day) AS fail_day,
+                             min(day) FILTER (WHERE alarm AND day < fail_day AND day >= fail_day - {LEAD_CAP}) AS first_alarm,
+                             bool_or(alarm AND fail_day - day BETWEEN 1 AND {HORIZON}) AS caught
+                      FROM a WHERE fail_day BETWEEN {y0} AND {y1} GROUP BY 1)
+                SELECT s.*, (SELECT count(*) FROM f) AS failures, (SELECT count(*) FILTER (WHERE caught) FROM f) AS caught,
+                       (SELECT median(fail_day - first_alarm) FILTER (WHERE caught) FROM f) AS lead,
+                       (SELECT count(*) FROM ylim) AS models,
+                       (SELECT count(*) FILTER (WHERE {col} = 0) FROM ylim) AS zero_limit_models
+                FROM s""").df().iloc[0]
+            prec = r.hits / r.alarm_scored if r.alarm_scored else np.nan
+            base = r.base_hits / r.days_scored if r.days_scored else np.nan
+            rows.append({"study_year": y, "level": level, "models": int(r.models),
+                         "zero_limit_models": int(r.zero_limit_models), "flag_rate": r.alarm_days / r.days,
+                         "precision_30d": prec, "base_rate_30d": base, "lift": prec / base if base else np.nan,
+                         "recall_30d": r.caught / r.failures if r.failures else np.nan,
+                         "failures": int(r.failures), "caught": int(r.caught), "median_lead_days": r.lead})
+    return pd.DataFrame(rows)
 
 
 def onset_survival(con) -> tuple[pd.DataFrame, dict]:
@@ -189,6 +238,11 @@ def build_policy(con, drive_days, drives) -> None:
         CREATE OR REPLACE TEMP TABLE peers AS
         SELECT model, datacenter, date, median(temperature_c) AS med_temp
         FROM '{drive_days}' WHERE temperature_c BETWEEN 5 AND 80 GROUP BY ALL""")
+    # where datacenter is not reported (before 2023-07) the peers are the same model on the same day
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE peers_model AS
+        SELECT model, date, median(temperature_c) AS med_temp
+        FROM '{drive_days}' WHERE temperature_c BETWEEN 5 AND 80 GROUP BY ALL""")
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE pol AS
         WITH b AS (
@@ -198,9 +252,11 @@ def build_policy(con, drive_days, drives) -> None:
                  coalesce(d.reallocated_sectors, 0) AS r5, d.reported_uncorrectable AS r187,
                  coalesce(d.pending_sectors, 0) + coalesce(d.offline_uncorrectable, 0) AS r197_198,
                  coalesce(d.udma_crc_errors, 0) AS r199, d.load_cycle_count AS r193,
-                 d.temperature_c AS temp, p.med_temp
+                 d.temperature_c AS temp, coalesce(p.med_temp, pm.med_temp) AS med_temp
           FROM '{drive_days}' d JOIN '{drives}' m USING (serial_number)
-          LEFT JOIN peers p ON p.model = d.model AND p.datacenter = d.datacenter AND p.date = d.date),
+          LEFT JOIN peers p ON p.model = d.model AND p.datacenter = d.datacenter AND p.date = d.date
+          LEFT JOIN peers_model pm ON d.datacenter IS NULL AND pm.model = d.model AND pm.date = d.date
+          WHERE d.date <= m.last_date),
         w AS (
           SELECT *,
             min(r5) OVER win AS r5_min7, min(r199) OVER win AS r199_min7
@@ -236,7 +292,7 @@ def score_rule(con, rule: str, where: str = "TRUE") -> dict:
                      count(*) FILTER (WHERE alarm AND day <= (SELECT d1 FROM pspan) - {HORIZON}
                                       AND fail_day - day BETWEEN 1 AND {HORIZON}) AS hits FROM a),
         f AS (SELECT serial_number, any_value(fail_day) AS fail_day,
-                     min(day) FILTER (WHERE alarm AND day < fail_day) AS first_alarm,
+                     min(day) FILTER (WHERE alarm AND day < fail_day AND day >= fail_day - {LEAD_CAP}) AS first_alarm,
                      bool_or(alarm AND fail_day - day BETWEEN 1 AND {HORIZON}) AS caught
               FROM a WHERE fail_day IS NOT NULL GROUP BY 1),
         fs AS (SELECT count(*) AS failures, count(*) FILTER (WHERE caught) AS caught,

@@ -1,0 +1,103 @@
+{
+ "current models": {
+  "build": "current models",
+  "drives": 432696,
+  "failures": 22938,
+  "models": 49,
+  "age_ok_drives": 426820,
+  "age_ok_failures": 22601,
+  "afr_pct_all_years": 1.4079318109020114,
+  "glm_dispersion": null,
+  "brand_meta": {
+   "tau2": 0.326242529221684,
+   "tau2_with_vintage": 0.26007609773167883,
+   "models": 33
+  },
+  "weibull": {
+   "models": 27,
+   "regimes": {
+    "wear-out (increasing hazard)": 19,
+    "random / constant hazard": 5,
+    "infant mortality (decreasing hazard)": 3
+   }
+  },
+  "workload": {
+   "rr_per_doubling": 1.1210903452054473,
+   "lo": 1.07840156830251,
+   "hi": 1.1654689672709218,
+   "p": 7.891480011721067e-09,
+   "drives": 164137,
+   "drive_origins": 744973,
+   "origins": 9,
+   "failures": 12193,
+   "models": 15
+  }
+ },
+ "all models": {
+  "build": "all models",
+  "drives": 501242,
+  "failures": 29851,
+  "models": 72,
+  "age_ok_drives": 458286,
+  "age_ok_failures": 23721,
+  "afr_pct_all_years": 1.4648351590057764,
+  "glm_dispersion": null,
+  "brand_meta": {
+   "tau2": 0.5391748852401419,
+   "tau2_with_vintage": 0.4735820117671332,
+   "models": 42
+  },
+  "weibull": {
+   "models": 34,
+   "regimes": {
+    "wear-out (increasing hazard)": 20,
+    "infant mortality (decreasing hazard)": 9,
+    "random / constant hazard": 5
+   }
+  },
+  "workload": {
+   "rr_per_doubling": 1.123762130443971,
+   "lo": 1.0811326869731976,
+   "hi": 1.1680724679183434,
+   "p": 3.3464196220371834e-09,
+   "drives": 166405,
+   "drive_origins": 752190,
+   "origins": 9,
+   "failures": 12233,
+   "models": 18
+  }
+ },
+ "retired_models": {
+  "models": 23,
+  "drives": 68546,
+  "failures": 6913,
+  "afr_pct": 1.6937393302853148,
+  "by_manufacturer": {
+   "HGST": {
+    "models": 7,
+    "failures": 806,
+    "afr_pct": 0.4701836759368612
+   },
+   "Other": {
+    "models": 1,
+    "failures": 0,
+    "afr_pct": 0.0
+   },
+   "Seagate": {
+    "models": 10,
+    "failures": 6019,
+    "afr_pct": 2.579008841261183
+   },
+   "Toshiba": {
+    "models": 3,
+    "failures": 12,
+    "afr_pct": 0.9651850268510949
+   },
+   "WDC": {
+    "models": 2,
+    "failures": 76,
+    "afr_pct": 3.618589689236978
+   }
+  }
+ }
+}

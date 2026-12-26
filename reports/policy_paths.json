@@ -1,0 +1,54 @@
+{
+ "replicates": 1000,
+ "pairs": [
+  [
+   "landmark: option to wait",
+   "landmark: life rule"
+  ],
+  [
+   "landmark: life rule",
+   "landmark: best in hindsight"
+  ],
+  [
+   "landmark: life rule",
+   "SMART rule"
+  ],
+  [
+   "recal: life rule",
+   "landmark: life rule"
+  ],
+  [
+   "recal: option to wait",
+   "recal: life rule"
+  ],
+  [
+   "landmark: full renewal",
+   "landmark: life rule"
+  ],
+  [
+   "landmark: life rule",
+   "landmark: best on the paths"
+  ],
+  [
+   "recal: life rule",
+   "recal: best on the paths"
+  ],
+  [
+   "recal: life rule",
+   "SMART rule"
+  ],
+  [
+   "landmark: recent recalibration",
+   "landmark: life rule"
+  ],
+  [
+   "recal: recent recalibration",
+   "recal: life rule"
+  ],
+  [
+   "recal: recent recalibration",
+   "SMART rule"
+  ]
+ ],
+ "new_drive_max_age": 8
+}

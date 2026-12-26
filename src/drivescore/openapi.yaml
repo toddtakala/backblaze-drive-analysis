@@ -1,0 +1,418 @@
+openapi: 3.1.0
+info:
+  title: Drive failure prediction service
+  version: 1.0.0
+  summary: Scores hard drives for failure within 7 days, from Backblaze Drive Stats SMART readings.
+  description: |
+    The model behind every score is described by `GET /v1/model`; every response names the model version
+    that made it. Each score comes with Backblaze's SMART rule beside it (any of SMART 5, 187, 188, 197 or
+    198 above zero), and says whether the two agree.
+
+    Read-only. No accounts and no personal data. The service serves scores and aggregates, never copies of
+    the Drive Stats files. Data: Backblaze Drive Stats, https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data
+
+    A failure here is the day Backblaze removed a drive. Probabilities are at Backblaze's fleet prevalence,
+    about 1 drive-day in 4,700; most alarms are on drives that will not fail within the week.
+  license:
+    name: MIT
+servers:
+  - url: /
+tags:
+  - name: score
+  - name: fleet
+  - name: model
+  - name: ops
+
+paths:
+  /v1/score:
+    post:
+      tags: [score]
+      operationId: score
+      summary: Score one or more drives from their SMART readings
+      description: |
+        Send each drive's readings for the day to score, and optionally the 7 days before it. The model uses
+        the latest reading and its change from the earliest reading within the 7 days before it, as in
+        training; with one reading, the change is zero. The same drive and day get the same score here as
+        in the daily batch.
+
+        A drive is not scored (`status: abstained`) when its model had no drives in the training data, or
+        it is under 4 TB. The response says why.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ScoreRequest"}
+            example:
+              drives:
+                - serial_number: ZL2ABC01
+                  model: ST16000NM001G
+                  capacity_bytes: 16000900661248
+                  readings:
+                    - {date: "2026-09-23", smart_5_raw: 0, smart_9_raw: 21012, smart_12_raw: 9, smart_187_raw: 0,
+                       smart_188_raw: 0, smart_193_raw: 1650, smart_194_raw: 31, smart_197_raw: 0, smart_198_raw: 0,
+                       smart_199_raw: 0}
+                    - {date: "2026-09-30", smart_5_raw: 16, smart_9_raw: 21180, smart_12_raw: 9, smart_187_raw: 2,
+                       smart_188_raw: 0, smart_193_raw: 1652, smart_194_raw: 32, smart_197_raw: 8, smart_198_raw: 8,
+                       smart_199_raw: 0}
+      responses:
+        "200":
+          description: One result per drive, in request order
+          headers:
+            X-Model-Version: {$ref: "#/components/headers/ModelVersion"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ScoreResponse"}
+        "413": {$ref: "#/components/responses/Problem"}
+        "422": {$ref: "#/components/responses/Problem"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+
+  /v1/drives/{serial_number}:
+    get:
+      tags: [fleet]
+      operationId: getDrive
+      summary: A drive's scores from the daily batch
+      parameters:
+        - name: serial_number
+          in: path
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 64}
+        - name: days
+          in: query
+          description: How many days of history to return, newest first
+          schema: {type: integer, minimum: 1, maximum: 365, default: 30}
+      responses:
+        "200":
+          description: The latest batch score and the history before it
+          headers:
+            X-Model-Version: {$ref: "#/components/headers/ModelVersion"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/DriveHistory"}
+        "404": {$ref: "#/components/responses/Problem"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+        "503": {$ref: "#/components/responses/NoBatch"}
+
+  /v1/fleet/alarms:
+    get:
+      tags: [fleet]
+      operationId: listAlarms
+      summary: Drives flagged on a day, by the model, the SMART rule, or both
+      parameters:
+        - name: date
+          in: query
+          description: Batch day (default the latest)
+          schema: {type: string, format: date}
+        - name: source
+          in: query
+          schema: {type: string, enum: [model, rule, both, either], default: model}
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 1000, default: 100}
+        - name: cursor
+          in: query
+          description: The `next_cursor` of the previous page
+          schema: {type: string}
+      responses:
+        "200":
+          description: Flagged drives, highest probability first
+          headers:
+            X-Model-Version: {$ref: "#/components/headers/ModelVersion"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AlarmPage"}
+        "404": {$ref: "#/components/responses/Problem"}
+        "422": {$ref: "#/components/responses/Problem"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+        "503": {$ref: "#/components/responses/NoBatch"}
+
+  /v1/model:
+    get:
+      tags: [model]
+      operationId: getModel
+      summary: The model card of the model in service
+      description: Training window and data hash, held-out metrics, alarm threshold, scope and limitations.
+      responses:
+        "200":
+          description: Model card (models/<version>/card.json)
+          headers:
+            X-Model-Version: {$ref: "#/components/headers/ModelVersion"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ModelCard"}
+
+  /v1/model/promotions:
+    get:
+      tags: [model]
+      operationId: listPromotions
+      summary: Every promotion-gate decision, with its numbers
+      responses:
+        "200":
+          description: Decisions, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [decisions]
+                properties:
+                  decisions:
+                    type: array
+                    items: {$ref: "#/components/schemas/PromotionDecision"}
+
+  /healthz:
+    get:
+      tags: [ops]
+      operationId: health
+      summary: Liveness and readiness
+      responses:
+        "200":
+          description: Serving
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Health"}
+        "503":
+          description: Not ready (no model loaded)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Health"}
+
+  /metrics:
+    get:
+      tags: [ops]
+      operationId: metrics
+      summary: Prometheus metrics
+      responses:
+        "200":
+          description: Prometheus text exposition format
+          content:
+            text/plain:
+              schema: {type: string}
+
+components:
+  headers:
+    ModelVersion:
+      description: Version of the model that produced the response
+      schema: {type: string, example: lr7d-2026-09-30}
+
+  responses:
+    Problem:
+      description: Error, as RFC 9457 problem details
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
+    NoBatch:
+      description: The daily batch has not scored any day yet
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
+    RateLimited:
+      description: Too many requests
+      headers:
+        Retry-After:
+          description: Seconds to wait
+          schema: {type: integer}
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
+
+  schemas:
+    SmartReading:
+      type: object
+      description: |
+        One day's raw SMART values, under Backblaze's column names. A missing or null value is allowed: the
+        model was trained with missing values and has a flag for each attribute that can be missing.
+      required: [date]
+      additionalProperties: false
+      properties:
+        date: {type: string, format: date}
+        smart_5_raw: {$ref: "#/components/schemas/Count", description: Reallocated sectors}
+        smart_9_raw: {$ref: "#/components/schemas/Count", description: Power-on hours}
+        smart_12_raw: {$ref: "#/components/schemas/Count", description: Power cycles}
+        smart_187_raw: {$ref: "#/components/schemas/Count", description: Reported uncorrectable errors}
+        smart_188_raw: {$ref: "#/components/schemas/Count", description: Command timeouts}
+        smart_193_raw: {$ref: "#/components/schemas/Count", description: Load cycles}
+        smart_194_raw:
+          description: Temperature, °C
+          type: [number, "null"]
+          minimum: -40
+          maximum: 125
+        smart_197_raw: {$ref: "#/components/schemas/Count", description: Current pending sectors}
+        smart_198_raw: {$ref: "#/components/schemas/Count", description: Offline uncorrectable sectors}
+        smart_199_raw: {$ref: "#/components/schemas/Count", description: UDMA CRC errors}
+
+    Count:
+      type: [number, "null"]
+      minimum: 0
+
+    DriveInput:
+      type: object
+      required: [model, capacity_bytes, readings]
+      additionalProperties: false
+      properties:
+        serial_number:
+          type: string
+          maxLength: 64
+          description: Optional; echoed back, never stored
+        model:
+          type: string
+          minLength: 1
+          maxLength: 64
+          description: As in Drive Stats; a vendor prefix (WDC, HGST, TOSHIBA, Hitachi) is removed before lookup
+          example: ST16000NM001G
+        capacity_bytes: {type: integer, minimum: 1}
+        readings:
+          type: array
+          minItems: 1
+          maxItems: 8
+          description: |
+            Daily readings in date order, no date twice. The last is the day scored; the others must fall in
+            the 7 days before it.
+          items: {$ref: "#/components/schemas/SmartReading"}
+
+    ScoreRequest:
+      type: object
+      required: [drives]
+      additionalProperties: false
+      properties:
+        drives:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: "#/components/schemas/DriveInput"}
+
+    SmartRule:
+      type: object
+      required: [flag, attributes]
+      properties:
+        flag: {type: boolean, description: Any of SMART 5, 187, 188, 197, 198 above zero}
+        attributes:
+          type: array
+          description: The attributes above zero
+          items: {type: string, enum: [smart_5_raw, smart_187_raw, smart_188_raw, smart_197_raw, smart_198_raw]}
+
+    Score:
+      type: object
+      required: [model, date, status]
+      properties:
+        serial_number: {type: string}
+        model: {type: string}
+        date: {type: string, format: date}
+        status: {type: string, enum: [scored, abstained]}
+        reason:
+          type: string
+          description: Why a drive was not scored
+          enum: [model_not_in_training_data, capacity_below_scope]
+        probability:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Probability of failure within 7 days, at Backblaze's fleet prevalence
+        alarm: {type: boolean, description: probability at or above the model's alarm threshold}
+        threshold: {type: number, description: The alarm threshold (see the model card)}
+        smart_rule: {$ref: "#/components/schemas/SmartRule"}
+        agreement:
+          type: string
+          enum: [both, model_only, rule_only, neither]
+          description: Whether the model alarm and the SMART rule agree
+
+    ScoreResponse:
+      type: object
+      required: [model_version, results]
+      properties:
+        model_version: {type: string}
+        results:
+          type: array
+          items: {$ref: "#/components/schemas/Score"}
+
+    DriveHistory:
+      type: object
+      required: [model_version, serial_number, latest, history]
+      properties:
+        model_version: {type: string}
+        serial_number: {type: string}
+        latest: {$ref: "#/components/schemas/Score"}
+        history:
+          type: array
+          items: {$ref: "#/components/schemas/Score"}
+        outcome:
+          type: [object, "null"]
+          description: Filled in once the drive's 7-day window has passed
+          properties:
+            failed_within_horizon: {type: boolean}
+            failure_date: {type: [string, "null"], format: date}
+
+    AlarmPage:
+      type: object
+      required: [model_version, date, source, total, items]
+      properties:
+        model_version: {type: string}
+        date: {type: string, format: date}
+        source: {type: string}
+        total: {type: integer, description: Flagged drives that day, for this source}
+        items:
+          type: array
+          items: {$ref: "#/components/schemas/Score"}
+        next_cursor: {type: [string, "null"]}
+
+    ModelCard:
+      type: object
+      required: [version, model_sha256, task, training, holdout, alarm, scope, built_with, limitations]
+      additionalProperties: true
+      properties:
+        version: {type: string}
+        model_sha256: {type: string, pattern: "^[0-9a-f]{64}$"}
+        task: {type: string}
+        training:
+          type: object
+          required: [as_of, window, rows, positive_rows, data_sha256]
+          properties:
+            as_of: {type: string, format: date}
+            window: {type: array, items: {type: string, format: date}, minItems: 2, maxItems: 2}
+            rows: {type: integer}
+            positive_rows: {type: integer}
+            data_sha256: {type: string}
+        holdout: {type: object}
+        alarm:
+          type: object
+          required: [threshold, rule]
+          properties:
+            threshold: {type: number}
+            rule: {type: string}
+        scope: {type: object}
+        built_with: {type: object}
+        limitations: {type: array, items: {type: string}}
+
+    PromotionDecision:
+      type: object
+      required: [decided_at, current, candidate, promoted, rule, metrics]
+      properties:
+        decided_at: {type: string, format: date-time}
+        current: {type: string}
+        candidate: {type: string}
+        promoted: {type: boolean}
+        rule: {type: string, description: The stated rule the gate applied}
+        metrics: {type: object, description: Both models on the same holdout, with bootstrap intervals by drive}
+
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status: {type: string, enum: [ok, not_ready]}
+        model_version: {type: [string, "null"]}
+        batch_date: {type: [string, "null"], format: date, description: Latest day the batch has scored}
+
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: {type: string, format: uri-reference}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string}
+        errors:
+          type: array
+          description: For 422, each field that failed validation
+          items:
+            type: object
+            properties:
+              path: {type: string}
+              message: {type: string}

@@ -40,14 +40,18 @@ def _generator(n: int, m: int, lam: float, mu: float) -> np.ndarray:
     return Q
 
 
-def loss_rate(n: int, m: int, lam: float, rebuild_days: float) -> float:
-    """Data-loss events per group-year in the quasi-stationary chain."""
+def loss_rate(n: int, m: int, lam: float, rebuild_days: float, dependence: float = 1.0) -> float:
+    """Data-loss events per group-year in the quasi-stationary chain.
+
+    dependence multiplies every surviving drive's failure rate while the group has a failed drive (states 1..m):
+    the measured short-term excess of a second failure in the same group (scripts/location_study.py). 1 is
+    independence."""
     mu = 365.25 / rebuild_days
     w = np.ones(m + 1)
     for i in range(m):
-        w[i + 1] = w[i] * (n - i) * lam / ((i + 1) * mu)
+        w[i + 1] = w[i] * (n - i) * lam * (dependence if i else 1.0) / ((i + 1) * mu)
     pi = w / w.sum()
-    return float(pi[m] * (n - m) * lam)
+    return float(pi[m] * (n - m) * lam * (dependence if m else 1.0))
 
 
 def reach_rate(n: int, m: int, j: int, lam: float, rebuild_days: float) -> float:

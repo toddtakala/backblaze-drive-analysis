@@ -1,0 +1,377 @@
+{
+ "version": "lr7d-2026-09-30",
+ "model_sha256": "ff49aebd6c38f8115bdb64121f8e16155271f01152e6e90c70eca0415a0538ca",
+ "task": "probability that a drive fails within 7 days, from one day's SMART readings and their change over the previous 7 days",
+ "model": "L2 logistic regression on signed-log1p, standardized features; Backblaze's SMART rule alongside",
+ "why_this_model": "beats gradient boosting on PR-AUC in all 7 yearly test sets of the full history (reports/tables/prediction_by_year.csv)",
+ "training": {
+  "as_of": "2026-09-30",
+  "window": [
+   "2023-10-01",
+   "2026-09-23"
+  ],
+  "rows": 3367590,
+  "positive_rows": 83458,
+  "failed_drives": 13250,
+  "negative_sampling": "every positive row; 1% of the others, hashed on serial and date, at weight 100",
+  "data_sha256": "426345d00419487c38eb34d9322f8a21dd56aaa7930dfeae7ed4c08b9ab0ade6",
+  "features_file": "data/processed/features_all.parquet",
+  "archives": {
+   "data_2013": "7f5a53e79b16e695b4b034955806bb3bb194534b169f6eca460dfd3dc48096fe",
+   "data_2014": "a16ae31ab9b5ac73fcd64554e4d4d49cdbcd2a22bcae73bcebcf0426ce859ef5",
+   "data_2015": "141fdec3c8bce5523ce652a775ddcfead7066a403596fc1113a07319f0054c9a",
+   "data_Q1_2016": "768bd8e2e95564012b1467c0f9c23e8c591526ca79a2c6cdadf707cbd8850699",
+   "data_Q2_2016": "c2f0855fe979698a5c6b5643f76394254f57fbd1659cdb1efcd056bd9a592ab2",
+   "data_Q3_2016": "70d0531317b3a8215adacefc78250cc50a87fe867f5293dbc14f75f0a1927607",
+   "data_Q4_2016": "46de02b23ab6f93e30c8651582961cced35a304180b5b321c043c78eff6f3044",
+   "data_Q1_2017": "2e3ea1892ee5bba4c4bfdb5af3eac50c35c3b6e43251daa4e04a5be48920ffe1",
+   "data_Q2_2017": "6508b491f54323e18cc67e32a5c04c3dcbe8d0fb014b5918718875eff9d03dc8",
+   "data_Q3_2017": "943e7349684fc6daddc1e089ea8d6d5a75b220e1903fedc0190d5ee64af568f6",
+   "data_Q4_2017": "de2ebb7b69e2b5f7bf441056210cb02058b7c1b06c907e627f2335800402eb1d",
+   "data_Q1_2018": "c33a2fb54b6bb65412611e4656f5100a21c4bee86e5ecc4e52b223aab0474d5e",
+   "data_Q2_2018": "4933a4363f79d4b9ee18a827613ced04571bb3b674f07738f420bd1f64f0cd55",
+   "data_Q3_2018": "7ef11ee1a22c97780222d4c7e6e4031ba6d333f0071ccc9784989428f2d6bcec",
+   "data_Q4_2018": "f8321945117e52f104bef61021a32e00c55d7c18757e22e2a0cee4361685948f",
+   "data_Q1_2019": "8155007cd36b3ce7e836a7e1a52c80f74fb53b436d7380bf2ff95d3c05a5c8f8",
+   "data_Q2_2019": "af9c4c61c0723b1fe7b3d2426763232bb7bf6c238dd2e279a9a1539d3440a963",
+   "data_Q3_2019": "53de1c8d32da5dfb0f6de3317b01af4b72630ff618d10a3781c322cc433ebd1d",
+   "data_Q4_2019": "fadd2af8fd488881fa56e13d4c6522380460ff4fb9bf23c9aa7970c81c77c66a",
+   "data_Q1_2020": "11aa4a67da9ede4b005093d77a4e79a0d2b663fc437384df843d3771342f0fa2",
+   "data_Q2_2020": "6bb65a6d8de146b3b0f1b68c55790df44083b5cc7c75490f231a30bf3d7ef374",
+   "data_Q3_2020": "7e9f7d0e4944cc560b83b0d4252384b7427bae9ddbf9187af531476f5aa23519",
+   "data_Q4_2020": "7822c824c600ea403a9b79e05824bb55b8bb547ddb27e9b368aeed3d0b7ffbb9",
+   "data_Q1_2021": "4a45e454f503a9fa1d06ccb7a6dbd5ce071bf7b39e5915d2effb179c9a65a6c2",
+   "data_Q2_2021": "a4c151f837a630ee86880a047761957203505b87e5b962262f35f4e99910c836",
+   "data_Q3_2021": "01670ff560a2d3a50de9b74075f2d73ac4796735df9239f4eb92678c2b20f2fb",
+   "data_Q4_2021": "e8753f153054823237f50a7abbae0d39f057122b12aec60f2b34278c602e749e",
+   "data_Q1_2022": "ec32f53fe86e5d03abf1b719e4cd258cba709eed0f0b552e96bf0da31bcfe0e2",
+   "data_Q2_2022": "3bb99d706eefb1e75796583822477f99919cc1f76ce651c6171ebc04f6c1b0ca",
+   "data_Q3_2022": "2fc497f65a95b76777fb6680cf88a8c261116b30e70aa25eef45e81208293888",
+   "data_Q4_2022": "d89203d0906ca13860988e66320812f004eddb7afe816060849de9fbf2517ea1",
+   "data_Q1_2023": "d7d01c961bd1a956f36e383aabb901f97f6046e9213177800ddbc0c6241ff0d6",
+   "data_Q2_2023": "cd43df47416fed6d358da090b3cab8f96dfbb7bcba70ea983d43b663005462f3",
+   "data_Q3_2023": "340666d789b7f5941a4389b53ff9a795af92f4ccf2e65ab0e1752c741230d8f6",
+   "data_Q4_2023": "57bc4b5a981a6500362e074e8ded121b31154b6dce51e0f2f21dab9d2b854164",
+   "data_Q1_2024": "a7882f8788f1b9f42e85949db167b53fc1287b5108fdf3e1f0507143486d9d5b",
+   "data_Q2_2024": "3fb91aeb4f6e19ea5be53ba87d1e077a250f4fc476c3b42a4973432cd4d54155",
+   "data_Q3_2024": "cafd7860ba9a07cc1bcbe5d4fe779db9e219592fd0b92a1336dc3efd40458c7c",
+   "data_Q4_2024": "5bbaab6be27a49b0edef76300fbbd0f1fdf58cec932cc797840976a8c7daaab4",
+   "data_Q1_2025": "7a230565f72fdb3882c05fdcfab361c801e9a545ba18543899fc7618174171ec",
+   "data_Q2_2025": "cb2e7a2354e5691ac0660302d59ab807bf40a8d436701448bf2a92c7dad0fc09",
+   "data_Q3_2025": "0c8962e8efef6eba5ebe6f17f561265fef07df68c88fe3c65d4225159c54528c",
+   "data_Q4_2025": "57d0667cc03f23f16ded693e1e83e1ed28b7ea42d54b88d221734f5926030cb5",
+   "data_Q1_2026": "cad66574292b89bae8ec8370dbb5e90d2e0b45d61341502708df328fdb15ed5c",
+   "data_Q2_2026": "b30be47290580c1aee9a5155afadc97c26e36220722bc5ee689108e949c74acc",
+   "data_Q3_2026": "1f301a27292bd9b4d52e86ddee312ac42a37cd9480dc6621e725d9b4aaaa2088"
+  },
+  "archives_sha256": "6a9b1c21126580e65f5b9319b3ea5041c60998f18ee8f474697e552630751e38"
+ },
+ "holdout": {
+  "recipe": "the same recipe one year earlier, scored on the following year",
+  "train_window": [
+   "2022-10-01",
+   "2025-09-23"
+  ],
+  "test_window": [
+   "2025-10-01",
+   "2026-09-24"
+  ],
+  "rows": 1257706,
+  "positive_rows": 26311,
+  "failed_drives": 4609,
+  "prevalence": 0.00021362259369201085,
+  "pr_auc": 0.039208313226208755,
+  "roc_auc": 0.854495912093072,
+  "rule_pr_auc": 0.0014451062004274024,
+  "alarm": {
+   "flag_rate": 0.0065147949214575465,
+   "recall": 0.4674850822849759,
+   "precision": 0.01532901296111665,
+   "drives_caught_before_failure": 0.5194431108977436
+  },
+  "rule": {
+   "flag_rate": 0.0836376825383791,
+   "recall": 0.7374482155752347,
+   "precision": 0.001883548129785135,
+   "drives_caught_before_failure": 0.7616418626980317
+  },
+  "pr_auc_lo": 0.03453655537150044,
+  "pr_auc_hi": 0.047157889027915074,
+  "checks": {
+   "json_vs_sklearn_max_abs_diff": 2.220446049250313e-16,
+   "run_all_logistic_pr_auc": 0.039208313226208755,
+   "difference": 0.0
+  },
+  "alarms_per_day_at_fleet_size": 2385,
+  "fleet_drives_on_as_of": 366077
+ },
+ "alarm": {
+  "threshold": 0.0037042653595735055,
+  "rule": "weighted 99.5% quantile of healthy drive-days' scores, last 28 days of the training window"
+ },
+ "scope": {
+  "min_capacity_bytes": 4000000000000,
+  "hard_drives_only": true,
+  "abstain_on": "a drive model with no rows in the training window, or a drive under 4 TB",
+  "models_seen": {
+   "HDWF180": {
+    "rows": 639,
+    "drives": 61,
+    "positive_rows": 41
+   },
+   "HUH721010ALE600": {
+    "rows": 216,
+    "drives": 20,
+    "positive_rows": 0
+   },
+   "HUH721212ALE600": {
+    "rows": 28841,
+    "drives": 2662,
+    "positive_rows": 546
+   },
+   "HUH721212ALE604": {
+    "rows": 150726,
+    "drives": 14135,
+    "positive_rows": 6666
+   },
+   "HUH721212ALN604": {
+    "rows": 117596,
+    "drives": 10919,
+    "positive_rows": 8610
+   },
+   "HUH728080ALE600": {
+    "rows": 10232,
+    "drives": 1108,
+    "positive_rows": 415
+   },
+   "HUH728080ALE604": {
+    "rows": 975,
+    "drives": 90,
+    "positive_rows": 76
+   },
+   "HUS728T8TALE6L4": {
+    "rows": 223,
+    "drives": 20,
+    "positive_rows": 7
+   },
+   "MG07ACA14TA": {
+    "rows": 416301,
+    "drives": 38216,
+    "positive_rows": 8130
+   },
+   "MG07ACA14TEY": {
+    "rows": 9301,
+    "drives": 1024,
+    "positive_rows": 282
+   },
+   "MG08ACA16TA": {
+    "rows": 424897,
+    "drives": 40979,
+    "positive_rows": 8180
+   },
+   "MG08ACA16TE": {
+    "rows": 66723,
+    "drives": 6471,
+    "positive_rows": 1467
+   },
+   "MG08ACA16TEY": {
+    "rows": 58024,
+    "drives": 5280,
+    "positive_rows": 3593
+   },
+   "MG09ACA16TE": {
+    "rows": 2638,
+    "drives": 824,
+    "positive_rows": 79
+   },
+   "MG10ACA20TE": {
+    "rows": 118102,
+    "drives": 25020,
+    "positive_rows": 1716
+   },
+   "MG11ACA16TE": {
+    "rows": 122,
+    "drives": 59,
+    "positive_rows": 0
+   },
+   "MG11ACA24TE": {
+    "rows": 27584,
+    "drives": 10403,
+    "positive_rows": 216
+   },
+   "ST10000NM001G": {
+    "rows": 306,
+    "drives": 27,
+    "positive_rows": 0
+   },
+   "ST10000NM0086": {
+    "rows": 12102,
+    "drives": 1116,
+    "positive_rows": 1060
+   },
+   "ST12000NM0007": {
+    "rows": 12765,
+    "drives": 1190,
+    "positive_rows": 1481
+   },
+   "ST12000NM0008": {
+    "rows": 215632,
+    "drives": 19776,
+    "positive_rows": 9570
+   },
+   "ST12000NM000J": {
+    "rows": 8502,
+    "drives": 1105,
+    "positive_rows": 128
+   },
+   "ST12000NM001G": {
+    "rows": 145930,
+    "drives": 13547,
+    "positive_rows": 2712
+   },
+   "ST12000NM002H": {
+    "rows": 7,
+    "drives": 4,
+    "positive_rows": 0
+   },
+   "ST12000NM003G": {
+    "rows": 149,
+    "drives": 27,
+    "positive_rows": 0
+   },
+   "ST12000NM0117": {
+    "rows": 104,
+    "drives": 8,
+    "positive_rows": 11
+   },
+   "ST14000NM000J": {
+    "rows": 3045,
+    "drives": 485,
+    "positive_rows": 71
+   },
+   "ST14000NM0018": {
+    "rows": 744,
+    "drives": 70,
+    "positive_rows": 67
+   },
+   "ST14000NM001G": {
+    "rows": 118301,
+    "drives": 10895,
+    "positive_rows": 2768
+   },
+   "ST14000NM002J": {
+    "rows": 125,
+    "drives": 23,
+    "positive_rows": 7
+   },
+   "ST14000NM0138": {
+    "rows": 15718,
+    "drives": 1428,
+    "positive_rows": 1514
+   },
+   "ST16000NM000G": {
+    "rows": 60,
+    "drives": 16,
+    "positive_rows": 5
+   },
+   "ST16000NM000J": {
+    "rows": 947,
+    "drives": 162,
+    "positive_rows": 18
+   },
+   "ST16000NM001G": {
+    "rows": 363024,
+    "drives": 35675,
+    "positive_rows": 3787
+   },
+   "ST16000NM002H": {
+    "rows": 60,
+    "drives": 26,
+    "positive_rows": 7
+   },
+   "ST16000NM002J": {
+    "rows": 5042,
+    "drives": 470,
+    "positive_rows": 60
+   },
+   "ST16000NM005G": {
+    "rows": 278,
+    "drives": 26,
+    "positive_rows": 0
+   },
+   "ST18000NM000J": {
+    "rows": 687,
+    "drives": 69,
+    "positive_rows": 14
+   },
+   "ST24000NM002H": {
+    "rows": 46832,
+    "drives": 9681,
+    "positive_rows": 2819
+   },
+   "ST8000DM002": {
+    "rows": 94564,
+    "drives": 9305,
+    "positive_rows": 2740
+   },
+   "ST8000DM005": {
+    "rows": 239,
+    "drives": 24,
+    "positive_rows": 0
+   },
+   "ST8000NM000A": {
+    "rows": 2607,
+    "drives": 249,
+    "positive_rows": 13
+   },
+   "ST8000NM0055": {
+    "rows": 152105,
+    "drives": 13989,
+    "positive_rows": 5543
+   },
+   "WUH721414ALE6L4": {
+    "rows": 94196,
+    "drives": 8790,
+    "positive_rows": 1212
+   },
+   "WUH721816ALE6L0": {
+    "rows": 33541,
+    "drives": 3059,
+    "positive_rows": 1240
+   },
+   "WUH721816ALE6L4": {
+    "rows": 283143,
+    "drives": 27195,
+    "positive_rows": 3410
+   },
+   "WUH722016CLE6L4": {
+    "rows": 75,
+    "drives": 46,
+    "positive_rows": 4
+   },
+   "WUH722222ALE6L4": {
+    "rows": 310113,
+    "drives": 47340,
+    "positive_rows": 2964
+   },
+   "WUH722626ALE6L4": {
+    "rows": 13507,
+    "drives": 5836,
+    "positive_rows": 209
+   }
+  }
+ },
+ "built_with": {
+  "commit": "4ea873244e3f1477c18f3fef7541b4799f06152e",
+  "dirty": true,
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.10.0"
+ },
+ "limitations": [
+  "A failure date is the day Backblaze removed the drive. Drives pulled on a SMART warning count as failures, so part of what the model learns is the technicians' rule.",
+  "Positives are about 1 row in 4,681. Precision is reported at that prevalence; most alarms are on drives that do not fail within the week.",
+  "Scores are for Backblaze's fleet and workload. Another fleet's base rate and SMART reporting differ."
+ ]
+}

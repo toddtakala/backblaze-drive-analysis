@@ -1,0 +1,164 @@
+{
+ "year": 2024,
+ "train": [
+  "2021-10-01",
+  "2024-09-23"
+ ],
+ "test": [
+  "2024-10-01",
+  "2025-09-24"
+ ],
+ "samples": {
+  "train": 2352002,
+  "fit": 2251255,
+  "validation": 80586,
+  "test": 1122357,
+  "test_positives": 27842,
+  "test_failure_day_rows": 4267,
+  "test_unseen_model_rows": 12902,
+  "test_unseen_model_positives": 554
+ },
+ "thresholds": {
+  "logistic": 0.002829813060854283,
+  "smart_rule": 0.5,
+  "gru_30d": 0.010822154581546783,
+  "transformer_30d": 0.00731886550784111
+ },
+ "validation_curves": {
+  "gru_30d": [
+   0.050411980477990274,
+   0.048242134114293664,
+   0.04706564139792418,
+   0.050881649885034616,
+   0.05298966371258353,
+   0.05485193153094045,
+   0.05567586377530411,
+   0.05586218097565925
+  ],
+  "transformer_30d": [
+   0.07639821876187436,
+   0.07511390880784169,
+   0.08501011072278487,
+   0.07153160579038523,
+   0.07291944338956893,
+   0.0861535506922807,
+   0.07947297085952296,
+   0.08850653780696141
+  ]
+ },
+ "epochs": 8,
+ "neg_frac": 0.25,
+ "tag": "",
+ "results": [
+  {
+   "model": "logistic",
+   "pr_auc": 0.058142364336687166,
+   "roc_auc": 0.8881806391610791,
+   "pr_auc_without_failure_day": 0.04365023137223208,
+   "pr_auc_unseen_models": 0.2770523016302202,
+   "threshold": 0.002829813060854283,
+   "flag_rate": 0.007449907764334207,
+   "drives_caught_before_failure": 0.5517078916372202,
+   "alarm_precision_without_failure_day": 0.013749706399928183,
+   "alarm_recall_without_failure_day": 0.47427359490986215
+  },
+  {
+   "model": "smart_rule",
+   "pr_auc": 0.002061267328100696,
+   "roc_auc": 0.8447766652227021,
+   "pr_auc_without_failure_day": 0.0017114488495288626,
+   "pr_auc_unseen_models": 0.007604642310796875,
+   "threshold": 0.5,
+   "flag_rate": 0.07407293332106435,
+   "drives_caught_before_failure": 0.7950530035335689,
+   "alarm_precision_without_failure_day": 0.00219639664623901,
+   "alarm_recall_without_failure_day": 0.7552067868504772
+  },
+  {
+   "model": "gru_30d",
+   "pr_auc": 0.05639643602600432,
+   "roc_auc": 0.9092709172708144,
+   "pr_auc_without_failure_day": 0.04066171461656991,
+   "pr_auc_unseen_models": 0.18746148746377259,
+   "threshold": 0.010822154581546783,
+   "flag_rate": 0.007289603549133498,
+   "drives_caught_before_failure": 0.6775029446407538,
+   "alarm_precision_without_failure_day": 0.01752258716955691,
+   "alarm_recall_without_failure_day": 0.5909225874867444
+  },
+  {
+   "model": "transformer_30d",
+   "pr_auc": 0.08249096431097336,
+   "roc_auc": 0.906578422972534,
+   "pr_auc_without_failure_day": 0.05716233328880277,
+   "pr_auc_unseen_models": 0.20892906756402999,
+   "threshold": 0.00731886550784111,
+   "flag_rate": 0.006438785501651992,
+   "drives_caught_before_failure": 0.6577149587750295,
+   "alarm_precision_without_failure_day": 0.018652581076191534,
+   "alarm_recall_without_failure_day": 0.5554188759278897
+  }
+ ],
+ "bootstrap": {
+  "logistic": [
+   0.05142595506259979,
+   0.06864255488267829
+  ],
+  "gru_30d": [
+   0.05138009953591411,
+   0.06527516638318938
+  ],
+  "transformer_30d": [
+   0.0744227165494866,
+   0.09544118836567268
+  ],
+  "gru_30d_minus_logistic": [
+   -0.012579094345637058,
+   0.007634138666030957
+  ],
+  "transformer_30d_minus_logistic": [
+   0.013268407733764732,
+   0.03673513849578246
+  ]
+ },
+ "bootstrap_without_failure_day": {
+  "logistic": [
+   0.03851711832833845,
+   0.05261989523905287
+  ],
+  "gru_30d": [
+   0.03761913092556658,
+   0.04750294270950713
+  ],
+  "transformer_30d": [
+   0.052340766718572594,
+   0.06608283889277279
+  ],
+  "gru_30d_minus_logistic": [
+   -0.010834490366077728,
+   0.00413755813653577
+  ],
+  "transformer_30d_minus_logistic": [
+   0.005313473107756127,
+   0.02168041695313527
+  ]
+ },
+ "overlap": [
+  {
+   "model": "gru_30d",
+   "both": 2202,
+   "sequence_only": 674,
+   "logistic_only": 140,
+   "neither": 1229,
+   "mcnemar_p": 1.6048705193924205e-84
+  },
+  {
+   "model": "transformer_30d",
+   "both": 2075,
+   "sequence_only": 717,
+   "logistic_only": 267,
+   "neither": 1186,
+   "mcnemar_p": 3.6844198898339296e-48
+  }
+ ]
+}

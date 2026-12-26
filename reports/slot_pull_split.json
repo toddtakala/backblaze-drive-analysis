@@ -1,0 +1,255 @@
+{
+ "lookback_days": 60,
+ "silent_days": 2,
+ "replacements_after_a_failure": 5672,
+ "previous_drive_in_history": 5659,
+ "warning in the last 60 days": {
+  "counts": {
+   "pulled": 4056,
+   "warned, silent": 1180,
+   "died": 436
+  },
+  "all follow-up": {
+   "after a failure: pulled": {
+    "rr": 2.509518613656379,
+    "lo": 1.6407647417136642,
+    "hi": 3.8382612157489104,
+    "arrivals": 3818,
+    "failures": 97,
+    "drive_years": 5979.60848733744
+   },
+   "after a failure: died": {
+    "rr": 3.321035294114194,
+    "lo": 1.4307784057172945,
+    "hi": 7.708583929335184,
+    "arrivals": 415,
+    "failures": 8,
+    "drive_years": 375.6522929500342
+   },
+   "after a failure: warned, silent": {
+    "rr": 6.268363160319753,
+    "lo": 3.8555824867819495,
+    "hi": 10.191035166374848,
+    "arrivals": 1140,
+    "failures": 60,
+    "drive_years": 1516.3285420944558
+   },
+   "after a drive left": {
+    "rr": 1.5125479363782635,
+    "lo": 0.6821459199991966,
+    "hi": 3.3538297199590934,
+    "arrivals": 669,
+    "failures": 8,
+    "drive_years": 866.5598904859685
+   },
+   "pulled_vs_died": {
+    "rr": 0.7556434639836409,
+    "lo": 0.36318234250589415,
+    "hi": 1.5722048619473543,
+    "p": 0.4535298456672331
+   }
+  },
+  "first 90 days": {
+   "after a failure: pulled": {
+    "rr": 4.177059191676676,
+    "lo": 2.171598565456176,
+    "hi": 8.034552871932586,
+    "arrivals": 3818,
+    "failures": 34,
+    "drive_years": 881.9239536742828
+   },
+   "after a failure: died": {
+    "rr": 7.708181185574885,
+    "lo": 2.9651043801092145,
+    "hi": 20.03843695629432,
+    "arrivals": 415,
+    "failures": 6,
+    "drive_years": 89.38852571429865
+   },
+   "after a failure: warned, silent": {
+    "rr": 20.824982206641774,
+    "lo": 13.02146190189001,
+    "hi": 33.30500731596041,
+    "arrivals": 1140,
+    "failures": 39,
+    "drive_years": 252.50360602817665
+   },
+   "after a drive left": {
+    "rr": 1.1914574499102388,
+    "lo": 0.26615562035762674,
+    "hi": 5.333612166593239,
+    "arrivals": 669,
+    "failures": 2,
+    "drive_years": 156.27368814348586
+   },
+   "pulled_vs_died": {
+    "rr": 0.5418994560602232,
+    "lo": 0.22842581337442805,
+    "hi": 1.2855597015956168,
+    "p": 0.1645061308909258
+   }
+  }
+ },
+ "warning a week before": {
+  "counts": {
+   "pulled": 3785,
+   "warned, silent": 1475,
+   "died": 412
+  },
+  "all follow-up": {
+   "after a failure: pulled": {
+    "rr": 2.4863977745811394,
+    "lo": 1.6212998254527866,
+    "hi": 3.813097242341047,
+    "arrivals": 3558,
+    "failures": 88,
+    "drive_years": 5517.793292265572
+   },
+   "after a failure: died": {
+    "rr": 2.5944137311853366,
+    "lo": 1.0228067831250454,
+    "hi": 6.580893595560081,
+    "arrivals": 393,
+    "failures": 6,
+    "drive_years": 355.5482546201232
+   },
+   "after a failure: warned, silent": {
+    "rr": 5.505771301972643,
+    "lo": 3.5557324613638257,
+    "hi": 8.525252661444211,
+    "arrivals": 1426,
+    "failures": 71,
+    "drive_years": 1998.2477754962354
+   },
+   "after a drive left": {
+    "rr": 1.5048557880265594,
+    "lo": 0.677261700164982,
+    "hi": 3.3437457665262618,
+    "arrivals": 669,
+    "failures": 8,
+    "drive_years": 866.5598904859685
+   },
+   "pulled_vs_died": {
+    "rr": 0.9583659478417704,
+    "lo": 0.40969129261441567,
+    "hi": 2.241847231171389,
+    "p": 0.9218694875615858
+   }
+  },
+  "first 90 days": {
+   "after a failure: pulled": {
+    "rr": 4.176479286490347,
+    "lo": 2.1797167351864646,
+    "hi": 8.002406436077921,
+    "arrivals": 3558,
+    "failures": 31,
+    "drive_years": 820.044125050404
+   },
+   "after a failure: died": {
+    "rr": 6.822903925351225,
+    "lo": 2.420260268897628,
+    "hi": 19.234302431356486,
+    "arrivals": 393,
+    "failures": 5,
+    "drive_years": 84.83386317002329
+   },
+   "after a failure: warned, silent": {
+    "rr": 17.387110282638268,
+    "lo": 11.075136472793488,
+    "hi": 27.296422461544008,
+    "arrivals": 1426,
+    "failures": 43,
+    "drive_years": 318.9380971963307
+   },
+   "after a drive left": {
+    "rr": 1.1978560219305352,
+    "lo": 0.267634163105009,
+    "hi": 5.361270148132266,
+    "arrivals": 669,
+    "failures": 2,
+    "drive_years": 156.27368814348586
+   },
+   "pulled_vs_died": {
+    "rr": 0.6121263515044076,
+    "lo": 0.2332526770041003,
+    "hi": 1.6064067303266614,
+    "p": 0.3187250148329881
+   }
+  }
+ },
+ "two_way": {
+  "counts": {
+   "pulled": 4056,
+   "not pulled": 1616
+  },
+  "all follow-up": {
+   "after a failure: pulled": {
+    "rr": 2.61262197395352,
+    "lo": 1.7444435329651506,
+    "hi": 3.9128773444345986,
+    "arrivals": 3818,
+    "failures": 97,
+    "drive_years": 5979.60848733744
+   },
+   "after a failure: not pulled": {
+    "rr": 5.824588923758889,
+    "lo": 3.6585150729836737,
+    "hi": 9.273116402143668,
+    "arrivals": 1548,
+    "failures": 68,
+    "drive_years": 1891.98083504449
+   },
+   "after a drive left": {
+    "rr": 1.5592798689188163,
+    "lo": 0.7055606769566984,
+    "hi": 3.445988118417628,
+    "arrivals": 669,
+    "failures": 8,
+    "drive_years": 866.5598904859685
+   },
+   "pulled_vs_not_pulled": {
+    "rr": 0.4485504484782539,
+    "lo": 0.2749100732253853,
+    "hi": 0.7318666153971402,
+    "p": 0.0013287055592577737
+   }
+  },
+  "first 90 days": {
+   "after a failure: pulled": {
+    "rr": 4.603810456607184,
+    "lo": 2.4864739226237633,
+    "hi": 8.524147600148687,
+    "arrivals": 3818,
+    "failures": 34,
+    "drive_years": 881.9239536742828
+   },
+   "after a failure: not pulled": {
+    "rr": 18.466684463254122,
+    "lo": 11.569075075059544,
+    "hi": 29.476724185199053,
+    "arrivals": 1548,
+    "failures": 45,
+    "drive_years": 341.89213174247527
+   },
+   "after a drive left": {
+    "rr": 1.3033820587356104,
+    "lo": 0.29465776704546587,
+    "hi": 5.765348757196519,
+    "arrivals": 669,
+    "failures": 2,
+    "drive_years": 156.27368814348586
+   },
+   "pulled_vs_not_pulled": {
+    "rr": 0.24930357508236317,
+    "lo": 0.13626027359778622,
+    "hi": 0.45612907495187405,
+    "p": 6.5799070979396654e-06
+   }
+  }
+ },
+ "share_in_bad_slots": {
+  "died": 0.0045871559633027525,
+  "pulled": 0.004437869822485207,
+  "warned, silent": 0.03559322033898305
+ }
+}

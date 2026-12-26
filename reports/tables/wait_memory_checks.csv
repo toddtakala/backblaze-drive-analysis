@@ -1,0 +1,41 @@
+design,policy,cost_ratio,new,old,diff_pts
+"3-year test, 365-day link",SMART rule,2,1.4720958381515383,1.4720958381515383,0.0
+"3-year test, 365-day link",SMART rule,3,1.1078161192825466,1.1078161192825466,0.0
+"3-year test, 365-day link",SMART rule,5,0.8163923441873534,0.8163923441873534,0.0
+"3-year test, 365-day link",SMART rule,10,0.5978245128659584,0.5978245128659584,0.0
+"3-year test, 365-day link",SMART rule,20,0.48854059720526094,0.48854059720526094,0.0
+"3-year test, 365-day link",landmark: life rule,2,0.920248349201889,0.920248349201889,0.0
+"3-year test, 365-day link",landmark: life rule,3,0.8382091767443703,0.8382091767443703,0.0
+"3-year test, 365-day link",landmark: life rule,5,0.7624190811727961,0.7624190811727961,0.0
+"3-year test, 365-day link",landmark: life rule,10,0.6466438274740357,0.6466438274740357,0.0
+"3-year test, 365-day link",landmark: life rule,20,0.6051674573926575,0.6051674573926575,0.0
+"3-year test, 365-day link",landmark: option to wait,2,0.9452183592525748,0.9452183592525748,0.0
+"3-year test, 365-day link",landmark: option to wait,3,0.8480977546263774,0.8480977546263774,0.0
+"3-year test, 365-day link",landmark: option to wait,5,0.7748797700230193,0.7748797700230193,0.0
+"3-year test, 365-day link",landmark: option to wait,10,0.7178286195977563,0.7178286195977563,0.0
+"3-year test, 365-day link",landmark: option to wait,20,0.6842701364947963,0.6842701364947963,0.0
+"3-year test, 365-day link",recal: life rule,2,0.9860533226702402,0.9860533226702402,0.0
+"3-year test, 365-day link",recal: life rule,3,0.857273058038207,0.857273058038207,0.0
+"3-year test, 365-day link",recal: life rule,5,0.7217386605570024,0.7217386605570024,0.0
+"3-year test, 365-day link",recal: life rule,10,0.575941035977132,0.575941035977132,0.0
+"3-year test, 365-day link",recal: life rule,20,0.5645059493575126,0.5645059493575126,0.0
+"1-year test, 90-day link",SMART rule,2,2.2343917173703947,2.2343917173703947,0.0
+"1-year test, 90-day link",SMART rule,3,1.7143119603160022,1.7143119603160022,0.0
+"1-year test, 90-day link",SMART rule,5,1.298248154672488,1.298248154672488,0.0
+"1-year test, 90-day link",SMART rule,10,0.9862003004398525,0.9862003004398525,0.0
+"1-year test, 90-day link",SMART rule,20,0.8301763733235348,0.8301763733235348,0.0
+"1-year test, 90-day link",landmark: life rule,2,0.9923052814732359,0.9923052814732359,0.0
+"1-year test, 90-day link",landmark: life rule,3,0.9531004023876682,0.9531004023876682,0.0
+"1-year test, 90-day link",landmark: life rule,5,0.8864942559790772,0.8864942559790772,0.0
+"1-year test, 90-day link",landmark: life rule,10,0.8226713209627043,0.8226713209627043,0.0
+"1-year test, 90-day link",landmark: life rule,20,0.771149668759659,0.771149668759659,0.0
+"1-year test, 90-day link",landmark: option to wait,2,0.9769698803644183,0.9769698803644183,0.0
+"1-year test, 90-day link",landmark: option to wait,3,0.9411692657956072,0.9411692657956072,0.0
+"1-year test, 90-day link",landmark: option to wait,5,0.8874128670391545,0.8874128670391545,0.0
+"1-year test, 90-day link",landmark: option to wait,10,0.8048102797981217,0.8048102797981217,0.0
+"1-year test, 90-day link",landmark: option to wait,20,0.7574504760566728,0.7574504760566728,0.0
+"1-year test, 90-day link",recal: life rule,2,0.9965308923495909,0.9965308923495909,0.0
+"1-year test, 90-day link",recal: life rule,3,0.9444510488376868,0.9444510488376868,0.0
+"1-year test, 90-day link",recal: life rule,5,0.8948460515935199,0.8948460515935199,0.0
+"1-year test, 90-day link",recal: life rule,10,0.8682895462061362,0.8682895462061362,0.0
+"1-year test, 90-day link",recal: life rule,20,0.809478445061655,0.809478445061655,0.0

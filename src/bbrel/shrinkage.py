@@ -206,12 +206,17 @@ def model_table(drives: pd.DataFrame, cells: pd.DataFrame, fleet_afr_pct: float)
                "prior_sd_ratio": float(np.sqrt(a) / b), "crude": crude_prior}
 
 
-def half_split_check(cells: pd.DataFrame, split_month: str, small_failures: int = 20) -> tuple[pd.DataFrame, dict]:
-    """Does shrinkage predict better? Estimate each model's ratio on months <= split_month, then
-    predict its failures in the later months (expected counts from the first half's age profile,
-    level calibrated to the second half). Mean absolute error for raw ratios, shrunk ratios and
-    'every model is average' (theta = 1)."""
+def half_split_check(cells: pd.DataFrame, split_month: str, small_failures: int = 20,
+                     first_month: str | None = None, last_month: str | None = None) -> tuple[pd.DataFrame, dict]:
+    """Does shrinkage predict better? Estimate each model's ratio on months <= split_month (from
+    first_month), then predict its failures in the later months (to last_month; expected counts from the
+    first part's age profile, level calibrated to the later part). Mean absolute error for raw ratios,
+    shrunk ratios and 'every model is average' (theta = 1)."""
     h1, h2 = cells[cells.month <= split_month], cells[cells.month > split_month]
+    if first_month:
+        h1 = h1[h1.month >= first_month]
+    if last_month:
+        h2 = h2[h2.month <= last_month]
     s1 = standardized(h1)
     s1 = s1[s1.expected > 0]
     a, b = fit_gamma_prior(s1.observed, s1.expected)
@@ -228,6 +233,22 @@ def half_split_check(cells: pd.DataFrame, split_month: str, small_failures: int 
     res["n_models"], res["n_small"] = int(len(j)), int((j.observed < small_failures).sum())
     res["small_failures_threshold"] = small_failures
     return j, res
+
+
+def year_ahead_check(cells: pd.DataFrame, years, lookback_years: int | None = None,
+                     small_failures: int = 20) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """half_split_check once per study year Y (Oct-Sep): shrink on the months before Y (the last
+    `lookback_years` of them, or all), predict Y. Returns one row per year and the stacked model rows."""
+    rows, models = [], []
+    for y in years:
+        split, end = f"{y}-09", f"{y + 1}-09"
+        first = f"{y - lookback_years}-10" if lookback_years else None
+        j, res = half_split_check(cells, split, small_failures, first_month=first, last_month=end)
+        rows.append({"study_year": y, "n_models": res["n_models"], "n_small": res["n_small"],
+                     **{f"mae_{k}_{s}": res[k][f"mae_{s}"] for k in ("raw", "shrunk", "fleet_average")
+                        for s in ("all", "small")}})
+        models.append(j.assign(study_year=y))
+    return pd.DataFrame(rows), pd.concat(models, ignore_index=True)
 
 
 # ---------------------------------------------------------------- 2. monthly screen

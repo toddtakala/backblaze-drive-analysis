@@ -1,0 +1,506 @@
+{
+ "model": "CT250MX500SSD1",
+ "window": [
+  "2019-07-01",
+  "2026-08-31"
+ ],
+ "cluster_window_from": "2025-12-01",
+ "cluster_vaults": [
+  1163,
+  1164,
+  1165,
+  1166,
+  1167,
+  1168,
+  1169,
+  1170
+ ],
+ "lot": "2128E5B7",
+ "unwrapped_sql": "smart_202_raw + 256 * round((smart_173_raw / 13.4 - smart_202_raw) / 256)",
+ "wear_bands_pct": [
+  "under 50",
+  "50-100",
+  "100-150",
+  "150-200",
+  "200-300",
+  "300 and over"
+ ],
+ "age_edges_y": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  99
+ ],
+ "unwrap_check": {
+  "drive_days_agree": 989329,
+  "drive_days": 989329,
+  "drives_that_wrapped": 37,
+  "max_unwrapped_pct": 1361.0
+ },
+ "slow_counter": {
+  "threshold_poh_per_day_first_90d": 22.0,
+  "drives": 60,
+  "lot 2128E5B7": 35,
+  "lots": 13,
+  "made_from_to": [
+   "2051",
+   "2206"
+  ],
+  "first_day_from_to": [
+   "2021-11-21",
+   "2022-08-27"
+  ],
+  "by_vault_group": {
+   "vaults 1163-1170": 35,
+   "other vaults": 17,
+   "left before 2023-07": 4,
+   "other vaults of 15 or more": 4
+  },
+  "lot_drives_slow": "35 of 35",
+  "poh_per_day_whole_period_median": 9.477030677175817
+ },
+ "window_failures": {
+  "all": 37,
+  "vaults 1163-1170": 20,
+  "lot 2128E5B7": 18,
+  "slow counter": 28,
+  "slow counter, vaults 1163-1170": 20,
+  "normal counter, other vaults": 9
+ },
+ "glm": {
+  "failures": 56,
+  "drive_years": 2708.637919233401,
+  "p_wear_given_age": 1.533892806828424e-14,
+  "p_age_given_wear": 2.9091063323159887e-05,
+  "rate_ratio_unadjusted": {
+   "cluster": 2.6245534385472937,
+   "variant": 13.427079542329718
+  },
+  "cluster_given_age_wear": {
+   "rr": [
+    0.738032282396258,
+    0.400241800630181,
+    1.3609064545517546
+   ],
+   "p": 0.32675748250676373
+  },
+  "slow_counter_given_age_wear": {
+   "rr": [
+    4.293750236339479,
+    1.9893768755575416,
+    9.267369757124769
+   ],
+   "p": 0.00019757065205364038
+  },
+  "both": {
+   "cluster": [
+    0.3187455206180809,
+    0.15852336833826228,
+    0.6409068137972999
+   ],
+   "slow_counter": [
+    7.0926871773583695,
+    3.3649551115887406,
+    14.950039369800715
+   ],
+   "p_cluster_given_slow_counter": 0.0012140835790257992,
+   "p_slow_counter_given_cluster": 1.3426435176463506e-06
+  }
+ },
+ "glm_flagged_years_only": {
+  "failures": 14,
+  "drive_years": 1539.7754962354552,
+  "p_wear_given_age": 0.0005798121012548696,
+  "p_age_given_wear": 0.06812222312616387,
+  "rate_ratio_unadjusted": {
+   "cluster": 0.0,
+   "variant": 2.362260467586013
+  },
+  "cluster_given_age_wear": {
+   "rr": [
+    4.281156631418504e-09,
+    null,
+    null
+   ],
+   "p": 0.0052813787938742855
+  },
+  "slow_counter_given_age_wear": {
+   "rr": [
+    1.8250842941672714,
+    0.4416688183412905,
+    7.541697630648982
+   ],
+   "p": 0.42560505927288783
+  },
+  "both": {
+   "cluster": [
+    2.4930392015395337e-09,
+    null,
+    null
+   ],
+   "slow_counter": [
+    5.366051337466142,
+    1.3897235484940775,
+    20.719593467005915
+   ],
+   "p_cluster_given_slow_counter": 0.0006570265071723971,
+   "p_slow_counter_given_cluster": 0.03467015045888671
+  }
+ },
+ "glm_before_window": {
+  "failures": 19,
+  "drive_years": 2185.8945927446953,
+  "p_wear_given_age": 0.007378701205801727,
+  "p_age_given_wear": 0.16501670166326693,
+  "rate_ratio_unadjusted": {
+   "cluster": 0.0,
+   "variant": 1.8119874380584755
+  },
+  "cluster_given_age_wear": {
+   "rr": [
+    1.981061317966577e-10,
+    null,
+    null
+   ],
+   "p": 0.0008922260938082619
+  },
+  "slow_counter_given_age_wear": {
+   "rr": [
+    1.0070163076821492,
+    0.24957258574050847,
+    4.063274181051979
+   ],
+   "p": 0.9921670438455024
+  },
+  "both": {
+   "cluster": [
+    1.0674222834795955e-10,
+    null,
+    null
+   ],
+   "slow_counter": [
+    3.574792814605779,
+    0.954698215904492,
+    13.385532155048594
+   ],
+   "p_cluster_given_slow_counter": 0.00019966496387222588,
+   "p_slow_counter_given_cluster": 0.09452992204370865
+  }
+ },
+ "calendar_shift": {
+  "banded": {
+   "rr": [
+    5.922215003140022,
+    2.72650638709819,
+    12.86357908764866
+   ],
+   "p": 7.599588182624922e-07
+  },
+  "smooth": {
+   "rr": [
+    4.251176818910974,
+    2.0360920964841607,
+    8.876074111211807
+   ],
+   "p": 7.268679345281662e-05,
+   "rr_per_100pct_wear": [
+    1.342978852894992,
+    1.2116542589807773,
+    1.4885370029898621
+   ],
+   "rr_per_year_age": [
+    1.3413636793814527,
+    0.9787732099319918,
+    1.8382772455416578
+   ]
+  }
+ },
+ "out_of_time": {
+  "unwrapped": [
+   {
+    "group": "all",
+    "observed": 37,
+    "expected": 3.9003577240431566,
+    "o_e": [
+     9.486309363861468,
+     6.67923724188581,
+     13.07562786550358
+    ],
+    "expected_smooth": 3.277824918659441,
+    "o_e_smooth": [
+     11.287973249996584,
+     7.947774885353087,
+     15.55898420675518
+    ]
+   },
+   {
+    "group": "vaults 1163-1170",
+    "observed": 20,
+    "expected": 1.0376293028944805,
+    "o_e": [
+     19.27470624066778,
+     11.773491314601277,
+     29.76822051623934
+    ],
+    "expected_smooth": 0.39578127289845666,
+    "o_e_smooth": [
+     50.53296194014538,
+     30.8668459625129,
+     78.04406124743414
+    ]
+   },
+   {
+    "group": "other vaults",
+    "observed": 17,
+    "expected": 2.8627284211486765,
+    "o_e": [
+     5.938390758414558,
+     3.459331453325091,
+     9.507938865184098
+    ],
+    "expected_smooth": 2.8820436457609837,
+    "o_e_smooth": [
+     5.898592141380034,
+     3.43614729227754,
+     9.444217423959142
+    ]
+   },
+   {
+    "group": "slow counter",
+    "observed": 28,
+    "expected": 0.78618557159888,
+    "o_e": [
+     35.61500110343654,
+     23.66590958673864,
+     51.47359275618363
+    ],
+    "expected_smooth": 0.17403239909339335,
+    "o_e_smooth": [
+     160.8895823183704,
+     106.90995902362324,
+     232.5302423806237
+    ]
+   },
+   {
+    "group": "normal counter",
+    "observed": 9,
+    "expected": 3.1141721524442767,
+    "o_e": [
+     2.8900136406832893,
+     1.321498265324936,
+     5.486146113666037
+    ],
+    "expected_smooth": 3.1037925195660474,
+    "o_e_smooth": [
+     2.899678359060651,
+     1.3259175899920395,
+     5.504492759653875
+    ]
+   },
+   {
+    "group": "normal counter, other vaults",
+    "observed": 9,
+    "expected": 2.7585926634130904,
+    "o_e": [
+     3.2625331457471067,
+     1.4918379041458611,
+     6.193304172092178
+    ],
+    "expected_smooth": 2.8391055405739696,
+    "o_e_smooth": [
+     3.1700124815298376,
+     1.4495315649823806,
+     6.017671131720311
+    ]
+   }
+  ],
+  "raw 202": [
+   {
+    "group": "all",
+    "observed": 37,
+    "expected": 3.7549100789943792,
+    "o_e": [
+     9.853764596650247,
+     6.937959636594809,
+     13.582116500533958
+    ],
+    "expected_smooth": 2.412833776144122,
+    "o_e_smooth": [
+     15.334665970702964,
+     10.797020012185847,
+     21.136817068033512
+    ]
+   },
+   {
+    "group": "vaults 1163-1170",
+    "observed": 20,
+    "expected": 0.6868305786437536,
+    "o_e": [
+     29.119262627317635,
+     17.78680210995735,
+     44.97233941399082
+    ],
+    "expected_smooth": 0.26539611973925975,
+    "o_e_smooth": [
+     75.35905204510577,
+     46.031266762325494,
+     116.38594389782752
+    ]
+   },
+   {
+    "group": "other vaults",
+    "observed": 17,
+    "expected": 3.068079500350625,
+    "o_e": [
+     5.540925519712645,
+     3.2277933047287557,
+     8.871558514958958
+    ],
+    "expected_smooth": 2.147437656404862,
+    "o_e_smooth": [
+     7.916411426099601,
+     4.611601384594623,
+     12.674941568024273
+    ]
+   },
+   {
+    "group": "slow counter",
+    "observed": 28,
+    "expected": 0.4728035669055072,
+    "o_e": [
+     59.22121142879614,
+     39.352064912775965,
+     85.59113927191657
+    ],
+    "expected_smooth": 0.16899754000119194,
+    "o_e_smooth": [
+     165.68288508698126,
+     110.09507390300655,
+     239.45789946399677
+    ]
+   },
+   {
+    "group": "normal counter",
+    "observed": 9,
+    "expected": 3.2821065120888715,
+    "o_e": [
+     2.7421413555137852,
+     1.2538816404099988,
+     5.205438454995683
+    ],
+    "expected_smooth": 2.2438362361429296,
+    "o_e_smooth": [
+     4.010987903230702,
+     1.8340790789850627,
+     7.614104441412936
+    ]
+   },
+   {
+    "group": "normal counter, other vaults",
+    "observed": 9,
+    "expected": 2.916369911284339,
+    "o_e": [
+     3.0860282727428405,
+     1.4111286368216458,
+     5.85824294281489
+    ],
+    "expected_smooth": 2.0867118471752106,
+    "o_e_smooth": [
+     4.313005656331195,
+     1.9721808274339983,
+     8.18742821369751
+    ]
+   }
+  ]
+ },
+ "cusum": {
+  "rr": 2.0,
+  "h": 3.0,
+  "plain_alarms": [
+   "2025-04-14",
+   "2025-12-22",
+   "2026-01-05",
+   "2026-06-29"
+  ],
+  "adjusted_alarms": [
+   "2025-12-22",
+   "2026-01-05",
+   "2026-02-16",
+   "2026-06-29"
+  ],
+  "plain_first_alarm_in_cluster": "2025-12-22",
+  "adjusted_first_alarm_in_cluster": "2025-12-22",
+  "failures_from_2025-12-01_by_plain_alarm_week_end": 5,
+  "failures_from_2025-12-01_by_adjusted_alarm_week_end": 5,
+  "window_observed": 37,
+  "window_expected_adjusted": 14.231266148489796,
+  "window_expected_plain": 12.273368831120308
+ },
+ "warning": {
+  "snapshot": "2025-11-30",
+  "drives": 718,
+  "failures_after": 37,
+  "unwrapped": {
+   "top_5pct": 18,
+   "top_10pct": 25,
+   "top_20pct": 27,
+   "roc_auc": 0.8180735801881176
+  },
+  "raw 202": {
+   "top_5pct": 15,
+   "top_10pct": 15,
+   "top_20pct": 18,
+   "roc_auc": 0.5940389728935984
+  },
+  "age": {
+   "top_5pct": 3,
+   "top_10pct": 12,
+   "top_20pct": 17,
+   "roc_auc": 0.7537405246656349
+  },
+  "unwrapped_at_least_200": {
+   "drives": 40,
+   "failures_after": 21
+  },
+  "unwrapped_at_least_250": {
+   "drives": 21,
+   "failures_after": 10
+  },
+  "unwrapped_at_least_300": {
+   "drives": 13,
+   "failures_after": 3
+  },
+  "slow counter": {
+   "drives": 50,
+   "failures_after": 28
+  },
+  "slow counter or unwrapped at least 200": {
+   "drives": 55,
+   "failures_after": 28
+  },
+  "normal counter, under 200": {
+   "drives": 663,
+   "failures_after": 9
+  }
+ },
+ "weibull": {
+  "power-on hours": {
+   "beta": 1.9666129691228074,
+   "beta_lo": 1.521681354120399,
+   "beta_hi": 2.4819616080321425,
+   "eta": 14.075803116648629,
+   "drives": 785,
+   "failures": 56
+  },
+  "fleet age": {
+   "beta": 2.1737509446000036,
+   "beta_lo": 1.686481415206566,
+   "beta_hi": 2.738108290665367,
+   "eta": 12.488723215876941,
+   "drives": 785,
+   "failures": 56
+  }
+ }
+}

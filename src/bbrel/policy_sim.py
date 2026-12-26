@@ -32,6 +32,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import duckdb
+
+from . import DUCKDB_MEMORY, DUCKDB_THREADS
 import numpy as np
 import pandas as pd
 
@@ -55,41 +57,63 @@ class MonitoringParams:
     caught: int
 
 
-def monitoring_params(drive_days, drives) -> MonitoringParams:
+def monitoring_params(drive_days, drives, follow_up_d: int | None = None) -> MonitoringParams:
     """The recommended policy's alarm, per drive: pending or offline-uncorrectable sectors > 0, Seagate's
     reported-uncorrectable > 0, or reallocated sectors grown within 7 days (alarms.py, policy_high_medium_media).
 
-    catch: failures with an alarm before their failure day. lead: failure day minus first alarm, for alarms first
-    seen after the drive entered the study (alarms already present on entry have unknown start). false-alarm rate:
-    first alarms on drives that did not fail, per drive-year of drives not alarming on entry. Some of those drives
-    fail after the study ends, so this overstates false alarms (conservative against monitoring), and the one-year
-    window caps the lead times (conservative too)."""
+    Without follow_up_d (the one-year study): catch = failures with an alarm before their failure day; lead =
+    failure day minus first alarm, for alarms first seen after the drive entered the data; false-alarm rate = first
+    alarms on drives that did not fail, per drive-year of drives not alarming on entry. Drives failing after the
+    data end are then counted as false alarms, so the rate is overstated.
+
+    With follow_up_d (a long history): an alarm and a failure are linked only within a fixed follow-up. catch =
+    failures whose first alarm came at most follow_up_d days before; a false alarm = a first alarm not followed by
+    failure within follow_up_d days, counted only for alarms raised at least follow_up_d days before the end of the
+    data (the outcome is known), per drive-year at risk before that date."""
     con = duckdb.connect()
-    con.execute("SET memory_limit='16GB'; SET threads=6;")
+    con.execute(f"SET memory_limit='{DUCKDB_MEMORY}'; SET threads={DUCKDB_THREADS};")
     d = con.execute(f"""
-        WITH f AS (SELECT serial_number, event, (first_date - DATE '1970-01-01')::INT AS fd,
+        WITH f AS (SELECT serial_number, event, last_date, (first_date - DATE '1970-01-01')::INT AS fd,
                           (last_date - DATE '1970-01-01')::INT AS ld, drive_days FROM '{drives}'),
         x AS (
           SELECT d.serial_number, (d.date - DATE '1970-01-01')::INT AS day,
                  (coalesce(d.pending_sectors, 0) + coalesce(d.offline_uncorrectable, 0) > 0)
                  OR (coalesce(d.reported_uncorrectable, 0) > 0)
                  OR (coalesce(d.reallocated_sectors, 0) > min(coalesce(d.reallocated_sectors, 0)) OVER w) AS alarm
-          FROM '{drive_days}' d
+          FROM '{drive_days}' d JOIN f USING (serial_number)
+          WHERE d.date <= f.last_date
           WINDOW w AS (PARTITION BY d.serial_number ORDER BY d.date
                        RANGE BETWEEN INTERVAL 7 DAYS PRECEDING AND CURRENT ROW)),
         a AS (SELECT serial_number, min(day) FILTER (WHERE alarm) AS first_alarm FROM x GROUP BY 1)
-        SELECT f.*, a.first_alarm FROM f LEFT JOIN a USING (serial_number)""").df()
+        SELECT f.* EXCLUDE (last_date), a.first_alarm FROM f LEFT JOIN a USING (serial_number)""").df()
     con.close()
-    ev = d.event.astype(bool).to_numpy()
-    fa_day = d.first_alarm.to_numpy(dtype=float)
+    return params_from_alarms(d.event.astype(bool).to_numpy(), d.fd.to_numpy(), d.ld.to_numpy(),
+                              d.drive_days.to_numpy(), d.first_alarm.to_numpy(dtype=float), follow_up_d)
+
+
+def params_from_alarms(ev: np.ndarray, fd: np.ndarray, ld: np.ndarray, drive_days: np.ndarray,
+                       fa_day: np.ndarray, follow_up_d: int | None = None) -> MonitoringParams:
+    """Catch, lead times and false-alarm rate of any alarm, from each drive's first alarm day (NaN for none),
+    first and last day observed (integer days), days observed and whether it failed on its last day. Definitions
+    as in monitoring_params."""
     has = ~np.isnan(fa_day)
-    prev = has & (fa_day <= d.fd.to_numpy())
-    inc = has & (fa_day > d.fd.to_numpy())
-    caught = ev & has & (fa_day < d.ld.to_numpy())
-    lead = (d.ld.to_numpy() - fa_day)[caught & inc]
-    dy = d.drive_days.to_numpy()[~prev].sum() / Y
+    prev = has & (fa_day <= fd)
+    inc = has & (fa_day > fd)
+    caught = ev & has & (fa_day < ld)
+    if follow_up_d is None:
+        lead = (ld - fa_day)[caught & inc]
+        dy = drive_days[~prev].sum() / Y
+        false = int((inc & ~ev).sum())
+    else:
+        caught &= (ld - fa_day) <= follow_up_d
+        lead = (ld - fa_day)[caught & inc]
+        end = int(ld.max()) - follow_up_d
+        failed_in_fu = ev & (ld - fa_day <= follow_up_d)
+        false = int((inc & ~failed_in_fu & (fa_day <= end)).sum())
+        ok = ~prev & (fd <= end)
+        dy = float((np.minimum(ld[ok], end) - fd[ok] + 1).sum() / Y)
     return MonitoringParams(catch=float(caught.sum() / ev.sum()), lead_days=np.sort(lead.astype(float)),
-                            false_alarm_rate=float((inc & ~ev).sum() / dy), prevalent_alarms=int(prev.sum()),
+                            false_alarm_rate=float(false / dy), prevalent_alarms=int(prev.sum()),
                             failures=int(ev.sum()), caught=int(caught.sum()))
 
 
@@ -123,10 +147,16 @@ def residual_life(H: np.ndarray, age: np.ndarray, u: np.ndarray) -> np.ndarray:
 # ------------------------------------------------------------------ the simulation
 
 def simulate(slots: pd.DataFrame, curves: dict[str, np.ndarray], new_curve: np.ndarray, t_star: dict[str, float],
-             mon: MonitoringParams, policy: str, horizon_y: float = 5.0, seed: int = 0) -> pd.DataFrame:
+             mon: MonitoringParams, policy: str, horizon_y: float = 5.0, seed: int = 0,
+             replacement_curves: dict[str, np.ndarray] | None = None) -> pd.DataFrame:
     """Simulate one policy. slots: one row per drive in service (model, age_y). curves: model -> cumulative
     hazard. t_star: model -> replacement age (years) for the age policy. Returns one row per event
-    (slot, time_y, kind) with kind in {failure, alarm_true, alarm_false, age}."""
+    (slot, time_y, kind) with kind in {failure, alarm_true, alarm_false, age}.
+
+    replacement_curves (event kind -> cumulative hazard) gives the drive that replaces one removed for that reason
+    its own curve, in time since it arrived: a slot that has just had a failure fails again more often
+    (scripts/slot_repricing.py). Kinds not listed, and every kind without it, get new_curve; the random draws are
+    the same either way."""
     rng = np.random.default_rng(seed)
     use_age, use_mon = "age" in policy, "monitoring" in policy
     n = len(slots)
@@ -136,6 +166,9 @@ def simulate(slots: pd.DataFrame, curves: dict[str, np.ndarray], new_curve: np.n
     age = slots.age_y.to_numpy(dtype=float).copy()
     now = np.zeros(n)
     is_new = np.zeros(n, dtype=bool)                 # slot now holds a generic replacement drive
+    kinds_all = ("failure", "alarm_true", "alarm_false", "age")
+    rep = [new_curve] + [(replacement_curves or {}).get(k, new_curve) for k in kinds_all]
+    rep_code = np.zeros(n, dtype=int)                # which curve the replacement in the slot follows
     ts = np.array([t_star.get(m, np.inf) for m in uniq])[codes]
     alive = np.ones(n, dtype=bool)
     out_slot, out_t, out_kind = [], [], []
@@ -147,7 +180,10 @@ def simulate(slots: pd.DataFrame, curves: dict[str, np.ndarray], new_curve: np.n
         t_fail = np.empty(len(idx))
         new = is_new[idx]
         if new.any():
-            t_fail[new] = residual_life(new_curve, a[new], u[new])
+            rc = rep_code[idx]
+            for r in np.unique(rc[new]):
+                m = new & (rc == r)
+                t_fail[m] = residual_life(rep[r], a[m], u[m])
         old = ~new
         for c in np.unique(codes[idx[old]]):
             m = old & (codes[idx] == c)
@@ -155,9 +191,11 @@ def simulate(slots: pd.DataFrame, curves: dict[str, np.ndarray], new_curve: np.n
         cand = {"failure": t_fail}
         if use_mon:
             caught = rng.random(len(idx)) < mon.catch
-            lead = rng.choice(mon.lead_days, len(idx)) / Y
+            # an alarm that catches nothing, or never fires falsely, draws nothing for that branch
+            lead = rng.choice(mon.lead_days, len(idx)) / Y if len(mon.lead_days) else np.zeros(len(idx))
             cand["alarm_true"] = np.where(caught, np.maximum(t_fail - lead, 0.0), np.inf)
-            cand["alarm_false"] = rng.exponential(1 / mon.false_alarm_rate, len(idx))
+            cand["alarm_false"] = (rng.exponential(1 / mon.false_alarm_rate, len(idx)) if mon.false_alarm_rate > 0
+                                   else np.full(len(idx), np.inf))
         if use_age:
             t_age = np.full(len(idx), np.inf)
             # only original drives of wear-out models are age-replaced (replacements don't reach T* in the horizon)
@@ -182,6 +220,7 @@ def simulate(slots: pd.DataFrame, curves: dict[str, np.ndarray], new_curve: np.n
         now[hit] = t_abs[happen]
         age[hit] = 0.0
         is_new[hit] = True
+        rep_code[hit] = 1 + np.array([kinds_all.index(k) for k in kinds])[j[happen]]
         alive[:] = False
         alive[hit] = True
         first = False

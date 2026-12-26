@@ -1,7 +1,8 @@
 [project]
 name = "bbrel"
 version = "0.1.0"
-description = "Reliability engineering analysis of Backblaze Drive Stats (Oct 2025 – Sep 2026)"
+description = "Reliability engineering analysis of Backblaze Drive Stats"
+license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
   "duckdb>=1.0", "polars", "pyarrow", "pandas", "numpy", "scipy",
@@ -10,6 +11,7 @@ dependencies = [
 
 [project.optional-dependencies]
 notebook = ["jupyter", "nbconvert", "ipykernel"]
+test = ["pytest", "pyyaml"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -17,3 +19,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+# the study's tests; the service's run in their own environment: see docs/service/README.md
+testpaths = ["tests"]

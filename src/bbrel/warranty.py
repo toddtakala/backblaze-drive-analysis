@@ -20,9 +20,13 @@ Two-dimensional warranty (age x usage)
     workload     annualized TB transferred per drive from the change in SMART 241/242 (LBAs written/read,
                  512-byte units) over the study, against the TB/yr rating the warranty assumes.
     landmark     does failure rate rise with workload? Workload is measured in a fixed baseline (the first
-                 LANDMARK_DAYS of the study) and failures are counted only after it, so the exposure is
+                 LANDMARK_DAYS after an origin) and failures are counted only after it, so the exposure is
                  measured before the outcome and in the same way for every drive. (Measuring each drive over
                  its own observed window biases the comparison: drives that fail have shorter windows.)
+                 Over the full history the landmark is stacked: one at each study-year origin, each followed
+                 up for one year (to the next origin's landmark), and strata are model x age-year x origin.
+                 A drive in service across several origins appears once per origin, so errors are clustered
+                 by drive. With a single origin at the start of the data this is the one-year study's design.
 """
 from __future__ import annotations
 
@@ -38,7 +42,8 @@ LAGS_Y = (0.0, 0.25, 0.5)
 LBA_BYTES = 512
 MAX_TB_YR = 8_800          # ~280 MB/s sustained for a year: above this a counter jumped
 MIN_WINDOW_DAYS = 60
-LANDMARK_DAYS = 90         # workload measured in the study's first 90 days; failures counted after them
+LANDMARK_DAYS = 90         # workload measured in the 90 days after an origin; failures counted after them
+FOLLOW_UP_DAYS = 365       # follow-up after each landmark, so stacked origins don't overlap
 MAX_P99_OVER_RATING = 2.0  # a model whose 99th percentile is > 2x its rating has unvalidated counter units
 MIN_COUNTER_COVERAGE = 0.9
 WORKLOAD_BANDS = (0, 0.25, 0.5, 1.0, np.inf)   # fraction of the rating
@@ -117,21 +122,24 @@ def coverage_fleet(cov: pd.DataFrame) -> dict:
 
 # ------------------------------------------------------------------ next year (buyer)
 
-def retirement_rates(drives: pd.DataFrame, end_day: int, grace_days: int = 7) -> pd.Series:
-    """Per model: non-failure exits (retired, migrated, repurposed) per drive-year over the study.
+def retirement_rates(drives: pd.DataFrame, end_day: int, grace_days: int = 7, since_day: int | None = None) -> pd.Series:
+    """Per model: non-failure exits (retired, migrated, repurposed) per drive-year over the study, or from
+    since_day to end_day (over a long history, the recent rate rather than an average over every era).
 
     Drive Stats is a daily snapshot of the drives in service, so a drive that stops appearing without a
     failure flag left for another reason; it is censored in every life analysis here. Drives last seen
     within grace_days of the study's end are still in service."""
-    d = drives.assign(retired=(~drives.event) & (drives.last_day < end_day - grace_days),
-                      dy=(drives.last_day - drives.first_day + 1) / Y)
+    lo = drives.first_day if since_day is None else np.maximum(drives.first_day, since_day)
+    seen = drives.last_day >= lo
+    d = drives.assign(retired=(~drives.event) & (drives.last_day < end_day - grace_days) & seen,
+                      dy=np.clip(drives.last_day - lo + 1, 0, None) / Y)
     g = d.groupby("model").agg(ret=("retired", "sum"), dy=("dy", "sum"))
     return g.ret / g.dy
 
 
 def next_year(drives: pd.DataFrame, tc: str, horizon_end: str, lag_y: float = 0.0,
               n_draws: int = 2000, seed: int = 0, phi: float = 1.0,
-              retire_rate: pd.Series | None = None) -> tuple[pd.DataFrame, dict]:
+              retire_rate: pd.Series | None = None, models: dict | None = None) -> tuple[pd.DataFrame, dict]:
     """Ex-ante forecast of failures in (tc, horizon_end] split at each drive's warranty expiry.
 
     Same life models and parameter draws as forecast.forecast(conditional=False). Drives without usable
@@ -143,7 +151,7 @@ def next_year(drives: pd.DataFrame, tc: str, horizon_end: str, lag_y: float = 0.
     rng = np.random.default_rng(seed)
     t0, t1 = fc.day(tc), fc.day(horizon_end)
     hist = fc.as_of(drives, t0)
-    models = fc.fit_life_models(hist)
+    models = models or fc.fit_life_models(hist)
     fut = hist[(hist.last_day == t0) & ~hist.event].copy()
     fut["a0"] = fut.exit_age_d / Y
     fut["a1"] = fut.a0 + (t1 - t0) / Y
@@ -295,29 +303,39 @@ def workload_per_drive(con, drive_days, drives) -> pd.DataFrame:
         FROM m LEFT JOIN p USING (serial_number)""").df()
 
 
-def workload_landmark(con, drive_days, drives) -> pd.DataFrame:
-    """Baseline workload in the first LANDMARK_DAYS of the study, and each drive's follow-up after it.
+def workload_landmark(con, drive_days, drives, origins=None) -> pd.DataFrame:
+    """Baseline workload in the LANDMARK_DAYS after each origin, and each drive's follow-up after it.
 
-    Drives in service at the landmark that were present in the first 30 days of the study. Follow-up:
-    dy_after (years from the landmark to the drive's last day), event (failed after the landmark),
-    age_land_d / exit_age_d (ages, meaningful only where age_ok).
+    One row per drive and origin: drives present within 30 days of the origin and still in service at the
+    landmark (origin + LANDMARK_DAYS). Follow-up runs FOLLOW_UP_DAYS from the landmark, or to the drive's last
+    day: dy_after (years), event (failed in follow-up), age_land_d / exit_age_d (ages at the landmark and at
+    the end of follow-up, meaningful only where age_ok). origins defaults to the first day of the data.
     """
+    if origins is None:
+        origins = [con.execute(f"SELECT min(first_date) FROM '{drives}'").fetchone()[0]]
+    o_sql = ", ".join(f"(DATE '{pd.Timestamp(o).date()}')" for o in origins)
     return con.execute(f"""
-        WITH s AS (SELECT min(first_date) AS d0 FROM '{drives}'),
+        WITH o AS (SELECT col0 AS origin, col0 + {LANDMARK_DAYS} AS land, col0 + {LANDMARK_DAYS + FOLLOW_UP_DAYS} AS fu_end
+                   FROM (VALUES {o_sql})),
         m AS (
-          SELECT serial_number, model, manufacturer, age_ok, event, exit_age_d,
-                 entry_age_d + ((SELECT d0 FROM s) + {LANDMARK_DAYS} - first_date) AS age_land_d,
-                 (last_date - ((SELECT d0 FROM s) + {LANDMARK_DAYS})) / {Y} AS dy_after
-          FROM '{drives}'
-          WHERE first_date <= (SELECT d0 FROM s) + 30
-            AND last_date > (SELECT d0 FROM s) + {LANDMARK_DAYS}),
+          SELECT serial_number, model, manufacturer, age_ok, o.origin, o.land,
+                 event AND last_date <= o.fu_end AS event,
+                 exit_age_d - (last_date - least(last_date, o.fu_end)) AS exit_age_d,
+                 entry_age_d + (o.land - first_date) AS age_land_d,
+                 (least(last_date, o.fu_end) - o.land) / {Y} AS dy_after
+          FROM '{drives}' CROSS JOIN o
+          WHERE first_date <= o.origin + 30 AND last_date > o.land),
         v AS (
-          SELECT d.serial_number, d.date, d.lbas_written AS w, d.lbas_read AS r
-          FROM '{drive_days}' d JOIN m USING (serial_number)
-          WHERE d.lbas_written IS NOT NULL AND d.lbas_read IS NOT NULL
-            AND d.date <= (SELECT d0 FROM s) + {LANDMARK_DAYS}),{_WINDOW_SQL}
-        SELECT m.*, p.span_d,{_RATE_SQL}
-        FROM m LEFT JOIN p USING (serial_number)""").df()
+          SELECT d.serial_number, m.origin, d.date, d.lbas_written AS w, d.lbas_read AS r
+          FROM '{drive_days}' d JOIN m ON d.serial_number = m.serial_number
+           AND d.date BETWEEN m.origin AND m.land
+          WHERE d.lbas_written IS NOT NULL AND d.lbas_read IS NOT NULL),
+        p AS (
+          SELECT serial_number, origin, (max(date) - min(date)) AS span_d,
+                 arg_max(w, date) - arg_min(w, date) AS dw, arg_max(r, date) - arg_min(r, date) AS dr
+          FROM v GROUP BY 1, 2)
+        SELECT m.* EXCLUDE (land), p.span_d,{_RATE_SQL}
+        FROM m LEFT JOIN p USING (serial_number, origin)""").df()
 
 
 def workload_models(wl: pd.DataFrame) -> pd.DataFrame:
@@ -355,10 +373,12 @@ def _landmark_frame(lm: pd.DataFrame, usable: list[str]) -> pd.DataFrame:
     d["dy"] = (d.exit_age_d - d.age_land_d) / Y
     d = d[d.dy > 0]
     d["age_band"] = np.floor(d.age_land_d / Y).clip(upper=9)
-    strat = d.groupby(["model", "age_band"]).agg(f=("event", "sum"), dy=("dy", "sum"))
-    d = d.join((strat.f / strat.dy).rename("rate"), on=["model", "age_band"])
+    if "origin" not in d:
+        d["origin"] = pd.Timestamp(0)
+    strat = d.groupby(["model", "age_band", "origin"]).agg(f=("event", "sum"), dy=("dy", "sum"))
+    d = d.join((strat.f / strat.dy).rename("rate"), on=["model", "age_band", "origin"])
     d["e"] = d.rate * d.dy
-    d["rating"] = d.model.map(lambda m: specs.warranty_terms(m)[1])
+    d["rating"] = d.model.map(lambda m: float(specs.warranty_terms(m)[1])).astype(float)
     d["frac"] = d.tb_yr / d.rating
     return d
 
@@ -375,7 +395,7 @@ def workload_failure(lm: pd.DataFrame, usable: list[str]) -> pd.DataFrame:
     """Observed / expected failures after the landmark by baseline workload: as a fraction of the rating,
     and by within-model fifth (relative workload)."""
     d = _landmark_frame(lm, usable)
-    d["fifth"] = d.groupby("model").tb_yr.transform(lambda s: pd.qcut(s.rank(method="first"), 5, labels=False))
+    d["fifth"] = d.groupby(["model", "origin"]).tb_yr.transform(lambda s: pd.qcut(s.rank(method="first"), 5, labels=False))
     d["band"] = pd.cut(d.frac, WORKLOAD_BANDS, labels=False, right=False)
     names = {0: "< 25% of rating", 1: "25–50%", 2: "50–100%", 3: "> rating"}
     out = [_oe_row(g, view="rating", band=names[int(k)]) for k, g in d.groupby("band")]
@@ -389,13 +409,17 @@ def workload_trend(lm: pd.DataFrame, usable: list[str]) -> dict:
     import statsmodels.api as sm
     d = _landmark_frame(lm, usable)
     d = d[d.rate > 0]
-    x = np.log2(d.tb_yr) - d.groupby("model").tb_yr.transform(lambda s: np.log2(s).mean())
+    x = np.log2(d.tb_yr) - d.groupby(["model", "origin"]).tb_yr.transform(lambda s: np.log2(s).mean())
+    # a drive followed at several origins is one cluster
+    groups = pd.factorize(d.serial_number)[0] if "serial_number" in d else np.arange(len(d))
     fit = sm.GLM(d.event.astype(float), sm.add_constant(x.to_numpy()), family=sm.families.Poisson(),
-                 offset=np.log(d.e)).fit()
+                 offset=np.log(d.e)).fit(cov_type="cluster", cov_kwds={"groups": groups})
     b, se = float(np.asarray(fit.params)[1]), float(np.asarray(fit.bse)[1])
     return {"rr_per_doubling": float(np.exp(b)), "lo": float(np.exp(b - 1.96 * se)),
             "hi": float(np.exp(b + 1.96 * se)), "p": float(np.asarray(fit.pvalues)[1]),
-            "drives": int(len(d)), "failures": int(d.event.sum()), "models": int(d.model.nunique())}
+            "drives": int(d.serial_number.nunique()) if "serial_number" in d else int(len(d)),
+            "drive_origins": int(len(d)), "origins": int(d.origin.nunique()),
+            "failures": int(d.event.sum()), "models": int(d.model.nunique())}
 
 
 def over_rating_crude(lm: pd.DataFrame, model: str) -> dict:

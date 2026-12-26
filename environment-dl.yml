@@ -1,0 +1,22 @@
+# The sequence model needs PyTorch on top of the study environment. CPU build: the study ran on
+# 24 CPU threads with no CUDA device.
+#   conda env create -f environment-dl.yml && conda activate bbrel-dl
+# Build the windows in bbrel and train in bbrel-dl; see docs/sequence-model.md.
+name: bbrel-dl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - duckdb>=1.0
+  - python-duckdb>=1.0
+  - pyarrow
+  - pandas
+  - numpy
+  - scipy
+  - matplotlib
+  - scikit-learn
+  - pytest
+  - pip
+  - pip:
+      - --index-url https://download.pytorch.org/whl/cpu
+      - torch==2.16.0

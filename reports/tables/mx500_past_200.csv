@@ -1,0 +1,11 @@
+since_200,in_window,drive_years,failures
+0.5-1 years,False,11.490759753593428,0.0
+0.5-1 years,True,5.054072553045859,9.0
+1-2 years,False,10.015058179329227,0.0
+1-2 years,True,6.713210130047912,9.0
+2 years and over,False,2.439425051334702,0.0
+2 years and over,True,6.026009582477755,0.0
+not yet,False,2144.2847364818617,16.0
+not yet,True,496.2245037645448,13.0
+under 0.5 years,False,17.66461327857632,3.0
+under 0.5 years,True,8.725530458590006,6.0

@@ -91,3 +91,14 @@ def test_rebuild_probability_and_inverses():
     ure = lse.equivalent_ure(0.02, 16)
     assert redundancy.ure_probability(17 * 16, ure) == pytest.approx(lse.p_rebuild_meets(0.02, 17))
     assert lse.datasheet_p_drive(16, ure) == pytest.approx(0.02)
+
+
+def test_read_of_group_mates():
+    # no pending mate: never met; reading every mate: met whenever one is pending
+    assert lse.p_read_meets_mates([19], [0], 17).tolist() == [0.0]
+    assert lse.p_read_meets_mates([17, 17], [1, 3], 17).tolist() == pytest.approx([1.0, 1.0])
+    # one pending mate among 19, 17 read: met unless it is one of the 2 left out
+    assert lse.p_read_meets_mates([19], [1], 17)[0] == pytest.approx(17 / 19)
+    # a deadline keeps each pending mate with probability r
+    assert lse.p_read_meets_mates([17], [2], 17, 0.5)[0] == pytest.approx(1 - 0.25)
+    assert lse.p_read_meets_mates([19, 19], [1, 1], 8, 1.0) == pytest.approx([8 / 19, 8 / 19])

@@ -1,0 +1,321 @@
+{
+ "fit_years": "2023\u201326",
+ "drive_days": 501701939,
+ "levels": 30,
+ "dispersion": {
+  "onset": 22.86085773169104,
+  "prev": 1797.516830525152
+ },
+ "age_ratio_vs_first_year": {
+  "onset": {
+   "1": 0.9928520890112009,
+   "2": 1.180035859170716,
+   "3": 1.2310352732624201,
+   "4": 0.8315649353526147,
+   "5": 0.4707324391940379,
+   "6": 0.30510474774053076,
+   "7": 0.2164498082703823,
+   "8": 0.22950282927092205
+  },
+  "prev": {
+   "1": 1.6836059774602659,
+   "2": 3.0095124752393256,
+   "3": 5.7210704408496955,
+   "4": 7.7939119716801,
+   "5": 11.510876859404995,
+   "6": 16.41113577763262,
+   "7": 23.704401073657255,
+   "8": 60.977538701973636
+  }
+ },
+ "stay_by_age": {
+  "0": 0.9261,
+  "1": 0.9916,
+  "2": 0.9716,
+  "3": 0.9776,
+  "4": 0.9774,
+  "5": 0.972,
+  "6": 0.9472,
+  "7": 0.2137,
+  "8": 0.9606
+ },
+ "installs_2025": 50405,
+ "fleet_end": 360908,
+ "era_onset_per_drive_year": 0.034488348342535315,
+ "full_history_onset_per_drive_year": 0.026964121910266835,
+ "fmea_target_prevalence": 0.0030127052790058784,
+ "fmea_deadline_full_history": 63,
+ "episode_length_by_onset_year": [
+  {
+   "sy": 2018,
+   "label": "2018\u201319",
+   "episodes": 841,
+   "still_pending_90d": 0.4708680142687277,
+   "mean_days_pending_cap_90": 53.40428061831153
+  },
+  {
+   "sy": 2019,
+   "label": "2019\u201320",
+   "episodes": 1103,
+   "still_pending_90d": 0.3644605621033545,
+   "mean_days_pending_cap_90": 50.79057116953762
+  },
+  {
+   "sy": 2020,
+   "label": "2020\u201321",
+   "episodes": 1681,
+   "still_pending_90d": 0.3355145746579417,
+   "mean_days_pending_cap_90": 49.62998215348007
+  },
+  {
+   "sy": 2021,
+   "label": "2021\u201322",
+   "episodes": 3042,
+   "still_pending_90d": 0.5029585798816568,
+   "mean_days_pending_cap_90": 58.003287310979616
+  },
+  {
+   "sy": 2022,
+   "label": "2022\u201323",
+   "episodes": 5323,
+   "still_pending_90d": 0.33251925605861354,
+   "mean_days_pending_cap_90": 48.8250986285929
+  },
+  {
+   "sy": 2023,
+   "label": "2023\u201324",
+   "episodes": 9516,
+   "still_pending_90d": 0.38135771332492646,
+   "mean_days_pending_cap_90": 47.74085750315258
+  },
+  {
+   "sy": 2024,
+   "label": "2024\u201325",
+   "episodes": 9182,
+   "still_pending_90d": 0.459485950773252,
+   "mean_days_pending_cap_90": 54.73556959268133
+  },
+  {
+   "sy": 2025,
+   "label": "2025\u201326",
+   "episodes": 8390,
+   "still_pending_90d": 0.5200238379022646,
+   "mean_days_pending_cap_90": 58.535756853396904
+  }
+ ],
+ "backtest": [
+  {
+   "kind": "fitted 2021\u201322 to 2023\u201324, actual mix",
+   "year": "2023\u201324",
+   "in_fit": true,
+   "onset_obs": 0.0383569370389883,
+   "onset_pred": 0.037981131030514134,
+   "prev_obs": 0.012271854389223192,
+   "prev_pred": 0.012143887000368581,
+   "mean_age_pred": null,
+   "mean_age_obs": null,
+   "onset_error": -0.009797602141489392,
+   "prev_error": -0.01042771408426979
+  },
+  {
+   "kind": "fitted 2021\u201322 to 2023\u201324, actual mix",
+   "year": "2024\u201325",
+   "in_fit": false,
+   "onset_obs": 0.031315373972837915,
+   "onset_pred": 0.048499617849090314,
+   "prev_obs": 0.01648545845659538,
+   "prev_pred": 0.015670509789617735,
+   "mean_age_pred": null,
+   "mean_age_obs": null,
+   "onset_error": 0.5487478415923608,
+   "prev_error": -0.049434395113931884
+  },
+  {
+   "kind": "fitted 2021\u201322 to 2023\u201324, actual mix",
+   "year": "2025\u201326",
+   "in_fit": false,
+   "onset_obs": 0.03535228098925866,
+   "onset_pred": 0.055178860945824,
+   "prev_obs": 0.021196811715216198,
+   "prev_pred": 0.02216303077627246,
+   "mean_age_pred": null,
+   "mean_age_obs": null,
+   "onset_error": 0.5608288744533738,
+   "prev_error": 0.04558322610200194
+  },
+  {
+   "kind": "ex ante: fitted 2022\u201323 to 2024\u201325, fleet of 1 Oct 2025 aged",
+   "year": "2025\u201326",
+   "in_fit": false,
+   "onset_obs": 0.03535228098925866,
+   "onset_pred": 0.04674617749225926,
+   "prev_obs": 0.021196811715216198,
+   "prev_pred": 0.025003239982990637,
+   "mean_age_pred": 3.138844404369652,
+   "mean_age_obs": 3.0103016696057425,
+   "onset_error": 0.32229593633470177,
+   "prev_error": 0.17957550969997915
+  },
+  {
+   "kind": "persistence: 2024\u201325 held flat",
+   "year": "2025\u201326",
+   "in_fit": false,
+   "onset_obs": 0.03535228098925866,
+   "onset_pred": 0.031315373972837915,
+   "prev_obs": 0.021196811715216198,
+   "prev_pred": 0.01648545845659538,
+   "mean_age_pred": null,
+   "mean_age_obs": null,
+   "onset_error": -0.11419085002315155,
+   "prev_error": -0.22226707119537026
+  }
+ ],
+ "projection": [
+  {
+   "scenario": "measured",
+   "year": "2025\u201326",
+   "onset": 0.03535228098925866,
+   "prevalence": 0.021196811715216198,
+   "mean_age": null,
+   "share_7y": null,
+   "fmea_deadline": 45,
+   "g_tree": 1.025049986103795
+  },
+  {
+   "scenario": "2025\u201326 rate held",
+   "year": "2026\u201327",
+   "onset": 0.03535228098925866,
+   "prevalence": 0.021196811715216198,
+   "mean_age": null,
+   "share_7y": null,
+   "fmea_deadline": 45,
+   "g_tree": 1.025049986103795
+  },
+  {
+   "scenario": "2025\u201326 rate held",
+   "year": "2027\u201328",
+   "onset": 0.03535228098925866,
+   "prevalence": 0.021196811715216198,
+   "mean_age": null,
+   "share_7y": null,
+   "fmea_deadline": 45,
+   "g_tree": 1.025049986103795
+  },
+  {
+   "scenario": "as in 2025\u201326",
+   "year": "2026\u201327",
+   "onset": 0.05044099638474447,
+   "prevalence": 0.03087698630278852,
+   "mean_age": 3.212941787306716,
+   "share_7y": 0.06512780338577585,
+   "fmea_deadline": 29,
+   "g_tree": 1.4625518126808748
+  },
+  {
+   "scenario": "as in 2025\u201326",
+   "year": "2027\u201328",
+   "onset": 0.06715270422570942,
+   "prevalence": 0.050854713007861194,
+   "mean_age": 3.5003630521259277,
+   "share_7y": 0.1502977920842135,
+   "fmea_deadline": 21,
+   "g_tree": 1.9471127917972333
+  },
+  {
+   "scenario": "no retirements",
+   "year": "2026\u201327",
+   "onset": 0.05112945729844583,
+   "prevalence": 0.03254453544770855,
+   "mean_age": 3.264002548346698,
+   "share_7y": 0.07693433682574044,
+   "fmea_deadline": 29,
+   "g_tree": 1.482513943278247
+  },
+  {
+   "scenario": "no retirements",
+   "year": "2027\u201328",
+   "onset": 0.07054141899974944,
+   "prevalence": 0.054669359050581526,
+   "mean_age": 3.756986392543901,
+   "share_7y": 0.20296876430703112,
+   "fmea_deadline": 20,
+   "g_tree": 2.0453695926269977
+  },
+  {
+   "scenario": "retire at 7 years",
+   "year": "2026\u201327",
+   "onset": 0.04823575623745042,
+   "prevalence": 0.02910078234669436,
+   "mean_age": 2.8399395797655735,
+   "share_7y": 0.0395903290732105,
+   "fmea_deadline": 31,
+   "g_tree": 1.3986102134662126
+  },
+  {
+   "scenario": "retire at 7 years",
+   "year": "2027\u201328",
+   "onset": 0.05613756078277125,
+   "prevalence": 0.04118534117640116,
+   "mean_age": 2.4370485028715256,
+   "share_7y": 0.04003892397724912,
+   "fmea_deadline": 26,
+   "g_tree": 1.6277254052649264
+  }
+ ],
+ "by_year": [
+  {
+   "sy": 2020,
+   "days": 48621342,
+   "pos_days": 297183.0,
+   "risk_days": 48324159.0,
+   "onsets": 1673.0,
+   "onset_per_drive_year": 0.012645088143179066,
+   "prevalence": 0.0061121924606688145
+  },
+  {
+   "sy": 2021,
+   "days": 61212720,
+   "pos_days": 470268.0,
+   "risk_days": 60742452.0,
+   "onsets": 3024.0,
+   "onset_per_drive_year": 0.018183592588590265,
+   "prevalence": 0.007682520887815474
+  },
+  {
+   "sy": 2022,
+   "days": 71231056,
+   "pos_days": 709432.0,
+   "risk_days": 70521624.0,
+   "onsets": 5302.0,
+   "onset_per_drive_year": 0.02746044957784863,
+   "prevalence": 0.009959588413233689
+  },
+  {
+   "sy": 2023,
+   "days": 91249290,
+   "pos_days": 1119798.0,
+   "risk_days": 90129492.0,
+   "onsets": 9465.0,
+   "onset_per_drive_year": 0.0383569370389883,
+   "prevalence": 0.012271854389223192
+  },
+  {
+   "sy": 2024,
+   "days": 107894118,
+   "pos_days": 1778684.0,
+   "risk_days": 106115434.0,
+   "onsets": 9098.0,
+   "onset_per_drive_year": 0.031315373972837915,
+   "prevalence": 0.01648545845659538
+  },
+  {
+   "sy": 2025,
+   "days": 121493413,
+   "pos_days": 2575273.0,
+   "risk_days": 118918140.0,
+   "onsets": 11510.0,
+   "onset_per_drive_year": 0.03535228098925866,
+   "prevalence": 0.021196811715216198
+  }
+ ]
+}

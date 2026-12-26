@@ -37,8 +37,10 @@ def _d(s: str) -> int:
     return int(np.datetime64(s, "D").astype(np.int64))
 
 
-def fingerprint(con, start: str, end: str, compare_from: str, min_window_failures: int = 10) -> pd.DataFrame:
+def fingerprint(con, start: str, end: str, compare_from: str, min_window_failures: int = 10,
+                compare_to: str | None = None) -> pd.DataFrame:
     """Odds ratios (window vs other failures, within drive model) for silent / RED / old-warning failures.
+    The comparison failures are those from `compare_from` to `compare_to` (default: the end of the data).
 
     con must hold the alarms.build() temp tables (dd, limits).
     """
@@ -50,12 +52,16 @@ def fingerprint(con, start: str, end: str, compare_from: str, min_window_failure
     lim = con.execute("SELECT model, p98 FROM limits").df()
     f = f.merge(lim, on="model", how="left")
     f = f[(f.fail_day >= _d(compare_from)) & (f.d0 <= f.fail_day - LOOKBACK)].copy()
+    if compare_to is not None:
+        f = f[f.fail_day <= _d(compare_to)]
     f["window"] = f.fail_day.between(_d(start), _d(end))
     f["silent"] = (f.max_crit.fillna(0) == 0).astype(int)
     f["red"] = (f.max_crit.fillna(0) > f.p98).fillna(False).astype(int)
     f["old_warning"] = ((f.fail_day - f.first_err) >= 90).fillna(False).astype(int)
     f = f[f.groupby("model").window.transform("sum") >= min_window_failures]
     rows = []
+    if f.empty or f.window.all():
+        return pd.DataFrame(rows)
     tests = [("silent", f, "no media error in the 150 days before failure"),
              ("red", f[f.p98.notna()], "media errors above the model's 98th percentile"),
              ("old_warning", f[f.first_err.notna()], "first media error >= 90 days before failure (warned drives)")]
@@ -101,15 +107,18 @@ def migration_event_study(drive_days, drives, end: str, min_dc_days: float = 5e6
     return pd.DataFrame(rows), {"dispersion": float(m.scale), "dc_weeks": int(len(q)), "batches": batches}
 
 
-def window_by_datacenter(drive_days, start: str, end: str, min_failures: int = 5) -> pd.DataFrame:
-    """Window vs rest-of-study rate ratio per datacenter, exact conditional (binomial) 95% CI."""
+def window_by_datacenter(drive_days, start: str, end: str, min_failures: int = 5,
+                         since: str | None = None, until: str | None = None) -> pd.DataFrame:
+    """Window vs rest-of-period rate ratio per datacenter, exact conditional (binomial) 95% CI. The period
+    is [since, until] (default: all days with a datacenter)."""
     con = duckdb.connect()
+    span = "".join([f" AND date >= DATE '{since}'" if since else "", f" AND date <= DATE '{until}'" if until else ""])
     r = con.execute(f"""
         SELECT datacenter, sum(failure::INT) FILTER (WHERE date BETWEEN DATE '{start}' AND DATE '{end}') AS f_in,
                count(*) FILTER (WHERE date BETWEEN DATE '{start}' AND DATE '{end}') AS dd_in,
                sum(failure::INT) FILTER (WHERE NOT date BETWEEN DATE '{start}' AND DATE '{end}') AS f_out,
                count(*) FILTER (WHERE NOT date BETWEEN DATE '{start}' AND DATE '{end}') AS dd_out
-        FROM '{drive_days}' WHERE datacenter IS NOT NULL GROUP BY 1 ORDER BY 1""").df()
+        FROM '{drive_days}' WHERE datacenter IS NOT NULL{span} GROUP BY 1 ORDER BY 1""").df()
     r = r[r.f_in >= min_failures].copy()
     n = r.f_in + r.f_out
     lo = beta_dist.ppf(0.025, r.f_in, n - r.f_in + 1)
@@ -163,7 +172,10 @@ def arrhenius(drives_path, min_model_failures: int = 20) -> tuple[pd.DataFrame, 
             "ea_unadjusted_hi": float(-raw.params["x"] + 1.96 * raw.bse["x"]),
             "af_30_to_40": af(ea), "af_30_to_40_upper": af(ea + 1.96 * se),
             "assumed_ea": ASSUMED_EA, "af_30_to_40_assumed": af(ASSUMED_EA),
-            "temp_p01": float(d.tb.quantile(0.01)), "temp_p99": float(d.tb.quantile(0.99)), "cells": int(len(cells))}
+            "temp_p01": float(d.tb.quantile(0.01)), "temp_p99": float(d.tb.quantile(0.99)), "cells": int(len(cells)),
+            # datacenter is an adjustment term, so only drives with one are used: in the full history, drives
+            # still in service when the column starts (2023-07), each with its whole-life exposure
+            "sample": "drives with a datacenter", "drives": int(len(d)), "failures": int(d.ev.sum())}
     # U-shape check: field studies report that both cold and hot drives fail more. Add a quadratic term
     # in temperature (centered at 35 C) under the same adjustment; curvature > 0 with p < 0.05 = U-shape.
     cells["tc"] = cells.tb - 35.0

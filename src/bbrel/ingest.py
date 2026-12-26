@@ -14,6 +14,8 @@ from pathlib import Path
 
 import duckdb
 
+from . import DUCKDB_MEMORY, DUCKDB_THREADS
+
 # SMART attributes with a documented link to HDD/SSD failure (Backblaze, Pinheiro et al. 2007)
 SMART_RAW = {
     5: "reallocated_sectors",
@@ -49,7 +51,7 @@ def ingest(raw_dirs: list[Path], out_path: Path) -> None:
 
     globs = "[" + ", ".join(f"'{d}/*.csv'" for d in raw_dirs) + "]"
     con = duckdb.connect()
-    con.execute("SET memory_limit='16GB'; SET threads=6;")
+    con.execute(f"SET memory_limit='{DUCKDB_MEMORY}'; SET threads={DUCKDB_THREADS};")
     t0 = time.time()
     con.execute(
         f"""

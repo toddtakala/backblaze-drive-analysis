@@ -106,3 +106,69 @@ def test_a_daily_file_that_copies_another_day_is_dropped_and_the_gap_is_listed(t
     e = history.load_new(raw, out)["data_Q4_2022"]
     assert (e["rows"], e["days"], e["failures"], e["duplicate_drive_days"], e["duplicates_removed"]) == (4, 2, 2, 2, 2)
     assert history.gaps(out) == ["2022-12-10"]
+
+
+def write_history(out: Path, rows: list[tuple]) -> None:
+    """rows: (date, serial, power_on_hours, temperature, failure) -> one archive Parquet with every column."""
+    out.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect()
+    con.execute("CREATE TABLE t (date DATE, serial_number VARCHAR, poh DOUBLE, temp DOUBLE, failure BOOLEAN)")
+    con.executemany("INSERT INTO t VALUES (?, ?, ?, ?, ?)", rows)
+    cols = []
+    for name, (_, typ) in history.COLUMNS.items():
+        expr = {"date": "date", "serial_number": "serial_number", "failure": "failure", "model": "'ST8000'",
+                "capacity_bytes": "8000000000000", "datacenter": "'phx1'", "power_on_hours": "poh",
+                "temperature_c": "temp"}.get(name, "NULL")
+        cols.append(f"{expr}::{typ} AS {name}")
+    con.execute(f"COPY (SELECT {', '.join(cols)} FROM t) TO '{out}/data_Q1_2026.parquet' (FORMAT parquet)")
+
+
+def test_combine_nulls_smart_only_on_a_scrambled_day(tmp_path):
+    import datetime as dt
+    out, dest = tmp_path / "history", tmp_path / "processed" / "drive_days.parquet"
+    d0 = dt.date(2026, 1, 1)
+    rows = []
+    for i in range(20):
+        base = 1000 * (i + 1)
+        for k in range(5):
+            poh = base + 24 * k
+            if k == 2 and i < 18:      # day 3: 90 % of drives carry another drive's hours
+                poh = 1000 * ((i + 7) % 20 + 1)
+            rows.append((d0 + dt.timedelta(days=k), f"S{i}", poh, 30.0, i == 0 and k == 4))
+    write_history(out, rows)
+    r = history.combine(out, dest, memory="1GB", threads=1)
+    assert [b["date"] for b in r["scrambled_days"]] == ["2026-01-03"]
+    assert (r["rows"], r["days"], r["failures"]) == (100, 5, 1)
+    con = duckdb.connect()
+    by_day = dict(con.execute(f"SELECT date::VARCHAR, count(power_on_hours) + count(temperature_c) FROM '{dest}' GROUP BY 1").fetchall())
+    assert by_day == {"2026-01-01": 40, "2026-01-02": 40, "2026-01-03": 0, "2026-01-04": 40, "2026-01-05": 40}
+    assert not dest.with_suffix(".parquet.part").exists()
+
+
+def test_combine_leaves_a_counter_reset_alone(tmp_path):
+    import datetime as dt
+    out, dest = tmp_path / "history", tmp_path / "processed" / "drive_days.parquet"
+    d0 = dt.date(2026, 1, 1)
+    # every drive's counter rolls over on day 3 and stays low: a reset, not a scrambled file
+    rows = [(d0 + dt.timedelta(days=k), f"S{i}", (78000 + 24 * k) if k < 2 else 24 * (k - 2), 30.0, False)
+            for i in range(10) for k in range(5)]
+    write_history(out, rows)
+    assert history.combine(out, dest, memory="1GB", threads=1)["scrambled_days"] == []
+
+
+def test_combine_keeps_only_models_in_the_named_archive(tmp_path):
+    out, dest = tmp_path / "history", tmp_path / "processed" / "drive_days.parquet"
+    out.mkdir()
+    con = duckdb.connect()
+    def archive(name, rows):
+        sel = ", ".join(f"{ {'date': 'd', 'serial_number': 's', 'model': 'm', 'failure': 'f'}.get(c, 'NULL')}::{t} AS {c}"
+                        for c, (_, t) in history.COLUMNS.items())
+        vals = ", ".join(f"(DATE '{d}', '{s}', '{m}', {f})" for d, s, m, f in rows)
+        con.execute(f"COPY (SELECT {sel} FROM (VALUES {vals}) v(d, s, m, f)) TO '{out}/{name}.parquet' (FORMAT parquet)")
+    archive("data_2015", [("2015-01-01", "A", "HGST HUH721212ALN604", True), ("2015-01-01", "B", "ST4000DM000", True),
+                          ("2015-01-02", "C", "WDC WUH721816ALE6L4", False)])
+    archive("data_Q3_2026", [("2026-07-01", "D", "HUH721212ALN604", False), ("2026-07-01", "E", "WUH721816ALE6L4", False)])
+    r = history.combine(out, dest, memory="1GB", threads=1, models_from="data_Q3_2026")
+    assert r["models"] == ["HUH721212ALN604", "WUH721816ALE6L4"]
+    kept = sorted(x[0] for x in duckdb.connect().execute(f"SELECT serial_number FROM '{dest}'").fetchall())
+    assert kept == ["A", "C", "D", "E"] and r["failures"] == 1

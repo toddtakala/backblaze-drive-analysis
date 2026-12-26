@@ -1,0 +1,43 @@
+{
+ "window": [
+  "2019-07-01",
+  "2026-08-31"
+ ],
+ "failures_from": "flags to 2024, pod swaps from 2025",
+ "drives": 5999,
+ "failures": 1301,
+ "drive_years": 26167.518138261465,
+ "drives_with_ages": 4616,
+ "groups": {
+  "SSD": {
+   "drives": 3406,
+   "failures": 212
+  },
+  "boot HDD": {
+   "drives": 2045,
+   "failures": 975
+  },
+  "HP S700 batch": {
+   "drives": 110,
+   "failures": 108
+  },
+  "mirrored SSD (Dell BOSS)": {
+   "drives": 438,
+   "failures": 6
+  }
+ },
+ "age_unreliable_models": [
+  "ST1000LM024 HN",
+  "ST500LM012 HN",
+  "Seagate BarraCuda SSD ZA500CM10002",
+  "WD Blue SA510 2.5 250GB"
+ ],
+ "wear_attributes": {
+  "CT250MX500SSD1": "smart_202_raw + 256 * round((smart_173_raw / 13.4 - smart_202_raw) / 256)",
+  "Seagate BarraCuda 120 SSD ZA250CM10003": "100 - smart_231_raw",
+  "Seagate IronWolf ZA250NM10002": "100 - smart_231_raw",
+  "MTFDDAV240TCB": "100 - smart_202_normalized"
+ },
+ "link_d": 30,
+ "split": "2022-12-31"
+}

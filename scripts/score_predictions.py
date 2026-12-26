@@ -1,12 +1,14 @@
 """Score the frozen predictions against data ingested after the freeze date.
 
-After a new quarter is unzipped to data/, ingested and prepped (`python -m bbrel.ingest && python -m bbrel.prep`):
+For the full-history forecasts, follow docs/live-forecasts.md: load the new quarter into data/processed_live, then
 
-    .venv/bin/python scripts/score_predictions.py                  # through the last day of the data
-    .venv/bin/python scripts/score_predictions.py --through 2026-12-31
+    PYTHONPATH=src python scripts/score_predictions.py --frozen predictions/frozen_2026-09-30_full_history.json \
+        --data data/processed_live --through 2026-12-31
+    python scripts/scoreboard.py
 
-Writes predictions/score_through_<date>.json. `--rehearse` runs every scoring rule on the last quarter before the
-freeze date instead, to check that the script works; those numbers are in-sample and are printed, not saved.
+Writes predictions/score_<frozen date and kind>_through_<date>.json, with the forecast scored against its frozen baselines when
+predictions/frozen_<date>_baselines.json exists. `--rehearse` runs every scoring rule on the last quarter before
+the freeze date instead, to check that the script works; those numbers are in-sample and are printed, not saved.
 """
 from __future__ import annotations
 
@@ -20,10 +22,9 @@ import duckdb
 import pandas as pd
 
 sys.path.insert(0, "src")
-from bbrel import alarms, cm_efficacy, forecast, lse, oos, shrinkage, spares  # noqa: E402
+from bbrel import alarms, cm_efficacy, forecast, live, lse, oos, shrinkage, spares  # noqa: E402
 
 PROC, OUT = Path("data/processed"), Path("predictions")
-DD, DR, DC = PROC / "drive_days.parquet", PROC / "drives.parquet", PROC / "daily_counts.parquet"
 SCREEN_WINDOW, SCREEN_BURN_IN = 3, 3                     # as in run_all.py
 
 
@@ -40,7 +41,11 @@ def main() -> None:
     ap.add_argument("--frozen", default=str(OUT / "frozen_2026-09-30.json"))
     ap.add_argument("--through")
     ap.add_argument("--rehearse", action="store_true")
+    ap.add_argument("--data", type=Path, default=PROC,
+                    help="processed data that runs past the freeze date (docs/live-forecasts.md: data/processed_live)")
     a = ap.parse_args()
+    global DD, DR, DC
+    DD, DR, DC = a.data / "drive_days.parquet", a.data / "drives.parquet", a.data / "daily_counts.parquet"
 
     sha = Path(a.frozen + ".sha256").read_text().split()[0]
     if oos.sha256_of(a.frozen) != sha:
@@ -73,7 +78,9 @@ def main() -> None:
                                               f"({[h['through'] for h in P['failure_forecast']['horizons']]})"}
     else:
         fd = forecast.load_drives(DR)
-        res["failure_forecast"] = oos.score_forecast(hz["fleet"], hz["models"], oos.frozen_fleet_failures(fd, t0, t1))
+        actual = oos.frozen_fleet_failures(fd, t0, t1)
+        res["failure_forecast"] = oos.score_forecast(hz["fleet"], hz["models"], actual)
+        res["baselines"] = score_baselines(a.frozen, hz, actual)
 
     # ---- 2. early-warning watch list
     drives = pd.read_parquet(DR)
@@ -133,9 +140,26 @@ def main() -> None:
 
     show(res)
     if not a.rehearse:
-        out = OUT / f"score_through_{through}.json"
+        out = OUT / f"score_{Path(a.frozen).stem.removeprefix('frozen_')}_through_{through}.json"
         out.write_text(json.dumps(res, indent=1, default=float) + "\n")
         print(f"\nwrote {out}")
+
+
+def score_baselines(frozen: str, hz: dict, actual: pd.Series) -> dict:
+    """The forecast against its frozen baselines (scripts/freeze_baselines.py) for this horizon, if there are any."""
+    path = Path(frozen.replace("_full_history.json", "_baselines.json"))
+    if path == Path(frozen) or not path.exists():
+        return {"skipped": "no frozen baselines for this forecast"}
+    sha = Path(str(path) + ".sha256").read_text().split()[0]
+    if oos.sha256_of(path) != sha:
+        sys.exit(f"{path} does not match its recorded sha256: the frozen baselines were changed.")
+    bz = json.load(open(path))
+    bh = next((h for h in bz["horizons"] if h["through"] == hz["through"]), None)
+    if bh is None:
+        return {"skipped": f"no frozen baselines to {hz['through']}"}
+    t = pd.DataFrame(hz["models"])[["model", "expected"]].merge(pd.DataFrame(bh["models"]), on="model", how="left")
+    t["actual"] = t.model.map(actual).fillna(0).astype(int)
+    return {"file": str(path), "sha256": sha, **live.compare(t)}
 
 
 def show(r: dict) -> None:
@@ -147,6 +171,11 @@ def show(r: dict) -> None:
         print(f"forecast: expected {f['expected']:.0f} ({f['pi'][0]}-{f['pi'][1]}), actual {f['actual']} "
               f"({f['actual_over_expected']:.2f}x), inside interval: {f['inside_pi']}; "
               f"{100 * f['model_coverage']:.0f} % of {f['models']} models inside theirs")
+    for name, b in r.get("baselines", {}).items():
+        if isinstance(b, dict) and "skill" in b:
+            print(f"  vs {name} ({b['models']} models): actual/expected forecast {b['forecast_ratio']:.2f}, "
+                  f"baseline {b['baseline_ratio']:.2f}; WAPE {b['forecast_wape']:.3f} vs {b['baseline_wape']:.3f}, "
+                  f"skill {b['skill']:+.2f}")
     e = r["early_warning_watch_list"]
     print(f"watch list ({e['screen_month']}, window wholly after the freeze: {e['window_is_wholly_after_freeze']}): "
           f"{e['confirmed']} of {e['screened']} screened confirmed (expected about {e['expected_confirmed']} of {e['flagged']})")

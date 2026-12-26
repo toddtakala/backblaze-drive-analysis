@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 # BBREL_THEME=dark renders for a dark web page (surface #1b253a); series use the palette's
 # dark-mode steps, validated against that surface. BBREL_FIG_DIR redirects the output.
 THEME = os.environ.get("BBREL_THEME", "light")
-FIG_DIR = Path(os.environ.get("BBREL_FIG_DIR", "reports/figures"))
+from .paths import FIGURES as FIG_DIR  # noqa: E402  (BBREL_FIG_DIR, else <BBREL_REPORTS>/figures)
 
 if THEME == "dark":
     SURFACE = "#1b253a"

@@ -105,3 +105,31 @@ def test_landmark_measures_workload_before_followup(tmp_path):
     assert abs(lm.loc["A", "tb_yr"] - 200) < 1
     assert pd.isna(lm.loc["B", "tb_yr"])
     assert abs(lm.loc["A", "age_land_d"] - 490) < 1e-9
+
+
+def test_stacked_landmarks_split_follow_up_by_origin(tmp_path):
+    # one drive from 2023-10-01 to 2025-09-30, failing on its last day; origins one year apart
+    d0 = dt_.date(2023, 10, 1)
+    days = [d0 + dt_.timedelta(days=i) for i in range(731)]
+    per_day = 100e12 / Y / 512
+    dd = pd.DataFrame({"serial_number": "A", "date": days, "lbas_written": [i * per_day for i in range(731)],
+                       "lbas_read": 0.0})
+    dr = pd.DataFrame({"serial_number": ["A"], "model": "ST16000NM001G", "manufacturer": "Seagate", "age_ok": True,
+                       "event": [True], "entry_age_d": [100.0], "exit_age_d": [831.0],
+                       "first_date": [days[0]], "last_date": [days[-1]]})
+    con = duckdb.connect()
+    con.register("dd_df", dd)
+    con.register("dr_df", dr)
+    con.execute(f"COPY dd_df TO '{tmp_path}/dd.parquet' (FORMAT parquet)")
+    con.execute(f"COPY (SELECT * REPLACE (first_date::DATE AS first_date, last_date::DATE AS last_date) FROM dr_df) "
+                f"TO '{tmp_path}/dr.parquet' (FORMAT parquet)")
+    lm = warranty.workload_landmark(con, f"{tmp_path}/dd.parquet", f"{tmp_path}/dr.parquet",
+                                    origins=[dt_.date(2023, 10, 1), dt_.date(2024, 10, 1), dt_.date(2025, 10, 1)])
+    lm = lm.sort_values("origin").reset_index(drop=True)
+    assert len(lm) == 2                                   # gone before the 2025 landmark
+    assert lm.event.tolist() == [False, True]             # the failure falls in the second follow-up only
+    assert abs(lm.dy_after[0] - 365 / Y) < 1e-9           # first follow-up is the full year
+    assert abs(lm.dy_after[1] - 274 / Y) < 1e-9           # landmark 2024-12-30 to last day 2025-09-30
+    assert abs(lm.age_land_d[1] - (100 + 366 + 90)) < 1e-9
+    assert abs(lm.exit_age_d[0] - (100 + 90 + 365 + 1)) < 1e-9   # exit ages count the last day, as in prep
+    assert (abs(lm.tb_yr - 100) < 1).all()

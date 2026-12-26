@@ -1,0 +1,5 @@
+order,drives_for_50pct,drives_for_80pct,drives_for_90pct
+oldest pod first,4103,7290,8280
+riskiest vault first,3765,6445,7477
+one pod per vault in turn,2009,4204,5606
+greedy by pod,1862,4010,5348

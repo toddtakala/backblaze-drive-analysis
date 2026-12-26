@@ -66,3 +66,38 @@ def test_monitoring_lengthens_replacement_age():
     lm = {"W": fc.LifeModel(model="W", kind="weibull", failures=100, drive_years=1e4, beta=4.0, eta=8.0)}
     plain, mon = ps.t_star_table(lm, 10), ps.t_star_table(lm, 10, catch=0.76)
     assert mon["W"] > plain["W"]
+
+
+def test_simulate_accepts_an_alarm_that_never_fires():
+    never = ps.MonitoringParams(catch=0.0, lead_days=np.array([]), false_alarm_rate=0.0, prevalent_alarms=0,
+                                failures=10, caught=0)
+    n, rate = 20_000, 0.02
+    slots = pd.DataFrame({"model": ["X"] * n, "age_y": np.full(n, 3.0)})
+    new = ps.cumhaz_piecewise(np.array([rate]))
+    ev = ps.simulate(slots, {"X": ps.cumhaz_rate(rate)}, new, {}, never, "monitoring", 5.0, seed=1)
+    tab = ps.summarize(ev, n, "monitoring", 5.0)
+    rtf = ps.summarize(ps.simulate(slots, {"X": ps.cumhaz_rate(rate)}, new, {}, never, "run to failure", 5.0, seed=1),
+                       n, "run to failure", 5.0)
+    assert tab.planned_swaps.sum() == 0
+    assert abs(tab.unplanned_failures.sum() / rtf.unplanned_failures.sum() - 1) < 0.05
+
+
+def test_replacement_curves_default_and_by_kind():
+    n = 4000
+    slots = pd.DataFrame({"model": ["C"] * n, "age_y": [1.0] * n})
+    curves = {"C": ps.cumhaz_rate(0.3)}
+    new = ps.cumhaz_piecewise(np.array([0.3]))
+    base = ps.simulate(slots, curves, new, {}, _mon(), "run to failure", 5.0, seed=2)
+    same = ps.simulate(slots, curves, new, {}, _mon(), "run to failure", 5.0, seed=2,
+                       replacement_curves={"failure": new})
+    pd.testing.assert_frame_equal(base, same)
+    # a replacement after a failure at three times the rate: renewals at 0.3 then 0.9 per year
+    hot = ps.simulate(slots, curves, new, {}, _mon(), "run to failure", 5.0, seed=2,
+                      replacement_curves={"failure": ps.cumhaz_piecewise(np.array([0.9]))})
+    assert len(hot) > 1.5 * len(base)
+    # only failures follow the hot curve: under monitoring, a slot refilled after an alarm fails at the base rate
+    mon = _mon(catch=1.0, lead=30.0)
+    alarm_only = ps.simulate(slots, curves, new, {}, mon, "monitoring", 5.0, seed=2,
+                             replacement_curves={"failure": ps.cumhaz_piecewise(np.array([0.9]))})
+    ref = ps.simulate(slots, curves, new, {}, mon, "monitoring", 5.0, seed=2)
+    assert abs(len(alarm_only) - len(ref)) <= 0.02 * len(ref)

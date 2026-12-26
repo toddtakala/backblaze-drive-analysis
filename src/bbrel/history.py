@@ -15,6 +15,8 @@
 
     python -m bbrel.history              # load whatever is new in data/raw/
     python -m bbrel.history --verify     # compare the study's quarters with drive_days.parquet
+    python -m bbrel.history --combine    # every archive -> one data/processed/drive_days.parquet
+    python -m bbrel.history --combine --models-from data_Q3_2026   # only the models still reporting then
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ from pathlib import Path
 import duckdb
 
 from .ingest import SMART_RAW
+from .prep import CANONICAL_MODEL_SQL
 
 RAW, OUT = Path("data/raw"), Path("data/history")
 MANIFEST = "manifest.json"
@@ -265,6 +268,60 @@ def verify(study: Path, out_dir: Path = OUT) -> dict:
     return dict(first=str(lo), last=str(hi), rows=int(a["rows"]), differences=diff)
 
 
+# Share of a day's drives whose power-on hours disagree with both neighbouring days, above which
+# that day's SMART values are taken to belong to other drives. The one such day, 2019-06-17
+# (a file saved from a spreadsheet), has 94 %; no other day exceeds 1 %.
+SCRAMBLED_SHARE = 0.10
+
+
+def scrambled_days(con: duckdb.DuckDBPyConnection, source: str) -> list[tuple[str, int, float]]:
+    """Days whose SMART columns are out of step with their serial numbers: (date, drives checked, share off)."""
+    return [(str(d), n, s) for d, n, s in con.execute(f"""
+        WITH x AS (SELECT date, power_on_hours p, lag(power_on_hours) OVER w lp, lead(power_on_hours) OVER w np,
+                          lag(date) OVER w ld, lead(date) OVER w nd
+                   FROM {source} WINDOW w AS (PARTITION BY serial_number ORDER BY date))
+        SELECT date, count(*), avg((abs(p - lp - 24) > 48 AND abs(np - p - 24) > 48)::INT) AS off
+        FROM x WHERE ld = date - 1 AND nd = date + 1 AND p IS NOT NULL AND lp IS NOT NULL AND np IS NOT NULL
+        GROUP BY 1 HAVING off > {SCRAMBLED_SHARE} ORDER BY 1""").fetchall()]
+
+
+def combine(out_dir: Path = OUT, dest: Path = Path("data/processed/drive_days.parquet"),
+            memory: str = "48GB", threads: int = 16, models_from: str | None = None) -> dict:
+    """Write every archive into one drive_days.parquet, in date order, for the study's pipeline.
+
+    The archive files are kept as loaded; the one repair made here is to set the SMART values of a
+    scrambled day to NULL. Its rows, and their failure flags, are kept: identity and failure columns
+    on that day agree with the days around it.
+
+    models_from, an archive name such as data_Q3_2026, keeps only the models that report in that
+    archive, over their whole history. Names are compared in prep's canonical form, so a model
+    logged with and without its vendor prefix in different years is kept under both spellings.
+    """
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect()
+    con.execute(f"SET memory_limit='{memory}'; SET threads={threads}; SET preserve_insertion_order=false; "
+                f"SET temp_directory='{dest.parent}/.duck';")
+    src = f"read_parquet('{out_dir}/data_*.parquet')"
+    bad = scrambled_days(con, src)
+    smart = [c for c, (_, t) in COLUMNS.items() if c not in ("date", "serial_number", "model", "capacity_bytes", "failure", "datacenter")]
+    dates = ", ".join(f"DATE '{d}'" for d, _, _ in bad) or "NULL"
+    repl = ", ".join(f"CASE WHEN date IN ({dates}) THEN NULL ELSE {c} END AS {c}" for c in smart)
+    where, models = "", []
+    if models_from:
+        canon = CANONICAL_MODEL_SQL
+        models = [r[0] for r in con.execute(
+            f"SELECT DISTINCT {canon} FROM read_parquet('{out_dir}/{models_from}.parquet') ORDER BY 1").fetchall()]
+        con.execute(f"CREATE TEMP TABLE keep_models AS SELECT DISTINCT {canon} AS m FROM read_parquet('{out_dir}/{models_from}.parquet')")
+        where = f"WHERE {canon} IN (SELECT m FROM keep_models)"
+    part = dest.with_suffix(".parquet.part")
+    con.execute(f"COPY (SELECT * REPLACE ({repl}) FROM {src} {where} ORDER BY date) TO '{part}' (FORMAT parquet, COMPRESSION zstd)")
+    rows, days, fails, lo, hi = con.execute(
+        f"SELECT count(*), count(DISTINCT date), sum(failure::INT), min(date), max(date) FROM read_parquet('{part}')").fetchone()
+    part.replace(dest)
+    return dict(rows=rows, days=days, failures=int(fails), first=str(lo), last=str(hi), models=models,
+                scrambled_days=[dict(date=d, drives=n, share_off=round(s, 4)) for d, n, s in bad])
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--raw", type=Path, default=RAW)
@@ -274,7 +331,19 @@ def main() -> None:
     p.add_argument("--gaps", action="store_true", help="list the dates with no data and exit")
     p.add_argument("--verify", action="store_true", help="compare with data/processed/drive_days.parquet and exit")
     p.add_argument("--study", type=Path, default=Path("data/processed/drive_days.parquet"))
+    p.add_argument("--combine", type=Path, nargs="?", const=Path("data/processed/drive_days.parquet"), metavar="DEST",
+                   help="write the whole history to one daily Parquet (default data/processed/drive_days.parquet) and exit")
+    p.add_argument("--models-from", metavar="ARCHIVE",
+                   help="with --combine, keep only the models that report in this archive, e.g. data_Q3_2026")
     a = p.parse_args()
+    if a.combine:
+        r = combine(a.out, a.combine, models_from=a.models_from)
+        if a.models_from:
+            print(f"kept the {len(r['models'])} models in {a.models_from}")
+        print(f"wrote {a.combine}: {r['rows']:,} drive-days, {r['days']} days, {r['failures']:,} failures, {r['first']} to {r['last']}")
+        for b in r["scrambled_days"]:
+            print(f"  SMART set to NULL on {b['date']}: {b['share_off']:.1%} of {b['drives']:,} drives out of step with their neighbours")
+        return
     if a.verify:
         r = verify(a.study, a.out)
         print(f"{r['rows']:,} study rows, {r['first']} to {r['last']}: " + ("history matches" if not r["differences"] else f"DIFFERENT {r['differences']}"))

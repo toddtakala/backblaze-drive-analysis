@@ -1,0 +1,105 @@
+{
+ "3-year test": {
+  "train_landmarks": 2005664,
+  "train_failures": 47502,
+  "test_drive_landmarks": 2782628,
+  "test_drives": 264620,
+  "test_failures": 114980,
+  "survival_model_train": [
+   "2019-10-01",
+   "2022-09-30"
+  ],
+  "group_rows": {
+   "clean, under 3 years": 1435234,
+   "clean, 3 years and over": 1142293,
+   "SMART counts, not growing": 172650,
+   "growing in the last 28 days": 32451
+  },
+  "designs": {
+   "train_end": "2022-09-30",
+   "train_lm": [
+    "2016-01-01",
+    "2022-07-01"
+   ],
+   "test_lm": [
+    "2022-10-01",
+    "2025-07-01"
+   ],
+   "survival_train": [
+    "2019-10-01",
+    "2022-09-30"
+   ],
+   "horizons_y": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "1-year test": {
+  "train_landmarks": 4986255,
+  "train_failures": 228149,
+  "test_drive_landmarks": 1301459,
+  "test_drives": 336970,
+  "test_failures": 11427,
+  "survival_model_train": [
+   "2022-10-01",
+   "2025-09-30"
+  ],
+  "group_rows": {
+   "clean, under 3 years": 513386,
+   "clean, 3 years and over": 676625,
+   "SMART counts, not growing": 90201,
+   "growing in the last 28 days": 21247
+  },
+  "designs": {
+   "train_end": "2025-09-30",
+   "train_lm": [
+    "2016-01-01",
+    "2025-07-01"
+   ],
+   "test_lm": [
+    "2025-10-01",
+    "2026-07-01"
+   ],
+   "survival_train": null,
+   "horizons_y": [
+    1
+   ]
+  }
+ },
+ "age_start": "2015-04-01",
+ "follow_end": "2026-09-30",
+ "bands_d": [
+  0,
+  30,
+  90,
+  180,
+  365,
+  730,
+  1095
+ ],
+ "age_edges_y": [
+  0,
+  0.25,
+  0.5,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  10
+ ],
+ "shrink": 20.0,
+ "sample_frac": 0.25,
+ "boot": 100,
+ "quantiles": [
+  0.1,
+  0.5,
+  0.9
+ ],
+ "min_at_risk": 200
+}

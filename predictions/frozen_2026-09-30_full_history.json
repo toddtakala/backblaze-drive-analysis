@@ -1,0 +1,1966 @@
+{
+ "what": "Predictions about Backblaze Drive Stats after the freeze date, made from data up to it.",
+ "data_through": "2026-09-30",
+ "data_from": "2015-02-05",
+ "written": "2026-12-21",
+ "inputs": {
+  "metrics_json_sha256": "b56e1e7422cdc4605a73ec8b9794d6352957aad45c9a8dddc1a759d06b9f1ce2",
+  "drives": 432696,
+  "failures": 22938
+ },
+ "scoring": "scripts/score_predictions.py applies each scoring_rule to data after the freeze date. No prediction here is to be edited once later data is ingested.",
+ "predictions": {
+  "failure_forecast": {
+   "claim": "Failures among the drives in service on the freeze date, cumulative to each quarter-end.",
+   "scoring_rule": "Count failures in (freeze, through] among drives in service on the freeze date, for the models forecast. Hit: the fleet count is inside the dispersion-calibrated 90 % interval. Also report actual / expected and the share of models inside their own interval (the backtest covered 81 %). Where a horizon has a 'calibrated' interval (6 and 12 months), score it too: the rolling backtest's own intervals covered about half the 6-month and few of the 12-month outcomes; the calibrated one covered about 90 % of both.",
+   "known_bias": "The fleet is frozen: drives retired after the freeze date cannot fail in the data, so the count should come in somewhat under the forecast.",
+   "backtest": {
+    "expected": 2600.4978702606436,
+    "actual": 2597,
+    "model_coverage": 0.8260869565217391
+   },
+   "horizons": [
+    {
+     "through": "2026-12-31",
+     "fleet": {
+      "expected": 1385.2956034912863,
+      "pi_lo": 1317,
+      "pi_hi": 1455,
+      "pi_disp_lo": 1154,
+      "pi_disp_hi": 1623
+     },
+     "models": [
+      {
+       "model": "ST12000NM0008",
+       "drives": 17902,
+       "expected": 145.66297431572102,
+       "pi_disp_lo": 116,
+       "pi_disp_hi": 175
+      },
+      {
+       "model": "HUH721212ALN604",
+       "drives": 9323,
+       "expected": 132.304796917495,
+       "pi_disp_lo": 104,
+       "pi_disp_hi": 161
+      },
+      {
+       "model": "MG07ACA14TA",
+       "drives": 36697,
+       "expected": 126.00664032654775,
+       "pi_disp_lo": 99,
+       "pi_disp_hi": 155
+      },
+      {
+       "model": "ST24000NM002H",
+       "drives": 9433,
+       "expected": 124.32616474032321,
+       "pi_disp_lo": 95,
+       "pi_disp_hi": 157
+      },
+      {
+       "model": "MG08ACA16TA",
+       "drives": 38754,
+       "expected": 109.22137835652437,
+       "pi_disp_lo": 83,
+       "pi_disp_hi": 136
+      },
+      {
+       "model": "HUH721212ALE604",
+       "drives": 12880,
+       "expected": 99.02807274261525,
+       "pi_disp_lo": 74,
+       "pi_disp_hi": 125
+      },
+      {
+       "model": "ST8000NM0055",
+       "drives": 12684,
+       "expected": 84.0069370979167,
+       "pi_disp_lo": 62,
+       "pi_disp_hi": 107
+      },
+      {
+       "model": "MG10ACA20TE",
+       "drives": 29873,
+       "expected": 62.05768268881317,
+       "pi_disp_lo": 43,
+       "pi_disp_hi": 84
+      },
+      {
+       "model": "ST16000NM001G",
+       "drives": 35566,
+       "expected": 58.69060562948912,
+       "pi_disp_lo": 41,
+       "pi_disp_hi": 78
+      },
+      {
+       "model": "WUH721816ALE6L4",
+       "drives": 26749,
+       "expected": 57.92060010949167,
+       "pi_disp_lo": 39,
+       "pi_disp_hi": 78
+      },
+      {
+       "model": "MG08ACA16TEY",
+       "drives": 4727,
+       "expected": 57.26758056464496,
+       "pi_disp_lo": 39,
+       "pi_disp_hi": 78
+      },
+      {
+       "model": "WUH722222ALE6L4",
+       "drives": 50130,
+       "expected": 48.84002627195124,
+       "pi_disp_lo": 33,
+       "pi_disp_hi": 67
+      },
+      {
+       "model": "ST14000NM001G",
+       "drives": 10413,
+       "expected": 44.73471620641867,
+       "pi_disp_lo": 29,
+       "pi_disp_hi": 63
+      },
+      {
+       "model": "ST12000NM001G",
+       "drives": 13003,
+       "expected": 40.90756028904798,
+       "pi_disp_lo": 24,
+       "pi_disp_hi": 57
+      },
+      {
+       "model": "ST8000DM002",
+       "drives": 5922,
+       "expected": 29.295435060148712,
+       "pi_disp_lo": 16,
+       "pi_disp_hi": 44
+      },
+      {
+       "model": "WUH721816ALE6L0",
+       "drives": 2872,
+       "expected": 22.779384912423403,
+       "pi_disp_lo": 12,
+       "pi_disp_hi": 36
+      },
+      {
+       "model": "MG11ACA24TE",
+       "drives": 16555,
+       "expected": 21.311965311015133,
+       "pi_disp_lo": 8,
+       "pi_disp_hi": 40
+      },
+      {
+       "model": "MG08ACA16TE",
+       "drives": 6169,
+       "expected": 18.95051208946793,
+       "pi_disp_lo": 8,
+       "pi_disp_hi": 30
+      },
+      {
+       "model": "ST14000NM0138",
+       "drives": 1159,
+       "expected": 18.82026037921056,
+       "pi_disp_lo": 8,
+       "pi_disp_hi": 30
+      },
+      {
+       "model": "WUH722626ALE6L4",
+       "drives": 7021,
+       "expected": 16.336933985471852,
+       "pi_disp_lo": 6,
+       "pi_disp_hi": 28
+      },
+      {
+       "model": "ST10000NM0086",
+       "drives": 933,
+       "expected": 16.238013160036623,
+       "pi_disp_lo": 6,
+       "pi_disp_hi": 28
+      },
+      {
+       "model": "WUH721414ALE6L4",
+       "drives": 8521,
+       "expected": 15.041091529432652,
+       "pi_disp_lo": 6,
+       "pi_disp_hi": 25
+      },
+      {
+       "model": "ST12000NM0007",
+       "drives": 931,
+       "expected": 8.088634191864138,
+       "pi_disp_lo": 2,
+       "pi_disp_hi": 15
+      },
+      {
+       "model": "HUH721212ALE600",
+       "drives": 2583,
+       "expected": 5.767000945323766,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 13
+      },
+      {
+       "model": "MG09ACA16TE",
+       "drives": 1009,
+       "expected": 4.504259020128021,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 11
+      },
+      {
+       "model": "MG07ACA14TEY",
+       "drives": 965,
+       "expected": 3.135635418132672,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 9
+      },
+      {
+       "model": "ST12000NM000J",
+       "drives": 1066,
+       "expected": 2.659164496595416,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "ST14000NM000J",
+       "drives": 496,
+       "expected": 2.0136354782127928,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "ST16000NM002H",
+       "drives": 38,
+       "expected": 1.0290665911397086,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "WUH722016CLE6L4",
+       "drives": 66,
+       "expected": 1.0246807115824499,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST16000NM000J",
+       "drives": 171,
+       "expected": 1.0069394312744768,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST14000NM0018",
+       "drives": 59,
+       "expected": 0.959574134939811,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "HUH728080ALE604",
+       "drives": 68,
+       "expected": 0.9585848578949103,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST16000NM002J",
+       "drives": 461,
+       "expected": 0.7612636466358629,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST18000NM000J",
+       "drives": 68,
+       "expected": 0.5428860518260751,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "HDWF180",
+       "drives": 47,
+       "expected": 0.5333213394494465,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "HUH728080ALE600",
+       "drives": 101,
+       "expected": 0.41730638057434316,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST16000NM000G",
+       "drives": 15,
+       "expected": 0.3624124586959586,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST12000NM002H",
+       "drives": 4,
+       "expected": 0.31434953964804085,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST14000NM002J",
+       "drives": 24,
+       "expected": 0.303801775249813,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "MG11ACA16TE",
+       "drives": 76,
+       "expected": 0.2895974430871962,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST12000NM0117",
+       "drives": 5,
+       "expected": 0.2502088454678295,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST8000NM000A",
+       "drives": 229,
+       "expected": 0.22450468424190198,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST10000NM001G",
+       "drives": 27,
+       "expected": 0.13900986745702232,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "HUS728T8TALE6L4",
+       "drives": 18,
+       "expected": 0.08385489515592201,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      },
+      {
+       "model": "ST12000NM003G",
+       "drives": 27,
+       "expected": 0.07097027807169413,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      },
+      {
+       "model": "ST8000DM005",
+       "drives": 15,
+       "expected": 0.06574773122462568,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      },
+      {
+       "model": "ST16000NM005G",
+       "drives": 25,
+       "expected": 0.02237515474105991,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      },
+      {
+       "model": "HUH721010ALE600",
+       "drives": 20,
+       "expected": 0.017485438464244493,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      }
+     ]
+    },
+    {
+     "through": "2027-03-31",
+     "fleet": {
+      "expected": 2760.5162165598044,
+      "pi_lo": 2654,
+      "pi_hi": 2871,
+      "pi_disp_lo": 2426,
+      "pi_disp_hi": 3114,
+      "calibrated": {
+       "expected": 2760.5162165598044,
+       "centre": 2760.5162165598044,
+       "pi_cal_lo": 1565.1676605136613,
+       "pi_cal_hi": 4868.775386905674,
+       "bias_log": 0.0,
+       "sd_log": 0.33710255924200755,
+       "n_prior": 17,
+       "level": 0.9
+      }
+     },
+     "models": [
+      {
+       "model": "ST12000NM0008",
+       "drives": 17902,
+       "expected": 289.7010645447839,
+       "pi_disp_lo": 247,
+       "pi_disp_hi": 334
+      },
+      {
+       "model": "HUH721212ALN604",
+       "drives": 9323,
+       "expected": 265.09206355168277,
+       "pi_disp_lo": 224,
+       "pi_disp_hi": 309
+      },
+      {
+       "model": "ST24000NM002H",
+       "drives": 9433,
+       "expected": 256.1216758294404,
+       "pi_disp_lo": 210,
+       "pi_disp_hi": 307
+      },
+      {
+       "model": "MG07ACA14TA",
+       "drives": 36697,
+       "expected": 250.2911710647508,
+       "pi_disp_lo": 210,
+       "pi_disp_hi": 290
+      },
+      {
+       "model": "MG08ACA16TA",
+       "drives": 38754,
+       "expected": 217.31696149958714,
+       "pi_disp_lo": 181,
+       "pi_disp_hi": 257
+      },
+      {
+       "model": "HUH721212ALE604",
+       "drives": 12880,
+       "expected": 198.4361116369436,
+       "pi_disp_lo": 164,
+       "pi_disp_hi": 236
+      },
+      {
+       "model": "ST8000NM0055",
+       "drives": 12684,
+       "expected": 166.19701525522223,
+       "pi_disp_lo": 135,
+       "pi_disp_hi": 198
+      },
+      {
+       "model": "MG10ACA20TE",
+       "drives": 29873,
+       "expected": 123.00360046913917,
+       "pi_disp_lo": 93,
+       "pi_disp_hi": 153
+      },
+      {
+       "model": "MG08ACA16TEY",
+       "drives": 4727,
+       "expected": 116.1846816779676,
+       "pi_disp_lo": 89,
+       "pi_disp_hi": 146
+      },
+      {
+       "model": "ST16000NM001G",
+       "drives": 35566,
+       "expected": 116.17209941895594,
+       "pi_disp_lo": 91,
+       "pi_disp_hi": 144
+      },
+      {
+       "model": "WUH721816ALE6L4",
+       "drives": 26749,
+       "expected": 116.15574822573194,
+       "pi_disp_lo": 89,
+       "pi_disp_hi": 146
+      },
+      {
+       "model": "WUH722222ALE6L4",
+       "drives": 50130,
+       "expected": 92.60610228658936,
+       "pi_disp_lo": 68,
+       "pi_disp_hi": 119
+      },
+      {
+       "model": "ST14000NM001G",
+       "drives": 10413,
+       "expected": 88.80165949941826,
+       "pi_disp_lo": 66,
+       "pi_disp_hi": 113
+      },
+      {
+       "model": "ST12000NM001G",
+       "drives": 13003,
+       "expected": 81.3797187183545,
+       "pi_disp_lo": 60,
+       "pi_disp_hi": 105
+      },
+      {
+       "model": "ST8000DM002",
+       "drives": 5922,
+       "expected": 57.97233261297344,
+       "pi_disp_lo": 39,
+       "pi_disp_hi": 78
+      },
+      {
+       "model": "WUH721816ALE6L0",
+       "drives": 2872,
+       "expected": 46.51927965421566,
+       "pi_disp_lo": 29,
+       "pi_disp_hi": 67
+      },
+      {
+       "model": "MG11ACA24TE",
+       "drives": 16555,
+       "expected": 39.737383804130125,
+       "pi_disp_lo": 18,
+       "pi_disp_hi": 75
+      },
+      {
+       "model": "MG08ACA16TE",
+       "drives": 6169,
+       "expected": 37.49163440519149,
+       "pi_disp_lo": 22,
+       "pi_disp_hi": 53
+      },
+      {
+       "model": "ST14000NM0138",
+       "drives": 1159,
+       "expected": 37.05479063341209,
+       "pi_disp_lo": 22,
+       "pi_disp_hi": 53
+      },
+      {
+       "model": "WUH722626ALE6L4",
+       "drives": 7021,
+       "expected": 32.28162863603591,
+       "pi_disp_lo": 16,
+       "pi_disp_hi": 50
+      },
+      {
+       "model": "ST10000NM0086",
+       "drives": 933,
+       "expected": 32.14227037604491,
+       "pi_disp_lo": 18,
+       "pi_disp_hi": 48
+      },
+      {
+       "model": "WUH721414ALE6L4",
+       "drives": 8521,
+       "expected": 29.727983058992006,
+       "pi_disp_lo": 16,
+       "pi_disp_hi": 44
+      },
+      {
+       "model": "ST12000NM0007",
+       "drives": 931,
+       "expected": 16.02723316829784,
+       "pi_disp_lo": 6,
+       "pi_disp_hi": 28
+      },
+      {
+       "model": "HUH721212ALE600",
+       "drives": 2583,
+       "expected": 11.45362362882249,
+       "pi_disp_lo": 4,
+       "pi_disp_hi": 21
+      },
+      {
+       "model": "MG09ACA16TE",
+       "drives": 1009,
+       "expected": 8.945930927017063,
+       "pi_disp_lo": 2,
+       "pi_disp_hi": 19
+      },
+      {
+       "model": "MG07ACA14TEY",
+       "drives": 965,
+       "expected": 6.112776458960572,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 13
+      },
+      {
+       "model": "ST12000NM000J",
+       "drives": 1066,
+       "expected": 5.234144081024431,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 13
+      },
+      {
+       "model": "ST14000NM000J",
+       "drives": 496,
+       "expected": 3.9809287559630633,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 11
+      },
+      {
+       "model": "ST16000NM000J",
+       "drives": 171,
+       "expected": 2.0269287354647303,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "ST16000NM002H",
+       "drives": 38,
+       "expected": 1.9945913636920558,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "ST14000NM0018",
+       "drives": 59,
+       "expected": 1.9057654701196602,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "WUH722016CLE6L4",
+       "drives": 66,
+       "expected": 1.9029392609412032,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "HUH728080ALE604",
+       "drives": 68,
+       "expected": 1.8911962262479933,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "ST16000NM002J",
+       "drives": 461,
+       "expected": 1.5178173167650224,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST18000NM000J",
+       "drives": 68,
+       "expected": 1.0693662126105625,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "HDWF180",
+       "drives": 47,
+       "expected": 1.0550487367369472,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "HUH728080ALE600",
+       "drives": 101,
+       "expected": 0.8278661690172385,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST16000NM000G",
+       "drives": 15,
+       "expected": 0.7201719497572217,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST12000NM002H",
+       "drives": 4,
+       "expected": 0.6065409290931049,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST14000NM002J",
+       "drives": 24,
+       "expected": 0.586327252334597,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "MG11ACA16TE",
+       "drives": 76,
+       "expected": 0.5549424448205049,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST12000NM0117",
+       "drives": 5,
+       "expected": 0.4988912697783044,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST8000NM000A",
+       "drives": 229,
+       "expected": 0.439794864742833,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST10000NM001G",
+       "drives": 27,
+       "expected": 0.2702518701104041,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "HUS728T8TALE6L4",
+       "drives": 18,
+       "expected": 0.16472977655152157,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST12000NM003G",
+       "drives": 27,
+       "expected": 0.13429009440707326,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST8000DM005",
+       "drives": 15,
+       "expected": 0.13196817167643057,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST16000NM005G",
+       "drives": 25,
+       "expected": 0.04288825653418394,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      },
+      {
+       "model": "HUH721010ALE600",
+       "drives": 20,
+       "expected": 0.03228630875415426,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      }
+     ]
+    },
+    {
+     "through": "2027-06-30",
+     "fleet": {
+      "expected": 4174.687623979459,
+      "pi_lo": 4030,
+      "pi_hi": 4316,
+      "pi_disp_lo": 3756,
+      "pi_disp_hi": 4605
+     },
+     "models": [
+      {
+       "model": "ST12000NM0008",
+       "drives": 17902,
+       "expected": 435.9387831149328,
+       "pi_disp_lo": 383,
+       "pi_disp_hi": 490
+      },
+      {
+       "model": "HUH721212ALN604",
+       "drives": 9323,
+       "expected": 401.7677369784148,
+       "pi_disp_lo": 349,
+       "pi_disp_hi": 454
+      },
+      {
+       "model": "ST24000NM002H",
+       "drives": 9433,
+       "expected": 401.7660156605208,
+       "pi_disp_lo": 337,
+       "pi_disp_hi": 473
+      },
+      {
+       "model": "MG07ACA14TA",
+       "drives": 36697,
+       "expected": 376.8232587222827,
+       "pi_disp_lo": 326,
+       "pi_disp_hi": 427
+      },
+      {
+       "model": "MG08ACA16TA",
+       "drives": 38754,
+       "expected": 326.6910139788993,
+       "pi_disp_lo": 279,
+       "pi_disp_hi": 377
+      },
+      {
+       "model": "HUH721212ALE604",
+       "drives": 12880,
+       "expected": 301.6218038838997,
+       "pi_disp_lo": 256,
+       "pi_disp_hi": 348
+      },
+      {
+       "model": "ST8000NM0055",
+       "drives": 12684,
+       "expected": 249.66609913493804,
+       "pi_disp_lo": 210,
+       "pi_disp_hi": 290
+      },
+      {
+       "model": "MG10ACA20TE",
+       "drives": 29873,
+       "expected": 184.95189775829044,
+       "pi_disp_lo": 147,
+       "pi_disp_hi": 223
+      },
+      {
+       "model": "WUH721816ALE6L4",
+       "drives": 26749,
+       "expected": 177.1160812007567,
+       "pi_disp_lo": 141,
+       "pi_disp_hi": 217
+      },
+      {
+       "model": "MG08ACA16TEY",
+       "drives": 4727,
+       "expected": 177.06335999595916,
+       "pi_disp_lo": 141,
+       "pi_disp_hi": 215
+      },
+      {
+       "model": "ST16000NM001G",
+       "drives": 35566,
+       "expected": 174.13612352967684,
+       "pi_disp_lo": 141,
+       "pi_disp_hi": 209
+      },
+      {
+       "model": "WUH722222ALE6L4",
+       "drives": 50130,
+       "expected": 134.63272564980412,
+       "pi_disp_lo": 104,
+       "pi_disp_hi": 169
+      },
+      {
+       "model": "ST14000NM001G",
+       "drives": 10413,
+       "expected": 133.47793860167613,
+       "pi_disp_lo": 104,
+       "pi_disp_hi": 165
+      },
+      {
+       "model": "ST12000NM001G",
+       "drives": 13003,
+       "expected": 122.88035267865666,
+       "pi_disp_lo": 95,
+       "pi_disp_hi": 153
+      },
+      {
+       "model": "ST8000DM002",
+       "drives": 5922,
+       "expected": 87.02206256606485,
+       "pi_disp_lo": 64,
+       "pi_disp_hi": 111
+      },
+      {
+       "model": "WUH721816ALE6L0",
+       "drives": 2872,
+       "expected": 72.09822013710506,
+       "pi_disp_lo": 49,
+       "pi_disp_hi": 98
+      },
+      {
+       "model": "MG11ACA24TE",
+       "drives": 16555,
+       "expected": 58.197063661013395,
+       "pi_disp_lo": 24,
+       "pi_disp_hi": 94
+      },
+      {
+       "model": "MG08ACA16TE",
+       "drives": 6169,
+       "expected": 56.339336476543906,
+       "pi_disp_lo": 39,
+       "pi_disp_hi": 75
+      },
+      {
+       "model": "ST14000NM0138",
+       "drives": 1159,
+       "expected": 55.27175410638948,
+       "pi_disp_lo": 37,
+       "pi_disp_hi": 75
+      },
+      {
+       "model": "ST10000NM0086",
+       "drives": 933,
+       "expected": 48.62116012835645,
+       "pi_disp_lo": 31,
+       "pi_disp_hi": 67
+      },
+      {
+       "model": "WUH722626ALE6L4",
+       "drives": 7021,
+       "expected": 48.46997527698794,
+       "pi_disp_lo": 29,
+       "pi_disp_hi": 71
+      },
+      {
+       "model": "WUH721414ALE6L4",
+       "drives": 8521,
+       "expected": 44.72253561674985,
+       "pi_disp_lo": 29,
+       "pi_disp_hi": 63
+      },
+      {
+       "model": "ST12000NM0007",
+       "drives": 931,
+       "expected": 24.063521510628096,
+       "pi_disp_lo": 12,
+       "pi_disp_hi": 36
+      },
+      {
+       "model": "HUH721212ALE600",
+       "drives": 2583,
+       "expected": 17.19576108043841,
+       "pi_disp_lo": 8,
+       "pi_disp_hi": 30
+      },
+      {
+       "model": "MG09ACA16TE",
+       "drives": 1009,
+       "expected": 13.369899966441968,
+       "pi_disp_lo": 4,
+       "pi_disp_hi": 25
+      },
+      {
+       "model": "MG07ACA14TEY",
+       "drives": 965,
+       "expected": 9.10195375055385,
+       "pi_disp_lo": 2,
+       "pi_disp_hi": 17
+      },
+      {
+       "model": "ST12000NM000J",
+       "drives": 1066,
+       "expected": 7.922344553007157,
+       "pi_disp_lo": 2,
+       "pi_disp_hi": 17
+      },
+      {
+       "model": "ST14000NM000J",
+       "drives": 496,
+       "expected": 5.9522134649624405,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 13
+      },
+      {
+       "model": "ST16000NM002H",
+       "drives": 38,
+       "expected": 3.0362129761280165,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 11
+      },
+      {
+       "model": "WUH722016CLE6L4",
+       "drives": 66,
+       "expected": 3.0242120468419236,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 11
+      },
+      {
+       "model": "ST16000NM000J",
+       "drives": 171,
+       "expected": 3.0233560282573273,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 9
+      },
+      {
+       "model": "ST14000NM0018",
+       "drives": 59,
+       "expected": 2.8620742820505747,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 9
+      },
+      {
+       "model": "HUH728080ALE604",
+       "drives": 68,
+       "expected": 2.835883090225222,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 9
+      },
+      {
+       "model": "ST16000NM002J",
+       "drives": 461,
+       "expected": 2.2647276971970665,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "ST18000NM000J",
+       "drives": 68,
+       "expected": 1.5958296730826373,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "HDWF180",
+       "drives": 47,
+       "expected": 1.582573105105422,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "HUH728080ALE600",
+       "drives": 101,
+       "expected": 1.2439678671298462,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST16000NM000G",
+       "drives": 15,
+       "expected": 1.0760778058601161,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST12000NM002H",
+       "drives": 4,
+       "expected": 0.9411651840771184,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST14000NM002J",
+       "drives": 24,
+       "expected": 0.8887121342605262,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "MG11ACA16TE",
+       "drives": 76,
+       "expected": 0.8336830292904206,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST12000NM0117",
+       "drives": 5,
+       "expected": 0.7410976345022475,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST8000NM000A",
+       "drives": 229,
+       "expected": 0.662799321878178,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST10000NM001G",
+       "drives": 27,
+       "expected": 0.4100039068381113,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "HUS728T8TALE6L4",
+       "drives": 18,
+       "expected": 0.259857124846628,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST12000NM003G",
+       "drives": 27,
+       "expected": 0.20807977826098506,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST8000DM005",
+       "drives": 15,
+       "expected": 0.2018310746120816,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST16000NM005G",
+       "drives": 25,
+       "expected": 0.06431545364726882,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      },
+      {
+       "model": "HUH721010ALE600",
+       "drives": 20,
+       "expected": 0.05017158141654342,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      }
+     ]
+    },
+    {
+     "through": "2027-09-30",
+     "fleet": {
+      "expected": 5621.241671234152,
+      "pi_lo": 5439,
+      "pi_hi": 5810,
+      "pi_disp_lo": 5145,
+      "pi_disp_hi": 6140,
+      "calibrated": {
+       "expected": 5621.241671234152,
+       "centre": 5621.241671234148,
+       "pi_cal_lo": 2887.492206810322,
+       "pi_cal_hi": 10943.183795229877,
+       "bias_log": 0.0,
+       "sd_log": 0.4014277626418971,
+       "n_prior": 16,
+       "level": 0.9
+      }
+     },
+     "models": [
+      {
+       "model": "ST12000NM0008",
+       "drives": 17902,
+       "expected": 585.4369917552311,
+       "pi_disp_lo": 522,
+       "pi_disp_hi": 650
+      },
+      {
+       "model": "ST24000NM002H",
+       "drives": 9433,
+       "expected": 556.7932773430624,
+       "pi_disp_lo": 470,
+       "pi_disp_hi": 652
+      },
+      {
+       "model": "HUH721212ALN604",
+       "drives": 9323,
+       "expected": 544.3530400879372,
+       "pi_disp_lo": 483,
+       "pi_disp_hi": 609
+      },
+      {
+       "model": "MG07ACA14TA",
+       "drives": 36697,
+       "expected": 506.15233687330624,
+       "pi_disp_lo": 447,
+       "pi_disp_hi": 567
+      },
+      {
+       "model": "MG08ACA16TA",
+       "drives": 38754,
+       "expected": 437.07308551716676,
+       "pi_disp_lo": 379,
+       "pi_disp_hi": 498
+      },
+      {
+       "model": "HUH721212ALE604",
+       "drives": 12880,
+       "expected": 407.19593774092885,
+       "pi_disp_lo": 354,
+       "pi_disp_hi": 465
+      },
+      {
+       "model": "ST8000NM0055",
+       "drives": 12684,
+       "expected": 333.6774034268124,
+       "pi_disp_lo": 289,
+       "pi_disp_hi": 380
+      },
+      {
+       "model": "MG10ACA20TE",
+       "drives": 29873,
+       "expected": 247.1758182342157,
+       "pi_disp_lo": 204,
+       "pi_disp_hi": 294
+      },
+      {
+       "model": "MG08ACA16TEY",
+       "drives": 4727,
+       "expected": 241.03751667803837,
+       "pi_disp_lo": 197,
+       "pi_disp_hi": 288
+      },
+      {
+       "model": "WUH721816ALE6L4",
+       "drives": 26749,
+       "expected": 240.45329200316877,
+       "pi_disp_lo": 195,
+       "pi_disp_hi": 288
+      },
+      {
+       "model": "ST16000NM001G",
+       "drives": 35566,
+       "expected": 232.91712810345524,
+       "pi_disp_lo": 195,
+       "pi_disp_hi": 273
+      },
+      {
+       "model": "ST14000NM001G",
+       "drives": 10413,
+       "expected": 178.85191699695264,
+       "pi_disp_lo": 145,
+       "pi_disp_hi": 215
+      },
+      {
+       "model": "WUH722222ALE6L4",
+       "drives": 50130,
+       "expected": 174.93765993920317,
+       "pi_disp_lo": 139,
+       "pi_disp_hi": 215
+      },
+      {
+       "model": "ST12000NM001G",
+       "drives": 13003,
+       "expected": 165.01836140151477,
+       "pi_disp_lo": 131,
+       "pi_disp_hi": 200
+      },
+      {
+       "model": "ST8000DM002",
+       "drives": 5922,
+       "expected": 116.46135383059564,
+       "pi_disp_lo": 89,
+       "pi_disp_hi": 144
+      },
+      {
+       "model": "WUH721816ALE6L0",
+       "drives": 2872,
+       "expected": 99.11710863463288,
+       "pi_disp_lo": 70,
+       "pi_disp_hi": 132
+      },
+      {
+       "model": "MG08ACA16TE",
+       "drives": 6169,
+       "expected": 75.2451980974337,
+       "pi_disp_lo": 54,
+       "pi_disp_hi": 98
+      },
+      {
+       "model": "MG11ACA24TE",
+       "drives": 16555,
+       "expected": 75.12227696674509,
+       "pi_disp_lo": 33,
+       "pi_disp_hi": 148
+      },
+      {
+       "model": "ST14000NM0138",
+       "drives": 1159,
+       "expected": 73.36531509347222,
+       "pi_disp_lo": 52,
+       "pi_disp_hi": 96
+      },
+      {
+       "model": "ST10000NM0086",
+       "drives": 933,
+       "expected": 65.25783053954846,
+       "pi_disp_lo": 45,
+       "pi_disp_hi": 88
+      },
+      {
+       "model": "WUH722626ALE6L4",
+       "drives": 7021,
+       "expected": 64.5439702772087,
+       "pi_disp_lo": 39,
+       "pi_disp_hi": 92
+      },
+      {
+       "model": "WUH721414ALE6L4",
+       "drives": 8521,
+       "expected": 60.10906665058917,
+       "pi_disp_lo": 41,
+       "pi_disp_hi": 82
+      },
+      {
+       "model": "ST12000NM0007",
+       "drives": 931,
+       "expected": 32.0985705137861,
+       "pi_disp_lo": 18,
+       "pi_disp_hi": 46
+      },
+      {
+       "model": "HUH721212ALE600",
+       "drives": 2583,
+       "expected": 23.426946211753478,
+       "pi_disp_lo": 12,
+       "pi_disp_hi": 38
+      },
+      {
+       "model": "MG09ACA16TE",
+       "drives": 1009,
+       "expected": 17.92723543203519,
+       "pi_disp_lo": 6,
+       "pi_disp_hi": 34
+      },
+      {
+       "model": "MG07ACA14TEY",
+       "drives": 965,
+       "expected": 12.007799480992718,
+       "pi_disp_lo": 4,
+       "pi_disp_hi": 21
+      },
+      {
+       "model": "ST12000NM000J",
+       "drives": 1066,
+       "expected": 10.531794355210417,
+       "pi_disp_lo": 2,
+       "pi_disp_hi": 21
+      },
+      {
+       "model": "ST14000NM000J",
+       "drives": 496,
+       "expected": 8.059265015500506,
+       "pi_disp_lo": 2,
+       "pi_disp_hi": 17
+      },
+      {
+       "model": "ST16000NM000J",
+       "drives": 171,
+       "expected": 4.0152091962221235,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 11
+      },
+      {
+       "model": "WUH722016CLE6L4",
+       "drives": 66,
+       "expected": 4.000530047996894,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 13
+      },
+      {
+       "model": "ST16000NM002H",
+       "drives": 38,
+       "expected": 3.9609864752703934,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 13
+      },
+      {
+       "model": "ST14000NM0018",
+       "drives": 59,
+       "expected": 3.8266658677662004,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 9
+      },
+      {
+       "model": "HUH728080ALE604",
+       "drives": 68,
+       "expected": 3.7769490066304185,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 9
+      },
+      {
+       "model": "ST16000NM002J",
+       "drives": 461,
+       "expected": 3.014152209851315,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 9
+      },
+      {
+       "model": "ST18000NM000J",
+       "drives": 68,
+       "expected": 2.139242732075498,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "HDWF180",
+       "drives": 47,
+       "expected": 2.115894444554867,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "HUH728080ALE600",
+       "drives": 101,
+       "expected": 1.6756190282683114,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST16000NM000G",
+       "drives": 15,
+       "expected": 1.4122797388421369,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "ST12000NM002H",
+       "drives": 4,
+       "expected": 1.2399515129206693,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "ST14000NM002J",
+       "drives": 24,
+       "expected": 1.1751032332065057,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "MG11ACA16TE",
+       "drives": 76,
+       "expected": 1.0674542305465096,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 7
+      },
+      {
+       "model": "ST12000NM0117",
+       "drives": 5,
+       "expected": 1.0081679069887737,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST8000NM000A",
+       "drives": 229,
+       "expected": 0.8765330333010551,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 5
+      },
+      {
+       "model": "ST10000NM001G",
+       "drives": 27,
+       "expected": 0.5481259755066514,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "HUS728T8TALE6L4",
+       "drives": 18,
+       "expected": 0.350216325132488,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST12000NM003G",
+       "drives": 27,
+       "expected": 0.27847154717437056,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST8000DM005",
+       "drives": 15,
+       "expected": 0.26281216084224845,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 3
+      },
+      {
+       "model": "ST16000NM005G",
+       "drives": 25,
+       "expected": 0.08526247910240418,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      },
+      {
+       "model": "HUH721010ALE600",
+       "drives": 20,
+       "expected": 0.06454688145460019,
+       "pi_disp_lo": 0,
+       "pi_disp_hi": 0
+      }
+     ]
+    }
+   ]
+  },
+  "early_warning_watch_list": {
+   "claim": "Models flagged in 2026-09 (3-month window) still fail out of proportion to same-age drives in the next 3 months.",
+   "scoring_rule": "Run the same screen on the updated data and read the row for the third month after the freeze. A flag is confirmed if the exact 95 % lower bound of observed / expected is above 1 (the backtest's definition).",
+   "backtest_precision": 0.7062,
+   "flagged": 12,
+   "expected_confirmed": 8.5,
+   "models": [
+    {
+     "model": "ST24000NM002H",
+     "observed": 113,
+     "expected": 13.77,
+     "ratio": 8.2,
+     "eb_q050": 6.64,
+     "emerging_this_year": true
+    },
+    {
+     "model": "HUH721212ALN604",
+     "observed": 102,
+     "expected": 38.8,
+     "ratio": 2.63,
+     "eb_q050": 2.2,
+     "emerging_this_year": true
+    },
+    {
+     "model": "ST8000NM0055",
+     "observed": 106,
+     "expected": 42.28,
+     "ratio": 2.51,
+     "eb_q050": 2.11,
+     "emerging_this_year": true
+    },
+    {
+     "model": "ST12000NM0007",
+     "observed": 19,
+     "expected": 5.79,
+     "ratio": 3.28,
+     "eb_q050": 2.03,
+     "emerging_this_year": true
+    },
+    {
+     "model": "WUH721816ALE6L0",
+     "observed": 28,
+     "expected": 9.78,
+     "ratio": 2.86,
+     "eb_q050": 1.97,
+     "emerging_this_year": true
+    },
+    {
+     "model": "ST14000NM0138",
+     "observed": 14,
+     "expected": 5.54,
+     "ratio": 2.53,
+     "eb_q050": 1.48,
+     "emerging_this_year": true
+    },
+    {
+     "model": "MG09ACA16TE",
+     "observed": 5,
+     "expected": 1.12,
+     "ratio": 4.46,
+     "eb_q050": 1.41,
+     "emerging_this_year": true
+    },
+    {
+     "model": "ST8000DM002",
+     "observed": 45,
+     "expected": 25.36,
+     "ratio": 1.77,
+     "eb_q050": 1.36,
+     "emerging_this_year": false
+    },
+    {
+     "model": "ST12000NM0008",
+     "observed": 149,
+     "expected": 99.24,
+     "ratio": 1.5,
+     "eb_q050": 1.31,
+     "emerging_this_year": true
+    },
+    {
+     "model": "MG10ACA20TE",
+     "observed": 67,
+     "expected": 46.9,
+     "ratio": 1.43,
+     "eb_q050": 1.16,
+     "emerging_this_year": true
+    },
+    {
+     "model": "HUH721212ALE604",
+     "observed": 68,
+     "expected": 50.84,
+     "ratio": 1.34,
+     "eb_q050": 1.09,
+     "emerging_this_year": true
+    },
+    {
+     "model": "WUH722626ALE6L4",
+     "observed": 18,
+     "expected": 11.17,
+     "ratio": 1.61,
+     "eb_q050": 1.05,
+     "emerging_this_year": true
+    }
+   ]
+  },
+  "alarm_catch_rate": {
+   "claim": "The share of failures preceded by a SMART alarm stays where it was measured.",
+   "scoring_rule": "Among failures after the freeze date: the share with an alarm before the failure day, and the share with one at least 7 days before. Consistent if the new 95 % Wilson interval contains the frozen value.",
+   "alarm_rule": "policy_high_medium_media",
+   "fleet": {
+    "any_lead": 0.7500980947813576,
+    "lead_7d": 0.6933339146357413,
+    "failures": 22937
+   },
+   "by_model": {
+    "ST24000NM002H": {
+     "any_lead": 0.2048,
+     "lead_7d": 0.16626506024096385,
+     "failures": 415
+    },
+    "MG07ACA14TEY": {
+     "any_lead": 0.3538,
+     "lead_7d": 0.2923076923076923,
+     "failures": 65
+    },
+    "HUH728080ALE600": {
+     "any_lead": 0.384,
+     "lead_7d": 0.368,
+     "failures": 125
+    },
+    "MG08ACA16TEY": {
+     "any_lead": 0.3881,
+     "lead_7d": 0.36013986013986016,
+     "failures": 572
+    },
+    "WUH721414ALE6L4": {
+     "any_lead": 0.6015,
+     "lead_7d": 0.5645756457564576,
+     "failures": 271
+    },
+    "MG07ACA14TA": {
+     "any_lead": 0.6307,
+     "lead_7d": 0.562605752961083,
+     "failures": 2364
+    },
+    "MG10ACA20TE": {
+     "any_lead": 0.6493,
+     "lead_7d": 0.5597014925373134,
+     "failures": 268
+    },
+    "WUH721816ALE6L4": {
+     "any_lead": 0.6716,
+     "lead_7d": 0.6365313653136532,
+     "failures": 542
+    },
+    "HUH721212ALE600": {
+     "any_lead": 0.6937,
+     "lead_7d": 0.6666666666666666,
+     "failures": 111
+    },
+    "MG08ACA16TA": {
+     "any_lead": 0.6968,
+     "lead_7d": 0.6370777690494894,
+     "failures": 1273
+    },
+    "ST12000NM001G": {
+     "any_lead": 0.7,
+     "lead_7d": 0.648,
+     "failures": 750
+    },
+    "MG08ACA16TE": {
+     "any_lead": 0.743,
+     "lead_7d": 0.6843575418994413,
+     "failures": 358
+    },
+    "ST12000NM0007": {
+     "any_lead": 0.7485,
+     "lead_7d": 0.6313522825150732,
+     "failures": 2322
+    },
+    "WUH722222ALE6L4": {
+     "any_lead": 0.7599,
+     "lead_7d": 0.6497797356828194,
+     "failures": 454
+    },
+    "ST16000NM001G": {
+     "any_lead": 0.775,
+     "lead_7d": 0.6948408342480791,
+     "failures": 911
+    },
+    "ST8000DM002": {
+     "any_lead": 0.7969,
+     "lead_7d": 0.7489740082079344,
+     "failures": 1462
+    },
+    "HUH721212ALE604": {
+     "any_lead": 0.798,
+     "lead_7d": 0.7685758513931888,
+     "failures": 1292
+    },
+    "ST12000NM0008": {
+     "any_lead": 0.8112,
+     "lead_7d": 0.738768115942029,
+     "failures": 2760
+    },
+    "ST8000NM0055": {
+     "any_lead": 0.8294,
+     "lead_7d": 0.7977099236641222,
+     "failures": 2620
+    },
+    "ST14000NM001G": {
+     "any_lead": 0.8386,
+     "lead_7d": 0.7779126213592233,
+     "failures": 824
+    },
+    "HUH721212ALN604": {
+     "any_lead": 0.8856,
+     "lead_7d": 0.8712972420837589,
+     "failures": 1958
+    },
+    "WUH721816ALE6L0": {
+     "any_lead": 0.9135,
+     "lead_7d": 0.8810810810810811,
+     "failures": 185
+    },
+    "ST14000NM0138": {
+     "any_lead": 0.9371,
+     "lead_7d": 0.8951781970649895,
+     "failures": 477
+    },
+    "ST10000NM0086": {
+     "any_lead": 0.9548,
+     "lead_7d": 0.9487951807228916,
+     "failures": 332
+    }
+   }
+  },
+  "pending_sector_prevalence": {
+   "claim": "The share of drive-days with a pending sector (SMART 197 > 0) stays where it was measured.",
+   "scoring_rule": "The same share over drive-days after the freeze date, with a drive-clustered 95 % interval. Consistent if that interval contains the frozen value. The fleet is a year older on average, and prevalence rises with age, so a rise is the expected direction.",
+   "fleet": 0.012583218214022217,
+   "fleet_ci": [
+    0.012332696322681854,
+    0.01283374010536258
+   ],
+   "by_model": {
+    "WUH722222ALE6L4": 0.0018754412343608318,
+    "ST16000NM001G": 0.003515173689949331,
+    "ST12000NM001G": 0.004156164786122606,
+    "ST12000NM0008": 0.004295084335148672,
+    "MG07ACA14TA": 0.005006382491552941,
+    "MG10ACA20TE": 0.005088389186458721,
+    "ST12000NM0007": 0.005545507961751076,
+    "ST24000NM002H": 0.006192406029722483,
+    "MG11ACA24TE": 0.006195092300670723,
+    "WUH721414ALE6L4": 0.0073232203891826645,
+    "WUH721816ALE6L4": 0.010971140514641155,
+    "ST14000NM001G": 0.012108997908413877,
+    "HUH721212ALE600": 0.013562556183436204,
+    "ST8000DM002": 0.01567472661083446,
+    "MG08ACA16TA": 0.01571551329932926,
+    "ST8000NM0055": 0.018287927027363052,
+    "MG08ACA16TE": 0.01980709313838283,
+    "HUH728080ALE600": 0.02088578771072227,
+    "HUH721212ALE604": 0.029302808822175088,
+    "WUH721816ALE6L0": 0.029308089226155493,
+    "ST14000NM0138": 0.035246925361539984,
+    "ST10000NM0086": 0.04360673892131291,
+    "HUH721212ALN604": 0.05660472381195229
+   }
+  },
+  "spares_stock": {
+   "claim": "One stock per drive model, sized for 95 % service, runs short in about 5 % of lead-time windows, barring a fleet-wide cluster.",
+   "scoring_rule": "For each lead time, the share of (model, window) pairs after the freeze date whose failures exceed the frozen stock, over every window of whole weeks. Target 5 %; the backtest gave 5-9 % with the April cluster and 3-5 % without.",
+   "service": 0.95,
+   "backtest_short_share": {
+    "1": 0.042642140468227424,
+    "2": 0.05217391304347826,
+    "4": 0.0661625708884688,
+    "8": 0.05835240274599542
+   },
+   "dispersion": {
+    "1": 1.9906672921018147,
+    "2": 2.470371956065683,
+    "4": 3.261708930237256,
+    "8": 4.200011441754299
+   },
+   "total_stock": {
+    "1": 236,
+    "2": 420,
+    "4": 766,
+    "8": 1397
+   },
+   "stock_by_lead_weeks": {
+    "1": {
+     "ST12000NM0008": 20,
+     "ST24000NM002H": 19,
+     "HUH721212ALN604": 19,
+     "MG07ACA14TA": 18,
+     "MG08ACA16TA": 16,
+     "HUH721212ALE604": 15,
+     "ST8000NM0055": 13,
+     "MG10ACA20TE": 10,
+     "MG08ACA16TEY": 10,
+     "WUH721816ALE6L4": 10,
+     "ST16000NM001G": 10,
+     "ST14000NM001G": 8,
+     "WUH722222ALE6L4": 8,
+     "ST12000NM001G": 8,
+     "ST8000DM002": 6,
+     "WUH721816ALE6L0": 6,
+     "MG08ACA16TE": 5,
+     "MG11ACA24TE": 5,
+     "ST14000NM0138": 5,
+     "ST10000NM0086": 4,
+     "WUH722626ALE6L4": 4,
+     "WUH721414ALE6L4": 4,
+     "ST12000NM0007": 3,
+     "HUH721212ALE600": 2,
+     "MG09ACA16TE": 2,
+     "MG07ACA14TEY": 1,
+     "ST12000NM000J": 1,
+     "ST14000NM000J": 1,
+     "ST16000NM000J": 1,
+     "WUH722016CLE6L4": 1,
+     "ST16000NM002H": 1,
+     "ST14000NM0018": 0,
+     "HUH728080ALE604": 0,
+     "ST16000NM002J": 0,
+     "ST18000NM000J": 0,
+     "HDWF180": 0,
+     "HUH728080ALE600": 0,
+     "ST16000NM000G": 0,
+     "ST12000NM002H": 0,
+     "ST14000NM002J": 0,
+     "MG11ACA16TE": 0,
+     "ST12000NM0117": 0,
+     "ST8000NM000A": 0,
+     "ST10000NM001G": 0,
+     "HUS728T8TALE6L4": 0,
+     "ST12000NM003G": 0,
+     "ST8000DM005": 0,
+     "ST16000NM005G": 0,
+     "HUH721010ALE600": 0
+    },
+    "2": {
+     "ST12000NM0008": 36,
+     "ST24000NM002H": 34,
+     "HUH721212ALN604": 34,
+     "MG07ACA14TA": 32,
+     "MG08ACA16TA": 28,
+     "HUH721212ALE604": 27,
+     "ST8000NM0055": 23,
+     "MG10ACA20TE": 18,
+     "MG08ACA16TEY": 18,
+     "WUH721816ALE6L4": 18,
+     "ST16000NM001G": 18,
+     "ST14000NM001G": 15,
+     "WUH722222ALE6L4": 14,
+     "ST12000NM001G": 14,
+     "ST8000DM002": 11,
+     "WUH721816ALE6L0": 10,
+     "MG08ACA16TE": 8,
+     "MG11ACA24TE": 8,
+     "ST14000NM0138": 8,
+     "ST10000NM0086": 7,
+     "WUH722626ALE6L4": 7,
+     "WUH721414ALE6L4": 7,
+     "ST12000NM0007": 5,
+     "HUH721212ALE600": 4,
+     "MG09ACA16TE": 3,
+     "MG07ACA14TEY": 3,
+     "ST12000NM000J": 2,
+     "ST14000NM000J": 2,
+     "ST16000NM000J": 1,
+     "WUH722016CLE6L4": 1,
+     "ST16000NM002H": 1,
+     "ST14000NM0018": 1,
+     "HUH728080ALE604": 1,
+     "ST16000NM002J": 1,
+     "ST18000NM000J": 0,
+     "HDWF180": 0,
+     "HUH728080ALE600": 0,
+     "ST16000NM000G": 0,
+     "ST12000NM002H": 0,
+     "ST14000NM002J": 0,
+     "MG11ACA16TE": 0,
+     "ST12000NM0117": 0,
+     "ST8000NM000A": 0,
+     "ST10000NM001G": 0,
+     "HUS728T8TALE6L4": 0,
+     "ST12000NM003G": 0,
+     "ST8000DM005": 0,
+     "ST16000NM005G": 0,
+     "HUH721010ALE600": 0
+    },
+    "4": {
+     "ST12000NM0008": 66,
+     "ST24000NM002H": 64,
+     "HUH721212ALN604": 62,
+     "MG07ACA14TA": 59,
+     "MG08ACA16TA": 52,
+     "HUH721212ALE604": 49,
+     "ST8000NM0055": 42,
+     "MG10ACA20TE": 33,
+     "MG08ACA16TEY": 33,
+     "WUH721816ALE6L4": 33,
+     "ST16000NM001G": 32,
+     "ST14000NM001G": 26,
+     "WUH722222ALE6L4": 26,
+     "ST12000NM001G": 25,
+     "ST8000DM002": 19,
+     "WUH721816ALE6L0": 17,
+     "MG08ACA16TE": 14,
+     "MG11ACA24TE": 14,
+     "ST14000NM0138": 14,
+     "ST10000NM0086": 13,
+     "WUH722626ALE6L4": 13,
+     "WUH721414ALE6L4": 12,
+     "ST12000NM0007": 8,
+     "HUH721212ALE600": 7,
+     "MG09ACA16TE": 6,
+     "MG07ACA14TEY": 4,
+     "ST12000NM000J": 4,
+     "ST14000NM000J": 3,
+     "ST16000NM000J": 2,
+     "WUH722016CLE6L4": 2,
+     "ST16000NM002H": 2,
+     "ST14000NM0018": 2,
+     "HUH728080ALE604": 2,
+     "ST16000NM002J": 2,
+     "ST18000NM000J": 1,
+     "HDWF180": 1,
+     "HUH728080ALE600": 1,
+     "ST16000NM000G": 1,
+     "ST12000NM002H": 0,
+     "ST14000NM002J": 0,
+     "MG11ACA16TE": 0,
+     "ST12000NM0117": 0,
+     "ST8000NM000A": 0,
+     "ST10000NM001G": 0,
+     "HUS728T8TALE6L4": 0,
+     "ST12000NM003G": 0,
+     "ST8000DM005": 0,
+     "ST16000NM005G": 0,
+     "HUH721010ALE600": 0
+    },
+    "8": {
+     "ST12000NM0008": 124,
+     "ST24000NM002H": 118,
+     "HUH721212ALN604": 116,
+     "MG07ACA14TA": 109,
+     "MG08ACA16TA": 97,
+     "HUH721212ALE604": 91,
+     "ST8000NM0055": 77,
+     "MG10ACA20TE": 61,
+     "MG08ACA16TEY": 59,
+     "WUH721816ALE6L4": 59,
+     "ST16000NM001G": 58,
+     "ST14000NM001G": 47,
+     "WUH722222ALE6L4": 46,
+     "ST12000NM001G": 44,
+     "ST8000DM002": 34,
+     "WUH721816ALE6L0": 30,
+     "MG08ACA16TE": 25,
+     "MG11ACA24TE": 25,
+     "ST14000NM0138": 24,
+     "ST10000NM0086": 22,
+     "WUH722626ALE6L4": 22,
+     "WUH721414ALE6L4": 21,
+     "ST12000NM0007": 14,
+     "HUH721212ALE600": 11,
+     "MG09ACA16TE": 10,
+     "MG07ACA14TEY": 7,
+     "ST12000NM000J": 7,
+     "ST14000NM000J": 6,
+     "ST16000NM000J": 4,
+     "WUH722016CLE6L4": 4,
+     "ST16000NM002H": 4,
+     "ST14000NM0018": 3,
+     "HUH728080ALE604": 3,
+     "ST16000NM002J": 3,
+     "ST18000NM000J": 2,
+     "HDWF180": 2,
+     "HUH728080ALE600": 2,
+     "ST16000NM000G": 1,
+     "ST12000NM002H": 1,
+     "ST14000NM002J": 1,
+     "MG11ACA16TE": 1,
+     "ST12000NM0117": 1,
+     "ST8000NM000A": 1,
+     "ST10000NM001G": 0,
+     "HUS728T8TALE6L4": 0,
+     "ST12000NM003G": 0,
+     "ST8000DM005": 0,
+     "ST16000NM005G": 0,
+     "HUH721010ALE600": 0
+    }
+   }
+  }
+ }
+}

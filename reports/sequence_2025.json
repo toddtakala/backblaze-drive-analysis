@@ -1,0 +1,257 @@
+{
+ "year": 2025,
+ "train": [
+  "2022-10-01",
+  "2025-09-23"
+ ],
+ "test": [
+  "2025-10-01",
+  "2026-09-24"
+ ],
+ "samples": {
+  "train": 2849203,
+  "fit": 2733570,
+  "validation": 92626,
+  "test": 1257706,
+  "test_positives": 26311,
+  "test_unseen_model_rows": 13832,
+  "test_unseen_model_positives": 220,
+  "test_failure_day_rows": 4570
+ },
+ "thresholds": {
+  "logistic": 0.004567485501275132,
+  "smart_rule": 0.5,
+  "gru_30d": 0.012406012043356895,
+  "gru_90d": 0.01239717099815607,
+  "transformer_30d": 0.006547426339238882,
+  "transformer_90d": 0.006990105379372835
+ },
+ "validation_curves": {
+  "gru_30d": [
+   0.04964459551030222,
+   0.051147399833420884,
+   0.058981296562622264,
+   0.07816500998079376,
+   0.07269362919855456,
+   0.07890045697733089,
+   0.08098662236358249,
+   0.08192155415350431
+  ],
+  "gru_90d": [
+   0.05184636346834302,
+   0.05584770311366295,
+   0.06350250773235198,
+   0.059497878153286235,
+   0.061378948728215386,
+   0.06817124663140998,
+   0.07395553159122294,
+   0.07709238595433189
+  ],
+  "transformer_30d": [
+   0.04103652085205765,
+   0.05520490972054928,
+   0.06530279980984188,
+   0.05890271342569172,
+   0.05835139978672767,
+   0.07245863799272105,
+   0.07138825943026414,
+   0.07649873908565348
+  ],
+  "transformer_90d": [
+   0.05645427440173573,
+   0.06130289705255308,
+   0.06538580983534191,
+   0.07612376546438561,
+   0.06254913819655465,
+   0.07746089134257679,
+   0.07798895962496676,
+   0.08403931362975224
+  ]
+ },
+ "epochs": 8,
+ "neg_frac": 0.25,
+ "results": [
+  {
+   "model": "logistic",
+   "pr_auc": 0.039208313226208755,
+   "roc_auc": 0.854495912093072,
+   "pr_auc_without_failure_day": 0.029402732350978802,
+   "pr_auc_unseen_models": 0.16373769760593326,
+   "threshold": 0.004567485501275132,
+   "flag_rate": 0.0065147949214575465,
+   "drives_caught_before_failure": 0.5194431108977436,
+   "alarm_precision_without_failure_day": 0.012282401475138293,
+   "alarm_recall_without_failure_day": 0.45191113564233476
+  },
+  {
+   "model": "smart_rule",
+   "pr_auc": 0.0014451062004274024,
+   "roc_auc": 0.8269751157907357,
+   "pr_auc_without_failure_day": 0.001166347251280264,
+   "pr_auc_unseen_models": 0.011143636199386658,
+   "threshold": 0.5,
+   "flag_rate": 0.0836376825383791,
+   "drives_caught_before_failure": 0.7616418626980317,
+   "alarm_precision_without_failure_day": 0.0015365532749327207,
+   "alarm_recall_without_failure_day": 0.7277954095947748
+  },
+  {
+   "model": "gru_30d",
+   "pr_auc": 0.04936509383089971,
+   "roc_auc": 0.9134878655955453,
+   "pr_auc_without_failure_day": 0.030314191231177474,
+   "pr_auc_unseen_models": 0.14413314511360947,
+   "threshold": 0.012406012043356895,
+   "flag_rate": 0.006933579968876265,
+   "drives_caught_before_failure": 0.6545847335573691,
+   "alarm_precision_without_failure_day": 0.014594207685083866,
+   "alarm_recall_without_failure_day": 0.5711328825720988
+  },
+  {
+   "model": "gru_90d",
+   "pr_auc": 0.047947007915310494,
+   "roc_auc": 0.911928701766497,
+   "pr_auc_without_failure_day": 0.030673776900519225,
+   "pr_auc_unseen_models": 0.13285292974649174,
+   "threshold": 0.01239717099815607,
+   "flag_rate": 0.006848799948225892,
+   "drives_caught_before_failure": 0.6502640422467595,
+   "alarm_precision_without_failure_day": 0.014736120630568882,
+   "alarm_recall_without_failure_day": 0.5696150131088726
+  },
+  {
+   "model": "transformer_30d",
+   "pr_auc": 0.049387464506921476,
+   "roc_auc": 0.9179857211990811,
+   "pr_auc_without_failure_day": 0.030521840728171316,
+   "pr_auc_unseen_models": 0.11486310278898279,
+   "threshold": 0.006547426339238882,
+   "flag_rate": 0.007640651186878475,
+   "drives_caught_before_failure": 0.643302928468555,
+   "alarm_precision_without_failure_day": 0.012755286983295734,
+   "alarm_recall_without_failure_day": 0.5502966744859942
+  },
+  {
+   "model": "transformer_90d",
+   "pr_auc": 0.04717437816220231,
+   "roc_auc": 0.9173780275544043,
+   "pr_auc_without_failure_day": 0.029986272208819813,
+   "pr_auc_unseen_models": 0.07434604831328664,
+   "threshold": 0.006990105379372835,
+   "flag_rate": 0.006811362611008992,
+   "drives_caught_before_failure": 0.6272203552568411,
+   "alarm_precision_without_failure_day": 0.013861921527670606,
+   "alarm_recall_without_failure_day": 0.5329561657697438
+  }
+ ],
+ "bootstrap": {
+  "logistic": [
+   0.03453655537150044,
+   0.047157889027915074
+  ],
+  "gru_30d": [
+   0.04556813714411774,
+   0.056433668185880456
+  ],
+  "gru_90d": [
+   0.04407780423434321,
+   0.05405754768732579
+  ],
+  "transformer_30d": [
+   0.04521404831586025,
+   0.05813131462965414
+  ],
+  "transformer_90d": [
+   0.04299906159854359,
+   0.05388529476730003
+  ],
+  "gru_30d_minus_logistic": [
+   0.0037395216300991083,
+   0.017439524230698517
+  ],
+  "gru_90d_minus_logistic": [
+   0.002004475761332422,
+   0.01615517625439881
+  ],
+  "transformer_30d_minus_logistic": [
+   0.0043557434150234605,
+   0.01829167841682889
+  ],
+  "transformer_90d_minus_logistic": [
+   0.001776912663074301,
+   0.01414598394936658
+  ]
+ },
+ "bootstrap_without_failure_day": {
+  "logistic": [
+   0.025667291034978137,
+   0.03557728123834932
+  ],
+  "gru_30d": [
+   0.028242730682111732,
+   0.034117251008634567
+  ],
+  "gru_90d": [
+   0.02841289498296771,
+   0.03577390605036922
+  ],
+  "transformer_30d": [
+   0.028218843963467334,
+   0.03489732804786155
+  ],
+  "transformer_90d": [
+   0.027618995013089814,
+   0.03380646791259764
+  ],
+  "gru_30d_minus_logistic": [
+   -0.004344510535026952,
+   0.005673138306067925
+  ],
+  "gru_90d_minus_logistic": [
+   -0.003607843469540023,
+   0.007002442553221519
+  ],
+  "transformer_30d_minus_logistic": [
+   -0.00404943386302795,
+   0.005953192830298907
+  ],
+  "transformer_90d_minus_logistic": [
+   -0.004910944941663862,
+   0.005363320393448901
+  ]
+ },
+ "overlap": [
+  {
+   "model": "gru_30d",
+   "both": 2056,
+   "sequence_only": 671,
+   "logistic_only": 108,
+   "neither": 1331,
+   "mcnemar_p": 4.549352429592124e-100
+  },
+  {
+   "model": "gru_90d",
+   "both": 2031,
+   "sequence_only": 678,
+   "logistic_only": 133,
+   "neither": 1324,
+   "mcnemar_p": 1.0177984358714839e-88
+  },
+  {
+   "model": "transformer_30d",
+   "both": 1946,
+   "sequence_only": 734,
+   "logistic_only": 218,
+   "neither": 1268,
+   "mcnemar_p": 6.587831469356512e-66
+  },
+  {
+   "model": "transformer_90d",
+   "both": 1884,
+   "sequence_only": 729,
+   "logistic_only": 280,
+   "neither": 1273,
+   "mcnemar_p": 1.0289514862717702e-46
+  }
+ ]
+}

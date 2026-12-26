@@ -1,0 +1,169 @@
+{
+ "date": "2026-09-30",
+ "cf_cp": 10,
+ "watch_only": [
+  "MG11ACA24TE",
+  "ST10000NM0086"
+ ],
+ "outside_alarm_policy": [
+  "ST24000NM002H"
+ ],
+ "k": {
+  "none": 1.0,
+  "30 d": 0.124869918173476,
+  "1-8 d": 0.02284442055572061,
+  "1-15 d": 0.03830103886434702
+ },
+ "down_x": 2.289783960737716,
+ "fail_x": 0.4801525980696711,
+ "scenarios": [
+  {
+   "scenario": "no deadline",
+   "top": 7.97284189338038e-06,
+   "fleet_events_per_year": 0.1227977108418446,
+   "fleet_years_between_events": 8.143474280949215,
+   "worst_share": 0.49377329306382156,
+   "vs_no_deadline": 1.0
+  },
+  {
+   "scenario": "action 4 alone: 30 days",
+   "top": 1.982231534092114e-06,
+   "fleet_events_per_year": 0.030530330088086744,
+   "fleet_years_between_events": 32.75431340292683,
+   "worst_share": 0.6056115107000376,
+   "vs_no_deadline": 0.24862295786122435
+  },
+  {
+   "scenario": "the plan: alarm pull at the poll (1-8 d), others 30 d",
+   "top": 6.691461270276075e-07,
+   "fleet_events_per_year": 0.01030618864847921,
+   "fleet_years_between_events": 97.02907972168362,
+   "worst_share": 0.4744745975310231,
+   "vs_no_deadline": 0.08392818219350119
+  },
+  {
+   "scenario": "the plan, alarm pull within 1-15 d",
+   "top": 8.848453729328541e-07,
+   "fleet_events_per_year": 0.01362838843391182,
+   "fleet_years_between_events": 73.37624729800612,
+   "worst_share": 0.5265991319085479,
+   "vs_no_deadline": 0.11098243070234665
+  },
+  {
+   "scenario": "the plan, swaps copy the drive first",
+   "top": 6.846576576973867e-08,
+   "fleet_events_per_year": 0.001054509724385515,
+   "fleet_years_between_events": 948.3079926860997,
+   "worst_share": 0.4844015458366151,
+   "vs_no_deadline": 0.008587372819544286
+  },
+  {
+   "scenario": "the plan, swaps take the slot out",
+   "top": 2.715576857641368e-06,
+   "fleet_events_per_year": 0.04182531476139235,
+   "fleet_years_between_events": 23.908965316934545,
+   "worst_share": 0.504593893459893,
+   "vs_no_deadline": 0.3406033750520041
+  },
+  {
+   "scenario": "the plan, HUH721212ALN604 replaced",
+   "top": 3.5061306317934756e-07,
+   "fleet_events_per_year": 0.005400142399088311,
+   "fleet_years_between_events": 185.18030194330186,
+   "worst_share": 0.0,
+   "vs_no_deadline": 0.04397592074043905
+  }
+ ],
+ "worst": {
+  "model": "HUH721212ALN604",
+  "drives": 9328,
+  "pods": 312,
+  "vaults": 36,
+  "drives_in_full_tomes": 7676,
+  "fleet_now": 0.01030618864847921,
+  "fleet_all_replaced": 0.005400142399088311,
+  "reach": [
+   {
+    "order": "oldest pod first",
+    "drives_for_50pct": 4103,
+    "drives_for_80pct": 7290,
+    "drives_for_90pct": 8280
+   },
+   {
+    "order": "riskiest vault first",
+    "drives_for_50pct": 3765,
+    "drives_for_80pct": 6445,
+    "drives_for_90pct": 7477
+   },
+   {
+    "order": "one pod per vault in turn",
+    "drives_for_50pct": 2009,
+    "drives_for_80pct": 4204,
+    "drives_for_90pct": 5606
+   },
+   {
+    "order": "greedy by pod",
+    "drives_for_50pct": 1862,
+    "drives_for_80pct": 4010,
+    "drives_for_90pct": 5348
+   }
+  ]
+ },
+ "economics": {
+  "beta": 2.2144420203519215,
+  "eta": 15.715556653954625,
+  "t_star_monitored_y": 7.471435454587289,
+  "cost_failure": 2.026,
+  "new_cost_per_year": 0.0523,
+  "drives": 9328,
+  "past_t_star": 4064,
+  "median_age_y": 7.450376454483231,
+  "cost_now": 11767.272,
+  "cost_wait": 11611.94034101916,
+  "extra_cost_now": 155.33165898084007,
+  "extra_cost_now_younger": 155.33165898084079,
+  "past_t_star_within_6m": 8816,
+  "past_t_star_within_12m": 8832,
+  "age_quantiles_y": {
+   "0.1": 7.140999315537303,
+   "0.25": 7.340748345881816,
+   "0.5": 7.450376454483231,
+   "0.75": 7.606433949349761,
+   "0.9": 7.8858088067533645
+  }
+ },
+ "programme_events_per_year": {
+  "oldest pod first": 0.0076044274981926395,
+  "riskiest vault first": 0.007469293034502551,
+  "one pod per vault in turn": 0.006731828205442944,
+  "greedy by pod": 0.0066462249408091876
+ },
+ "greedy_pattern": {
+  "pods_for_80pct": 99,
+  "vaults_touched_for_80pct": 12,
+  "vaults_with_huh": 36,
+  "share_of_vault_huh_pods_taken": 0.4633651436283015,
+  "vaults_wholly_of_model": 9,
+  "drives_in_those_vaults": 9104,
+  "huh_pods_per_vault": {
+   "count": 36.0,
+   "mean": 8.666666666666666,
+   "std": 7.5099933422074345,
+   "min": 1.0,
+   "25%": 3.0,
+   "50%": 5.5,
+   "75%": 19.25,
+   "max": 20.0
+  },
+  "drives_per_pod": {
+   "count": 312.0,
+   "mean": 29.897435897435898,
+   "std": 24.744138800528106,
+   "min": 1.0,
+   "25%": 1.0,
+   "50%": 46.0,
+   "75%": 52.0,
+   "max": 60.0
+  }
+ }
+}

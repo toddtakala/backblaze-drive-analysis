@@ -31,6 +31,7 @@ from dataclasses import dataclass
 import duckdb
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 from .weibull import fit_weibull_ltrc, regime, retruncate
 
@@ -213,3 +214,132 @@ def actual_failures(drives: pd.DataFrame, tc: str, horizon_end: str) -> pd.Serie
     t0, t1 = day(tc), day(horizon_end)
     f = drives[drives.event & (drives.last_day > t0) & (drives.last_day <= t1)]
     return f.groupby("model").size()
+
+
+# ------------------------------------------------------------------ rolling-origin backtest (full history)
+def horizon_end(origin: str, months: int) -> str:
+    """Last day of a horizon of `months` months starting on `origin` (the day after the freeze date)."""
+    return str((pd.Timestamp(origin) + pd.DateOffset(months=months) - pd.Timedelta(days=1)).date())
+
+
+def rolling_backtest(drives: pd.DataFrame, daily_counts_path, origins, horizons=(6, 12), last_date: str | None = None,
+                     n_draws: int = 2000, dispersion_days: int = 365) -> tuple[pd.DataFrame, dict]:
+    """Ex-ante forecasts made at each origin (the data frozen the day before it) and scored on the drives in
+    service at the freeze (oos.frozen_fleet_failures), for each horizon that ends inside the data. Life models
+    are fit on the history to the freeze; dispersion on the trailing `dispersion_days`. Returns one row per
+    (origin, horizon) and {(origin, horizon): per-model table with actual counts}."""
+    from .oos import frozen_fleet_failures, score_forecast
+    last = day(last_date) if last_date else int(drives.last_day.max())
+    rows, tabs = [], {}
+    for o in origins:
+        o = str(pd.Timestamp(o).date())
+        tc = str((pd.Timestamp(o) - pd.Timedelta(days=1)).date())
+        t0 = day(tc)
+        ends = [(h, horizon_end(o, h)) for h in horizons if day(horizon_end(o, h)) <= last]
+        if not ends:
+            continue
+        life = fit_life_models(as_of(drives, t0))
+        phi = dispersion(daily_counts_path, str(np.datetime64(t0 - dispersion_days + 1, "D")), tc)
+        for h, end in ends:
+            tab, tot = forecast(drives, tc, end, False, n_draws=n_draws, models=life, phi=phi)
+            actual = frozen_fleet_failures(drives, t0, day(end))
+            sc = score_forecast(tot, tab.to_dict("records"), actual)
+            tab["actual"] = tab.model.map(actual).fillna(0).astype(int)
+            tab["inside_pi_disp"] = tab.actual.between(tab.pi_disp_lo, tab.pi_disp_hi)
+            tabs[(o, h)] = tab
+            rows.append({"origin": o, "freeze": tc, "horizon_months": h, "end": end, "expected": tot["expected"],
+                         "pi_lo": tot["pi_lo"], "pi_hi": tot["pi_hi"], "pi_disp_lo": tot["pi_disp_lo"],
+                         "pi_disp_hi": tot["pi_disp_hi"], "actual": sc["actual"],
+                         "actual_over_expected": sc["actual_over_expected"], "inside_pi_disp": sc["inside_pi"],
+                         "inside_pi": bool(tot["pi_lo"] <= sc["actual"] <= tot["pi_hi"]),
+                         "models": sc["models"], "model_coverage": sc["model_coverage"],
+                         "failures_in_models_not_forecast": sc["failures_in_models_not_forecast"],
+                         "weibull_models": int((tab.life_model == "weibull").sum()),
+                         "phi_model": phi["phi_model"], "phi_fleet": phi["phi_fleet"]})
+    return pd.DataFrame(rows), tabs
+
+
+def summarize_backtest(bt: pd.DataFrame) -> dict:
+    """Error and interval coverage across origins, per horizon."""
+    out = {}
+    for h, g in bt.groupby("horizon_months"):
+        r = np.log(g.actual_over_expected)
+        out[int(h)] = {"origins": int(len(g)), "coverage_pi_disp": float(g.inside_pi_disp.mean()),
+                       "coverage_pi": float(g.inside_pi.mean()),
+                       "median_actual_over_expected": float(np.exp(np.median(r))),
+                       "mean_abs_pct_error": float(100 * (g.actual / g.expected - 1).abs().mean()),
+                       "worst": g.loc[(g.actual / g.expected - 1).abs().idxmax(), ["origin", "expected", "actual"]].to_dict(),
+                       "under_forecasts": int((g.actual > g.pi_disp_hi).sum()),
+                       "over_forecasts": int((g.actual < g.pi_disp_lo).sum()),
+                       "mean_model_coverage": float(g.model_coverage.mean())}
+    return out
+
+
+def calibrated_intervals(bt: pd.DataFrame, level: float = 0.9, min_prior: int = 3,
+                         bias: bool = False, window: int | None = None) -> pd.DataFrame:
+    """Widen each rolling forecast's interval by the error the forecasts made before it.
+
+    The model's own interval (pi_disp: count noise with the trailing year's overdispersion) covers count noise
+    only; the forecast's real error is mostly the year-to-year change in the hazard. For each origin and
+    horizon this uses the log(actual / expected) of the earlier forecasts of the same horizon that were already
+    scored at the freeze (end <= freeze), so nothing from the future is used:
+        centre = log(expected) + mean of the earlier log errors (if bias; off by default: in the backtest
+                 the bias does not carry from one origin to the next)
+        half-width = z * sqrt(sd of the earlier log errors^2 + (model's own log half-width / z)^2)
+    Rows with fewer than min_prior earlier scored forecasts get no calibrated interval. window keeps only the
+    latest `window` earlier errors (None: all of them)."""
+    z = float(stats.norm.ppf(0.5 + level / 2))
+    out = []
+    for h, g in bt.sort_values("origin").groupby("horizon_months"):
+        g = g.copy()
+        lr = np.log(g.actual / g.expected)
+        own = np.log(g.pi_disp_hi / g.expected) / z
+        lo, hi, n_prior, b_used, s_used = [], [], [], [], []
+        for i, r in enumerate(g.itertuples()):
+            prior = pd.to_datetime(g.end) <= pd.Timestamp(r.freeze)
+            e = lr[prior.to_numpy()]
+            if window is not None:
+                e = e.iloc[-window:]
+            n_prior.append(int(len(e)))
+            if len(e) < min_prior:
+                lo.append(np.nan); hi.append(np.nan); b_used.append(np.nan); s_used.append(np.nan)
+                continue
+            b = float(e.mean()) if bias else 0.0
+            s = float(e.std(ddof=1))
+            w = z * np.sqrt(s ** 2 + own.iloc[i] ** 2)
+            c = np.log(r.expected) + b
+            lo.append(float(np.exp(c - w))); hi.append(float(np.exp(c + w)))
+            b_used.append(b); s_used.append(s)
+        g["n_prior"], g["bias_log"], g["sd_log"] = n_prior, b_used, s_used
+        g["pi_cal_lo"], g["pi_cal_hi"] = lo, hi
+        g["inside_pi_cal"] = np.where(g.pi_cal_lo.notna(), g.actual.between(g.pi_cal_lo, g.pi_cal_hi), np.nan)
+        out.append(g)
+    return pd.concat(out).sort_values(["origin", "horizon_months"]).reset_index(drop=True)
+
+
+def calibration_summary(cal: pd.DataFrame) -> dict:
+    """Coverage of the model's own and the calibrated intervals, on the origins that have a calibrated one."""
+    out = {}
+    for h, g in cal[cal.pi_cal_lo.notna()].groupby("horizon_months"):
+        out[int(h)] = {"origins": int(len(g)), "coverage_pi_disp": float(g.inside_pi_disp.mean()),
+                       "coverage_pi_cal": float(g.inside_pi_cal.astype(bool).mean()),
+                       "median_width_pi_disp_pct": float(100 * ((g.pi_disp_hi - g.pi_disp_lo) / g.expected).median()),
+                       "median_width_pi_cal_pct": float(100 * ((g.pi_cal_hi - g.pi_cal_lo) / g.expected).median())}
+    return out
+
+
+def calibrate_forward(bt: pd.DataFrame, expected: float, pi_disp_hi: float, horizon_months: int,
+                      freeze: str, level: float = 0.9, bias: bool = False, window: int | None = None) -> dict:
+    """The calibrated interval for a forecast made now: every earlier scored forecast of that horizon."""
+    z = float(stats.norm.ppf(0.5 + level / 2))
+    g = bt[(bt.horizon_months == horizon_months) & (pd.to_datetime(bt.end) <= pd.Timestamp(freeze))]
+    e = np.log(g.sort_values("origin").actual / g.sort_values("origin").expected)
+    if window is not None:
+        e = e.iloc[-window:]
+    b = float(e.mean()) if bias else 0.0
+    s = float(e.std(ddof=1))
+    w = z * np.sqrt(s ** 2 + (np.log(pi_disp_hi / expected) / z) ** 2)
+    c = np.log(expected) + b
+    return {"expected": expected, "centre": float(np.exp(c)), "pi_cal_lo": float(np.exp(c - w)),
+            "pi_cal_hi": float(np.exp(c + w)), "bias_log": b, "sd_log": s, "n_prior": int(len(e)),
+            "level": level}

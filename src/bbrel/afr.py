@@ -105,3 +105,91 @@ def poisson_glm(drives: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     irr = irr[irr.term != "Intercept"].reset_index(drop=True)
     return irr, {"family": family, "pearson_dispersion": float(dispersion), "n_cells": len(agg),
                  "aic": float(m.aic)}
+
+
+GLM_AGE_EDGES_Y = (0, 1, 2, 3, 4, 5, 6, 20)
+GLM_AGE_LABELS = ("[0, 1)", "[1, 2)", "[2, 3)", "[3, 4)", "[4, 5)", "[5, 6)", "[6, 20)")
+
+
+def lexis_split(drives: pd.DataFrame, cal_cuts, age_edges_y=GLM_AGE_EDGES_Y, by: list[str] | None = None) -> pd.DataFrame:
+    """Split each drive's observed interval by calendar period and age band (a Lexis split).
+
+    A drive is observed from first_date to the end of last_date; its age runs from entry_age_d to
+    exit_age_d over the same days. cal_cuts are the period boundaries (dates, ascending); exposure outside
+    [cal_cuts[0], cal_cuts[-1]) is dropped. A failure falls in the period of its last day and the band of its
+    exit age. Returns drive_years and failures per by x period x age band; `period` is the start of the
+    calendar period and `age_band` the band's label "[a, b)".
+    """
+    by = by or []
+    t0 = drives.first_date.to_numpy().astype("datetime64[D]").astype(np.int64)
+    t1 = drives.last_date.to_numpy().astype("datetime64[D]").astype(np.int64) + 1      # end of the last day
+    e = drives.entry_age_d.to_numpy(float)
+    x = drives.exit_age_d.to_numpy(float)
+    ev = drives.event.to_numpy(bool)
+    cuts = np.asarray(pd.to_datetime(pd.Series(cal_cuts)).to_numpy().astype("datetime64[D]").astype(np.int64))
+    edges = np.asarray(age_edges_y, float) * 365.25
+    keys = drives[by].reset_index(drop=True) if by else pd.DataFrame(index=range(len(drives)))
+    parts = []
+    for k in range(len(cuts) - 1):
+        a = np.maximum(t0, cuts[k]); b = np.minimum(t1, cuts[k + 1])
+        live = b > a
+        if not live.any():
+            continue
+        fail_here = ev & (t1 - 1 >= cuts[k]) & (t1 - 1 < cuts[k + 1])
+        age_a, age_b = e + (a - t0), e + (b - t0)
+        for j in range(len(edges) - 1):
+            lo, hi = edges[j], edges[j + 1]
+            dy = np.clip(np.minimum(age_b, hi) - np.maximum(age_a, lo), 0, None) / 365.25
+            f = fail_here & (x >= lo) & (x < hi)
+            keep = live & ((dy > 0) | f)
+            if not keep.any():
+                continue
+            p = keys[keep].copy()
+            p["period"] = pd.Timestamp(int(cuts[k]), unit="D")
+            p["age_band"] = f"[{age_edges_y[j]:g}, {age_edges_y[j + 1]:g})"
+            p["drive_years"], p["failures"] = dy[keep], f[keep].astype(int)
+            parts.append(p.groupby(by + ["period", "age_band"], observed=True, dropna=False)[["drive_years", "failures"]]
+                         .sum().reset_index())
+    out = pd.concat(parts, ignore_index=True)
+    return out.groupby(by + ["period", "age_band"], observed=True, dropna=False)[["drive_years", "failures"]].sum().reset_index()
+
+
+def poisson_glm_split(drives: pd.DataFrame, cal_cuts, year_term: bool = True, datacenter: bool = False) -> tuple[pd.DataFrame, dict]:
+    """The age-adjusted GLM of poisson_glm on Lexis-split exposure, for a long history.
+
+    failures ~ manufacturer + capacity + age band [+ calendar period] [+ datacenter], offset log(drive-years),
+    where age band and period are the drive's age and the calendar period of each piece of exposure, not of
+    the drive as a whole (over a 12-year history a drive spans many age bands and fleet eras). Only age_ok
+    drives, as in poisson_glm. With datacenter=True, drives without one are dropped: pass cal_cuts that begin
+    when the column does. Quasi-Poisson if the Pearson dispersion exceeds 1.2.
+    """
+    d = drives[drives.age_ok].copy()
+    d["cap_band"] = pd.cut(d.capacity_tb, [0, 10, 14, 18, 30], right=False,
+                           labels=["4-8TB", "10-12TB", "14-16TB", "18-26TB"]).astype(str)
+    by = ["manufacturer", "cap_band"] + (["datacenter"] if datacenter else [])
+    if datacenter:
+        d = d[d.datacenter.notna()]
+    agg = lexis_split(d, cal_cuts, by=by)
+    agg = agg[agg.drive_years > 0].copy()
+    agg["period"] = agg.period.dt.strftime("%Y-%m-%d")
+    agg["log_exposure"] = np.log(agg.drive_years)
+    ref_period = agg.groupby("period").drive_years.sum().idxmax()
+    formula = ("failures ~ C(manufacturer, Treatment('Toshiba')) + C(cap_band, Treatment('14-16TB'))"
+               " + C(age_band, Treatment('[3, 4)'))"
+               + (f" + C(period, Treatment('{ref_period}'))" if year_term else "")
+               + (" + C(datacenter)" if datacenter else ""))
+    m = smf.glm(formula, agg, family=sm.families.Poisson(), offset=agg.log_exposure).fit()
+    dispersion = m.pearson_chi2 / m.df_resid
+    family = "Poisson"
+    if dispersion > 1.2:
+        m = smf.glm(formula, agg, family=sm.families.Poisson(), offset=agg.log_exposure).fit(scale="X2")
+        family = "quasi-Poisson"
+    ci = m.conf_int()
+    irr = pd.DataFrame({"term": m.params.index, "irr": np.exp(m.params.values),
+                        "irr_lo": np.exp(ci[0].values), "irr_hi": np.exp(ci[1].values),
+                        "p_value": m.pvalues.values})
+    irr = irr[irr.term != "Intercept"].reset_index(drop=True)
+    return irr, {"family": family, "pearson_dispersion": float(dispersion), "n_cells": int(len(agg)),
+                 "aic": float(m.aic), "drive_years": float(agg.drive_years.sum()), "failures": int(agg.failures.sum()),
+                 "periods": sorted(agg.period.unique().tolist()), "reference_period": ref_period,
+                 "terms": formula.split("~", 1)[1].strip()}

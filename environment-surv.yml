@@ -1,0 +1,19 @@
+# The random survival forest needs scikit-survival, which pins an older
+# scikit-learn than the study environment uses, so it gets its own environment.
+#   conda env create -f environment-surv.yml && conda activate bbrel-surv
+# Build the landmarks in bbrel and fit and score in bbrel-surv; see docs/survival-model.md.
+name: bbrel-surv
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - duckdb>=1.0
+  - python-duckdb>=1.0
+  - pyarrow
+  - pandas
+  - numpy
+  - scipy
+  - matplotlib
+  - lifelines
+  - scikit-survival=0.28
+  - pytest

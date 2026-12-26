@@ -1,0 +1,3 @@
+model,both,sequence_only,logistic_only,neither,mcnemar_p
+gru_30d,2001,767,123,1341,2.035515662278482e-114
+transformer_30d,1937,801,187,1307,4.837439572697227e-91

@@ -44,7 +44,7 @@ def daily_summary(con, drive_days, drives, after: str | None = None,
                lag(d.pending_sectors > 0) OVER (PARTITION BY d.serial_number ORDER BY d.date) AS prev_pos,
                CASE WHEN m.age_ok THEN d.power_on_hours / 8766.0 END AS age_y
         FROM '{drive_days}' d JOIN '{drives}' m USING (serial_number)
-        WHERE d.pending_sectors IS NOT NULL
+        WHERE d.pending_sectors IS NOT NULL AND d.date <= m.last_date
           {f"AND d.date > DATE '{after}'" if after else ""} {f"AND d.date <= DATE '{through}'" if through else ""}""")
     cells = con.execute(f"""
         SELECT model, manufacturer, CASE WHEN age_y IS NULL THEN NULL {bands} END AS age_lo,
@@ -63,7 +63,7 @@ def positive_drive_days(con, drive_days, drives) -> pd.DataFrame:
         WITH pos AS (SELECT DISTINCT serial_number FROM '{drive_days}' WHERE pending_sectors > 0)
         SELECT d.serial_number, (d.date - DATE '1970-01-01')::INT AS day, d.pending_sectors AS p
         FROM '{drive_days}' d JOIN pos USING (serial_number) JOIN '{drives}' m USING (serial_number)
-        WHERE d.pending_sectors IS NOT NULL ORDER BY 1, 2""").df()
+        WHERE d.pending_sectors IS NOT NULL AND d.date <= m.last_date ORDER BY 1, 2""").df()
 
 
 def ratio_ci(x, n, z: float = 1.96) -> tuple[float, float, float]:
@@ -142,6 +142,21 @@ def p_rebuild_meets(prevalence, k: int) -> float:
     return float(1 - np.prod(1 - p))
 
 
+def p_read_meets_mates(n, x, read: int, r: float = 1.0) -> np.ndarray:
+    """For failures with n surviving group-mates, x of them pending: the chance a rebuild reading `read` of the
+    mates meets a pending sector when each pending mate stays pending with probability r (r < 1: a repair
+    deadline). The read is hypergeometric, so pending sectors clustered in a group stay clustered."""
+    from scipy import stats
+    n, x = np.asarray(n, int), np.asarray(x, int)
+    out = np.empty(len(n))
+    keys = pd.DataFrame({"n": n, "x": x})
+    for (nn, xx), idx in keys.groupby(["n", "x"]).indices.items():
+        h = np.arange(0, min(xx, read) + 1)
+        pmf = stats.hypergeom(int(nn), int(xx), read).pmf(h)
+        out[idx] = 1 - (pmf * (1 - r) ** h).sum()
+    return out
+
+
 def prevalence_needed(survive: float, k: int) -> float:
     """Per-drive prevalence at which a rebuild reading k drives meets no pending sector with probability survive."""
     return 1 - survive ** (1 / k)
@@ -167,3 +182,25 @@ def deadline_for(target_prevalence: float, onset_rate_per_year: float, dur, ende
         else:
             break
     return best
+
+
+def by_study_year(con, drive_days, drives) -> pd.DataFrame:
+    """Prevalence (drive-clustered interval) and onsets per 100 drive-years for each study year (Oct-Sep,
+    labelled by the starting year). The interval treats the drive within a year as the sampling unit."""
+    per = con.execute(f"""
+        WITH x AS (
+          SELECT d.serial_number, year(d.date + INTERVAL 92 DAY) - 1 AS study_year, d.pending_sectors > 0 AS pos,
+                 lag(d.pending_sectors > 0) OVER (PARTITION BY d.serial_number ORDER BY d.date) AS prev_pos
+          FROM '{drive_days}' d JOIN '{drives}' m USING (serial_number)
+          WHERE d.pending_sectors IS NOT NULL AND d.date <= m.last_date)
+        SELECT study_year, serial_number, count(*) AS days, sum(pos::INT) AS pos_days,
+               sum((NOT pos)::INT) AS risk_days, sum((pos AND prev_pos = false)::INT) AS onsets
+        FROM x GROUP BY ALL""").df()
+    rows = []
+    for y, g in per.groupby("study_year"):
+        p, lo, hi = ratio_ci(g.pos_days, g.days)
+        rows.append({"study_year": int(y), "drives": int(len(g)), "days": int(g.days.sum()), "prevalence": p,
+                     "lo": lo, "hi": hi,
+                     "onsets_per_100_drive_years": float(100 * g.onsets.sum() / g.risk_days.sum() * Y),
+                     "drive_share_ever_pending": float((g.pos_days > 0).mean())})
+    return pd.DataFrame(rows)

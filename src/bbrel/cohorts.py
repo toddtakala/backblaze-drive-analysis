@@ -92,8 +92,8 @@ def timing(drives: pd.DataFrame, cohort: pd.Series, n_perm: int = 2000, seed: in
     f["stratum"] = f.model + "|" + f.datacenter.fillna("?") + "|" + (f.exit_age_d // 365.25).astype(int).astype(str)
     f = f.sort_values(["stratum", "cohort"]).reset_index(drop=True)
     codes = f.cohort.astype("category").cat.codes.to_numpy()
-    strata = [np.flatnonzero(f.stratum.to_numpy() == s) for s in f.stratum.unique()]
-    strata = [ix for ix in strata if len(ix) > 1]
+    # f is sorted by stratum, so sorting the rows by (stratum, a random key) shuffles days within each stratum
+    strat = pd.factorize(f.stratum)[0]
     days = f.day.to_numpy()
 
     def count(dy):
@@ -104,10 +104,7 @@ def timing(drives: pd.DataFrame, cohort: pd.Series, n_perm: int = 2000, seed: in
     obs = count(days)
     null = np.empty(n_perm)
     for i in range(n_perm):
-        dy = days.copy()
-        for ix in strata:
-            dy[ix] = dy[rng.permutation(ix)]
-        null[i] = count(dy)
+        null[i] = count(days[np.lexsort((rng.random(len(days)), strat))])
     return {"window_days": WINDOW_DAYS, "failures": int(len(f)), "pairs_observed": obs,
             "pairs_null_mean": float(null.mean()), "pairs_null_p05": float(np.quantile(null, 0.05)),
             "pairs_null_p95": float(np.quantile(null, 0.95)),

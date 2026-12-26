@@ -1,0 +1,85 @@
+{
+ "replicates": 200,
+ "schemes": [
+  "drive",
+  "model"
+ ],
+ "pairs": [
+  [
+   "landmark: option to wait",
+   "landmark: life rule"
+  ],
+  [
+   "landmark: option to wait, memory",
+   "landmark: life rule"
+  ],
+  [
+   "landmark: option to wait, memory",
+   "landmark: option to wait"
+  ],
+  [
+   "landmark: life rule",
+   "landmark: best in hindsight"
+  ],
+  [
+   "recal: life rule",
+   "landmark: life rule"
+  ],
+  [
+   "recal: option to wait",
+   "recal: life rule"
+  ],
+  [
+   "recal: option to wait, memory",
+   "recal: life rule"
+  ],
+  [
+   "recal: life rule",
+   "SMART rule"
+  ],
+  [
+   "landmark: life rule",
+   "SMART rule"
+  ],
+  [
+   "recal: option to wait",
+   "landmark: life rule"
+  ],
+  [
+   "recal: option to wait",
+   "landmark: option to wait"
+  ],
+  [
+   "recal: option to wait",
+   "recal: best in hindsight"
+  ]
+ ],
+ "runs": [
+  [
+   "1-year test, 90-day link",
+   30
+  ],
+  [
+   "1-year test, 90-day link",
+   90
+  ],
+  [
+   "3-year test, 365-day link",
+   30
+  ],
+  [
+   "3-year test, 365-day link",
+   90
+  ],
+  [
+   "3-year test, 365-day link",
+   180
+  ],
+  [
+   "3-year test, 365-day link",
+   365
+  ]
+ ],
+ "horizon_y": 5.0,
+ "slots": 365900
+}

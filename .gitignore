@@ -8,6 +8,12 @@ data/processed/
 *.egg-info/
 data/raw/
 data/history/
+data/sequences/
+data/survival/
+data/ssd/
+data/processed_*/
+reports_*/
+data/location/
 # transcribed from a copyrighted handbook: see src/bbrel/fmea.py
 data/fmea_msr_ap.csv
 figures_dark/

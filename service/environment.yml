@@ -1,0 +1,19 @@
+# The prediction service's own environment: scoring needs numpy, the API FastAPI. No pandas or scikit-learn.
+#   conda env create -f service/environment.yml && conda activate drivescore
+name: drivescore
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pip
+  - pip:
+      - fastapi
+      - uvicorn[standard]
+      - pydantic>=2
+      - prometheus-client
+      # tests
+      - pytest
+      - httpx
+      - pyyaml
+      - jsonschema

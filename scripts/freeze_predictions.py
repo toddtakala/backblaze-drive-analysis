@@ -4,10 +4,17 @@ Run once, after `run_all.py`, on data through the freeze date. Writes prediction
 prediction and the rule it will be scored by, and refuses to overwrite it: a frozen file is only worth something
 if it is not edited after the fact. Its date is only as good as the first place its hash was published.
 
+On the full-history run (metrics.json starts before the freeze date's study year) the file is
+predictions/frozen_<date>_full_history.json, a second set next to the one-year study's, and the failure forecast
+carries, for the 6- and 12-month horizons, the interval calibrated on the rolling backtest's errors.
+
     .venv/bin/python scripts/freeze_predictions.py
+    BBREL_DATA=data/processed_2026-12-31 BBREL_REPORTS=reports_2026-12-31 \
+        python scripts/freeze_predictions.py --freeze 2026-12-31     # a later freeze, from its own run_all
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from datetime import date
@@ -17,21 +24,35 @@ import pandas as pd
 
 sys.path.insert(0, "src")
 from bbrel import forecast, oos, spares  # noqa: E402
+from bbrel.paths import DATA as PROC, METRICS, TABLES  # noqa: E402  (BBREL_DATA, BBREL_REPORTS)
 
-PROC, TABLES, OUT = Path("data/processed"), Path("reports/tables"), Path("predictions")
-FREEZE = "2026-09-30"                                   # last day of data the predictions use
-HORIZONS = ("2026-12-31", "2027-03-31", "2027-06-30", "2027-09-30")
+OUT = Path("predictions")
+FREEZE = "2026-09-30"                                   # last day of data the predictions use (--freeze)
+HORIZONS = ("2026-12-31", "2027-03-31", "2027-06-30", "2027-09-30")   # the next four quarter-ends (horizons())
 STOCK_LEADS = (1, 2, 4, 8)
 STOCK_SERVICE = 0.95
 WEEKS_PER_YEAR = 365.25 / 7
 
 
+def horizons(freeze: str, n: int = 4) -> tuple[str, ...]:
+    """The n quarter-ends after the freeze date."""
+    q = pd.Timestamp(freeze).to_period("Q")
+    return tuple(str((q + k).end_time.date()) for k in range(1, n + 1))
+
+
 def main() -> None:
-    out = OUT / f"frozen_{FREEZE}.json"
-    if out.exists() and "--force" not in sys.argv:
+    global FREEZE, HORIZONS
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--freeze", default=FREEZE, help="last day of data (default %(default)s)")
+    ap.add_argument("--force", action="store_true", help="overwrite, only before any later data is seen")
+    a = ap.parse_args()
+    FREEZE, HORIZONS = a.freeze, horizons(a.freeze)
+    M = json.load(open(METRICS))
+    full = M["fleet"]["dates"][0] < "2025-10-01"
+    out = OUT / (f"frozen_{FREEZE}_full_history.json" if full else f"frozen_{FREEZE}.json")
+    if out.exists() and not a.force:
         sys.exit(f"{out} exists. Frozen predictions are not regenerated; pass --force only before any later "
                  f"data has been looked at.")
-    M = json.load(open("reports/metrics.json"))
     assert M["fleet"]["dates"][1] == FREEZE, "metrics.json is not from data through the freeze date"
 
     # ---- 1. failures by quarter-end, fleet frozen at the freeze date (the same call as the next-year forecast)
@@ -43,6 +64,14 @@ def main() -> None:
         tab, tot = forecast.forecast(fd, FREEZE, h, False, models=life, phi=phi)
         fc.append({"through": h, "fleet": {k: tot[k] for k in ("expected", "pi_lo", "pi_hi", "pi_disp_lo", "pi_disp_hi")},
                    "models": tab[["model", "drives", "expected", "pi_disp_lo", "pi_disp_hi"]].to_dict("records")})
+    if full:
+        # the interval widened by the rolling backtest's errors (forecast.calibrated_intervals), 6 and 12 months
+        rbt = pd.read_csv(TABLES / "forecast_rolling_backtest.csv")
+        for h in fc:
+            months = round((pd.Timestamp(h["through"]) - pd.Timestamp(FREEZE)).days / 30.44)
+            if months in (6, 12):
+                h["fleet"]["calibrated"] = forecast.calibrate_forward(rbt, h["fleet"]["expected"],
+                                                                      h["fleet"]["pi_disp_hi"], months, FREEZE)
     year = M["forecast"]["next_year"]
     assert abs(fc[-1]["fleet"]["expected"] - year["expected"]) < 1e-6 * year["expected"], \
         "the 12-month horizon does not reproduce the published next-year forecast"
@@ -72,7 +101,7 @@ def main() -> None:
     frozen = {
         "what": "Predictions about Backblaze Drive Stats after the freeze date, made from data up to it.",
         "data_through": FREEZE, "data_from": M["fleet"]["dates"][0], "written": date.today().isoformat(),
-        "inputs": {"metrics_json_sha256": oos.sha256_of("reports/metrics.json"),
+        "inputs": {"metrics_json_sha256": oos.sha256_of(str(METRICS)),
                    "drives": M["fleet"]["drives"], "failures": M["fleet"]["failures"]},
         "scoring": "scripts/score_predictions.py applies each scoring_rule to data after the freeze date. "
                    "No prediction here is to be edited once later data is ingested.",
@@ -82,7 +111,10 @@ def main() -> None:
                 "scoring_rule": "Count failures in (freeze, through] among drives in service on the freeze date, "
                                 "for the models forecast. Hit: the fleet count is inside the dispersion-calibrated "
                                 "90 % interval. Also report actual / expected and the share of models inside their "
-                                "own interval (the backtest covered 81 %).",
+                                "own interval (the backtest covered 81 %)."
+                                + (" Where a horizon has a 'calibrated' interval (6 and 12 months), score it too: "
+                                   "the rolling backtest's own intervals covered about half the 6-month and few of "
+                                   "the 12-month outcomes; the calibrated one covered about 90 % of both." if full else ""),
                 "known_bias": "The fleet is frozen: drives retired after the freeze date cannot fail in the data, "
                               "so the count should come in somewhat under the forecast.",
                 "backtest": {"expected": M["forecast"]["backtest"]["ex_ante"]["expected"],

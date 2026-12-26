@@ -1,0 +1,462 @@
+{
+ "3-year test, 365-day link": {
+  "model": {
+   "train": [
+    "2019-10-01",
+    "2022-09-30"
+   ],
+   "rows": 338376,
+   "drives": 229381,
+   "failures": 4539,
+   "drive_models": 25,
+   "hazard_ratios": {
+    "log_reallocated_sectors": 1.1721539976142605,
+    "log_pending_sectors": 1.5427114807277307,
+    "log_reported_uncorrectable": 1.3020527880753412,
+    "log_offline_uncorrectable": 0.8107867672156068,
+    "log_command_timeout": 1.0394952290344937,
+    "grew_28d": 47.69257115708338
+   },
+   "landmark_cox": {
+    "landmarks": [
+     "2019-10-01",
+     "2022-06-01"
+    ],
+    "follow_up_end": "2022-09-30",
+    "drive_landmarks": 4216437,
+    "drives": 214777,
+    "failures_in_window": 3660,
+    "baseline_cumhaz": 0.0092569704355929,
+    "hazard_ratios": {
+     "log_reallocated_sectors": 1.4449374148505765,
+     "log_pending_sectors": 1.465242028185656,
+     "log_reported_uncorrectable": 1.1364096255926937,
+     "log_offline_uncorrectable": 0.9067460043482465,
+     "log_command_timeout": 1.024792880211417,
+     "grew_28d": 3.477584659880035,
+     "log_age_years": 0.8429117746145935,
+     "log_base_hazard": 1.4812183462732447
+    }
+   },
+   "drives_measured": 265411
+  },
+  "alarm_window": [
+   "2022-10-01",
+   "2025-09-30"
+  ],
+  "follow_up_d": 365,
+  "rule": {
+   "alarm": "SMART rule",
+   "threshold": NaN,
+   "catch": 0.6136221247650586,
+   "false_alarm_rate": 0.025886674141278643,
+   "lead_median_d": 86.0,
+   "lead_p10_d": 7.0,
+   "lead_p90_d": 286.0,
+   "failures": 11173,
+   "caught": 6856,
+   "prevalent_alarms": 3778
+  },
+  "risk_matched": {
+   "alarm": "risk",
+   "threshold": 0.0150132288415928,
+   "catch": 0.6176496912199051,
+   "false_alarm_rate": 0.025851522003005504,
+   "lead_median_d": 85.0,
+   "lead_p10_d": 7.0,
+   "lead_p90_d": 283.0,
+   "failures": 11173,
+   "caught": 6901,
+   "prevalent_alarms": 1565
+  },
+  "landmark_matched": {
+   "alarm": "landmark risk",
+   "threshold": 0.0018915483044411585,
+   "catch": 0.6149646469166741,
+   "false_alarm_rate": 0.023864651854041574,
+   "lead_median_d": 83.0,
+   "lead_p10_d": 7.0,
+   "lead_p90_d": 281.0,
+   "failures": 11173,
+   "caught": 6871,
+   "prevalent_alarms": 4385
+  },
+  "base": {
+   "run to failure": {
+    "unplanned_failures": 30843.6667,
+    "alarm_swaps_true": 0.0,
+    "alarm_swaps_false": 0.0,
+    "age_swaps": 0.0,
+    "planned_swaps": 0.0,
+    "removals_backblaze": 30843.6667,
+    "cost": 308436.6667,
+    "cost_sd": 556.4471,
+    "cost_vs_rtf": 1.0,
+    "unplanned_vs_rtf": 1.0
+   },
+   "age": {
+    "unplanned_failures": 22272.6667,
+    "alarm_swaps_true": 0.0,
+    "alarm_swaps_false": 0.0,
+    "age_swaps": 53345.0,
+    "planned_swaps": 53345.0,
+    "removals_backblaze": 22272.6667,
+    "cost": 276071.6667,
+    "cost_sd": 502.5021,
+    "cost_vs_rtf": 0.8951,
+    "unplanned_vs_rtf": 0.7221
+   },
+   "monitoring: SMART rule": {
+    "unplanned_failures": 11697.6667,
+    "alarm_swaps_true": 19947.6667,
+    "alarm_swaps_false": 47466.6667,
+    "age_swaps": 0.0,
+    "planned_swaps": 67414.3333,
+    "removals_backblaze": 79112.0,
+    "cost": 184391.0,
+    "cost_sd": 1229.1245,
+    "cost_vs_rtf": 0.5978,
+    "unplanned_vs_rtf": 0.3793
+   },
+   "age + monitoring: SMART rule": {
+    "unplanned_failures": 8624.6667,
+    "alarm_swaps_true": 15185.6667,
+    "alarm_swaps_false": 47464.6667,
+    "age_swaps": 50495.6667,
+    "planned_swaps": 113146.0,
+    "removals_backblaze": 71275.0,
+    "cost": 199392.6667,
+    "cost_sd": 448.3774,
+    "cost_vs_rtf": 0.6465,
+    "unplanned_vs_rtf": 0.2796
+   },
+   "monitoring: risk, matched false alarms": {
+    "unplanned_failures": 11567.0,
+    "alarm_swaps_true": 20074.6667,
+    "alarm_swaps_false": 47399.6667,
+    "age_swaps": 0.0,
+    "planned_swaps": 67474.3333,
+    "removals_backblaze": 79041.3333,
+    "cost": 183144.3333,
+    "cost_sd": 1344.6075,
+    "cost_vs_rtf": 0.5938,
+    "unplanned_vs_rtf": 0.375
+   },
+   "age + monitoring: risk, matched false alarms": {
+    "unplanned_failures": 8507.6667,
+    "alarm_swaps_true": 15235.6667,
+    "alarm_swaps_false": 47368.6667,
+    "age_swaps": 50534.3333,
+    "planned_swaps": 113138.6667,
+    "removals_backblaze": 71112.0,
+    "cost": 198215.3333,
+    "cost_sd": 857.5852,
+    "cost_vs_rtf": 0.6426,
+    "unplanned_vs_rtf": 0.2758
+   },
+   "monitoring: risk, decision rule": {
+    "unplanned_failures": 17795.3333,
+    "alarm_swaps_true": 13458.0,
+    "alarm_swaps_false": 13170.0,
+    "age_swaps": 0.0,
+    "planned_swaps": 26628.0,
+    "removals_backblaze": 44423.3333,
+    "cost": 204581.3333,
+    "cost_sd": 908.3393,
+    "cost_vs_rtf": 0.6633,
+    "unplanned_vs_rtf": 0.577
+   },
+   "monitoring: risk, best in hindsight": {
+    "unplanned_failures": 12394.3333,
+    "alarm_swaps_true": 19192.3333,
+    "alarm_swaps_false": 33820.3333,
+    "age_swaps": 0.0,
+    "planned_swaps": 53012.6667,
+    "removals_backblaze": 65407.0,
+    "cost": 176956.0,
+    "cost_sd": 1450.968,
+    "cost_vs_rtf": 0.5737,
+    "unplanned_vs_rtf": 0.4018
+   },
+   "monitoring: landmark risk, matched false alarms": {
+    "unplanned_failures": 11666.3333,
+    "alarm_swaps_true": 19974.0,
+    "alarm_swaps_false": 43821.0,
+    "age_swaps": 0.0,
+    "planned_swaps": 63795.0,
+    "removals_backblaze": 75461.3333,
+    "cost": 180458.3333,
+    "cost_sd": 1359.2845,
+    "cost_vs_rtf": 0.5851,
+    "unplanned_vs_rtf": 0.3782
+   },
+   "age + monitoring: landmark risk, matched false alarms": {
+    "unplanned_failures": 8564.3333,
+    "alarm_swaps_true": 15170.0,
+    "alarm_swaps_false": 43752.6667,
+    "age_swaps": 50676.0,
+    "planned_swaps": 109598.6667,
+    "removals_backblaze": 67487.0,
+    "cost": 195242.0,
+    "cost_sd": 937.3468,
+    "cost_vs_rtf": 0.633,
+    "unplanned_vs_rtf": 0.2777
+   },
+   "monitoring: landmark risk, decision rule": {
+    "unplanned_failures": 24224.6667,
+    "alarm_swaps_true": 6804.6667,
+    "alarm_swaps_false": 1305.3333,
+    "age_swaps": 0.0,
+    "planned_swaps": 8110.0,
+    "removals_backblaze": 32334.6667,
+    "cost": 250356.6667,
+    "cost_sd": 636.8205,
+    "cost_vs_rtf": 0.8117,
+    "unplanned_vs_rtf": 0.7854
+   },
+   "monitoring: landmark risk, best in hindsight": {
+    "unplanned_failures": 11666.3333,
+    "alarm_swaps_true": 19974.0,
+    "alarm_swaps_false": 43821.0,
+    "age_swaps": 0.0,
+    "planned_swaps": 63795.0,
+    "removals_backblaze": 75461.3333,
+    "cost": 180458.3333,
+    "cost_sd": 1359.2845,
+    "cost_vs_rtf": 0.5851,
+    "unplanned_vs_rtf": 0.3782
+   }
+  }
+ },
+ "1-year test, 90-day link": {
+  "model": {
+   "train": [
+    "2022-10-01",
+    "2025-09-30"
+   ],
+   "source": "reports/survival.json",
+   "landmark_cox": {
+    "landmarks": [
+     "2022-10-01",
+     "2025-06-01"
+    ],
+    "follow_up_end": "2025-09-30",
+    "drive_landmarks": 8113027,
+    "drives": 320817,
+    "failures_in_window": 9918,
+    "baseline_cumhaz": 0.006343841299699048,
+    "hazard_ratios": {
+     "log_reallocated_sectors": 1.245922511982982,
+     "log_pending_sectors": 1.7029827142483243,
+     "log_reported_uncorrectable": 1.1241828914458032,
+     "log_offline_uncorrectable": 0.8728397533577815,
+     "log_command_timeout": 1.0324380467272172,
+     "grew_28d": 5.983474375407282,
+     "log_age_years": 0.9738900247308128,
+     "log_base_hazard": 1.3800586284028753
+    }
+   },
+   "drives_measured": 347503
+  },
+  "alarm_window": [
+   "2025-10-01",
+   "2026-09-30"
+  ],
+  "follow_up_d": 90,
+  "rule": {
+   "alarm": "SMART rule",
+   "threshold": NaN,
+   "catch": 0.2926992632283992,
+   "false_alarm_rate": 0.047771852187058386,
+   "lead_median_d": 31.0,
+   "lead_p10_d": 5.0,
+   "lead_p90_d": 76.5,
+   "failures": 4479,
+   "caught": 1311,
+   "prevalent_alarms": 10303
+  },
+  "risk_matched": {
+   "alarm": "risk",
+   "threshold": 0.01760672023695706,
+   "catch": 0.3190444295601697,
+   "false_alarm_rate": 0.04758999311312852,
+   "lead_median_d": 33.5,
+   "lead_p10_d": 5.0,
+   "lead_p90_d": 78.0,
+   "failures": 4479,
+   "caught": 1429,
+   "prevalent_alarms": 3925
+  },
+  "landmark_matched": {
+   "alarm": "landmark risk",
+   "threshold": 0.001172747076776665,
+   "catch": 0.2915829426211208,
+   "false_alarm_rate": 0.04690368827627911,
+   "lead_median_d": 32.0,
+   "lead_p10_d": 5.0,
+   "lead_p90_d": 77.0,
+   "failures": 4479,
+   "caught": 1306,
+   "prevalent_alarms": 19592
+  },
+  "base": {
+   "run to failure": {
+    "unplanned_failures": 30843.6667,
+    "alarm_swaps_true": 0.0,
+    "alarm_swaps_false": 0.0,
+    "age_swaps": 0.0,
+    "planned_swaps": 0.0,
+    "removals_backblaze": 30843.6667,
+    "cost": 308436.6667,
+    "cost_sd": 556.4471,
+    "cost_vs_rtf": 1.0,
+    "unplanned_vs_rtf": 1.0
+   },
+   "age": {
+    "unplanned_failures": 22272.6667,
+    "alarm_swaps_true": 0.0,
+    "alarm_swaps_false": 0.0,
+    "age_swaps": 53345.0,
+    "planned_swaps": 53345.0,
+    "removals_backblaze": 22272.6667,
+    "cost": 276071.6667,
+    "cost_sd": 502.5021,
+    "cost_vs_rtf": 0.8951,
+    "unplanned_vs_rtf": 0.7221
+   },
+   "monitoring: SMART rule": {
+    "unplanned_failures": 20793.3333,
+    "alarm_swaps_true": 8916.0,
+    "alarm_swaps_false": 87331.0,
+    "age_swaps": 0.0,
+    "planned_swaps": 96247.0,
+    "removals_backblaze": 117040.3333,
+    "cost": 304180.3333,
+    "cost_sd": 1369.2777,
+    "cost_vs_rtf": 0.9862,
+    "unplanned_vs_rtf": 0.6742
+   },
+   "age + monitoring: SMART rule": {
+    "unplanned_failures": 15612.6667,
+    "alarm_swaps_true": 6770.3333,
+    "alarm_swaps_false": 87341.6667,
+    "age_swaps": 49154.0,
+    "planned_swaps": 143266.0,
+    "removals_backblaze": 109724.6667,
+    "cost": 299392.6667,
+    "cost_sd": 824.3314,
+    "cost_vs_rtf": 0.9707,
+    "unplanned_vs_rtf": 0.5062
+   },
+   "monitoring: risk, matched false alarms": {
+    "unplanned_failures": 20028.0,
+    "alarm_swaps_true": 9729.3333,
+    "alarm_swaps_false": 87044.0,
+    "age_swaps": 0.0,
+    "planned_swaps": 96773.3333,
+    "removals_backblaze": 116801.3333,
+    "cost": 297053.3333,
+    "cost_sd": 961.267,
+    "cost_vs_rtf": 0.9631,
+    "unplanned_vs_rtf": 0.6493
+   },
+   "age + monitoring: risk, matched false alarms": {
+    "unplanned_failures": 15015.3333,
+    "alarm_swaps_true": 7369.3333,
+    "alarm_swaps_false": 87028.3333,
+    "age_swaps": 49157.6667,
+    "planned_swaps": 143555.3333,
+    "removals_backblaze": 109413.0,
+    "cost": 293708.6667,
+    "cost_sd": 353.1704,
+    "cost_vs_rtf": 0.9522,
+    "unplanned_vs_rtf": 0.4868
+   },
+   "monitoring: risk, decision rule": {
+    "unplanned_failures": 19976.6667,
+    "alarm_swaps_true": 10780.3333,
+    "alarm_swaps_false": 23070.6667,
+    "age_swaps": 0.0,
+    "planned_swaps": 33851.0,
+    "removals_backblaze": 53827.6667,
+    "cost": 233617.6667,
+    "cost_sd": 1420.6239,
+    "cost_vs_rtf": 0.7574,
+    "unplanned_vs_rtf": 0.6477
+   },
+   "monitoring: risk, best in hindsight": {
+    "unplanned_failures": 20221.3333,
+    "alarm_swaps_true": 10566.6667,
+    "alarm_swaps_false": 19337.0,
+    "age_swaps": 0.0,
+    "planned_swaps": 29903.6667,
+    "removals_backblaze": 50125.0,
+    "cost": 232117.0,
+    "cost_sd": 1476.9269,
+    "cost_vs_rtf": 0.7526,
+    "unplanned_vs_rtf": 0.6556
+   },
+   "monitoring: landmark risk, matched false alarms": {
+    "unplanned_failures": 20883.3333,
+    "alarm_swaps_true": 8896.6667,
+    "alarm_swaps_false": 85727.6667,
+    "age_swaps": 0.0,
+    "planned_swaps": 94624.3333,
+    "removals_backblaze": 115507.6667,
+    "cost": 303457.6667,
+    "cost_sd": 1578.5855,
+    "cost_vs_rtf": 0.9839,
+    "unplanned_vs_rtf": 0.6771
+   },
+   "age + monitoring: landmark risk, matched false alarms": {
+    "unplanned_failures": 15632.6667,
+    "alarm_swaps_true": 6705.3333,
+    "alarm_swaps_false": 85707.0,
+    "age_swaps": 49223.0,
+    "planned_swaps": 141635.3333,
+    "removals_backblaze": 108045.0,
+    "cost": 297962.0,
+    "cost_sd": 758.0824,
+    "cost_vs_rtf": 0.966,
+    "unplanned_vs_rtf": 0.5068
+   },
+   "monitoring: landmark risk, decision rule": {
+    "unplanned_failures": 23384.3333,
+    "alarm_swaps_true": 7458.0,
+    "alarm_swaps_false": 10863.3333,
+    "age_swaps": 0.0,
+    "planned_swaps": 18321.3333,
+    "removals_backblaze": 41705.6667,
+    "cost": 252164.6667,
+    "cost_sd": 1207.1132,
+    "cost_vs_rtf": 0.8176,
+    "unplanned_vs_rtf": 0.7582
+   },
+   "monitoring: landmark risk, best in hindsight": {
+    "unplanned_failures": 21756.0,
+    "alarm_swaps_true": 8974.0,
+    "alarm_swaps_false": 20789.0,
+    "age_swaps": 0.0,
+    "planned_swaps": 29763.0,
+    "removals_backblaze": 51519.0,
+    "cost": 247323.0,
+    "cost_sd": 1788.6115,
+    "cost_vs_rtf": 0.8019,
+    "unplanned_vs_rtf": 0.7054
+   }
+  }
+ },
+ "risk_horizon_d": 30,
+ "freeze": "2026-09-30",
+ "horizon_y": 5.0,
+ "seeds": 3,
+ "slots": 365900,
+ "base_cost_ratio": 10,
+ "cost_ratios": [
+  2,
+  3,
+  5,
+  10,
+  20
+ ]
+}
