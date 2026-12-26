@@ -1,0 +1,7 @@
+rule,flags,confirmed,precision,recall,models_flagged,unconfirmed_flags,screen
+flag_raw,49,38,0.7755102040816326,0.8260869565217391,11,11,proportion (same-window comparator)
+flag_ic,46,37,0.8043478260869565,0.8043478260869565,10,9,proportion (same-window comparator)
+flag_eb,48,38,0.7916666666666666,0.8260869565217391,10,10,proportion (same-window comparator)
+flag_raw,51,38,0.7450980392156863,0.8260869565217391,12,13,rate (reference-month level)
+flag_ic,44,35,0.7954545454545454,0.7608695652173914,11,9,rate (reference-month level)
+flag_eb,51,38,0.7450980392156863,0.8260869565217391,12,13,rate (reference-month level)

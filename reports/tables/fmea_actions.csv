@@ -1,0 +1,5 @@
+id,focus,effect,S,F,M,AP,RPN,F_fast,M_fast,AP_fast,F_both,M_both,AP_both,ure_needed
+G17+3-a,17+3 group,whole group lost: another drive fails first,10,2,2,L,40,2,1,L,2,1,L,1.8857828818952417e-17
+G17+3-b,17+3 group,stripe lost: unreadable sector during the rebuild,10,2,10,M,200,2,10,M,2,3,L,1.8857828818952417e-17
+G8+2-a,8+2 group,whole group lost: another drive fails first,10,5,2,H,100,4,1,M,4,1,M,4.007288624027389e-17
+G8+2-b,8+2 group,stripe lost: unreadable sector during the rebuild,10,5,8,H,400,4,8,H,4,3,H,4.007288624027389e-17

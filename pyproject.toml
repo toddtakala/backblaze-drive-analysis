@@ -1,0 +1,19 @@
+[project]
+name = "bbrel"
+version = "0.1.0"
+description = "Reliability engineering analysis of Backblaze Drive Stats (Oct 2025 – Sep 2026)"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.0", "polars", "pyarrow", "pandas", "numpy", "scipy",
+  "matplotlib", "seaborn", "lifelines", "reliability", "scikit-learn", "statsmodels",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyter", "nbconvert", "ipykernel"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

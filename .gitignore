@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+data/data_Q*/
+data/processed/
+*.egg-info/
+data/raw/
+data/history/
+# transcribed from a copyrighted handbook: see src/bbrel/fmea.py
+data/fmea_msr_ap.csv
+figures_dark/

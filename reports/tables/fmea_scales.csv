@@ -1,0 +1,30 @@
+scale,rating,criterion
+S,10,Permanent loss of customer data
+S,9,Customer data unavailable beyond a service commitment
+S,8,"Customer data temporarily unavailable, or reads fail"
+S,7,Group running with no parity left: one more failure loses data
+S,6,Customer-visible slowdown (many groups rebuilding)
+S,5,Unplanned drive failure: the group runs on reduced parity until rebuilt
+S,4,"Planned replacement before failure, full redundancy kept"
+S,3,Healthy drive replaced on a false alarm (spare and labour)
+S,2,"Alarm investigated, no action"
+S,1,No discernible effect
+F,10,"20 % or more of items, or unknown"
+F,9,10-20 %: likely
+F,8,5-10 %: often
+F,7,2-5 %: frequently
+F,6,1-2 %: somewhat frequently
+F,5,0.1-1 %: occasionally
+F,4,"under 0.1 %, but 10 or more expected across the fleet: rarely"
+F,3,1-10 expected across the fleet: isolated cases
+F,2,fewer than 1 expected across the fleet
+M,1,"99.9 % or more, automatic: reliable"
+M,2,99-99.9 %: very high
+M,3,95-99 %: high
+M,4,90-95 %: moderately high
+M,5,80-90 %: moderate
+M,6,65-80 %: moderate
+M,7,45-65 %: moderately low
+M,8,25-45 %: low
+M,9,10-25 %: very low
+M,10,"under 10 %, or no monitoring: not effective"
