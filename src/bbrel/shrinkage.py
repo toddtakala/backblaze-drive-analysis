@@ -93,7 +93,7 @@ def _loo_band_rates(hist: pd.DataFrame) -> pd.DataFrame:
     """Per model and band: the failure rate of every *other* model in that band."""
     mb = hist.groupby(["model", "band"])[["drive_years", "failures"]].sum().reset_index()
     tot = mb.groupby("band")[["drive_years", "failures"]].sum()
-    mb = mb.join(tot, on="band", rsuffix="_all")
+    mb = mb.join(tot.add_suffix("_all"), on="band")
     oth_y = mb.drive_years_all - mb.drive_years
     oth_f = mb.failures_all - mb.failures
     mb["rate"] = np.where(oth_y > 0, oth_f / oth_y.where(oth_y > 0, 1), np.nan)

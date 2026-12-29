@@ -84,7 +84,7 @@ def build_features(daily: Path, out: Path) -> pd.DataFrame:
 
 def _matrix(df: pd.DataFrame) -> pd.DataFrame:
     X = df[SMART + [f"d7_{c}" for c in DELTA] + ["capacity_tb"]].astype(float).copy()
-    X["manufacturer"] = pd.Categorical(df.manufacturer, categories=MFRS).codes.astype(float)
+    X["manufacturer"] = pd.Index(MFRS).get_indexer(df.manufacturer).astype(float)  # -1 for any other maker
     return X
 
 
@@ -154,7 +154,7 @@ def train_eval(feats: pd.DataFrame, seed: int = 0) -> dict:
     neg = ~yte.astype(bool)
     thr = _weighted_quantile(p_gbm[neg], wte[neg], 0.995)
     te2 = te.assign(score=p_gbm)
-    pre = te2[te2.label & (te2.date < te2.fail_date)]
+    pre = te2[te2.label & (pd.to_datetime(te2.date) < pd.to_datetime(te2.fail_date))]
     caught = pre.groupby("serial_number").score.max() >= thr
     res["drive_level"] = {"healthy_flag_rate": 0.005, "threshold": float(thr),
                           "failures_with_lead_time": int(len(caught)),
@@ -296,7 +296,7 @@ def _fit_score(tr: pd.DataFrame, te: pd.DataFrame, sel_fit_end, sel_val_start, s
     neg = ~yte.astype(bool)
     thr = _weighted_quantile(p_gbm[neg], wte[neg], 0.995)
     te2 = te.assign(score=p_gbm)
-    pre = te2[te2.label & (te2.date < te2.fail_date)]
+    pre = te2[te2.label & (pd.to_datetime(te2.date) < pd.to_datetime(te2.fail_date))]
     out["drive_share_caught_at_0.5pct"] = float((pre.groupby("serial_number").score.max() >= thr).mean())
     return out
 
