@@ -1038,7 +1038,7 @@ its figures, tables and caveats. All tables are in [`reports/tables`](reports/ta
 ## Reproduce
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -e ".[notebook,test]"
+python3.12 -m venv .venv && .venv/bin/pip install -e ".[notebook,test]"   # Python 3.11 to 3.14; pandas 2 crashes on 3.15
 # download the quarterly Drive Stats zips from https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data
 # and unzip each to data/data_Q<n>_<year>/ (this run: Q4 2025, Q1 2026, Q2 2026, Q3 2026)
 .venv/bin/python -m bbrel.ingest        # every data/data_Q* folder (46 GB of CSV) -> 1.5 GB Parquet with DuckDB
