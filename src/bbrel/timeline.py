@@ -61,7 +61,7 @@ def origins(last_date, first=FIRST_ORIGIN) -> list[dt.date]:
 def last_year(last_date) -> tuple[dt.date, dt.date]:
     """The 365 or 366 days ending on last_date, as (first, last): 'last year' in a whole-history run."""
     last = _date(last_date)
-    first = (pd.Timestamp(last) - pd.DateOffset(years=1) + pd.Timedelta(days=1)).date()
+    first = (pd.Timestamp(last) - pd.DateOffset(years=1) + pd.Timedelta(1, "D")).date()
     return first, last
 
 

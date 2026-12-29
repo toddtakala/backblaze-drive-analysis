@@ -13,7 +13,7 @@ def _lm(fail_off, exit_off, age=365.0, model="M"):
     n = len(exit_off)
     df = pd.DataFrame({"serial_number": [f"s{i}" for i in range(n)], "model": model, "landmark": L,
                        "age": age, "exit_date": L + pd.to_timedelta(np.asarray(exit_off) - 1, "D")})
-    df["fail_date"] = [L + pd.Timedelta(days=f - 1) if f == f else pd.NaT for f in fail_off]
+    df["fail_date"] = [L + pd.Timedelta(f - 1, "D") if f == f else pd.NaT for f in fail_off]
     for c in sv.COVARIATES:
         df[c] = 0.0
     return df

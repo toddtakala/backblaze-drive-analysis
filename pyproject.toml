@@ -24,3 +24,5 @@ where = ["src"]
 [tool.pytest.ini_options]
 # the study's tests; the service's run in their own environment: see docs/service/README.md
 testpaths = ["tests"]
+# pd.Timedelta(days=7) triggers this and a later NumPy will refuse it: write pd.Timedelta(7, "D")
+filterwarnings = ["error:The 'generic' unit for NumPy timedelta:DeprecationWarning"]

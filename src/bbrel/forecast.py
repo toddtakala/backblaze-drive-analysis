@@ -219,7 +219,7 @@ def actual_failures(drives: pd.DataFrame, tc: str, horizon_end: str) -> pd.Serie
 # ------------------------------------------------------------------ rolling-origin backtest (full history)
 def horizon_end(origin: str, months: int) -> str:
     """Last day of a horizon of `months` months starting on `origin` (the day after the freeze date)."""
-    return str((pd.Timestamp(origin) + pd.DateOffset(months=months) - pd.Timedelta(days=1)).date())
+    return str((pd.Timestamp(origin) + pd.DateOffset(months=months) - pd.Timedelta(1, "D")).date())
 
 
 def rolling_backtest(drives: pd.DataFrame, daily_counts_path, origins, horizons=(6, 12), last_date: str | None = None,
@@ -233,7 +233,7 @@ def rolling_backtest(drives: pd.DataFrame, daily_counts_path, origins, horizons=
     rows, tabs = [], {}
     for o in origins:
         o = str(pd.Timestamp(o).date())
-        tc = str((pd.Timestamp(o) - pd.Timedelta(days=1)).date())
+        tc = str((pd.Timestamp(o) - pd.Timedelta(1, "D")).date())
         t0 = day(tc)
         ends = [(h, horizon_end(o, h)) for h in horizons if day(horizon_end(o, h)) <= last]
         if not ends:

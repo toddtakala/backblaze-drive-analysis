@@ -73,7 +73,7 @@ def test_data_hash_sees_one_changed_value():
 def test_threshold_comes_from_training_negatives():
     tr = frame(seed=5)
     m = sm.fit(tr)
-    recent = (tr.date > tr.date.max() - pd.Timedelta(days=sm.THRESHOLD_DAYS)) & ~tr.label
+    recent = (tr.date > tr.date.max() - pd.Timedelta(sm.THRESHOLD_DAYS, "D")) & ~tr.label
     s = sm.score(m, tr[recent])
     w = tr.weight[recent].to_numpy()
     share = w[s >= m["alarm"]["threshold"]].sum() / w.sum()

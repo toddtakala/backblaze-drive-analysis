@@ -37,8 +37,8 @@ def test_brand_meta_ratio_and_vintage():
 
 def test_calibrated_intervals_use_only_scored_earlier_forecasts():
     origins = pd.date_range("2018-04-01", periods=12, freq="6MS")
-    bt = pd.DataFrame({"origin": origins.strftime("%Y-%m-%d"), "freeze": (origins - pd.Timedelta(days=1)).strftime("%Y-%m-%d"),
-                       "horizon_months": 12, "end": (origins + pd.DateOffset(months=12) - pd.Timedelta(days=1)).strftime("%Y-%m-%d"),
+    bt = pd.DataFrame({"origin": origins.strftime("%Y-%m-%d"), "freeze": (origins - pd.Timedelta(1, "D")).strftime("%Y-%m-%d"),
+                       "horizon_months": 12, "end": (origins + pd.DateOffset(months=12) - pd.Timedelta(1, "D")).strftime("%Y-%m-%d"),
                        "expected": 100.0, "pi_disp_lo": 90, "pi_disp_hi": 110,
                        "actual": [100, 150, 70, 120, 90, 130, 80, 110, 100, 140, 60, 100]})
     bt["inside_pi_disp"] = bt.actual.between(bt.pi_disp_lo, bt.pi_disp_hi)
@@ -70,7 +70,7 @@ def test_cusum_catches_a_step_and_is_quiet_without_one():
     cus = spc.prospective_cusum(w, rr=2.0, h=4)
     assert cus.alarm.iloc[120:124].any()
     cl = pd.DataFrame({"study_year": [2020], "start": [str(w.date.iloc[120])],
-                       "end": [str(pd.Timestamp(w.date.iloc[123]) + pd.Timedelta(days=6))[:10]], "weeks": [4]})
+                       "end": [str(pd.Timestamp(w.date.iloc[123]) + pd.Timedelta(6, "D"))[:10]], "weeks": [4]})
     per, s = spc.score_prospective(cus, cl)
     assert s["caught"] == 1 and per.delay_days.iloc[0] <= 28
 

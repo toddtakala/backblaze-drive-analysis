@@ -200,7 +200,7 @@ def alarms(con, d: pd.DataFrame) -> pd.DataFrame:
 def out_of_time(d: pd.DataFrame) -> pd.DataFrame:
     """Shared age curve (and a constant rate per model) fitted to SPLIT, scored on the two years after."""
     rows = []
-    split, t0 = pd.Timestamp(SPLIT), pd.Timestamp(SPLIT) + pd.Timedelta(days=1)
+    split, t0 = pd.Timestamp(SPLIT), pd.Timestamp(SPLIT) + pd.Timedelta(1, "D")
     for g in ("SSD", "boot HDD"):
         x = d[d.age_used & (d.group == g)].copy()
         first, last = pd.to_datetime(x.first_date), pd.to_datetime(x.last_date)

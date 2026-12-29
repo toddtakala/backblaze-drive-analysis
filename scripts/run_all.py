@@ -82,7 +82,7 @@ def afr_by_datacenter(drives: pd.DataFrame, start: str, end: str) -> pd.DataFram
     """AFR by datacenter on exposure from `start` (when the column begins) to `end`, with exact intervals."""
     d = drives[drives.datacenter.notna()].copy()
     d["datacenter"] = d.datacenter.astype(str)
-    cells = afr.lexis_split(d, [start, str(pd.Timestamp(end) + pd.Timedelta(days=1))[:10]], age_edges_y=(0, 100),
+    cells = afr.lexis_split(d, [start, str(pd.Timestamp(end) + pd.Timedelta(1, "D"))[:10]], age_edges_y=(0, 100),
                             by=["datacenter"])
     g = cells.groupby("datacenter").agg(drive_years=("drive_years", "sum"), failures=("failures", "sum")).reset_index()
     g["drives"] = g.datacenter.map(d[pd.to_datetime(d.last_date) >= pd.Timestamp(start)].groupby("datacenter").size())
@@ -123,8 +123,8 @@ def main() -> None:
     d0, d1 = (np.datetime64(x, "D").astype(object) for x in (daily.date.min(), daily.date.max()))
     PERIOD = f"{d0:%b %Y} – {d1:%b %Y}"
     LAST_YEAR = tuple(str(x) for x in timeline.last_year(d1))
-    o6 = pd.Timestamp(d1) + pd.Timedelta(days=1) - pd.DateOffset(months=6)
-    BACKTEST = (LAST_YEAR[0], str((o6 - pd.Timedelta(days=1)).date()), str(d1))
+    o6 = pd.Timestamp(d1) + pd.Timedelta(1, "D") - pd.DateOffset(months=6)
+    BACKTEST = (LAST_YEAR[0], str((o6 - pd.Timedelta(1, "D")).date()), str(d1))
     FORWARD = (str(d1), str((pd.Timestamp(d1) + pd.DateOffset(years=1)).date()))
     ORIGINS = timeline.origins(d1)
     # a one-year run has no complete origin year from 2017: its single study year is the one tested
@@ -184,12 +184,12 @@ def main() -> None:
     fig_afr_by_model(by_model, fleet.afr_pct)
 
     # ------------------------------------------------------- age-adjusted Poisson GLM
-    cuts = [timeline.year_start(d0)] + [timeline.year_span(y)[1] + pd.Timedelta(days=1) for y in
+    cuts = [timeline.year_start(d0)] + [timeline.year_span(y)[1] + pd.Timedelta(1, "D") for y in
                                         range(timeline.study_year(d0), timeline.study_year(d1) + 1)]
     irr, glm_info = afr.poisson_glm_split(drives, cuts, year_term=len(cuts) > 2)
     irr.to_csv(TABLES / "glm_incidence_rate_ratios.csv", index=False)
     M["glm"] = glm_info
-    irr_dc, glm_dc = afr.poisson_glm_split(drives, [DC_START, str(pd.Timestamp(d1) + pd.Timedelta(days=1))[:10]],
+    irr_dc, glm_dc = afr.poisson_glm_split(drives, [DC_START, str(pd.Timestamp(d1) + pd.Timedelta(1, "D"))[:10]],
                                            year_term=False, datacenter=True)
     irr_dc.to_csv(TABLES / "glm_incidence_rate_ratios_datacenter.csv", index=False)
     M["glm_datacenter"] = {**glm_dc, "from": DC_START,
@@ -1279,7 +1279,7 @@ def fig_forecast(bt: pd.DataFrame, tot: dict, info: dict, fw: pd.DataFrame) -> N
     a1.plot(t.expected, y, "|", color=TEXT_2, ms=14, mew=2, label="forecast")
     a1.plot(t.actual, y, "D", color=SERIES[1], ms=7, label="actual", zorder=3)
     a1.set_yticks(y, [f"{_short(m)}{' (W)' if k == 'weibull' else ''}" for m, k in zip(t.model, t.life_model)])
-    h0 = pd.Timestamp(BACKTEST[1]) + pd.Timedelta(days=1)
+    h0 = pd.Timestamp(BACKTEST[1]) + pd.Timedelta(1, "D")
     a1.set_xlabel(f"failures, {h0:%b %-d} – {pd.Timestamp(BACKTEST[2]):%b %-d %Y} (drives in service at the freeze)")
     a1.set_title(f"Forecast made on {pd.Timestamp(BACKTEST[1]):%b %-d} vs what happened, by model")
     a1.grid(axis="y", visible=False)
@@ -1310,7 +1310,7 @@ def fig_forecast(bt: pd.DataFrame, tot: dict, info: dict, fw: pd.DataFrame) -> N
     t = fw.head(14)
     y = np.arange(len(t))[::-1]
     ax.hlines(y, t.pi_disp_lo, t.pi_disp_hi, color=SERIES[0], lw=2, alpha=0.45, label="90% PI (dispersion-calibrated)")
-    ax.plot(t.expected, y, "o", color=SERIES[0], ms=7, label=f"forecast, {timeline.period_text(pd.Timestamp(FORWARD[0]) + pd.Timedelta(days=1), FORWARD[1])}")
+    ax.plot(t.expected, y, "o", color=SERIES[0], ms=7, label=f"forecast, {timeline.period_text(pd.Timestamp(FORWARD[0]) + pd.Timedelta(1, 'D'), FORWARD[1])}")
     ax.plot(t.failures_last_year, y, "D", color=SERIES[1], ms=6, label=f"failures, {timeline.period_text(*LAST_YEAR)}", zorder=3)
     ax.set_yticks(y, [f"{_short(m)}{' (W)' if k == 'weibull' else ''}" for m, k in zip(t.model, t.life_model)])
     ax.set_xlabel(f"failures per year (fleet frozen at {pd.Timestamp(FORWARD[0]):%b %-d %Y}: no replacements, no additions)")
@@ -2814,12 +2814,12 @@ def spares_rolling(rtabs: dict, horizon: int = 6, fit_weeks: int = 52, rate_week
         if h != horizon:
             continue
         test_weeks = int((pd.Timestamp(forecast.horizon_end(o, h)) - pd.Timestamp(o)).days + 1) // 7
-        start = str((pd.Timestamp(o) - pd.Timedelta(weeks=fit_weeks)).date())
+        start = str((pd.Timestamp(o) - pd.Timedelta(fit_weeks, "W")).date())
         w = spares.weekly_counts(con, PROC / "daily_counts.parquet", start, fit_weeks + test_weeks)
         fit, test = w[w.week < fit_weeks], w[w.week >= fit_weeks]
         week_start = pd.Timestamp(start) + pd.to_timedelta(np.arange(fit_weeks + test_weeks) * 7, unit="D")
         cl_weeks = [k for k, ws in enumerate(week_start)
-                    if in_clusters([str((ws + pd.Timedelta(days=i)).date()) for i in range(7)]).any()]
+                    if in_clusters([str((ws + pd.Timedelta(i, "D")).date()) for i in range(7)]).any()]
         fc_ = fc_tab.set_index("model").expected
         for lvl, pool_of in (("model", None), ("fleet", {m: "fleet" for m in w.model.unique()})):
             Ff, Ef = spares.pool_matrix(fit, pool_of), spares.pool_matrix(fit, pool_of, "drives")
@@ -3993,7 +3993,7 @@ def fig_cusum(cus: pd.DataFrame, clusters: pd.DataFrame) -> None:
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(12, 5.2), sharex=True, height_ratios=(2, 1))
     for r in clusters.itertuples():
         for a in (a1, a2):
-            a.axvspan(pd.Timestamp(r.start), pd.Timestamp(r.end) + pd.Timedelta(days=1), color=SERIES[3], alpha=0.2, lw=0)
+            a.axvspan(pd.Timestamp(r.start), pd.Timestamp(r.end) + pd.Timedelta(1, "D"), color=SERIES[3], alpha=0.2, lw=0)
     a1.plot(x, c.ratio, color=SERIES[0], lw=1)
     a1.axhline(1, color=NEUTRAL, lw=1)
     al = c[c.alarm]

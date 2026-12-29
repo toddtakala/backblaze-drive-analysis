@@ -270,7 +270,7 @@ def weekly(con) -> pd.DataFrame:
                count(*) AS drive_days, sum(failure::INT) AS failures
         FROM x WHERE w IS NOT NULL GROUP BY ALL""").df()
     last = pd.Timestamp(st.END)
-    c = c[c.week + pd.Timedelta(days=6) <= last]
+    c = c[c.week + pd.Timedelta(6, "D") <= last]
     return c
 
 
@@ -282,8 +282,8 @@ def cusums(c: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     c = c.assign(drive_years=c.drive_days / 365.25)
     wk["expected_adj"] = np.nan
     starts = pd.date_range("2022-01-01", wk.week.max(), freq="QS")
-    for q0, q1 in zip(starts, list(starts[1:]) + [wk.week.max() + pd.Timedelta(days=1)]):
-        fit = c[c.week < q0 - pd.Timedelta(weeks=4)].groupby(["age", "wear"], as_index=False)[
+    for q0, q1 in zip(starts, list(starts[1:]) + [wk.week.max() + pd.Timedelta(1, "D")]):
+        fit = c[c.week < q0 - pd.Timedelta(4, "W")].groupby(["age", "wear"], as_index=False)[
             ["drive_years", "failures"]].sum()
         if fit.failures.sum() < 5:
             continue

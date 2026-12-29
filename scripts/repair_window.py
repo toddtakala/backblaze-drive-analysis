@@ -57,14 +57,14 @@ def windows(s: pd.DataFrame) -> pd.DataFrame:
     wk = a.groupby(["vault_id", "pod_id", "week"]).size().rename("pod_arrivals_week")
     nxt = s[key + ["first_day", "serial_number"]].rename(columns={"first_day": "next_first",
                                                                   "serial_number": "next_serial"})
-    f["probe"] = f.fail_day - pd.Timedelta(days=SLACK)
+    f["probe"] = f.fail_day - pd.Timedelta(SLACK, "D")
     f = pd.merge_asof(f.sort_values("probe"), nxt.sort_values("next_first"), left_on="probe", right_on="next_first",
                       by=key, direction="forward", allow_exact_matches=True)
     # merge_asof can land on the failed drive itself if it started within the slack of its own failure
     own = f.next_serial == f.serial_number
     if own.any():
         later = nxt.merge(f.loc[own, key + ["serial_number", "fail_day"]], on=key)
-        later = later[(later.next_serial != later.serial_number) & (later.next_first >= later.fail_day - pd.Timedelta(days=SLACK))]
+        later = later[(later.next_serial != later.serial_number) & (later.next_first >= later.fail_day - pd.Timedelta(SLACK, "D"))]
         first = later.sort_values("next_first").drop_duplicates("serial_number").set_index("serial_number")
         f.loc[own, "next_first"] = f.loc[own, "serial_number"].map(first.next_first).to_numpy()
         f.loc[own, "next_serial"] = f.loc[own, "serial_number"].map(first.next_serial).to_numpy()

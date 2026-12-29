@@ -30,7 +30,7 @@ WORKLOAD_MIN_DRIVES = 400
 
 def year_cuts(drives: pd.DataFrame) -> list:
     d0, d1 = pd.Timestamp(drives.first_date.min()).date(), pd.Timestamp(drives.last_date.max()).date()
-    return [timeline.year_start(d0)] + [timeline.year_span(y)[1] + pd.Timedelta(days=1)
+    return [timeline.year_start(d0)] + [timeline.year_span(y)[1] + pd.Timedelta(1, "D")
                                         for y in range(timeline.study_year(d0), timeline.study_year(d1) + 1)]
 
 

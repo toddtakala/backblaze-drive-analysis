@@ -62,7 +62,7 @@ CADENCES = ["fixed", "fixed + level", "yearly", "yearly + level", "quarterly"]
 
 
 def day_before(d: str) -> str:
-    return (pd.Timestamp(d) - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    return (pd.Timestamp(d) - pd.Timedelta(1, "D")).strftime("%Y-%m-%d")
 
 
 def live_end(cadence: str, d: str) -> str:
@@ -106,7 +106,7 @@ def hazard(m: rl.RemainingLife, lm: pd.DataFrame, t: np.ndarray) -> np.ndarray:
 def level(m: rl.RemainingLife, lm_all: pd.DataFrame, d: str) -> tuple[float, int, float]:
     """Observed / expected failures of model m on the quarterly landmarks of the year before d, followed to the day
     before d: (k, observed, expected)."""
-    t0 = pd.Timestamp(d) - pd.Timedelta(days=365)
+    t0 = pd.Timestamp(d) - pd.Timedelta(365, "D")
     past = lm_all[(lm_all.landmark >= t0) & (lm_all.landmark < pd.Timestamp(d))]
     past = rl.censor_landmarks(past, day_before(d))
     T, E = rls.follow_up(past)
@@ -125,7 +125,7 @@ def windows(cadence: str) -> list[tuple[str, str]]:
         starts = pd.date_range(s, e, freq="QS-OCT")
     out = []
     for i, st in enumerate(starts):
-        en = starts[i + 1] - pd.Timedelta(days=1) if i + 1 < len(starts) else pd.Timestamp(e)
+        en = starts[i + 1] - pd.Timedelta(1, "D") if i + 1 < len(starts) else pd.Timestamp(e)
         out.append((st.strftime("%Y-%m-%d"), en.strftime("%Y-%m-%d")))
     return out
 

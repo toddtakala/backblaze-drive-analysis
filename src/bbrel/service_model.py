@@ -61,7 +61,7 @@ def fit(train: pd.DataFrame) -> dict:
              "coef": lr.coef_[0].tolist(), "intercept": float(lr.intercept_[0])}
     # alarm threshold: from training data only, on its last THRESHOLD_DAYS days
     day = pd.to_datetime(train.date)
-    recent = (day > day.max() - pd.Timedelta(days=THRESHOLD_DAYS)) & ~train.label.to_numpy(bool)
+    recent = (day > day.max() - pd.Timedelta(THRESHOLD_DAYS, "D")) & ~train.label.to_numpy(bool)
     s = score(model, train[recent.to_numpy()])
     model["alarm"] = {"threshold": float(_weighted_quantile(s, train.weight.to_numpy(float)[recent.to_numpy()],
                                                             ALARM_QUANTILE)),

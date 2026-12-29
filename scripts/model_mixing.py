@@ -77,7 +77,7 @@ def model_rates(s: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
     afr = (g.f / g.yrs).where(g.yrs > 0)
     con = alarms.connect()
     cells, _ = lse.daily_summary(con, PROC / "drive_days.parquet", PROC / "drives.parquet",
-                                 after=(ls.START - pd.Timedelta(days=1)).date().isoformat())
+                                 after=(ls.START - pd.Timedelta(1, "D")).date().isoformat())
     con.close()
     c = cells.groupby("model")[["days", "pos_days"]].sum()
     prev = c.pos_days / c.days

@@ -106,7 +106,7 @@ def fit_landmark(design: str, weib: dict, w: int = RISK_HORIZON_D) -> dict:
     if not p.exists():
         sv.landmarks(DAILY, DRIVES, dates, end).to_parquet(p)
     lm = pd.read_parquet(p)
-    lm = lm[lm.model.isin(weib) & (lm.landmark <= pd.Timestamp(end) - pd.Timedelta(days=w))].reset_index(drop=True)
+    lm = lm[lm.model.isin(weib) & (lm.landmark <= pd.Timestamp(end) - pd.Timedelta(w, "D"))].reset_index(drop=True)
     dates = sorted(lm.landmark.dt.strftime("%Y-%m-%d").unique())
     X = lmk.features(lm, weib, w)[lmk.FEATURES].to_numpy()
     t, e = lmk.window(lm, w)

@@ -47,7 +47,7 @@ def test_split_glm_recovers_an_age_effect_spread_across_years():
     t = np.where(t1 < to_2y, t1, to_2y + rng.exponential(1 / h2, n))   # piecewise-exponential failure time
     fail = t < follow
     days = np.floor(np.minimum(t, follow)).astype(int)
-    d = drives_frame([(f"S{i}", start[i].date(), (start[i] + pd.Timedelta(days=int(days[i]))).date(), float(age0[i]),
+    d = drives_frame([(f"S{i}", start[i].date(), (start[i] + pd.Timedelta(int(days[i]), "D")).date(), float(age0[i]),
                        bool(fail[i]), "x") for i in range(n)])
     d["age_ok"], d["manufacturer"], d["capacity_tb"] = True, ["Toshiba", "Seagate"] * (n // 2), 16.0
     irr, info = afr.poisson_glm_split(d, CUTS)

@@ -96,8 +96,8 @@ def backtest(drives: pd.DataFrame, by_model: pd.DataFrame) -> pd.DataFrame:
     per-model table (forecast_rolling_by_model.csv: model, expected, actual, origin, horizon_months)."""
     rows = []
     for (origin, h), g in by_model.groupby(["origin", "horizon_months"]):
-        tc = str((pd.Timestamp(origin) - pd.Timedelta(days=1)).date())
-        end = str((pd.Timestamp(origin) + pd.DateOffset(months=int(h)) - pd.Timedelta(days=1)).date())
+        tc = str((pd.Timestamp(origin) - pd.Timedelta(1, "D")).date())
+        end = str((pd.Timestamp(origin) + pd.DateOffset(months=int(h)) - pd.Timedelta(1, "D")).date())
         b = baselines(drives, tc, end, models=g.model)
         t = g[["model", "expected", "actual"]].merge(b, on="model", how="left")
         for name, r in compare(t).items():

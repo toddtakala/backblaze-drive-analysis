@@ -97,7 +97,7 @@ def calibration() -> None:
         m = rp.fit_landmark(design, weib, w=L)
         m.pop("fit")
         a, b = y["years"][design]["recal"]["a"], y["years"][design]["recal"]["b"]
-        t_last = (pd.Timestamp(window[1]) - pd.Timedelta(days=L)).strftime("%Y-%m-01")
+        t_last = (pd.Timestamp(window[1]) - pd.Timedelta(L, "D")).strftime("%Y-%m-01")
         te = rt.known(rt.landmark_rows(window[0], min(t_last, f"{window[1][:4]}-06-01"), window[1]), params,
                       window[1], L)
         te = te[te.model.isin(weib)].reset_index(drop=True)

@@ -54,7 +54,7 @@ def era_episodes() -> tuple[np.ndarray, np.ndarray, float, float, int]:
     not pending and the observed prevalence there."""
     con = alarms.connect()
     dd, dr = PROC / "drive_days.parquet", PROC / "drives.parquet"
-    after = (ls.START - pd.Timedelta(days=1)).date().isoformat()
+    after = (ls.START - pd.Timedelta(1, "D")).date().isoformat()
     cells, _ = lse.daily_summary(con, dd, dr, after=after)
     rows = lse.positive_drive_days(con, dd, dr)
     drives = pd.read_parquet(dr, columns=["serial_number", "event", "last_date"])

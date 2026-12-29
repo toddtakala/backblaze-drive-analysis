@@ -69,7 +69,7 @@ def survival_risk(lm: pd.DataFrame, params: dict, beta: np.ndarray, L: int) -> n
 
 def known(lm: pd.DataFrame, params: dict, end: str, L: int) -> pd.DataFrame:
     """Rows of drive models the survival model covers, on landmarks with a full L days of follow-up before end."""
-    keep = lm.model.isin(params) & (lm.landmark <= pd.Timestamp(end) - pd.Timedelta(days=L))
+    keep = lm.model.isin(params) & (lm.landmark <= pd.Timestamp(end) - pd.Timedelta(L, "D"))
     return lm[keep].reset_index(drop=True)
 
 

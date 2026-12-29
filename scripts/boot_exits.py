@@ -37,7 +37,7 @@ SWAPS = ssd.OUT / "boot_exits.parquet"      # every classified exit, for ssd_stu
 def last_day(con) -> pd.Timestamp:
     """The last day an exit can be classified: FOLLOW days before the last pod data."""
     return pd.Timestamp(con.execute(f"SELECT max(date) FROM read_parquet('{ssd.PODS}/data_*.parquet')").fetchone()[0]) \
-        - pd.Timedelta(days=FOLLOW)
+        - pd.Timedelta(FOLLOW, "D")
 
 
 def exits(con) -> pd.DataFrame:

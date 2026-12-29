@@ -54,7 +54,7 @@ SHORT = ["0", "1", "2-3", "4-7"]
 GROUPS = ["same slot", "same tome", "same pod", "same vault", "control"]
 B = 500
 REFRESH = 10            # arrivals in one pod within a week that make a refresh
-ARRIVAL_AFTER = START + pd.Timedelta(days=6)
+ARRIVAL_AFTER = START + pd.Timedelta(6, "D")
 REBUILD_DAYS = (1, 3, 7)
 HISTORY = sorted(Path("data/history").glob("data_Q*_202[3-6].parquet"))
 

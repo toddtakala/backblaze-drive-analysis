@@ -172,7 +172,7 @@ def mates(s: pd.DataFrame, f: pd.DataFrame, by: list[str], other: str) -> pd.Dat
 def pending_lookup(m: pd.DataFrame, offsets: tuple, label: str) -> pd.DataFrame:
     """Each mate's pending flag on the failure day + offset, and the fleet share for its model that day."""
     c = ls.con()
-    rows = [m.assign(off=o, date=m.fail_day + pd.Timedelta(days=o)) for o in offsets]
+    rows = [m.assign(off=o, date=m.fail_day + pd.Timedelta(o, "D")) for o in offsets]
     q = pd.concat(rows, ignore_index=True)[["fid", "serial_number", "model", "off", "date"]]
     q["date"] = q.date.dt.date
     c.register("q", q)
