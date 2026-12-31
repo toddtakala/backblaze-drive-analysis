@@ -157,6 +157,16 @@ README_CLAIMS = [
       ("27", "100 * m.cm_efficacy.silent_share")]),
     ("policy", "costs 5 planned swaps or more, the cheapest policy includes the alarm, and at a ratio of 10 it saves 34 %",
      [("5", "5 if 'monitoring' in cheapest(5) and 'monitoring' in cheapest(10) and 'monitoring' in cheapest(20) else 0"), ("10", "10 if 'monitoring' in cheapest(10) else 0"), ("34", "100 * (1 - min(policy(10).cost_vs_rtf))")]),
+    ("doe", "all 64 combinations of six alarm settings on nine past years", [("64", "doe.runs"), ("six", "len(doe.factors)"), ("nine", "doe.years")]),
+    ("doe_pick", "the cheapest of the 64 on the six years used to pick and on the three later years",
+     [("64", "64 if doe.in_use.screen_rank == 1 and doe.in_use.check_rank == 1 and doe.winner.run == doe.in_use.run else 0"), ("six", "len(doe.screen_years)"),
+      ("three", "len(doe.check_years)")]),
+    ("doe_earlier", "costs 12.2 more planned swaps per 1,000 drives a year on those three years", [("12.2", "doe.challenger.check.diff_per_1000"), ("three", "doe.challenger.check.years")]),
+    ("ab_design", "compared on 350,252 drives assigned at random", [("350,252", "abdesign.population.eligible"), ("350,252", "abdesign.assignment.arm_a + abdesign.assignment.arm_b")]),
+    ("ab_looks", "four planned looks to September 2027", [("four", "len(abdesign.analysis.looks)"), ("2027", "int(abdesign.analysis.looks[-1].through[:4])")]),
+    ("ab_aa", "finds a difference that is not there 4.8 % of the time; looking every week finds one 31.8 % of the time, and counting drive-days as drives 88.7 %",
+     [("4.8", "100 * ab.aa.mean['the planned looks at their boundaries']"), ("31.8", "100 * ab.aa.mean['a look at every checkpoint']"),
+      ("88.7", "100 * ab.aa.mean['drive-days treated as independent']")]),
     ("prediction", "in all seven test years (median PR-AUC 0.057 against 0.041, at a prevalence of 0.0002)",
      [("seven", "(pred.logistic_pr_auc > pred.gbm_pr_auc).sum()"), ("seven", "len(pred)"), ("0.057", "pred.logistic_pr_auc.median()"), ("0.041", "pred.gbm_pr_auc.median()"), ("0.0002", "pred.prevalence.median()")]),
     ("pending", "rises from 0.23 % in 2017–18 to 2.1 % in 2025–26, so a rebuild meets more of them now than the history's average of 1.26 %",
@@ -192,13 +202,15 @@ def sources(reports: Path) -> dict:
         "regimes": m.weibull_regimes, "cohort": m.batches["install cohort"], "grid": t("cusum_grid"), "small": m.shrinkage.half_split.year_ahead.mean_mae_small,
         "six": m.forecast.rolling.summary["6"], "twelve": m.forecast.rolling.summary["12"], "cal6": m.forecast.calibrated.summary["6"], "cal12": m.forecast.calibrated.summary["12"],
         "spares": spares[(spares.pooling == "model") & (spares.lead_weeks == 4)].set_index("method"), "pred": t("prediction_by_year"),
+        "ab": json.loads((reports / "ab_test.json").read_text(), object_hook=Dot), "doe": json.loads((reports / "alarm_doe.json").read_text(), object_hook=Dot),
+        "abdesign": json.loads((ROOT / "predictions" / "ab_test_2026-09-30.json").read_text(), object_hook=Dot),
         "ages": pd.Series({band.band_lo: band.afr_pct for band in m.afr_by_age_band_fleet}),
         "base": lambda horizon, name: baseline(t("forecast_baselines_backtest"), horizon, name),
         "hidden": t("retirement_hidden_failures"), "lse": t("lse_by_year").set_index("label"),
     }
 
 
-WORDS = {"seven": 7}
+WORDS = {"three": 3, "four": 4, "six": 6, "seven": 7, "nine": 9}
 
 
 def agrees(printed: str, value: float) -> bool:

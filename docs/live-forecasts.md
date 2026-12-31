@@ -55,6 +55,8 @@ python scripts/score_predictions.py --frozen predictions/frozen_2026-09-30_full_
 python scripts/score_predictions.py --frozen predictions/frozen_2026-09-30.json \
     --data data/processed_live --through 2026-12-31
 python scripts/scoreboard.py
+PYTHONPATH=src python scripts/ab_test.py score --through 2026-12-31 \
+    --drive-days data/processed_live/drive_days.parquet --drives data/processed_live/drives.parquet     # the A/B test's look (docs/ab-test.md)
 ```
 
 Read the `history` load's quality report before scoring: a new quarter can bring schema changes or bad days, as

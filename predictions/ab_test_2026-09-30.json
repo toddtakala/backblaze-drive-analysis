@@ -1,0 +1,154 @@
+{
+ "written": "2026-12-31",
+ "freeze": "2026-09-30",
+ "question": "Over a year, does the challenger rule cost less per drive than the rule in use, at 10 planned swaps per unplanned failure?",
+ "shadow_test": "Nobody outside Backblaze can act on a drive. Each arm is scored by its own rule on what Backblaze recorded; a rule's swap is counted, not carried out.",
+ "population": {
+  "rule": "data drives in service on 2026-09-30, with none of the six signals on any of the last 30 days",
+  "in_service": 365902,
+  "eligible": 350252
+ },
+ "assignment": {
+  "method": "arm = first byte of sha256(salt + ':' + serial_number), odd is B",
+  "salt": "bbrel-ab-2026-09-30",
+  "arm_a": 175044,
+  "arm_b": 175208,
+  "sample_ratio_p": 0.7816949880924594,
+  "list": "ab_test_2026-09-30_drives.csv.gz",
+  "list_sha256": "2437720c04bcf35f0a813f46764bee6177b13ef9d721811034a214e1377644d6",
+  "assignment_sha256": "b11016419d3c4238dade22e21d4557082596d84375d5f789128d180a0b9a51a7"
+ },
+ "balance": {
+  "by_arm": {
+   "A": {
+    "drives": 175044,
+    "mean_age_years": 3.843,
+    "mean_capacity_tb": 16.652,
+    "models": 49
+   },
+   "B": {
+    "drives": 175208,
+    "mean_age_years": 3.838,
+    "mean_capacity_tb": 16.681,
+    "models": 49
+   }
+  },
+  "share_by_manufacturer": {
+   "A": {
+    "HGST": 0.0648,
+    "Seagate": 0.2972,
+    "Toshiba": 0.375,
+    "WDC": 0.263
+   },
+   "B": {
+    "HGST": 0.0649,
+    "Seagate": 0.2935,
+    "Toshiba": 0.3745,
+    "WDC": 0.2671
+   }
+  }
+ },
+ "arms": {
+  "A": {
+   "rule": {
+    "pending_min": 1,
+    "uncorrectable": true,
+    "realloc": false,
+    "timeout": false,
+    "crc": false,
+    "two_days": false
+   },
+   "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0",
+   "role": "the rule in use"
+  },
+  "B": {
+   "rule": {
+    "pending_min": 1,
+    "uncorrectable": true,
+    "realloc": true,
+    "timeout": false,
+    "crc": false,
+    "two_days": false
+   },
+   "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0 or reallocated sectors above their lowest value of the previous 7 days",
+   "role": "the rule this study recommended earlier on catch rate; a designed experiment on six past years found no setting that beats the rule in use, and found this one costs more (docs/alarm-doe.md)"
+  }
+ },
+ "metric": {
+  "primary": "mean cost per drive from the day after the freeze to the look: 1 for a swap on the first alarm of the arm's rule, cost_ratio for a failure with no alarm on an earlier day",
+  "cost_ratio": 10.0,
+  "reported_per": "1,000 drives",
+  "guardrails": [
+   "share of failures with an alarm on an earlier day",
+   "swaps per 1,000 drives",
+   "unplanned failures per 1,000 drives"
+  ],
+  "sensitivity": "the primary metric at cost ratios 5 and 20, reported and not tested"
+ },
+ "analysis": {
+  "test": "difference in mean cost, B minus A, divided by its standard error with unequal variances; two-sided",
+  "alpha": 0.05,
+  "looks": [
+   {
+    "through": "2026-12-31",
+    "reject_if_abs_z_above": 4.048
+   },
+   {
+    "through": "2027-03-31",
+    "reject_if_abs_z_above": 2.862
+   },
+   {
+    "through": "2027-06-30",
+    "reject_if_abs_z_above": 2.337
+   },
+   {
+    "through": "2027-09-30",
+    "reject_if_abs_z_above": 2.024
+   }
+  ],
+  "stopping": "The test stops at the first look whose boundary is crossed, and otherwise at the last look. No other look is tested.",
+  "validity_checks": [
+   "sample ratio: the arm sizes among the listed drives, p above 0.001",
+   "every listed drive is scored: a drive that leaves without failing counts as it stands on its last day"
+  ],
+  "also_reported": "both rules scored on every listed drive (a paired comparison), as the benchmark the split estimates"
+ },
+ "expected": {
+  "by_look": [
+   {
+    "look": 1,
+    "boundary": 4.048,
+    "se_per_1000": 0.9970485867370172,
+    "expected_diff_per_1000": 5.1933492427388375,
+    "detectable_per_1000": 4.8751899406131844,
+    "power_at_expected": 0.8771225820699741
+   },
+   {
+    "look": 2,
+    "boundary": 2.862,
+    "se_per_1000": 1.3942788196889393,
+    "expected_diff_per_1000": 8.152137932680231,
+    "detectable_per_1000": 5.163880642120937,
+    "power_at_expected": 0.998581408989197
+   },
+   {
+    "look": 3,
+    "boundary": 2.337,
+    "se_per_1000": 1.7166192998513163,
+    "expected_diff_per_1000": 10.343426241253814,
+    "detectable_per_1000": 5.456482556468464,
+    "power_at_expected": 0.999887193629413
+   },
+   {
+    "look": 4,
+    "boundary": 2.024,
+    "se_per_1000": 2.04740323679092,
+    "expected_diff_per_1000": 12.226037051735942,
+    "detectable_per_1000": 5.867082189033973,
+    "power_at_expected": 0.9999605117141368
+   }
+  ],
+  "direction": "rule B costs more over a year: +5.6 per 1,000 drives on the six screening years, +12.2 on the three after",
+  "note": "From the 3 most recent past years. A negative difference means rule B costs less."
+ }
+}

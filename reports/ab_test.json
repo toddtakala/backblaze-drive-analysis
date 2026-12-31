@@ -1,0 +1,115 @@
+{
+ "rules": {
+  "a": {
+   "pending_min": 1,
+   "uncorrectable": true,
+   "realloc": false,
+   "timeout": false,
+   "crc": false,
+   "two_days": false
+  },
+  "b": {
+   "pending_min": 1,
+   "uncorrectable": true,
+   "realloc": true,
+   "timeout": false,
+   "crc": false,
+   "two_days": false
+  }
+ },
+ "boundaries": [
+  4.048,
+  2.862,
+  2.337,
+  2.024
+ ],
+ "years": 9,
+ "recent_years": 3,
+ "aa": {
+  "splits_per_year": 2000,
+  "mean": {
+   "one look at the end": 0.04727777777777778,
+   "a look at every checkpoint": 0.31805555555555554,
+   "the planned looks at 1.96": 0.123,
+   "the planned looks at their boundaries": 0.04844444444444444,
+   "drive-days treated as independent": 0.8865555555555555
+  },
+  "min": {
+   "one look at the end": 0.0385,
+   "a look at every checkpoint": 0.2845,
+   "the planned looks at 1.96": 0.097,
+   "the planned looks at their boundaries": 0.04,
+   "drive-days treated as independent": 0.877
+  },
+  "max": {
+   "one look at the end": 0.053,
+   "a look at every checkpoint": 0.3555,
+   "the planned looks at 1.96": 0.1415,
+   "the planned looks at their boundaries": 0.056,
+   "drive-days treated as independent": 0.903
+  }
+ },
+ "by_look": {
+  "1": {
+   "paired_diff_per_1000": 5.1933492427388375,
+   "sd_a": 0.29858702467268605,
+   "sd_b": 0.291440496920689,
+   "cost_a_per_1000": 14.74395839302876,
+   "cost_b_per_1000": 19.9373076357676,
+   "run_to_failure_per_1000": 14.424572011475675,
+   "caught_a": 0.41076145963364014,
+   "caught_b": 0.48052176773981287,
+   "years_b_cheaper_all": 0
+  },
+  "2": {
+   "paired_diff_per_1000": 8.152137932680231,
+   "sd_a": 0.42218733603493647,
+   "sd_b": 0.4027375838537817,
+   "cost_a_per_1000": 29.024672763903713,
+   "cost_b_per_1000": 37.17681069658394,
+   "run_to_failure_per_1000": 34.59938886256075,
+   "caught_a": 0.5080726556971937,
+   "caught_b": 0.5838396161895044,
+   "years_b_cheaper_all": 1
+  },
+  "3": {
+   "paired_diff_per_1000": 10.343426241253814,
+   "sd_a": 0.5230636490381406,
+   "sd_b": 0.49238992128965675,
+   "cost_a_per_1000": 44.25708063043712,
+   "cost_b_per_1000": 54.60050687169093,
+   "run_to_failure_per_1000": 61.376818235053804,
+   "caught_a": 0.57527920334618,
+   "caught_b": 0.6481099969505112,
+   "years_b_cheaper_all": 1
+  },
+  "4": {
+   "paired_diff_per_1000": 12.226037051735942,
+   "sd_a": 0.6250220286820292,
+   "sd_b": 0.5860280435176027,
+   "cost_a_per_1000": 61.77473920985535,
+   "cost_b_per_1000": 74.00077626159128,
+   "run_to_failure_per_1000": 92.31328227065222,
+   "caught_a": 0.5919763911243916,
+   "caught_b": 0.6610879151067289,
+   "years_b_cheaper_all": 1
+  }
+ },
+ "split_tests": {
+  "stopped_by_look": {
+   "1": 2,
+   "2": 2,
+   "3": 0,
+   "4": 1
+  },
+  "never_stopped": 4,
+  "sign_matches_every_drive_at_the_end": 9
+ },
+ "failure_rate_per_drive_year": 0.009684757293288094,
+ "drive_years_per_arm": {
+  "50": 4862.618337243409,
+  "30": 15308.24291354406,
+  "20": 36469.6375293256,
+  "10": 153982.91401270806
+ }
+}

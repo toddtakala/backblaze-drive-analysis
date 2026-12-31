@@ -1,0 +1,257 @@
+{
+ "factors": [
+  {
+   "name": "pending",
+   "low": "any pending sector",
+   "high": "8 or more"
+  },
+  {
+   "name": "uncorrectable",
+   "low": "ignored",
+   "high": "listened to"
+  },
+  {
+   "name": "reallocated",
+   "low": "ignored",
+   "high": "listened to"
+  },
+  {
+   "name": "timeouts",
+   "low": "ignored",
+   "high": "listened to"
+  },
+  {
+   "name": "CRC",
+   "low": "ignored",
+   "high": "listened to"
+  },
+  {
+   "name": "two days",
+   "low": "alarm on the first day",
+   "high": "only if it holds two days"
+  }
+ ],
+ "runs": 64,
+ "years": 9,
+ "screen_years": [
+  "2017-09-30 to 2018-09-30",
+  "2018-09-30 to 2019-09-30",
+  "2019-09-30 to 2020-09-30",
+  "2020-09-30 to 2021-09-30",
+  "2021-09-30 to 2022-09-30",
+  "2022-09-30 to 2023-09-30"
+ ],
+ "check_years": [
+  "2023-09-30 to 2024-09-30",
+  "2024-09-30 to 2025-09-30",
+  "2025-09-30 to 2026-09-30"
+ ],
+ "grand_mean": 86.54829910585079,
+ "terms_tested": 21,
+ "active_count": 1,
+ "active": [
+  {
+   "term": "CRC",
+   "effect": 2.3729872033328463,
+   "lo": 1.363480675263042,
+   "hi": 3.3824937314026506,
+   "blocks_same_sign": 6
+  }
+ ],
+ "in_use": {
+  "run": 2,
+  "rule": {
+   "pending_min": 1,
+   "uncorrectable": true,
+   "realloc": false,
+   "timeout": false,
+   "crc": false,
+   "two_days": false
+  },
+  "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0",
+  "screen_mean": 72.12936296830667,
+  "screen_rank": 1,
+  "check_mean": 61.77473920985535,
+  "check_rank": 1,
+  "changed_from_in_use": []
+ },
+ "winner": {
+  "run": 2,
+  "rule": {
+   "pending_min": 1,
+   "uncorrectable": true,
+   "realloc": false,
+   "timeout": false,
+   "crc": false,
+   "two_days": false
+  },
+  "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0",
+  "screen_mean": 72.12936296830667,
+  "screen_rank": 1,
+  "check_mean": 61.77473920985535,
+  "check_rank": 1,
+  "changed_from_in_use": [],
+  "predicted": 85.36180550418436
+ },
+ "earlier_pick": {
+  "run": 6,
+  "rule": {
+   "pending_min": 1,
+   "uncorrectable": true,
+   "realloc": true,
+   "timeout": false,
+   "crc": false,
+   "two_days": false
+  },
+  "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0 or reallocated sectors above their lowest value of the previous 7 days",
+  "screen_mean": 77.68573717302088,
+  "screen_rank": 7,
+  "check_mean": 74.00077626159128,
+  "check_rank": 27,
+  "changed_from_in_use": [
+   "reallocated"
+  ]
+ },
+ "best_on_screen": {
+  "run": 2,
+  "rule": {
+   "pending_min": 1,
+   "uncorrectable": true,
+   "realloc": false,
+   "timeout": false,
+   "crc": false,
+   "two_days": false
+  },
+  "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0",
+  "screen_mean": 72.12936296830667,
+  "screen_rank": 1,
+  "check_mean": 61.77473920985535,
+  "check_rank": 1,
+  "changed_from_in_use": []
+ },
+ "best_on_check": {
+  "run": 2,
+  "rule": {
+   "pending_min": 1,
+   "uncorrectable": true,
+   "realloc": false,
+   "timeout": false,
+   "crc": false,
+   "two_days": false
+  },
+  "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0",
+  "screen_mean": 72.12936296830667,
+  "screen_rank": 1,
+  "check_mean": 61.77473920985535,
+  "check_rank": 1,
+  "changed_from_in_use": []
+ },
+ "challenger": {
+  "run": 6,
+  "rule": {
+   "pending_min": 1,
+   "uncorrectable": true,
+   "realloc": true,
+   "timeout": false,
+   "crc": false,
+   "two_days": false
+  },
+  "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0 or reallocated sectors above their lowest value of the previous 7 days",
+  "screen_mean": 77.68573717302088,
+  "screen_rank": 7,
+  "check_mean": 74.00077626159128,
+  "check_rank": 27,
+  "changed_from_in_use": [
+   "reallocated"
+  ],
+  "why": "the rule this study recommended earlier on catch rate; a designed experiment on six past years found no setting that beats the rule in use, and found this one costs more (docs/alarm-doe.md)",
+  "expected": "rule B costs more over a year: +5.6 per 1,000 drives on the six screening years, +12.2 on the three after",
+  "check": {
+   "diff_per_1000": 12.226037051735942,
+   "years_cheaper": 0,
+   "years": 3,
+   "smallest_abs_z": 11.98624000953307
+  }
+ },
+ "by_cost_ratio": {
+  "5": {
+   "run": 2,
+   "rule": {
+    "pending_min": 1,
+    "uncorrectable": true,
+    "realloc": false,
+    "timeout": false,
+    "crc": false,
+    "two_days": false
+   },
+   "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0",
+   "screen_mean": 72.12936296830667,
+   "screen_rank": 1,
+   "check_mean": 61.77473920985535,
+   "check_rank": 1,
+   "changed_from_in_use": []
+  },
+  "20": {
+   "run": 2,
+   "rule": {
+    "pending_min": 1,
+    "uncorrectable": true,
+    "realloc": false,
+    "timeout": false,
+    "crc": false,
+    "two_days": false
+   },
+   "in_words": "pending or offline-uncorrectable sectors > 0 or reported uncorrectable errors > 0",
+   "screen_mean": 72.12936296830667,
+   "screen_rank": 1,
+   "check_mean": 61.77473920985535,
+   "check_rank": 1,
+   "changed_from_in_use": []
+  }
+ },
+ "fraction": {
+  "runs": 16,
+  "generators": {
+   "CRC": "pending \u00d7 uncorrectable \u00d7 reallocated",
+   "two days": "uncorrectable \u00d7 reallocated \u00d7 timeouts"
+  },
+  "main_effects": [
+   {
+    "term": "pending",
+    "full": 1.3412817486879973,
+    "fraction": 1.3287381780381757,
+    "active": false
+   },
+   {
+    "term": "uncorrectable",
+    "full": -7.300101315342901,
+    "fraction": -7.3141374359839135,
+    "active": false
+   },
+   {
+    "term": "reallocated",
+    "full": -1.4840517302210732,
+    "fraction": -1.4861119246398478,
+    "active": false
+   },
+   {
+    "term": "timeouts",
+    "full": 7.455978486690139,
+    "fraction": 7.158885645970314,
+    "active": false
+   },
+   {
+    "term": "CRC",
+    "full": 2.3729872033328463,
+    "fraction": 2.3719531137249796,
+    "active": true
+   },
+   {
+    "term": "two days",
+    "full": 2.6952525186179153,
+    "fraction": 2.240031640342494,
+    "active": false
+   }
+  ]
+ }
+}

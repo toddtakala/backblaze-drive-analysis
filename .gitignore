@@ -19,3 +19,4 @@ data/fmea_msr_ap.csv
 figures_dark/
 ontology/build/
 .mlflow/
+data/abtest/
