@@ -173,6 +173,21 @@ The point forecast is unbiased at six months. Its interval, though, is far too n
 moves between years (from 0.47× to 2.1× of forecast). The study's single backtest fell inside its interval, so
 it could not show this.
 
+**Against simple forecasts.** Three simple forecasts were scored at the same origins: last quarter's failure rate
+carried forward, last year's rate carried forward, and the datasheet rating. Drive model by drive model, the
+life-model forecast had the lower error at this many origins:
+
+| Horizon | Than last quarter's rate | Than last year's rate | Than the datasheet rating |
+|---|---|---|---|
+| 6 months | 5 of 17 | 4 of 17 | 17 of 17 |
+| 12 months | 5 of 16 | 1 of 16 | 16 of 16 |
+
+So on the count itself, the life models usually lose to a recent rate. Their median error is
+36 % of a model's failures at six months against 30–31 % for the recent rates, and 38 % at twelve against 34–36 %.
+They beat the datasheet rating at every origin. For a count alone, last year's rate is the better place to start.
+The life models are kept for what a rate can't say: when a model will wear out, and when to replace it. The
+frozen forecasts are scored beside the same three ([how](../docs/live-forecasts.md)).
+
 **Calibrated intervals.** Each forecast's interval is widened by the errors of the forecasts of the same
 horizon already scored at its freeze, so no later data is used. The sd of log(actual / forecast) is 0.34 at 6
 months and 0.40 at 12:

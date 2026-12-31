@@ -56,6 +56,13 @@ CLAIMS = [
      [("7", "grid[(grid.rr == 2) & (grid.h == 6)].caught.iloc[0]"), ("8", "grid.clusters.iloc[0]"), ("0.7", "grid[(grid.rr == 2) & (grid.h == 6)].false_alarms_per_year.iloc[0]")]),
     ("forecast_6", "| 6 months | 17 | 1.02 | 7 of 17 | 25 % |",
      [("17", "six.origins"), ("1.02", "six.median_actual_over_expected"), ("7", "six.coverage_pi_disp * six.origins"), ("25", "six.mean_abs_pct_error")]),
+    ("baseline_6", "| 6 months | 5 of 17 | 4 of 17 | 17 of 17 |",
+     [("5", "base(6, 'last_quarter').wins"), ("4", "base(6, 'last_year').wins"), ("17", "base(6, 'datasheet').wins"), ("17", "base(6, 'last_year').origins")]),
+    ("baseline_12", "| 12 months | 5 of 16 | 1 of 16 | 16 of 16 |",
+     [("5", "base(12, 'last_quarter').wins"), ("1", "base(12, 'last_year').wins"), ("16", "base(12, 'datasheet').wins"), ("16", "base(12, 'last_year').origins")]),
+    ("baseline_error", "36 % of a model's failures at six months against 30–31 % for the recent rates, and 38 % at twelve against 34–36 %",
+     [("36", "base(6, 'last_year').forecast_pct"), ("30", "base(6, 'last_year').baseline_pct"), ("31", "base(6, 'last_quarter').baseline_pct"),
+      ("38", "base(12, 'last_year').forecast_pct"), ("34", "base(12, 'last_year').baseline_pct"), ("36", "base(12, 'last_quarter').baseline_pct")]),
     ("forecast_12", "| 12 months | 16 | 1.18 | 1 of 16 | 33 % |",
      [("16", "twelve.origins"), ("1.18", "twelve.median_actual_over_expected"), ("1", "twelve.coverage_pi_disp * twelve.origins"), ("33", "twelve.mean_abs_pct_error")]),
     ("calibrated_6", "| 6 months | 14 | 43 % | 93 % | ±70 % of the forecast |",
@@ -108,6 +115,12 @@ class Dot(dict):
     __getattr__ = dict.__getitem__
 
 
+def baseline(table: pd.DataFrame, horizon: int, name: str) -> Dot:
+    """How the life-model forecast did against one simple forecast, over the rolling-backtest origins."""
+    g = table[(table.horizon_months == horizon) & (table.baseline == name)]
+    return Dot(origins=len(g), wins=int((g.skill > 0).sum()), forecast_pct=100 * g.forecast_wape.median(), baseline_pct=100 * g.baseline_wape.median())
+
+
 def sources(reports: Path) -> dict:
     m = json.loads((reports / "metrics.json").read_text(), object_hook=Dot)
     t = cache(lambda name: pd.read_csv(reports / "tables" / f"{name}.csv"))
@@ -123,6 +136,7 @@ def sources(reports: Path) -> dict:
         "regimes": m.weibull_regimes, "cohort": m.batches["install cohort"], "grid": t("cusum_grid"), "small": m.shrinkage.half_split.year_ahead.mean_mae_small,
         "six": m.forecast.rolling.summary["6"], "twelve": m.forecast.rolling.summary["12"], "cal6": m.forecast.calibrated.summary["6"], "cal12": m.forecast.calibrated.summary["12"],
         "spares": spares[(spares.pooling == "model") & (spares.lead_weeks == 4)].set_index("method"), "pred": t("prediction_by_year"),
+        "base": lambda horizon, name: baseline(t("forecast_baselines_backtest"), horizon, name),
         "hidden": t("retirement_hidden_failures"), "lse": t("lse_by_year").set_index("label"),
     }
 
