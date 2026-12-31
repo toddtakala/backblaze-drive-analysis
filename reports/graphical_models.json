@@ -1,0 +1,77 @@
+{
+ "shrinkage": {
+  "models": 49,
+  "prior": {
+   "a": 1.9164856464920208,
+   "b": 1.302444479465663,
+   "mean_ratio": 1.4714528540043967
+  },
+  "largest_gap_from_published": 0.0,
+  "small_model": {
+   "model": "ST16000NM002H",
+   "failures": 1,
+   "expected": 0.14121446887359987,
+   "raw_ratio": 7.081427335148591,
+   "shrunk_ratio": 2.020204044623592,
+   "weight_on_own_data": 0.09781705647033066
+  },
+  "big_model": {
+   "model": "MG07ACA14TA",
+   "failures": 2357,
+   "expected": 3544.150426907075,
+   "raw_ratio": 0.6650394921461946,
+   "shrunk_ratio": 0.6653357331820849,
+   "weight_on_own_data": 0.9996326436913104
+  },
+  "models_moved_toward_prior": 49
+ },
+ "loss_network": {
+  "inputs": {
+   "drives": 20,
+   "parity": 3,
+   "rate": 0.014056266146958405,
+   "rebuild_days": 3.981526080967815,
+   "kappa": 1.1150221960739908,
+   "tau2": 1.0851715323169493,
+   "q_pending": 0.346520691007817,
+   "cluster_rr": 2.103309951855928,
+   "cluster_share": 0.04897710852536314
+  },
+  "frailty_levels": 12,
+  "exact": {
+   "p_lost": 1.6317226722494347e-08,
+   "p_whole_group": 1.9442812597404657e-10,
+   "p_stripe": 1.61227985965203e-08,
+   "stripe_share_given_lost": 0.9880844870711997,
+   "p_cluster": 0.04897710852536314,
+   "p_cluster_given_lost": 0.32271909334289867,
+   "frailty_mean": 0.9999999999999996,
+   "frailty_mean_given_lost": 4.247971575325435,
+   "p_drive_down": 0.00016144755907192775,
+   "p_lost_given_one_down": 1.5214187595386208e-05,
+   "p_cluster_given_one_down": 0.09770180741465839,
+   "frailty_mean_given_one_down": 2.0847877471529106,
+   "lift_one_down": 932.4003308976808,
+   "p_lost_given_no_pending": 1.9442812597404657e-10,
+   "p_lost_independent": 1.4194070453744627e-09,
+   "shared_causes_multiply_by": 11.495805079782167
+  },
+  "tree": {
+   "top_probability_independent": 1.4231071669423406e-09
+  },
+  "library": {
+   "p_lost": 1.631722672249435e-08,
+   "p_whole_group": 1.944281259740467e-10,
+   "p_cluster_given_lost": 0.3227190933428987,
+   "frailty_mean_given_lost": 4.247971575325438,
+   "stripe_share_given_lost": 0.9880844870711997,
+   "p_lost_given_one_down": 1.5214187595386203e-05,
+   "p_cluster_given_one_down": 0.09770180741465839,
+   "frailty_mean_given_one_down": 2.0847877471529115,
+   "p_lost_given_no_pending": 1.944281259740467e-10,
+   "nodes": 46,
+   "edges": 103
+  },
+  "largest_relative_gap": 6.661338147750939e-16
+ }
+}

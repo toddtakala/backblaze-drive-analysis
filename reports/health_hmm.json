@@ -1,0 +1,174 @@
+{
+ "fit": {
+  "drives": 28026,
+  "drive_days": 17193679,
+  "from": "2023-09-30",
+  "through": "2025-09-30",
+  "unseen_drives": 28052,
+  "unseen_failures": 724
+ },
+ "start": [
+  0.9838190879904486,
+  0.002891342916819223,
+  0.013289569092732201
+ ],
+ "transitions": [
+  [
+   0.9999163173736844,
+   8.368262631559207e-05,
+   0.0
+  ],
+  [
+   0.0,
+   0.9944211337688885,
+   0.005578866231111388
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "sojourn_days": [
+  11949.911756212477,
+  179.24788990697303,
+  null
+ ],
+ "emits": {
+  "healthy": {
+   "no_signal": 0.9997975534165349,
+   "pending": 1.0738569802924778e-05,
+   "pending_8_or_more": 1.9452153236860156e-06,
+   "uncorrectable": 2.7674815225128273e-08,
+   "reallocated_grew": 0.0001919218891662114
+  },
+  "degrading": {
+   "no_signal": 0.7403086060202445,
+   "pending": 0.12821936535139355,
+   "pending_8_or_more": 0.026247390514323194,
+   "uncorrectable": 5.724818372538339e-06,
+   "reallocated_grew": 0.13532487809324048
+  },
+  "failing": {
+   "no_signal": 0.0010324019693720606,
+   "pending": 0.5679736799173243,
+   "pending_8_or_more": 0.3897589987361085,
+   "uncorrectable": 0.5815623920919076,
+   "reallocated_grew": 0.09736138527724889
+  }
+ },
+ "what_follows": [
+  {
+   "state": "healthy",
+   "drive_days": 16508308,
+   "share_of_drive_days": 0.9606009101797299,
+   "fail_within_30d_per_1000": 0.40573510016895736,
+   "times_healthy": 1.0
+  },
+  {
+   "state": "degrading",
+   "drive_days": 217432,
+   "share_of_drive_days": 0.012652137160404267,
+   "fail_within_30d_per_1000": 9.42363589536039,
+   "times_healthy": 23.226080000069434
+  },
+  {
+   "state": "failing",
+   "drive_days": 459657,
+   "share_of_drive_days": 0.026746952659865816,
+   "fail_within_30d_per_1000": 26.19997084782784,
+   "times_healthy": 64.57408007568873
+  }
+ ],
+ "selection": [
+  {
+   "states": 2,
+   "moves": "forward only",
+   "log_likelihood_per_day_unseen": -0.06082270123157752,
+   "bic_unseen": 2090924.3642477663,
+   "converged": true,
+   "iterations": 14
+  },
+  {
+   "states": 3,
+   "moves": "forward only",
+   "log_likelihood_per_day_unseen": -0.05227178091406362,
+   "bic_unseen": 1797239.0179214855,
+   "converged": true,
+   "iterations": 11
+  },
+  {
+   "states": 4,
+   "moves": "forward only",
+   "log_likelihood_per_day_unseen": -0.040966155141772376,
+   "bic_unseen": 1408872.2578783762,
+   "converged": true,
+   "iterations": 40
+  },
+  {
+   "states": 3,
+   "moves": "any",
+   "log_likelihood_per_day_unseen": -0.045441516679861405,
+   "bic_unseen": 1562544.0512444314,
+   "converged": true,
+   "iterations": 16
+  }
+ ],
+ "before_failure": {
+  "failures": 724,
+  "believed_failing_first": 490,
+  "median_days_before": 102.5,
+  "quartiles_days_before": [
+   32.0,
+   248.75
+  ],
+  "never_left_healthy": 166
+ },
+ "alarm": {
+  "picked": {
+   "alarm_on": "failing",
+   "threshold": 0.5
+  },
+  "tune": {
+   "drives": 273218,
+   "failures": 2409,
+   "run_to_failure": 88.17135035026975,
+   "rule_in_use": {
+    "cost_per_1000": 57.785358212123654,
+    "caught": 0.6077210460772104,
+    "swaps_per_1000": 23.19759313076005
+   },
+   "rule_b": {
+    "cost_per_1000": 69.96244756934024,
+    "caught": 0.6695724366957244,
+    "swaps_per_1000": 40.82820311985301
+   },
+   "model": {
+    "cost_per_1000": 60.581660066320666,
+    "caught": 0.5603985056039851,
+    "swaps_per_1000": 21.82140268942749
+   }
+  },
+  "test": {
+   "drives": 313758,
+   "failures": 2360,
+   "run_to_failure": 75.21720561706793,
+   "rule_in_use": {
+    "cost_per_1000": 59.708437713141976,
+    "caught": 0.5322033898305085,
+    "swaps_per_1000": 24.52208389905596
+   },
+   "rule_b": {
+    "cost_per_1000": 76.67374218346623,
+    "caught": 0.5987288135593221,
+    "swaps_per_1000": 46.49124484475296
+   },
+   "model": {
+    "cost_per_1000": 60.055839213661486,
+    "caught": 0.5127118644067796,
+    "swaps_per_1000": 23.403387323988554
+   },
+   "best_threshold_in_hindsight": 60.055839213661486
+  }
+ }
+}

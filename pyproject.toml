@@ -12,6 +12,7 @@ dependencies = [
 
 [project.optional-dependencies]
 notebook = ["jupyter", "nbconvert", "ipykernel"]
+graphs = ["pgmpy", "hmmlearn"]     # docs/graphical-models.md
 test = ["pytest", "pyyaml"]
 
 [build-system]

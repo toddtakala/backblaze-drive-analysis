@@ -61,6 +61,7 @@ Code checks every number in this table against the results files (`scripts/check
 | **Condition monitoring** | Counting only alarms raised in the year before a failure, the SMART alarm catches **51 %** of failures with a median warning of 77 days, at 0.021 false alarms per drive-year. 27 % of failures give no warning. When an unplanned failure costs 5 planned swaps or more, the cheapest policy includes the alarm, and at a ratio of 10 it saves 34 % of the cost of running to failure. |
 | **Alarm rule, by experiment** | A designed experiment ran all 64 combinations of six alarm settings on nine past years. **No change beats the rule in use**, which is the cheapest of the 64 on the six years used to pick and on the three later years. The rule this study recommended earlier, which adds reallocated-sector growth, catches more failures but costs 12.2 more planned swaps per 1,000 drives a year on those three years. [The experiment](docs/alarm-doe.md). |
 | **A/B test** | The two rules are compared on 350,252 drives assigned at random, with the design frozen before the data exist and four planned looks to September 2027. Checked by random splits of nine past years with the same rule on both halves, the planned test finds a difference that is not there 4.8 % of the time; looking every week finds one 31.8 % of the time, and counting drive-days as drives 88.7 %. [The test](docs/ab-test.md). |
+| **Graphical models** | The fault tree, rebuilt as a Bayesian network of 46 nodes, returns the tree's number and also runs backwards: if a group lost data, the chance that a fleet-wide cluster was on is 32 %, against 4.9 % on an ordinary day. A hidden Markov model of drive health, fitted without being told which drives failed, finds a degrading state that fails within 30 days 23 times as often as a healthy one. As an alarm it ties the rule in use: 60.1 against 59.7 planned swaps per 1,000 drives. [The three models](docs/graphical-models.md). |
 | **Failure prediction** | Predicting failure 7 days ahead from SMART, trained on three years and tested on the next: logistic regression beats gradient boosting in all seven test years (median PR-AUC 0.057 against 0.041, at a prevalence of 0.0002). The ranking degrades on models new to the fleet, so retrain or fall back to the SMART rule in a model's first year. |
 | **Unreadable sectors** | The share of drive-days with a pending (unreadable) sector rises from 0.23 % in 2017–18 to 2.1 % in 2025–26, so a rebuild meets more of them now than the history's average of 1.26 % suggests. |
 | **Retirement** | Drives with alarms are retired more often (0.040 per drive-year against 0.025), but the failures this could hide come to about 170 over nine years, 0.8 % of the observed count. Retirement is not a disguised failure channel. |
@@ -1003,6 +1004,18 @@ Backblaze can act on a drive, so each arm is scored by its own rule on what was 
 itself holds its 5 % false-alarm rate, and show two shortcuts that don't.
 
 ![A/A tests](reports/figures/88_ab_test.png)
+
+## Three probabilistic graphical models
+
+![The fault tree as a Bayesian network](reports/figures/91_loss_network.png)
+
+[`docs/graphical-models.md`](docs/graphical-models.md) reads three parts of the study as graphs of cause and effect. The model ranking's
+shrinkage is a three-level graph, which shows why one failure barely moves a small model. The fault tree becomes a Bayesian network with its
+shared causes as nodes: it agrees with the tree, and unlike the tree it reasons from a loss, or from one failed drive, back to the likely
+causes. A hidden Markov model infers three health states from the daily SMART signals alone. Its states turn out to be the two tiers of
+alarm the designed experiment compared, so as an alarm it matches the rule in use and does not beat it.
+
+![The health model](reports/figures/92_health_hmm.png)
 
 ## The study as an ontology
 
