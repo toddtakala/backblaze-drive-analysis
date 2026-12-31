@@ -82,7 +82,7 @@ def causes(n: dict) -> list[dict]:
 STILL_TRUE = {
     "replacements after a failure fail more often": lambda n: n["all"]["lo"] > 1,
     "more slots fail repeatedly than chance gives": lambda n: n["bad"] > 1.5 * n["bad_expected"],
-    "most of the worst slots held different models": lambda n: n["worst_mixed"] > n["worst"] / 2,
+    "different models failed in most of the worst slots": lambda n: n["worst_mixed"] > n["worst"] / 2,
     "the pod explains a little": lambda n: n["no_pod_term"]["rr"] > n["all"]["rr"],
     "the place in the pod matters little": lambda n: n["position"]["est"] < 1.3,
     "early pulls leave less behind than other failures": lambda n: n["pulled"]["rr"] < n["not_pulled"]["rr"],

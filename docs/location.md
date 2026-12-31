@@ -42,7 +42,7 @@ matching `reports/tables/*.csv`.
   that left without failing isn't clearly different from the pod fills (1.8×, 0.8 to 4.0).
   The possible causes, and how to settle them, are in [`repeat-failures.md`](repeat-failures.md).
 - **Partly a few dozen bad slots.** 42 slots had 3 or more failures in the 39 months, against 17 expected; 12 had 4
-  to 7, against 0.6. In 11 of the 12, two to five different drive models failed in turn. Without the 42, the
+  to 7, against 0.6. In 9 of the 12, two to four different drive models failed in turn. Without the 42, the
   replacement excess is still 3.1× (2.2 to 4.3).
 - **A SMART pull carries some of it.** A replacement after a drive that was warned and still reporting on its last
   day, the profile of a proactive pull, fails 2.9 times (1.9 to 4.2) as often as a new-pod install; after any other
@@ -230,8 +230,8 @@ standard errors clustered by vault (`location_slot_memory.csv`).
 **Bad slots.** Against a Poisson with each slot's own expected failures (from the model × age-year rates), slots with
 one or two failures are as common as expected or less (13,642 and 361, against 13,526 and 468). The tail isn't: 30
 slots had three failures (16 expected), 5 had four (0.6), 4 had five, 2 had six and one had seven
-(`location_slot_counts.csv`, `location_bad_slots.csv`). In 11 of the 12 with four or more, two to five different drive
-models failed in turn, so the cause is the slot (connector, backplane, power), not the drive. The 42 slots with three
+(`location_slot_counts.csv`, `location_bad_slots.csv`). In 9 of the 12 with four or more, two to four different drive
+models failed in turn, which points to the slot (connector, backplane, power), not the drive. The 42 slots with three
 or more hold 42 of the 165 new-replacement failures, from 62 arrivals. Without them the replacement excess is 3.1
 (2.2 to 4.3) and the comparison with replacements after a drive left 3.3 (1.2 to 9.2). That check removes slots by
 their outcome, so it is a sensitivity check, not an estimate.

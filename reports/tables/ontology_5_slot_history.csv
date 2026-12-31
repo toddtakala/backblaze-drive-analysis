@@ -1,0 +1,9 @@
+place,drive,model,maker,from,to,startKnown,failed,gapBefore
+"sac0, vault 1116, pod 11, slot 54",7080A04TF97G,MG07ACA14TA,Toshiba,2023-07-01,2024-05-14,false,true,
+"sac0, vault 1116, pod 11, slot 54",8130A06ZFVKG,MG08ACA16TA,Toshiba,2024-05-15,2024-08-20,true,true,1
+"sac0, vault 1116, pod 11, slot 54",6410A003FVKG,MG08ACA16TA,Toshiba,2024-08-21,2024-11-07,true,true,1
+"sac0, vault 1116, pod 11, slot 54",8130A07NFVKG,MG08ACA16TA,Toshiba,2024-11-09,2025-07-25,true,true,2
+"sac0, vault 1116, pod 11, slot 54",52E0A00LF9RG,MG07ACA14TEY,Toshiba,2025-08-01,2025-08-18,true,true,7
+"sac0, vault 1116, pod 11, slot 54",25L0A00ZFVKG,MG08ACA16TA,Toshiba,2025-08-18,2025-09-19,true,true,0
+"sac0, vault 1116, pod 11, slot 54",Z4G0A004FVKG,MG08ACA16TA,Toshiba,2025-09-23,2025-10-17,true,true,4
+"sac0, vault 1116, pod 11, slot 54",Z4F0A00BFVKG,MG08ACA16TA,Toshiba,2025-10-18,2026-09-30,true,false,1

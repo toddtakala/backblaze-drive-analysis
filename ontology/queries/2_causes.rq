@@ -1,0 +1,9 @@
+# What warns of each failure cause, what is done about it, and which causes have no warning sign?
+PREFIX : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?row ?group ?cause ?effect ?sign ?action ?caught ?why WHERE {
+  ?chain a :FailureChain ; rdfs:label ?row ; :hasCause/rdfs:label ?cause ; :hasEffect/rdfs:label ?effect ; :shareCaughtInTime ?caught .
+  OPTIONAL { ?chain rdfs:comment ?group }
+  OPTIONAL { ?chain :detectedBy ?s . ?s rdfs:label ?sign ; :answeredBy/rdfs:label ?action }
+  OPTIONAL { ?chain :noWarningBecause ?why }
+} ORDER BY ?row

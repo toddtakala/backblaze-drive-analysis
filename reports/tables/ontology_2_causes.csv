@@ -1,0 +1,10 @@
+row,group,cause,effect,sign,action,caught,why
+D1,,"Media wears, and errors show first",Fewer spare pieces until rebuilt,Media errors,Swap the drive on its first alarm,0.9266,
+D2,,"Sudden failure (heads, electronics)",Fewer spare pieces until rebuilt,,,0.0585,"By definition: no reallocated, pending or offline uncorrectable sector on any earlier day"
+D3,,Early-life defect (first 3 months),Fewer spare pieces until rebuilt,Media errors,Swap the drive on its first alarm,0.2191,
+D4,,Wear-out (kept past 5 years),Fewer spare pieces until rebuilt,Media errors,Swap the drive on its first alarm,0.8794,
+D5,,Design weakness (ST24000NM002H),Fewer spare pieces until rebuilt,Media errors,Swap the drive on its first alarm,0.1663,
+G1,17+3 group,Several drives of a group fail together,Every file in the group lost,A drive stops answering,Rebuild the missing piece at once,0.9944,
+G2,17+3 group,Several drives of a group fail together,Some files lost,A drive stops answering,Rebuild the missing piece at once,0.6524,
+G3,8+2 group,Several drives of a group fail together,Every file in the group lost,A drive stops answering,Rebuild the missing piece at once,0.9974,
+G4,8+2 group,Several drives of a group fail together,Some files lost,A drive stops answering,Rebuild the missing piece at once,0.7890,

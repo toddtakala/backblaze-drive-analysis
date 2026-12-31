@@ -355,8 +355,10 @@ BAD_SLOT = 3            # failures in one slot over the window that make it a ba
 def slot_counts(s: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Failures per slot against a Poisson with each slot's own expected failures."""
     from scipy import stats
-    g = s.groupby(["vault_id", "pod_id", "slot"]).agg(O=("failed", "sum"), E=("E", "sum"), models=("model", "nunique"),
+    g = s.groupby(["vault_id", "pod_id", "slot"]).agg(O=("failed", "sum"), E=("E", "sum"),
                                                      datacenter=("datacenter", "first"), pod_size=("pod_size", "first"))
+    g.insert(2, "models", s[s.failed.astype(bool)].groupby(["vault_id", "pod_id", "slot"]).model.nunique())      # the models that failed there
+    g["models"] = g.models.fillna(0).astype(int)
     lam = (g.E * g.O.sum() / g.E.sum()).to_numpy()
     ks = range(0, int(g.O.max()) + 1)
     dist = pd.DataFrame({"failures_in_slot": list(ks), "slots": [int((g.O == k).sum()) for k in ks],

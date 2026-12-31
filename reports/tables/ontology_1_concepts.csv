@@ -1,0 +1,24 @@
+from,link,to
+Warning sign,answered by,Action
+Reading coverage,coverage by,Maker
+Reading coverage,coverage of,SMART reading
+Failure chain,detected by,Warning sign
+Replacement,ends,Stay
+Failure chain,has cause,Failure cause
+Failure chain,has effect,Failure effect
+Failure chain,has mode,Failure mode
+Stay,in slot,Slot
+Cluster,is a kind of,Equipment
+Datacenter,is a kind of,Equipment
+Drive,is a kind of,Physical asset
+Fleet,is a kind of,Equipment
+Pod,is a kind of,Equipment
+Slot,is a kind of,Equipment
+Vault,is a kind of,Equipment
+Drive,is of model,Drive model
+Equipment,is part of,Equipment
+Drive model,made by,Maker
+Stay,of drive,Drive
+Yearly failure rate,rate of,Drive model
+Warning sign,read from,SMART reading
+Replacement,starts,Stay

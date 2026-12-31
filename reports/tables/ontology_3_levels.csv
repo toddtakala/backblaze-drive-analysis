@@ -1,0 +1,7 @@
+order,level,isa95,example,note
+1,Fleet,Enterprise,Backblaze,Clear: the top of the hierarchy.
+2,Datacenter,Site,sac0,Clear: a site is a geographical grouping.
+3,Cluster,Area,"sac0, cluster 0",Judgment: a logical grouping inside a site.
+4,Vault,Storage zone,"sac0, vault 1116","Judgment: ISA-95 storage zones hold material, a vault holds data."
+5,Pod,Storage unit,"sac0, vault 1116, pod 11",Judgment: a storage unit sits inside a storage zone.
+6,Slot,Other,"sac0, vault 1116, pod 11, slot 54","No level fits below a storage unit, so B2MML's Other is used."

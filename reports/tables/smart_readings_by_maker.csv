@@ -1,0 +1,5 @@
+manufacturer,drives,reallocated_sectors,reported_uncorrectable,pending_sectors,offline_uncorrectable
+HGST,25010,1.0,0.0,1.0,1.0
+Seagate,110747,0.9999,0.9999,0.9999,0.9999
+Toshiba,134932,1.0,0.0,0.9575,1.0
+WDC,95388,1.0,0.0,1.0,1.0

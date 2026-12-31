@@ -1,0 +1,45 @@
+# Rules the data must follow (SHACL). scripts/ontology.py check runs them; one broken rule stops the build.
+@prefix : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:StayShape a sh:NodeShape ; sh:targetClass :Stay ;
+    sh:property [ sh:path :inSlot ; sh:class :Slot ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A stay is in exactly one slot." ] ;
+    sh:property [ sh:path :ofDrive ; sh:class :Drive ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A stay is of exactly one drive." ] ;
+    sh:property [ sh:path :firstSeenOn ; sh:datatype xsd:date ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive "2023-07-01"^^xsd:date ;
+        sh:lessThanOrEquals :lastSeenOn ; sh:message "A stay starts on or after 2023-07-01 and not after it ends." ] ;
+    sh:property [ sh:path :lastSeenOn ; sh:datatype xsd:date ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path :endedInFailure ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+:DriveShape a sh:NodeShape ; sh:targetClass :Drive ;
+    sh:property [ sh:path :isOfModel ; sh:class :DriveModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A drive has exactly one model." ] .
+:ModelShape a sh:NodeShape ; sh:targetClass :DriveModel ;
+    sh:property [ sh:path :madeBy ; sh:class :Maker ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A model has exactly one maker." ] ;
+    sh:property [ sh:path :shareAlarmed ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path :afrLow ; sh:lessThanOrEquals :afr ; sh:message "The low end is not above the rate." ] ;
+    sh:property [ sh:path :afr ; sh:lessThanOrEquals :afrHigh ; sh:message "The rate is not above the high end." ] .
+:SlotShape a sh:NodeShape ; sh:targetClass :Slot ;
+    sh:property [ sh:path :isPartOf ; sh:class :Pod ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A slot is in exactly one pod." ] .
+:PodShape a sh:NodeShape ; sh:targetClass :Pod ;
+    sh:property [ sh:path :isPartOf ; sh:class :Vault ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A pod is in exactly one vault." ] .
+:VaultShape a sh:NodeShape ; sh:targetClass :Vault ;
+    sh:property [ sh:path :isPartOf ; sh:class :Cluster ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A vault is in exactly one cluster." ] .
+:ClusterShape a sh:NodeShape ; sh:targetClass :Cluster ;
+    sh:property [ sh:path :isPartOf ; sh:class :Datacenter ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A cluster is in exactly one datacenter." ] .
+:ReplacementShape a sh:NodeShape ; sh:targetClass :Replacement ;
+    sh:property [ sh:path :drivesOut ; sh:class :Stay ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path :drivesIn ; sh:class :Stay ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path :gapDays ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:message "The new drive doesn't arrive before the old one left." ] .
+:ChainShape a sh:NodeShape ; sh:targetClass :FailureChain ;
+    sh:property [ sh:path :hasCause ; sh:class :FailureCause ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A failure chain has exactly one cause." ] ;
+    sh:property [ sh:path :hasMode ; sh:class :FailureMode ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path :hasEffect ; sh:class :FailureEffect ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path :severity ; sh:minCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 10 ; sh:message "Severity is 1 to 10." ] ;
+    sh:property [ sh:path :frequency ; sh:minCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 10 ] ;
+    sh:property [ sh:path :monitoring ; sh:minCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 10 ] ;
+    sh:property [ sh:path :shareCaughtInTime ; sh:minCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:xone ( [ sh:property [ sh:path :detectedBy ; sh:minCount 1 ] ] [ sh:property [ sh:path :noWarningBecause ; sh:minCount 1 ] ] ) ;
+    sh:message "A failure chain has a warning sign, or says why it has none." .
+:WarningShape a sh:NodeShape ; sh:targetClass :WarningSign ;
+    sh:property [ sh:path :answeredBy ; sh:class :Action ; sh:minCount 1 ; sh:message "Every warning sign leads to an action." ] .
+:CoverageShape a sh:NodeShape ; sh:targetClass :ReadingCoverage ;
+    sh:property [ sh:path :shareOfDrives ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .

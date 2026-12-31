@@ -1,0 +1,8 @@
+# Which models fail most, and how many of their failures raised an alarm first?
+PREFIX : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?model ?maker ?drives ?failures ?afr ?low ?high ?alarmed ?pattern WHERE {
+  ?m a :DriveModel ; rdfs:label ?model ; :madeBy/rdfs:label ?maker ; :drives ?drives ; :failures ?failures ;
+     :afr ?afr ; :afrLow ?low ; :afrHigh ?high ; :shareAlarmed ?alarmed .
+  OPTIONAL { ?m :agePattern ?pattern }
+} ORDER BY DESC(?afr)

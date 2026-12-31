@@ -636,7 +636,7 @@ given in SAE J1739-2021.
 |---|---|---|---|---|---|---|---|
 | D1 | Media degradation with a SMART precursor → unplanned failure | 5 | 8 | 4 | **H** | 160 | 5.0 % of drives in 5 years (AFR 1.41 %, 73 % of failures with a media-error precursor); 93 % of those alarmed at least 7 days ahead |
 | D2 | Failure with no SMART precursor (heads, electronics) → unplanned failure | 5 | 6 | 10 | **H** | 300 | 1.9 % in 5 years (27 % of failures); 6 % alarmed in time |
-| D3 | Early-life defect (first 3 months) → unplanned failure | 5 | 5 | 9 | **H** | 225 | 1.08 % AFR in the first 3 months, 0.27 % of drives; 22 % alarmed in time |
+| D3 | Early-life defect (first 3 months) → unplanned failure | 5 | 5 | 9 | **H** | 225 | 1.15 % AFR in the first 3 months, 0.29 % of drives; 22 % alarmed in time |
 | D4 | Wear-out, drive kept past 5 years → unplanned failure | 5 | 9 | 5 | **H** | 225 | 2.60 % AFR past 5 years, 12 % over 5 more years; 88 % alarmed in time |
 | D5 | Design weakness, ST24000NM002H (highest AFR, lowest catch) → unplanned failure | 5 | 9 | 9 | **H** | 405 | 3.4 % AFR, 15 % in 5 years; 17 % alarmed in time |
 | G1 | 17+3 group with all parity in use → whole group lost | 10 | 3 | 2 | M | 60 | 1.5 groups in 5 years reach that state; 0.46 % lose another drive before the 7-day rebuild ends |
@@ -948,6 +948,21 @@ Two of these are expected to miss in a known direction, and the file says so. Th
 drives retired after September can't fail and the count should come in somewhat low. Pending-sector prevalence rises
 with age, and the fleet will be older. The watch list includes the three models that emerged during the year:
 MG09ACA16TE, WUH721816ALE6L4 and MG10ACA20TE.
+
+## The study as an ontology
+
+[`ontology/`](ontology/README.md) says what the study's words mean and how its things are linked: slots, drives, models, failure causes, warning
+signs and actions, in Turtle files with simple OWL, rules in SHACL, and location terms aligned with ISA-95. Eight SPARQL questions run on a
+local Apache Jena Fuseki server, and each answer is checked against the tables here. Writing one of them found a mistake: 9 of the 12 worst
+slots had different drive models fail in turn, not 11.
+
+![One slot, 8 drives, 7 failures](reports/figures/87_ontology_slot_history.png)
+
+## Keeping track of model versions
+
+Each new version of the 7-day failure model meets the one in service on a quarter neither has seen, and replaces it only if its PR-AUC is at
+least 5 % higher. [`compare_models.py`](scripts/compare_models.py) applies that rule and [`track_models.py`](scripts/track_models.py) records the
+versions, scores and decisions in MLflow. [How it works, and the rehearsal on 28 past quarters](docs/monitoring-rehearsal.md).
 
 ## What makes this analysis rigorous
 

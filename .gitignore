@@ -17,3 +17,5 @@ data/location/
 # transcribed from a copyrighted handbook: see src/bbrel/fmea.py
 data/fmea_msr_ap.csv
 figures_dark/
+ontology/build/
+.mlflow/

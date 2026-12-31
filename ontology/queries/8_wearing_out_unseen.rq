@@ -1,0 +1,7 @@
+# Which models wear out with age and still give an alarm before fewer than half of their failures?
+PREFIX : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?model ?failures ?afr ?alarmed WHERE {
+  ?m a :DriveModel ; rdfs:label ?model ; :agePattern "wear-out" ; :failures ?failures ; :afr ?afr ; :shareAlarmed ?alarmed .
+  FILTER(?alarmed < 0.5)
+} ORDER BY ?alarmed

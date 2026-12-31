@@ -1,0 +1,9 @@
+# Which readings behind a warning sign do a maker's drives not report?
+PREFIX : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?sign ?reading ?number ?maker ?share WHERE {
+  ?w a :WarningSign ; rdfs:label ?sign ; :readFrom ?r .
+  ?r rdfs:label ?reading ; :smartNumber ?number .
+  ?c :coverageOf ?r ; :coverageBy/rdfs:label ?maker ; :shareOfDrives ?share .
+  FILTER(?share < 0.99)
+} ORDER BY ?number ?maker

@@ -13,7 +13,7 @@ causes and their marks are a judgment call. The numbers are read from the study'
 
 ## What the data says
 
-- **The slot is the best-supported cause.** 42 slots had three or more failures, and chance would give 17. In 11 of the 12 worst, different drive
+- **The slot is the best-supported cause.** 42 slots had three or more failures, and chance would give 17. In 9 of the 12 worst, different drive
   models failed in turn. It isn't the whole story: without those 42 slots, the ratio is still 3.1 (2.2 to 4.3).
 - **The pod explains part of it.** Before allowing for how the rest of the pod does, the ratio is 5.0.
 - **The fault may outlive the swap.** The ratio is 2.9 after a drive pulled early on a warning, and 6.3 after any other failure. A drive that goes

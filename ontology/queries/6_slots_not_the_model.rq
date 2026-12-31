@@ -1,0 +1,7 @@
+# In which slots did four or more drives fail, and were they of different models? Then the drive model isn't the cause.
+PREFIX : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?place (COUNT(DISTINCT ?stay) AS ?failures) (COUNT(DISTINCT ?m) AS ?models) WHERE {
+  ?stay :inSlot ?slot ; :endedInFailure true ; :ofDrive/:isOfModel ?m .
+  ?slot rdfs:label ?place .
+} GROUP BY ?place HAVING (COUNT(DISTINCT ?stay) >= 4) ORDER BY DESC(?failures) ?place

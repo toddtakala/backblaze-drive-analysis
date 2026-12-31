@@ -26,3 +26,20 @@ logistic model, trained each time on the three years before. All rules were writ
 The share of healthy drives flagged drifted between 0.3 % and 1.4 % for a threshold set at 0.5 %. The threshold has to be set again with each release.
 
 Run: `PYTHONPATH=src python scripts/monitoring_rehearsal.py`. Results: `reports/monitoring.json`, `monitoring_quarters.csv`, `monitoring_readings.csv`.
+
+## Doing it for real, each new quarter
+
+[`compare_models.py`](../scripts/compare_models.py) scores the current model and a candidate on a quarter neither has seen, and applies the same
+5 % rule. It refuses a quarter that either model was trained on. [`track_models.py`](../scripts/track_models.py) keeps the versions in MLflow: what
+each was trained on, its scores, every decision, and which one is in service. A candidate can only take over through that comparison.
+
+```bash
+PYTHONPATH=src python scripts/train_service_model.py                                      # the candidate, once Q4 2026 is loaded
+PYTHONPATH=src python scripts/compare_models.py models/lr7d-2026-09-30 models/lr7d-2026-12-31 --quarter 2026-10-01 --out decision.json    # refused
+```
+
+That second line stops, on purpose: a candidate trained through December has seen Q4. The candidate for a quarter is the model trained up to the day
+before it, so the first real decision comes when Q1 2027 is out, between the September and December models.
+
+Checked on two past quarters, with models trained again from their dates: Q1 2026 released the candidate (0.0358 against 0.0331) and Q3 2026 kept
+the current model (0.0388 against 0.0402). Both match the rehearsal above. MLflow runs on one computer, with usage statistics turned off.

@@ -1,0 +1,26 @@
+{
+ "quarter": "2026-01-01",
+ "scored_to": "2026-03-25",
+ "rule": "candidate PR-AUC at least 5% higher",
+ "data_sha256": "c139ae0eb259c05fadaf96a1d1d3383b685ad9b6d1bef9560ad10ff13a670afd",
+ "current": {
+  "version": "lr7d-2024-06-30",
+  "model_sha256": "436a15a96b069be32a05e08f90f5118bbf5d9ade643143c1ab0e245a1b51097f",
+  "pr_auc": 0.03308508988412937,
+  "roc_auc": 0.8540109113091946,
+  "recall": 0.494299812829675,
+  "healthy_flagged": 0.009299285681302326,
+  "flag_alert": false
+ },
+ "candidate": {
+  "version": "lr7d-2025-12-31",
+  "model_sha256": "d6ff6c3d12b895d8df967bde0aa9bd2c41d8a0a5a84fe6b5b73ef15d06e91bfc",
+  "pr_auc": 0.03582224895838356,
+  "roc_auc": 0.8512466220862519,
+  "recall": 0.4534626510124213,
+  "healthy_flagged": 0.005232180217172776,
+  "flag_alert": false
+ },
+ "better_by": 0.08273089430436098,
+ "release": true
+}

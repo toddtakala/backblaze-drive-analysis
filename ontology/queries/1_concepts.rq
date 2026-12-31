@@ -1,0 +1,10 @@
+# Which concepts are there, and how are they linked?
+PREFIX : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?from ?link ?to WHERE {
+  { ?p a owl:ObjectProperty ; rdfs:label ?link ; rdfs:domain/rdfs:label ?from ; rdfs:range/rdfs:label ?to .
+    FILTER NOT EXISTS { ?other owl:inverseOf ?p } }
+  UNION
+  { ?c a owl:Class ; rdfs:label ?from ; rdfs:subClassOf/rdfs:label ?to . BIND("is a kind of" AS ?link) }
+} ORDER BY ?link ?from ?to

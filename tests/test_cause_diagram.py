@@ -12,7 +12,7 @@ R = lambda rr, lo=None, hi=None: {"rr": rr, "lo": lo or rr / 1.4, "hi": hi or rr
 
 def made_up():
     return {"all": R(4.0), "no_pod_term": R(5.0), "left": R(1.8, 0.8, 4.0), "left_failures": 8, "without_bad": R(3.1), "bad": 42, "bad_expected": 17.0,
-            "worst": 12, "worst_mixed": 11, "position": {"est": 1.14}, "pulled": R(2.9), "not_pulled": R(6.3), "first_month": R(13.0),
+            "worst": 12, "worst_mixed": 9, "position": {"est": 1.14}, "pulled": R(2.9), "not_pulled": R(6.3), "first_month": R(13.0),
             "tests": {k: {"verdict": v, "ratio_without": 3.3, "ratio_with": 2.4, "above_pod": {"after a failure": -0.6},
                                "median_share_of_capacity_written": {"after a failure": 0.5, "refresh or new pod": 0.08},
                                "share_with_new_errors": {"after a failure": 0.003, "refresh or new pod": 0.0004}} for k, v in cd.TESTED.items()},

@@ -1,0 +1,9 @@
+# Where does a drive sit, and what does ISA-95 call each level? The example is the slot with the most failures.
+PREFIX : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?order ?level ?isa95 ?example ?note WHERE {
+  { SELECT ?slot WHERE { ?stay :inSlot ?slot ; :endedInFailure true } GROUP BY ?slot ORDER BY DESC(COUNT(*)) ?slot LIMIT 1 }
+  ?slot :isPartOf* ?place .
+  ?place a ?class ; rdfs:label ?example .
+  ?class rdfs:label ?level ; :isa95Term ?isa95 ; :levelOrder ?order ; :matchNote ?note .
+} ORDER BY ?order

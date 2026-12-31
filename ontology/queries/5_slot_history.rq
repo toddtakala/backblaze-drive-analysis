@@ -1,0 +1,11 @@
+# What happened, drive by drive, in the slot with the most failures?
+PREFIX : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?place ?drive ?model ?maker ?from ?to ?startKnown ?failed ?gapBefore WHERE {
+  { SELECT ?slot WHERE { ?s :inSlot ?slot ; :endedInFailure true } GROUP BY ?slot ORDER BY DESC(COUNT(*)) ?slot LIMIT 1 }
+  ?slot rdfs:label ?place .
+  ?stay :inSlot ?slot ; :firstSeenOn ?from ; :lastSeenOn ?to ; :startKnown ?startKnown ; :endedInFailure ?failed ; :ofDrive ?d .
+  ?d rdfs:label ?drive ; :isOfModel ?m .
+  ?m rdfs:label ?model ; :madeBy/rdfs:label ?maker .
+  OPTIONAL { ?r :drivesIn ?stay ; :gapDays ?gapBefore }
+} ORDER BY ?from ?to

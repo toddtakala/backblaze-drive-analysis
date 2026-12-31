@@ -1,0 +1,44 @@
+# The study's nine FMEA rows as links: cause -> warning sign -> action. Their ratings and shares are not typed here:
+# scripts/ontology.py reads them from reports/tables/fmea_worksheet.csv (drives) and fmea_worksheet_measured.csv (groups),
+# so they can't drift from the study.
+@prefix : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:DriveFails a :FailureMode ; rdfs:label "Drive fails in service" .
+:ParityUsedUp a :FailureMode ; rdfs:label "Group has no spare pieces left" .
+
+:MediaDegradation a :FailureCause ; rdfs:label "Media wears, and errors show first" .
+:SuddenFailure a :FailureCause ; rdfs:label "Sudden failure (heads, electronics)" .
+:EarlyLifeDefect a :FailureCause ; rdfs:label "Early-life defect (first 3 months)" .
+:WearOut a :FailureCause ; rdfs:label "Wear-out (kept past 5 years)" .
+:DesignWeakness a :FailureCause ; rdfs:label "Design weakness (ST24000NM002H)" .
+:ConcurrentFailures a :FailureCause ; rdfs:label "Several drives of a group fail together" .
+
+:RedundancyReduced a :FailureEffect ; rdfs:label "Fewer spare pieces until rebuilt" .
+:GroupLost a :FailureEffect ; rdfs:label "Every file in the group lost" .
+:StripeLost a :FailureEffect ; rdfs:label "Some files lost" .
+
+:MediaErrors a :WarningSign ; rdfs:label "Media errors" ; :answeredBy :SwapOnAlarm ;
+    rdfs:comment "Pending or uncorrectable sectors, or reallocated sectors that grew within 7 days." ;
+    :readFrom :Smart5, :Smart187, :Smart197, :Smart198 .
+:MissingPiece a :WarningSign ; rdfs:label "A drive stops answering" ; :answeredBy :RebuildFirst ;
+    rdfs:comment "Seen by the storage system at once, not by SMART." .
+
+:SwapOnAlarm a :Action ; rdfs:label "Swap the drive on its first alarm" .
+:RebuildFirst a :Action ; rdfs:label "Rebuild the missing piece at once" .
+
+:Smart5 a :SmartReading ; rdfs:label "Reallocated sectors" ; :smartNumber 5 .
+:Smart187 a :SmartReading ; rdfs:label "Reported uncorrectable errors" ; :smartNumber 187 .
+:Smart197 a :SmartReading ; rdfs:label "Pending sectors" ; :smartNumber 197 .
+:Smart198 a :SmartReading ; rdfs:label "Offline uncorrectable sectors" ; :smartNumber 198 .
+
+:D1 a :FailureChain ; rdfs:label "D1" ; :hasMode :DriveFails ; :hasCause :MediaDegradation ; :hasEffect :RedundancyReduced ; :detectedBy :MediaErrors .
+:D2 a :FailureChain ; rdfs:label "D2" ; :hasMode :DriveFails ; :hasCause :SuddenFailure ; :hasEffect :RedundancyReduced ;
+    :noWarningBecause "By definition: no reallocated, pending or offline uncorrectable sector on any earlier day" .
+:D3 a :FailureChain ; rdfs:label "D3" ; :hasMode :DriveFails ; :hasCause :EarlyLifeDefect ; :hasEffect :RedundancyReduced ; :detectedBy :MediaErrors .
+:D4 a :FailureChain ; rdfs:label "D4" ; :hasMode :DriveFails ; :hasCause :WearOut ; :hasEffect :RedundancyReduced ; :detectedBy :MediaErrors .
+:D5 a :FailureChain ; rdfs:label "D5" ; :hasMode :DriveFails ; :hasCause :DesignWeakness ; :hasEffect :RedundancyReduced ; :detectedBy :MediaErrors .
+:G1 a :FailureChain ; rdfs:label "G1" ; rdfs:comment "17+3 group" ; :hasMode :ParityUsedUp ; :hasCause :ConcurrentFailures ; :hasEffect :GroupLost ; :detectedBy :MissingPiece .
+:G2 a :FailureChain ; rdfs:label "G2" ; rdfs:comment "17+3 group" ; :hasMode :ParityUsedUp ; :hasCause :ConcurrentFailures ; :hasEffect :StripeLost ; :detectedBy :MissingPiece .
+:G3 a :FailureChain ; rdfs:label "G3" ; rdfs:comment "8+2 group" ; :hasMode :ParityUsedUp ; :hasCause :ConcurrentFailures ; :hasEffect :GroupLost ; :detectedBy :MissingPiece .
+:G4 a :FailureChain ; rdfs:label "G4" ; rdfs:comment "8+2 group" ; :hasMode :ParityUsedUp ; :hasCause :ConcurrentFailures ; :hasEffect :StripeLost ; :detectedBy :MissingPiece .

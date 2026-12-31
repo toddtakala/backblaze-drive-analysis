@@ -1,0 +1,121 @@
+# The meaning of the hard-drive study's terms: where drives sit, what they are, and how they fail.
+# Kept simple on purpose: classes, properties with a domain and range, inverse properties and disjoint classes.
+# Rules that check the data are in shapes.ttl. Failure causes are in fmea.ttl. Numbers are generated into build/facts.ttl.
+#
+# Location and assets are ALIGNED with ISA-95 (IEC 62264), not compliant with it: the standard itself was not consulted.
+# The matches were checked against two free public sources:
+#   OPC 10030, ISA-95 Common Object Model (OPC Foundation), table 36: https://reference.opcfoundation.org/specs/OPC-10030/7.4.1
+#   B2MML 7.01 (MESA International), EquipmentLevel and EquipmentAssetMapping: https://github.com/MESAInternational/B2MML-BatchML
+@prefix : <https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/toddtakala/backblaze-drive-analysis/blob/main/ontology/ontology.ttl> a owl:Ontology ;
+    rdfs:label "Hard-drive reliability" ;
+    rdfs:comment "Terms of a reliability study on Backblaze's public Drive Stats: location, drives, and failure causes." .
+
+# ---- How a class matches ISA-95 ------------------------------------------------------------------------------------------------
+:isa95Term a owl:AnnotationProperty ; rdfs:label "ISA-95 term" .
+:matchNote a owl:AnnotationProperty ; rdfs:label "why this match" .
+:levelOrder a owl:AnnotationProperty ; rdfs:label "place in the hierarchy, from the top" .
+
+# ---- Where: equipment, the positions a drive can fill ---------------------------------------------------------------------------
+:Equipment a owl:Class ; rdfs:label "Equipment" ; :isa95Term "Equipment" ;
+    rdfs:comment "A place with a role, whatever drive is in it today." .
+:Fleet a owl:Class ; rdfs:subClassOf :Equipment ; rdfs:label "Fleet" ; :isa95Term "Enterprise" ; :levelOrder 1 ;
+    rdfs:comment "All of Backblaze's drives." ; :matchNote "Clear: the top of the hierarchy." .
+:Datacenter a owl:Class ; rdfs:subClassOf :Equipment ; rdfs:label "Datacenter" ; :isa95Term "Site" ; :levelOrder 2 ;
+    rdfs:comment "One building or campus, such as sac0." ; :matchNote "Clear: a site is a geographical grouping." .
+:Cluster a owl:Class ; rdfs:subClassOf :Equipment ; rdfs:label "Cluster" ; :isa95Term "Area" ; :levelOrder 3 ;
+    rdfs:comment "A group of vaults in a datacenter." ; :matchNote "Judgment: a logical grouping inside a site." .
+:Vault a owl:Class ; rdfs:subClassOf :Equipment ; rdfs:label "Vault" ; :isa95Term "Storage zone" ; :levelOrder 4 ;
+    rdfs:comment "Twenty pods that store files together." ; :matchNote "Judgment: ISA-95 storage zones hold material, a vault holds data." .
+:Pod a owl:Class ; rdfs:subClassOf :Equipment ; rdfs:label "Pod" ; :isa95Term "Storage unit" ; :levelOrder 5 ;
+    rdfs:comment "One storage server and its drives." ; :matchNote "Judgment: a storage unit sits inside a storage zone." .
+:Slot a owl:Class ; rdfs:subClassOf :Equipment ; rdfs:label "Slot" ; :isa95Term "Other" ; :levelOrder 6 ;
+    rdfs:comment "One drive position in a pod. Known only from 2023-07-01." ;
+    :matchNote "No level fits below a storage unit, so B2MML's Other is used." .
+
+# ---- What: physical assets, the drives themselves ------------------------------------------------------------------------------
+:PhysicalAsset a owl:Class ; rdfs:label "Physical asset" ; :isa95Term "Physical asset" ;
+    rdfs:comment "A thing with its own identity, wherever it is used." .
+:Drive a owl:Class ; rdfs:subClassOf :PhysicalAsset ; rdfs:label "Drive" ; :isa95Term "Physical asset" ;
+    rdfs:comment "One serial number of one model." .
+:DriveModel a owl:Class ; rdfs:label "Drive model" ; :isa95Term "Physical asset class" ;
+    rdfs:comment "A model number still reporting in the latest quarter." .
+:Maker a owl:Class ; rdfs:label "Maker" ; rdfs:comment "The company that made the drive model." .
+:Stay a owl:Class ; rdfs:label "Stay" ; :isa95Term "Equipment asset mapping" ;
+    rdfs:comment "One drive in one slot, from the first to the last day it reported there." .
+:Replacement a owl:Class ; rdfs:label "Replacement" ; :isa95Term "Maintenance work" ;
+    rdfs:comment "One drive followed by another in the same slot. Inferred: the data has no work orders." .
+
+# ---- Measured numbers ------------------------------------------------------------------------------------------------------------
+:YearRate a owl:Class ; rdfs:label "Yearly failure rate" ;
+    rdfs:comment "A model's failures and drive-days in one study year, October to September." .
+:SmartReading a owl:Class ; rdfs:label "SMART reading" ; rdfs:comment "A value a drive reports about itself every day." .
+:ReadingCoverage a owl:Class ; rdfs:label "Reading coverage" ;
+    rdfs:comment "The share of a maker's drives that report a reading, on the last day of the data." .
+
+# ---- Why: failure causes, from the study's FMEA ----------------------------------------------------------------------------------
+:FailureChain a owl:Class ; rdfs:label "Failure chain" ;
+    rdfs:comment "One row of the FMEA: a cause, the way it fails, and the effect." .
+:FailureMode a owl:Class ; rdfs:label "Failure mode" ; rdfs:comment "How the item stops doing its job." .
+:FailureCause a owl:Class ; rdfs:label "Failure cause" ; rdfs:comment "Why the failure mode happens." .
+:FailureEffect a owl:Class ; rdfs:label "Failure effect" ; rdfs:comment "What it does to the stored data." .
+:WarningSign a owl:Class ; rdfs:label "Warning sign" ; rdfs:comment "Something seen before the effect." .
+:Action a owl:Class ; rdfs:label "Action" ; rdfs:comment "What is done when the warning sign is seen." .
+
+[] a owl:AllDisjointClasses ; owl:members ( :Equipment :PhysicalAsset :DriveModel :Maker :Stay :Replacement :YearRate :SmartReading
+    :ReadingCoverage :FailureChain :FailureMode :FailureCause :FailureEffect :WarningSign :Action ) .
+[] a owl:AllDisjointClasses ; owl:members ( :Fleet :Datacenter :Cluster :Vault :Pod :Slot ) .
+
+# ---- Links between things ------------------------------------------------------------------------------------------------------
+:isPartOf a owl:ObjectProperty ; rdfs:label "is part of" ; rdfs:domain :Equipment ; rdfs:range :Equipment ; owl:inverseOf :contains .
+:contains a owl:ObjectProperty ; rdfs:label "contains" ; rdfs:domain :Equipment ; rdfs:range :Equipment .
+:isOfModel a owl:ObjectProperty ; rdfs:label "is of model" ; rdfs:domain :Drive ; rdfs:range :DriveModel .
+:madeBy a owl:ObjectProperty ; rdfs:label "made by" ; rdfs:domain :DriveModel ; rdfs:range :Maker .
+:ofDrive a owl:ObjectProperty ; rdfs:label "of drive" ; rdfs:domain :Stay ; rdfs:range :Drive ; owl:inverseOf :hasStay .
+:hasStay a owl:ObjectProperty ; rdfs:label "has stay" ; rdfs:domain :Drive ; rdfs:range :Stay .
+:inSlot a owl:ObjectProperty ; rdfs:label "in slot" ; rdfs:domain :Stay ; rdfs:range :Slot .
+:drivesOut a owl:ObjectProperty ; rdfs:label "ends" ; rdfs:domain :Replacement ; rdfs:range :Stay .
+:drivesIn a owl:ObjectProperty ; rdfs:label "starts" ; rdfs:domain :Replacement ; rdfs:range :Stay .
+:rateOf a owl:ObjectProperty ; rdfs:label "rate of" ; rdfs:domain :YearRate ; rdfs:range :DriveModel .
+:coverageBy a owl:ObjectProperty ; rdfs:label "coverage by" ; rdfs:domain :ReadingCoverage ; rdfs:range :Maker .
+:coverageOf a owl:ObjectProperty ; rdfs:label "coverage of" ; rdfs:domain :ReadingCoverage ; rdfs:range :SmartReading .
+:hasMode a owl:ObjectProperty ; rdfs:label "has mode" ; rdfs:domain :FailureChain ; rdfs:range :FailureMode .
+:hasCause a owl:ObjectProperty ; rdfs:label "has cause" ; rdfs:domain :FailureChain ; rdfs:range :FailureCause .
+:hasEffect a owl:ObjectProperty ; rdfs:label "has effect" ; rdfs:domain :FailureChain ; rdfs:range :FailureEffect .
+:detectedBy a owl:ObjectProperty ; rdfs:label "detected by" ; rdfs:domain :FailureChain ; rdfs:range :WarningSign .
+:answeredBy a owl:ObjectProperty ; rdfs:label "answered by" ; rdfs:domain :WarningSign ; rdfs:range :Action .
+:readFrom a owl:ObjectProperty ; rdfs:label "read from" ; rdfs:domain :WarningSign ; rdfs:range :SmartReading .
+
+# ---- Values --------------------------------------------------------------------------------------------------------------------
+:firstSeenOn a owl:DatatypeProperty ; rdfs:label "first seen on" ; rdfs:domain :Stay ; rdfs:range xsd:date .
+:lastSeenOn a owl:DatatypeProperty ; rdfs:label "last seen on" ; rdfs:domain :Stay ; rdfs:range xsd:date .
+:startKnown a owl:DatatypeProperty ; rdfs:label "start known" ; rdfs:domain :Stay ; rdfs:range xsd:boolean ;
+    rdfs:comment "False when the drive was already there on 2023-07-01, the first day with locations." .
+:endedInFailure a owl:DatatypeProperty ; rdfs:label "ended in failure" ; rdfs:domain :Stay ; rdfs:range xsd:boolean .
+:stillInPlace a owl:DatatypeProperty ; rdfs:label "still in place" ; rdfs:domain :Stay ; rdfs:range xsd:boolean ;
+    rdfs:comment "True when the drive still reported on the last day of the data." .
+:gapDays a owl:DatatypeProperty ; rdfs:label "days between drives" ; rdfs:domain :Replacement ; rdfs:range xsd:integer .
+:studyYear a owl:DatatypeProperty ; rdfs:label "study year" ; rdfs:domain :YearRate ; rdfs:range xsd:string .
+:capacityTB a owl:DatatypeProperty ; rdfs:label "capacity (TB)" ; rdfs:domain :DriveModel ; rdfs:range xsd:decimal .
+:agePattern a owl:DatatypeProperty ; rdfs:label "how the failure rate changes with age" ; rdfs:domain :DriveModel ; rdfs:range xsd:string .
+:shareAlarmed a owl:DatatypeProperty ; rdfs:label "share of failures alarmed first" ; rdfs:domain :DriveModel ; rdfs:range xsd:decimal .
+:shareSilent a owl:DatatypeProperty ; rdfs:label "share of failures with no media error first" ; rdfs:domain :DriveModel ; rdfs:range xsd:decimal .
+:smartNumber a owl:DatatypeProperty ; rdfs:label "SMART number" ; rdfs:domain :SmartReading ; rdfs:range xsd:integer .
+:shareOfDrives a owl:DatatypeProperty ; rdfs:label "share of drives" ; rdfs:domain :ReadingCoverage ; rdfs:range xsd:decimal .
+:severity a owl:DatatypeProperty ; rdfs:label "severity (1-10)" ; rdfs:domain :FailureChain ; rdfs:range xsd:integer .
+:frequency a owl:DatatypeProperty ; rdfs:label "frequency (1-10)" ; rdfs:domain :FailureChain ; rdfs:range xsd:integer .
+:monitoring a owl:DatatypeProperty ; rdfs:label "monitoring (1 good - 10 none)" ; rdfs:domain :FailureChain ; rdfs:range xsd:integer .
+:shareCaughtInTime a owl:DatatypeProperty ; rdfs:label "share caught in time" ; rdfs:domain :FailureChain ; rdfs:range xsd:decimal .
+:noWarningBecause a owl:DatatypeProperty ; rdfs:label "why there is no warning sign" ; rdfs:domain :FailureChain ; rdfs:range xsd:string .
+# Used on both drive models and yearly rates, so they have no domain.
+:drives a owl:DatatypeProperty ; rdfs:label "drives" ; rdfs:range xsd:integer .
+:driveDays a owl:DatatypeProperty ; rdfs:label "drive-days" ; rdfs:range xsd:integer .
+:failures a owl:DatatypeProperty ; rdfs:label "failures" ; rdfs:range xsd:integer .
+:afr a owl:DatatypeProperty ; rdfs:label "annual failure rate (%)" ; rdfs:range xsd:decimal .
+:afrLow a owl:DatatypeProperty ; rdfs:label "annual failure rate, low end (%)" ; rdfs:range xsd:decimal .
+:afrHigh a owl:DatatypeProperty ; rdfs:label "annual failure rate, high end (%)" ; rdfs:range xsd:decimal .
