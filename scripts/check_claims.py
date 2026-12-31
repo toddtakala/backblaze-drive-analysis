@@ -1,11 +1,11 @@
-"""Does every headline number in reports/FULL_HISTORY.md still match the results files it came from?
+"""Does every headline number in reports/FULL_HISTORY.md, and in the README's full-history table, still match the results files it came from?
 
     python scripts/check_claims.py [--reports reports] [--json out.json]
 
 Each claim below is a piece of the report's own text plus, for each number in it, where that number comes from. The check
 fails if the text is no longer in the report, if a listed number isn't in the text, or if the source, rounded as printed,
 gives something else. It reads numbers only: whether the words around them are fair is for a reader to judge.
-`--reports` points it at another run's results, which shows the sentences a rerun would change.
+`--reports` points it at another run's results, which shows the sentences a rerun would change. `--json` writes the report's claims.
 """
 from __future__ import annotations
 
@@ -110,6 +110,62 @@ CLAIMS = [
      [("1.3", "100 * (cohort.timing.excess_ratio - 1)"), ("14", "cohort.timing.window_days"), ("0.016", "cohort.timing.p_value")]),
 ]
 
+# The same, for the table that opens README.md. Its sources are the report's.
+README_CLAIMS = [
+    ("fleet", "AFR **1.41 %** (1.39–1.42) over 432,708 drives, 596.0 million drive-days and 22,953 failures",
+     [("1.41", "m.fleet.afr_pct"), ("1.39", "m.fleet.afr_lo"), ("1.42", "m.fleet.afr_hi"), ("432,708", "m.fleet.drives"), ("596.0", "m.fleet.drive_days / 1e6"), ("22,953", "m.fleet.failures")]),
+    ("scope", "**432,708 hard drives, 49 models, 596.0 million drive-days, 22,953 failures.**",
+     [("432,708", "m.fleet.drives"), ("49", "m.fleet.models"), ("596.0", "m.fleet.drive_days / 1e6"), ("22,953", "m.fleet.failures")]),
+    ("years", "from 0.94 % (2020–21) to 1.93 % (2018–19)", [("0.94", "mix.afr_pct['2020–21']"), ("1.93", "mix.afr_pct['2018–19']")]),
+    ("mix", "a rise from 0.46 % in 2016–17 to 1.34 % in 2025–26", [("0.46", "mix.afr_from_age_and_model_mix_pct['2016–17']"), ("1.34", "mix.afr_from_age_and_model_mix_pct['2025–26']")]),
+    ("regimes", "**19 of 28 fitted models wear out with age**; 4 have a constant hazard and 5 fail early",
+     [("19", "regimes['wear-out (increasing hazard)']"), ("4", "regimes['random / constant hazard']"), ("5", "regimes['infant mortality (decreasing hazard)']"),
+      ("28", "regimes['wear-out (increasing hazard)'] + regimes['random / constant hazard'] + regimes['infant mortality (decreasing hazard)']")]),
+    ("hazard", "holds at 0.8–1.1 % a year up to age 2.5, then climbs: 1.5 % at 3 years, 2.2 % at 5 and 3.7 % at 6.5",
+     [("0.8", "ages[ages.index < 2.5].min()"), ("1.1", "ages[ages.index < 2.5].max()"), ("1.5", "ages[3.0]"), ("2.2", "ages[5.0]"), ("3.7", "ages[6.5]")]),
+    ("wdc", "**WDC fails at 0.57× Toshiba's rate** (0.37–0.88, with errors clustered by drive model)",
+     [("0.57", "m.glm_manufacturer_irr.WDC.irr"), ("0.37", "m.model_level.clustered_by_model.WDC.irr_lo"), ("0.88", "m.model_level.clustered_by_model.WDC.irr_hi")]),
+    ("vintage", "fails 1.10× as often (1.00–1.22), but that could be chance (p = 0.057)",
+     [("1.10", "meta(True, 'vintage_per_year').ratio"), ("1.00", "meta(True, 'vintage_per_year').lo"), ("1.22", "meta(True, 'vintage_per_year').hi"), ("0.057", "meta(True, 'vintage_per_year').p_value")]),
+    ("temperature", "activation energy −0.06 eV (−0.16 to 0.04)",
+     [("−0.06", "m.temperature_arrhenius.ea_ev"), ("−0.16", "m.temperature_arrhenius.ea_lo"), ("0.04", "m.temperature_arrhenius.ea_hi")]),
+    ("batches", "fail in 22 of 23 models", [("22", "cohort.significant"), ("23", "cohort.models")]),
+    ("same_batch", "1.3 % more pairs within 14 days than an age-matched shuffle gives (p = 0.016)",
+     [("1.3", "100 * (cohort.timing.excess_ratio - 1)"), ("14", "cohort.timing.window_days"), ("0.016", "cohort.timing.p_value")]),
+    ("holiday", "0.55× the normal rate (0.48–0.62), below normal in 8 of 9 years",
+     [("0.55", "m.special_causes.holiday.pooled.rate_ratio"), ("0.48", "m.special_causes.holiday.pooled.rr_lo"), ("0.62", "m.special_causes.holiday.pooled.rr_hi"),
+      ("8", "(holiday.rate_ratio < 1).sum()"), ("9", "len(holiday)")]),
+    ("clusters", "they run at 2.10× their year's rate", [("2.10", "m.redundancy.cluster_rr")]),
+    ("cusum", "flags all 8 clusters and raises 1.2 false alarm episodes a year",
+     [("8", "grid[(grid.rr == 2) & (grid.h == 3)].caught.iloc[0]"), ("8", "grid.clusters.iloc[0]"), ("1.2", "m.prospective.false_alarms_per_year")]),
+    ("forecast", "median actual ÷ forecast 1.02), but its own 90 % interval held the outcome only 7 times in 17, and 1 in 16 at twelve months",
+     [("1.02", "six.median_actual_over_expected"), ("7", "six.coverage_pi_disp * six.origins"), ("17", "six.origins"), ("1", "twelve.coverage_pi_disp * twelve.origins"), ("16", "twelve.origins")]),
+    ("calibrated", "covers 93 % and 92 %", [("93", "100 * cal6.coverage_pi_cal"), ("92", "100 * cal12.coverage_pi_cal")]),
+    ("baseline", "lower error at 4 of 17 six-month origins and 1 of 16 twelve-month ones",
+     [("4", "base(6, 'last_year').wins"), ("17", "base(6, 'last_year').origins"), ("1", "base(12, 'last_year').wins"), ("16", "base(12, 'last_year').origins")]),
+    ("baseline_one_year", "(lower error at 1 of 16 twelve-month origins)", [("1", "base(12, 'last_year').wins"), ("16", "base(12, 'last_year').origins")]),
+    ("baseline_frozen", "at 4 of 17 six-month origins and 1 of 16 twelve-month ones, so it is expected to lose",
+     [("4", "base(6, 'last_year').wins"), ("17", "base(6, 'last_year').origins"), ("1", "base(12, 'last_year').wins"), ("16", "base(12, 'last_year').origins")]),
+    ("next_year", "5,522 failures (calibrated interval 2,840–10,730), against 4,669 last year",
+     [("5,522", "m.forecast.next_year.expected"), ("2,840", "round(m.forecast.calibrated.next_year.pi_cal_lo, -1)"), ("10,730", "round(m.forecast.calibrated.next_year.pi_cal_hi, -1)"),
+      ("4,669", "m.forecast.next_year.last_year_failures")]),
+    ("spares", "ran short in 8.5 % of windows, against 12.6 % for the forecast alone and 15.9 % for last half-year's rate",
+     [("8.5", "100 * spares.mean_stockout_share['nb']"), ("12.6", "100 * spares.mean_stockout_share['poisson']"), ("15.9", "100 * spares.mean_stockout_share['rate']")]),
+    ("spares_target", "met at only 5 of 17 origins", [("5", "(spares.origins - spares.origins_over_target)['nb']"), ("17", "spares.origins['nb']")]),
+    ("catch", "catches **51 %** of failures with a median warning of 77 days, at 0.021 false alarms per drive-year. 27 % of failures give no warning",
+     [("51", "100 * m.policy_sim.monitoring.catch"), ("77", "m.policy_sim.monitoring.lead_median_d"), ("0.021", "m.policy_sim.monitoring.false_alarm_rate_per_drive_year"),
+      ("27", "100 * m.cm_efficacy.silent_share")]),
+    ("policy", "costs 5 planned swaps or more, the cheapest policy includes the alarm, and at a ratio of 10 it saves 34 %",
+     [("5", "5 if 'monitoring' in cheapest(5) and 'monitoring' in cheapest(10) and 'monitoring' in cheapest(20) else 0"), ("10", "10 if 'monitoring' in cheapest(10) else 0"), ("34", "100 * (1 - min(policy(10).cost_vs_rtf))")]),
+    ("prediction", "in all seven test years (median PR-AUC 0.057 against 0.041, at a prevalence of 0.0002)",
+     [("seven", "(pred.logistic_pr_auc > pred.gbm_pr_auc).sum()"), ("seven", "len(pred)"), ("0.057", "pred.logistic_pr_auc.median()"), ("0.041", "pred.gbm_pr_auc.median()"), ("0.0002", "pred.prevalence.median()")]),
+    ("pending", "rises from 0.23 % in 2017–18 to 2.1 % in 2025–26, so a rebuild meets more of them now than the history's average of 1.26 %",
+     [("0.23", "100 * lse.prevalence['2017–18']"), ("2.1", "100 * lse.prevalence['2025–26']"), ("1.26", "100 * m.lse.prevalence")]),
+    ("retired", "(0.040 per drive-year against 0.025), but the failures this could hide come to about 170 over nine years, 0.8 % of the observed count",
+     [("0.040", "m.retirement.totals.alarmed.retire_per_drive_year"), ("0.025", "m.retirement.totals.not_alarmed.retire_per_drive_year"), ("170", "round(m.retirement.hidden.hidden_failures, -1)"),
+      ("0.8", "100 * hidden.hidden_failures.sum() / hidden.observed_failures.sum()")]),
+]
+
 
 class Dot(dict):
     __getattr__ = dict.__getitem__
@@ -136,6 +192,7 @@ def sources(reports: Path) -> dict:
         "regimes": m.weibull_regimes, "cohort": m.batches["install cohort"], "grid": t("cusum_grid"), "small": m.shrinkage.half_split.year_ahead.mean_mae_small,
         "six": m.forecast.rolling.summary["6"], "twelve": m.forecast.rolling.summary["12"], "cal6": m.forecast.calibrated.summary["6"], "cal12": m.forecast.calibrated.summary["12"],
         "spares": spares[(spares.pooling == "model") & (spares.lead_weeks == 4)].set_index("method"), "pred": t("prediction_by_year"),
+        "ages": pd.Series({band.band_lo: band.afr_pct for band in m.afr_by_age_band_fleet}),
         "base": lambda horizon, name: baseline(t("forecast_baselines_backtest"), horizon, name),
         "hidden": t("retirement_hidden_failures"), "lse": t("lse_by_year").set_index("label"),
     }
@@ -177,14 +234,17 @@ def main() -> None:
     ap.add_argument("--reports", type=Path, default=ROOT / "reports")
     ap.add_argument("--json", type=Path)
     a = ap.parse_args()
-    got = check(CLAIMS, (ROOT / "reports" / "FULL_HISTORY.md").read_text(), sources(a.reports))
-    if a.json:
-        a.json.write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n")
-    bad = [c for c in got if c["problems"]]
-    print(f"{len(got)} claims, {sum(len(c['numbers']) for c in got)} numbers; {len(bad)} claims don't match")
-    for c in bad:
-        print(f"\n{c['id']}: {c['text']}\n   " + "\n   ".join(c["problems"]))
-    raise SystemExit(bool(bad))
+    names, failed = sources(a.reports), False
+    for name, claims, path in (("report", CLAIMS, ROOT / "reports" / "FULL_HISTORY.md"), ("README", README_CLAIMS, ROOT / "README.md")):
+        got = check(claims, path.read_text(), names)
+        if a.json and name == "report":
+            a.json.write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n")
+        bad = [c for c in got if c["problems"]]
+        print(f"{name}: {len(got)} claims, {sum(len(c['numbers']) for c in got)} numbers; {len(bad)} claims don't match")
+        for c in bad:
+            print(f"\n{c['id']}: {c['text']}\n   " + "\n   ".join(c["problems"]))
+        failed = failed or bool(bad)
+    raise SystemExit(failed)
 
 
 if __name__ == "__main__":
