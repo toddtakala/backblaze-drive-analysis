@@ -1,0 +1,100 @@
+{
+ "contest": {
+  "years": 7,
+  "median_pr_auc": {
+   "logistic": 0.056664996232305934,
+   "gbm": 0.04134122081813146,
+   "xgboost": 0.05026671208944399,
+   "xgboost_monotone": 0.04934129181767188
+  },
+  "years_xgboost_beats_logistic": 0,
+  "years_xgboost_beats_sklearn": 6,
+  "years_monotone_beats_plain": 2,
+  "years_monotone_beats_logistic": 1,
+  "median_trees": {
+   "xgboost": 380.0,
+   "xgboost_monotone": 112.0
+  }
+ },
+ "survival": {
+  "fit_landmarks": [
+   "2022-10-01",
+   "2023-10-01",
+   "2024-10-01"
+  ],
+  "test_landmark": "2025-10-01",
+  "follow_days": 364,
+  "fit_rows": 703836,
+  "fit_failures": 11096,
+  "fit_left_early": 387,
+  "test_rows": 326527,
+  "test_failures": 4340,
+  "test_left_early": 6986,
+  "test_age_missing": 302,
+  "test_models_unseen": 9634,
+  "trees": {
+   "aft": {
+    "trees": 180
+   },
+   "cox": {
+    "trees": 77
+   },
+   "binary": {
+    "trees": 102
+   }
+  },
+  "best": "XGBoost, accelerated failure time",
+  "by_model": [
+   {
+    "model": "XGBoost, accelerated failure time",
+    "concordance": 0.8005764893297459,
+    "roc_auc_90d": 0.8366987773558827,
+    "roc_auc_364d": 0.802772273158681,
+    "pr_auc_year": 0.23191995160000567,
+    "top_1pct_share_of_failures": 0.27741935483870966,
+    "top_1pct_precision": 0.376720901126408,
+    "prevalence_year": 0.0135819816549363
+   },
+   {
+    "model": "XGBoost, Cox",
+    "concordance": 0.7942832682385986,
+    "roc_auc_90d": 0.827366539257496,
+    "roc_auc_364d": 0.7966239861984343,
+    "pr_auc_year": 0.22704136053533716,
+    "top_1pct_share_of_failures": 0.2815668202764977,
+    "top_1pct_precision": 0.38235294117647056,
+    "prevalence_year": 0.0135819816549363
+   },
+   {
+    "model": "XGBoost, yes/no within a year",
+    "concordance": 0.78961201487124,
+    "roc_auc_90d": 0.827983006793557,
+    "roc_auc_364d": 0.7919216816913126,
+    "pr_auc_year": 0.2277552867972178,
+    "top_1pct_share_of_failures": 0.2815668202764977,
+    "top_1pct_precision": 0.38235294117647056,
+    "prevalence_year": 0.0135819816549363
+   },
+   {
+    "model": "Cox regression",
+    "concordance": 0.768786262291963,
+    "roc_auc_90d": 0.8033909028641457,
+    "roc_auc_364d": 0.7710919348705545,
+    "pr_auc_year": 0.18239477257035597,
+    "top_1pct_share_of_failures": 0.23663594470046084,
+    "top_1pct_precision": 0.3213391739674593,
+    "prevalence_year": 0.0135819816549363
+   },
+   {
+    "model": "Cox regression, age and maker only",
+    "concordance": 0.6440316922069643,
+    "roc_auc_90d": 0.6332732868959607,
+    "roc_auc_364d": 0.6477631536029449,
+    "pr_auc_year": 0.026149044294021977,
+    "top_1pct_share_of_failures": 0.02119815668202765,
+    "top_1pct_precision": 0.028615863141524107,
+    "prevalence_year": 0.0135819816549363
+   }
+  ]
+ }
+}

@@ -76,3 +76,16 @@ def test_first_day_and_sojourn():
     prob = np.array([[0.1, 0.2, 0.7, 0.9], [0.0, 0.1, 0.2, 0.3]])
     assert health.first_day_above(prob, 0.5).tolist() == [3, math.inf]
     assert health.sojourn_days(health.left_to_right(3, stay=0.98)).tolist() == pytest.approx([50, 50, math.inf])
+
+
+def test_concordance_counts_usable_pairs_and_half_for_ties():
+    from bbrel import ranking
+
+    time, event = [1, 2, 3, 4], [True, True, False, False]
+    assert ranking.concordance(time, event, [4, 3, 2, 1]) == 1                       # riskiest failed first
+    assert ranking.concordance(time, event, [1, 2, 3, 4]) == 0
+    assert ranking.concordance(time, event, [1, 1, 1, 1]) == 0.5
+    # a drive that left on day 1 without failing says nothing about the drives after it: 3 usable pairs, not 6
+    assert ranking.concordance([1, 2, 3, 4], [False, True, True, False], [9, 3, 2, 1]) == 1
+    known, failed = ranking.known_by([10, 50, 200, 364], [True, False, True, False], 90)
+    assert known.tolist() == [True, False, True, True] and failed.tolist() == [True, False, False]

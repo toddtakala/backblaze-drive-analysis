@@ -62,6 +62,8 @@ Code checks every number in this table against the results files (`scripts/check
 | **Alarm rule, by experiment** | A designed experiment ran all 64 combinations of six alarm settings on nine past years. **No change beats the rule in use**, which is the cheapest of the 64 on the six years used to pick and on the three later years. The rule this study recommended earlier, which adds reallocated-sector growth, catches more failures but costs 12.2 more planned swaps per 1,000 drives a year on those three years. [The experiment](docs/alarm-doe.md). |
 | **A/B test** | The two rules are compared on 350,252 drives assigned at random, with the design frozen before the data exist and four planned looks to September 2027. Checked by random splits of nine past years with the same rule on both halves, the planned test finds a difference that is not there 4.8 % of the time; looking every week finds one 31.8 % of the time, and counting drive-days as drives 88.7 %. [The test](docs/ab-test.md). |
 | **Graphical models** | The fault tree, rebuilt as a Bayesian network of 46 nodes, returns the tree's number and also runs backwards: if a group lost data, the chance that a fleet-wide cluster was on is 32 %, against 4.9 % on an ordinary day. A hidden Markov model of drive health, fitted without being told which drives failed, finds a degrading state that fails within 30 days 23 times as often as a healthy one. As an alarm it ties the rule in use: 60.1 against 59.7 planned swaps per 1,000 drives. [The three models](docs/graphical-models.md). |
+| **Rate over time** | A small Keras network splits the fleet's daily failures into a trend, seasons and what is left. Failures are recorded 1.48 times as often on a Thursday as on a Sunday, and at 0.59 of the usual rate over the year-end shutdown. Of the 23 weeks with the most left unexplained, 13 are weeks already marked as clusters. It does not forecast: asked for the next year it said 8,808 failures against 4,669 actual, where last year's rate gave 4,924. [The decomposition](docs/rate-decomposition.md). |
+| **XGBoost** | Entered in the 7-day contest under its rules, XGBoost beats the study's other boosting model in 6 of 7 test years and logistic regression in none. Over a year its survival mode does best: of two drives, it picks the one that fails first 80 % of the time, against 77 % for a Cox regression and 64 % from age and maker alone. [Both parts](docs/xgboost.md). |
 | **Failure prediction** | Predicting failure 7 days ahead from SMART, trained on three years and tested on the next: logistic regression beats gradient boosting in all seven test years (median PR-AUC 0.057 against 0.041, at a prevalence of 0.0002). The ranking degrades on models new to the fleet, so retrain or fall back to the SMART rule in a model's first year. |
 | **Unreadable sectors** | The share of drive-days with a pending (unreadable) sector rises from 0.23 % in 2017–18 to 2.1 % in 2025–26, so a rebuild meets more of them now than the history's average of 1.26 % suggests. |
 | **Retirement** | Drives with alarms are retired more often (0.040 per drive-year against 0.025), but the failures this could hide come to about 170 over nine years, 0.8 % of the observed count. Retirement is not a disguised failure channel. |
@@ -1016,6 +1018,20 @@ causes. A hidden Markov model infers three health states from the daily SMART si
 alarm the designed experiment compared, so as an alarm it matches the rule in use and does not beat it.
 
 ![The health model](reports/figures/92_health_hmm.png)
+
+## The failure rate taken apart, and XGBoost in two roles
+
+![The fleet's failure rate, taken apart](reports/figures/93_rate_decomposition.png)
+
+[`docs/rate-decomposition.md`](docs/rate-decomposition.md) models daily failure counts with a small Keras network: a trend, a day-of-week
+effect, a time-of-year effect and a year-end shutdown, for the fleet and for 23 drive models sharing the same seasons. The seasons agree with
+the rest of the study, and the leftover finds the clusters. The page also keeps two designs that failed: a free-form trend that swallowed the
+clusters, and a forecast that continued the trend and missed badly.
+
+[`docs/xgboost.md`](docs/xgboost.md) enters XGBoost in the 7-day prediction contest, where it loses to logistic regression in every year,
+and then uses its survival mode to rank which drives fail first over a year, where it beats the Cox regression.
+
+![XGBoost](reports/figures/95_xgboost.png)
 
 ## The study as an ontology
 

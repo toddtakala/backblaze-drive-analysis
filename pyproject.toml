@@ -13,6 +13,7 @@ dependencies = [
 [project.optional-dependencies]
 notebook = ["jupyter", "nbconvert", "ipykernel"]
 graphs = ["pgmpy", "hmmlearn"]     # docs/graphical-models.md
+learn = ["tensorflow", "xgboost"]   # docs/rate-decomposition.md, docs/xgboost.md
 test = ["pytest", "pyyaml"]
 
 [build-system]

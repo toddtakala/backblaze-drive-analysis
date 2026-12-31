@@ -1,0 +1,145 @@
+{
+ "chosen": {
+  "trend_waves": 4,
+  "shortest_wave_years": 3.0,
+  "forecast_rule": "continued",
+  "flexibility": [
+   {
+    "waves": 1,
+    "shortest_wave_years": 12.0,
+    "left_out_deviance": 7341.773016137879
+   },
+   {
+    "waves": 2,
+    "shortest_wave_years": 6.0,
+    "left_out_deviance": 6976.431137448555
+   },
+   {
+    "waves": 4,
+    "shortest_wave_years": 3.0,
+    "left_out_deviance": 6697.488063196056
+   }
+  ],
+  "rules_on_earlier_year": [
+   {
+    "rule": "last value",
+    "forecast": 5231.476393715783,
+    "actual": 4378.0,
+    "weekly_wape": 0.25173773594514653
+   },
+   {
+    "rule": "last year's average",
+    "forecast": 5079.348398075713,
+    "actual": 4378.0,
+    "weekly_wape": 0.2305332259814425
+   },
+   {
+    "rule": "continued",
+    "forecast": 4539.687046126421,
+    "actual": 4378.0,
+    "weekly_wape": 0.18853389149243183
+   }
+  ],
+  "blocks_of_weeks": 8,
+  "folds": 4
+ },
+ "span": {
+  "from": "2017-10-01",
+  "through": "2026-09-30",
+  "days": 3286,
+  "failures": 22850,
+  "models": 23,
+  "fitted_through_for_held_out": "2025-09-30"
+ },
+ "trend": {
+  "afr_first_pct": 0.6670343225838191,
+  "afr_last_pct": 1.3662640341838048,
+  "afr_min_pct": 0.6670343225838191,
+  "afr_max_pct": 2.036655178374009,
+  "min_on": "2017-10-01",
+  "max_on": "2019-05-26"
+ },
+ "weekday": {
+  "lowest": "Sunday",
+  "lowest_multiplier": 0.7554252558355792,
+  "highest": "Thursday",
+  "highest_multiplier": 1.1160785855080793,
+  "highest_over_lowest": 1.477417622572838
+ },
+ "holiday": {
+  "multiplier": 0.5870779926744147,
+  "multiplier_all_models_fit": 0.5901148123814163
+ },
+ "time_of_year": {
+  "lowest_multiplier": 0.8566976407178597,
+  "lowest_on": "February 5",
+  "highest_multiplier": 1.1616288438193465,
+  "highest_on": "April 25"
+ },
+ "left_over": {
+  "weekly_sd_of_log": 0.3886772400973444,
+  "cluster_weeks": 23,
+  "median_in_cluster_weeks": 1.7834364359529187,
+  "median_elsewhere": 0.9551761837239465,
+  "top_weeks_that_are_cluster_weeks": 13,
+  "largest": {
+   "week_ending": "2017-12-10",
+   "ratio": 3.5586932049047735
+  }
+ },
+ "against_classical": {
+  "trend_correlation_with_stl": 0.9548290263161252,
+  "deviance_network": 7403.827827297119,
+  "deviance_regression": 7313.182952033562,
+  "deviance_no_seasons_no_trend": 8893.851484243773
+ },
+ "free_form_trend": {
+  "waves": 8,
+  "deviance": 6120.775443687581,
+  "trend_afr_min_pct": 0.5178233780600329,
+  "trend_afr_max_pct": 4.168397895869502,
+  "median_left_over_in_cluster_weeks": 1.0859992483391177,
+  "top_weeks_that_are_cluster_weeks": 4
+ },
+ "models": {
+  "rising": 13,
+  "falling": 6,
+  "steady": 4,
+  "weekday_highest_over_lowest": 1.4851020992682888
+ },
+ "held_out": {
+  "fleet": {
+   "actual": 4669.0,
+   "network": 8807.87133199951,
+   "regression": 4154.353071928786,
+   "last_years_rate": 4923.827083979195,
+   "network_by_rule": {
+    "last value": 4965.610436674654,
+    "last year's average": 5007.886824389802,
+    "continued": 8807.87133199951
+   },
+   "weekly_wape": {
+    "network": 0.9583017711356994,
+    "regression": 0.27375364251991685,
+    "last_years_rate": 0.30778715308121773,
+    "network_by_rule": {
+     "last value": 0.2899197025641049,
+     "last year's average": 0.2933490057939447,
+     "continued": 0.9583017711356994
+    }
+   }
+  },
+  "by_model": {
+   "models": 23,
+   "actual": 4540.0,
+   "wape_network": 11.380544161124117,
+   "wape_last_years_rate": 0.21971398060432235,
+   "wape_network_by_rule": {
+    "last value": 0.46467375999969973,
+    "last year's average": 0.26076022309303376,
+    "continued": 11.380544161124117
+   },
+   "models_network_closer": 4
+  }
+ }
+}
