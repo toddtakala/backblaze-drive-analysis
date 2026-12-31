@@ -1,901 +1,901 @@
 design,link_d,cost_ratio,scenario,bound,policy,cost,cost_vs_rtf
-"3-year test, 365-day link",365,2,fresh,est,run to failure,22639.436854189902,1.0
-"3-year test, 365-day link",365,2,fresh,est,SMART rule,34061.75905616089,1.5045320815856356
-"3-year test, 365-day link",365,2,fresh,est,landmark: life rule,21659.23540740484,0.9567038061459707
-"3-year test, 365-day link",365,2,fresh,est,landmark: best in hindsight,22200.166486865033,0.9805971159903841
-"3-year test, 365-day link",365,2,fresh,est,recal: life rule,23479.59413773603,1.0371103437314801
-"3-year test, 365-day link",365,2,fresh,est,landmark: repriced life rule,21659.23540740484,0.9567038061459707
-"3-year test, 365-day link",365,2,fresh,est,recal: repriced life rule,23479.59413773603,1.0371103437314801
-"3-year test, 365-day link",365,2,fresh,est,landmark: best on the paths,21531.97691255852,0.9510827080742327
-"3-year test, 365-day link",365,2,fresh,est,recal: best on the paths,23380.102908362896,1.0327157454906357
-"3-year test, 365-day link",365,2,every removal,est,run to failure,23313.353150060873,1.0
-"3-year test, 365-day link",365,2,every removal,est,SMART rule,36078.252784426884,1.5475359787243939
-"3-year test, 365-day link",365,2,every removal,est,landmark: life rule,22478.086111464567,0.9641721620557991
-"3-year test, 365-day link",365,2,every removal,est,landmark: best in hindsight,23068.16607734456,0.9894829769386616
-"3-year test, 365-day link",365,2,every removal,est,recal: life rule,24449.25403603311,1.0487231878941135
-"3-year test, 365-day link",365,2,every removal,est,landmark: repriced life rule,22478.648565477724,0.9641962878865853
-"3-year test, 365-day link",365,2,every removal,est,recal: repriced life rule,24357.963718463063,1.044807392642249
-"3-year test, 365-day link",365,2,every removal,est,landmark: best on the paths,22313.97462820001,0.9571327849997308
-"3-year test, 365-day link",365,2,every removal,est,recal: best on the paths,24275.8716407011,1.0412861455168974
-"3-year test, 365-day link",365,2,every removal,lo,run to failure,23018.34559522302,1.0
-"3-year test, 365-day link",365,2,every removal,lo,SMART rule,35208.58939666358,1.52958818221803
-"3-year test, 365-day link",365,2,every removal,lo,landmark: life rule,22120.37622129748,0.9609889698540326
-"3-year test, 365-day link",365,2,every removal,lo,landmark: best in hindsight,22688.578387329908,0.9856737224433041
-"3-year test, 365-day link",365,2,every removal,lo,recal: life rule,24024.61648997932,1.0437160390434457
-"3-year test, 365-day link",365,2,every removal,lo,landmark: repriced life rule,22121.05889942766,0.961018627855619
-"3-year test, 365-day link",365,2,every removal,lo,recal: repriced life rule,24024.61648997932,1.0437160390434457
-"3-year test, 365-day link",365,2,every removal,lo,landmark: best on the paths,21972.434629386044,0.9545618532178943
-"3-year test, 365-day link",365,2,every removal,lo,recal: best on the paths,23882.877040994925,1.0375583658780116
-"3-year test, 365-day link",365,2,every removal,hi,run to failure,23788.227085734354,1.0
-"3-year test, 365-day link",365,2,every removal,hi,SMART rule,37458.68583967722,1.574673291316483
-"3-year test, 365-day link",365,2,every removal,hi,landmark: life rule,23052.922620304238,0.9690895642293967
-"3-year test, 365-day link",365,2,every removal,hi,landmark: best in hindsight,23678.85510150581,0.9954022641605715
-"3-year test, 365-day link",365,2,every removal,hi,recal: life rule,25133.21753749653,1.0565401720319358
-"3-year test, 365-day link",365,2,every removal,hi,landmark: repriced life rule,22891.870584057455,0.9623193229808018
-"3-year test, 365-day link",365,2,every removal,hi,recal: repriced life rule,25033.301504849725,1.0523399417126817
-"3-year test, 365-day link",365,2,every removal,hi,landmark: best on the paths,22859.99558822348,0.9609793746223514
-"3-year test, 365-day link",365,2,every removal,hi,recal: best on the paths,24909.946903450145,1.0471544101909334
-"3-year test, 365-day link",365,2,failures only,est,run to failure,23313.353150060873,1.0
-"3-year test, 365-day link",365,2,failures only,est,SMART rule,34795.76090977429,1.4925249356368728
-"3-year test, 365-day link",365,2,failures only,est,landmark: life rule,22234.69747332443,0.9537322808180587
-"3-year test, 365-day link",365,2,failures only,est,landmark: best in hindsight,22771.74783828223,0.9767684507547029
-"3-year test, 365-day link",365,2,failures only,est,recal: life rule,24057.36521003296,1.0319135585165768
-"3-year test, 365-day link",365,2,failures only,est,landmark: repriced life rule,22235.70515018028,0.95377550398074
-"3-year test, 365-day link",365,2,failures only,est,recal: repriced life rule,24057.36521003296,1.0319135585165768
-"3-year test, 365-day link",365,2,failures only,est,landmark: best on the paths,22120.41161601194,0.9488301178140126
-"3-year test, 365-day link",365,2,failures only,est,recal: best on the paths,23979.08210657174,1.0285556930496345
-"3-year test, 365-day link",365,2,failures only,lo,run to failure,23018.34559522302,1.0
-"3-year test, 365-day link",365,2,failures only,lo,SMART rule,34736.71076749507,1.5090880716772255
-"3-year test, 365-day link",365,2,failures only,lo,landmark: life rule,22028.771100953618,0.9570093128467595
-"3-year test, 365-day link",365,2,failures only,lo,landmark: best in hindsight,22576.40547454363,0.9808005263084109
-"3-year test, 365-day link",365,2,failures only,lo,recal: life rule,23874.471399656748,1.0371931944844637
-"3-year test, 365-day link",365,2,failures only,lo,landmark: repriced life rule,22029.619536901428,0.9570461719661215
-"3-year test, 365-day link",365,2,failures only,lo,recal: repriced life rule,23874.471399656748,1.0371931944844637
-"3-year test, 365-day link",365,2,failures only,lo,landmark: best on the paths,21899.74961950323,0.9514041540869065
-"3-year test, 365-day link",365,2,failures only,lo,recal: best on the paths,23767.908327324425,1.0325637100633749
-"3-year test, 365-day link",365,2,failures only,hi,run to failure,23788.227085734354,1.0
-"3-year test, 365-day link",365,2,failures only,hi,SMART rule,34890.347874837724,1.4667065245800197
-"3-year test, 365-day link",365,2,failures only,hi,landmark: life rule,22566.10579458575,0.948624952723715
-"3-year test, 365-day link",365,2,failures only,hi,landmark: best in hindsight,23086.146530875907,0.9704862177274455
-"3-year test, 365-day link",365,2,failures only,hi,recal: life rule,24351.340248742017,1.0236719264944867
-"3-year test, 365-day link",365,2,failures only,hi,landmark: repriced life rule,22567.371703148572,0.9486781684828492
-"3-year test, 365-day link",365,2,failures only,hi,recal: repriced life rule,24351.340248742017,1.0236719264944867
-"3-year test, 365-day link",365,2,failures only,hi,landmark: best on the paths,22466.375909139057,0.9444325475861964
-"3-year test, 365-day link",365,2,failures only,hi,recal: best on the paths,24280.39613911519,1.0206896063168989
-"3-year test, 365-day link",365,2,measured split,est,run to failure,23987.812109485512,1.0
-"3-year test, 365-day link",365,2,measured split,est,SMART rule,35430.117233704754,1.477004950347039
-"3-year test, 365-day link",365,2,measured split,est,landmark: life rule,22802.23519875607,0.9505758630541953
-"3-year test, 365-day link",365,2,measured split,est,landmark: best in hindsight,23336.816688234772,0.9728614090239053
-"3-year test, 365-day link",365,2,measured split,est,recal: life rule,24633.282715180554,1.0269082733660317
-"3-year test, 365-day link",365,2,measured split,est,landmark: repriced life rule,22803.434585262916,0.9506258628833324
-"3-year test, 365-day link",365,2,measured split,est,recal: repriced life rule,24633.282715180554,1.0269082733660317
-"3-year test, 365-day link",365,2,measured split,est,landmark: best on the paths,22695.89782258123,0.946142887854561
-"3-year test, 365-day link",365,2,measured split,est,recal: best on the paths,24559.097785742575,1.023815664123497
-"3-year test, 365-day link",365,2,measured split,lo,run to failure,23310.92278023834,1.0
-"3-year test, 365-day link",365,2,measured split,lo,SMART rule,34695.27009312073,1.4883696548698357
-"3-year test, 365-day link",365,2,measured split,lo,landmark: life rule,22218.821714435573,0.953150672064832
-"3-year test, 365-day link",365,2,measured split,lo,landmark: best in hindsight,22754.293821328964,0.9761215390674601
-"3-year test, 365-day link",365,2,measured split,lo,recal: life rule,24038.712689942968,1.031220982393782
-"3-year test, 365-day link",365,2,measured split,lo,landmark: repriced life rule,22219.85873313693,0.9531951584505118
-"3-year test, 365-day link",365,2,measured split,lo,recal: repriced life rule,24038.712689942968,1.031220982393782
-"3-year test, 365-day link",365,2,measured split,lo,landmark: best on the paths,22106.48699974355,0.948331698755579
-"3-year test, 365-day link",365,2,measured split,lo,recal: best on the paths,23962.81449083087,1.0279650752884466
-"3-year test, 365-day link",365,2,measured split,hi,run to failure,25329.39509923083,1.0
-"3-year test, 365-day link",365,2,measured split,hi,SMART rule,36670.43763792411,1.447742336295969
-"3-year test, 365-day link",365,2,measured split,hi,landmark: life rule,23920.924807280913,0.9443938441312131
-"3-year test, 365-day link",365,2,measured split,hi,landmark: best in hindsight,24446.72767494975,0.9651524475486631
-"3-year test, 365-day link",365,2,measured split,hi,recal: life rule,25753.557760217558,1.0167458661892643
-"3-year test, 365-day link",365,2,measured split,hi,landmark: repriced life rule,23922.523564036244,0.9444569627627108
-"3-year test, 365-day link",365,2,measured split,hi,recal: repriced life rule,25684.93993786714,1.0140368468036216
-"3-year test, 365-day link",365,2,measured split,hi,landmark: best on the paths,23830.737386799687,0.9408332608591725
-"3-year test, 365-day link",365,2,measured split,hi,recal: best on the paths,25684.93993786714,1.0140368468036216
-"3-year test, 365-day link",365,3,fresh,est,run to failure,33959.155281284875,1.0
-"3-year test, 365-day link",365,3,fresh,est,SMART rule,36776.138584241264,1.082952101712284
-"3-year test, 365-day link",365,3,fresh,est,landmark: life rule,29915.494530868917,0.8809257557521035
-"3-year test, 365-day link",365,3,fresh,est,landmark: best in hindsight,29915.494530868917,0.8809257557521035
-"3-year test, 365-day link",365,3,fresh,est,recal: life rule,30177.224417331694,0.8886329523621151
-"3-year test, 365-day link",365,3,fresh,est,landmark: repriced life rule,29915.494530868917,0.8809257557521035
-"3-year test, 365-day link",365,3,fresh,est,recal: repriced life rule,30177.224417331694,0.8886329523621151
-"3-year test, 365-day link",365,3,fresh,est,landmark: best on the paths,29607.393490123217,0.8718530612697559
-"3-year test, 365-day link",365,3,fresh,est,recal: best on the paths,30177.224417331694,0.8886329523621151
-"3-year test, 365-day link",365,3,every removal,est,run to failure,34970.0297250913,1.0
-"3-year test, 365-day link",365,3,every removal,est,SMART rule,39800.879176640556,1.1381425606305127
-"3-year test, 365-day link",365,3,every removal,est,landmark: life rule,31288.201651791605,0.8947147571150633
-"3-year test, 365-day link",365,3,every removal,est,landmark: best in hindsight,31288.201651791605,0.8947147571150633
-"3-year test, 365-day link",365,3,every removal,est,recal: life rule,31766.567523305624,0.908394066949072
-"3-year test, 365-day link",365,3,every removal,est,landmark: repriced life rule,31176.388576855745,0.8915173599205269
-"3-year test, 365-day link",365,3,every removal,est,recal: repriced life rule,31767.796266038484,0.9084292039719033
-"3-year test, 365-day link",365,3,every removal,est,landmark: best on the paths,30843.29128762011,0.8819921381276317
-"3-year test, 365-day link",365,3,every removal,est,recal: best on the paths,31753.04851533965,0.9080074785454518
-"3-year test, 365-day link",365,3,every removal,lo,run to failure,34527.518392834536,1.0
-"3-year test, 365-day link",365,3,every removal,lo,SMART rule,38496.384094995345,1.1149478991512018
-"3-year test, 365-day link",365,3,every removal,lo,landmark: life rule,30687.769934551823,0.8887916468656615
-"3-year test, 365-day link",365,3,every removal,lo,landmark: best in hindsight,30687.769934551823,0.8887916468656615
-"3-year test, 365-day link",365,3,every removal,lo,recal: life rule,31071.654136557256,0.8999098569159123
-"3-year test, 365-day link",365,3,every removal,lo,landmark: repriced life rule,30678.412790888702,0.8885206414734794
-"3-year test, 365-day link",365,3,every removal,lo,recal: repriced life rule,31076.0156216914,0.9000361760183894
-"3-year test, 365-day link",365,3,every removal,lo,landmark: best on the paths,30303.32787406334,0.8776572798916288
-"3-year test, 365-day link",365,3,every removal,lo,recal: best on the paths,31071.654136557256,0.8999098569159123
-"3-year test, 365-day link",365,3,every removal,hi,run to failure,35682.34062860152,1.0
-"3-year test, 365-day link",365,3,every removal,hi,SMART rule,41871.528759515735,1.1734524143282576
-"3-year test, 365-day link",365,3,every removal,hi,landmark: life rule,32254.3719509411,0.9039309468697605
-"3-year test, 365-day link",365,3,every removal,hi,landmark: best in hindsight,32254.3719509411,0.9039309468697605
-"3-year test, 365-day link",365,3,every removal,hi,recal: life rule,32884.20080333385,0.9215819428890044
-"3-year test, 365-day link",365,3,every removal,hi,landmark: repriced life rule,32102.947039364688,0.8996872535214874
-"3-year test, 365-day link",365,3,every removal,hi,recal: repriced life rule,32831.73715744636,0.9201116456785844
-"3-year test, 365-day link",365,3,every removal,hi,landmark: best on the paths,31711.12132501167,0.8887063114798394
-"3-year test, 365-day link",365,3,every removal,hi,recal: best on the paths,32828.37933002354,0.9200175423388464
-"3-year test, 365-day link",365,3,failures only,est,run to failure,34970.0297250913,1.0
-"3-year test, 365-day link",365,3,failures only,est,SMART rule,37877.14136466155,1.0831315175429883
-"3-year test, 365-day link",365,3,failures only,est,landmark: life rule,30769.875309346236,0.8798927410481606
-"3-year test, 365-day link",365,3,failures only,est,landmark: best in hindsight,30769.875309346236,0.8798927410481606
-"3-year test, 365-day link",365,3,failures only,est,recal: life rule,31028.1967558949,0.8872796791943216
-"3-year test, 365-day link",365,3,failures only,est,landmark: repriced life rule,30765.512933793674,0.8797679949273578
-"3-year test, 365-day link",365,3,failures only,est,recal: repriced life rule,31037.133870352947,0.8875352441603312
-"3-year test, 365-day link",365,3,failures only,est,landmark: best on the paths,30469.084195480315,0.8712913439023612
-"3-year test, 365-day link",365,3,failures only,est,recal: best on the paths,31028.168325807,0.8872788662099427
-"3-year test, 365-day link",365,3,failures only,lo,run to failure,34527.518392834536,1.0
-"3-year test, 365-day link",365,3,failures only,lo,SMART rule,37788.56615124272,1.0944477886104014
-"3-year test, 365-day link",365,3,failures only,lo,landmark: life rule,30491.134700548315,0.8830966174179524
-"3-year test, 365-day link",365,3,failures only,lo,landmark: best in hindsight,30491.134700548315,0.8830966174179524
-"3-year test, 365-day link",365,3,failures only,lo,recal: life rule,30790.469823211675,0.8917660827197356
-"3-year test, 365-day link",365,3,failures only,lo,landmark: repriced life rule,30485.03154591108,0.8829198553765049
-"3-year test, 365-day link",365,3,failures only,lo,recal: repriced life rule,30797.679538258853,0.8919748934128514
-"3-year test, 365-day link",365,3,failures only,lo,landmark: best on the paths,30162.366481125995,0.8735746988229992
-"3-year test, 365-day link",365,3,failures only,lo,recal: best on the paths,30790.469823211675,0.8917660827197356
-"3-year test, 365-day link",365,3,failures only,hi,run to failure,35682.34062860152,1.0
-"3-year test, 365-day link",365,3,failures only,hi,SMART rule,38019.02181225672,1.0654856475918006
-"3-year test, 365-day link",365,3,failures only,hi,landmark: life rule,31218.565099701398,0.8749023900825008
-"3-year test, 365-day link",365,3,failures only,hi,landmark: best in hindsight,31218.565099701398,0.8749023900825008
-"3-year test, 365-day link",365,3,failures only,hi,recal: life rule,31410.328988219928,0.8802765859771732
-"3-year test, 365-day link",365,3,failures only,hi,landmark: repriced life rule,31217.01215309815,0.8748588686493243
-"3-year test, 365-day link",365,3,failures only,hi,recal: repriced life rule,31422.018679868146,0.8806041903731373
-"3-year test, 365-day link",365,3,failures only,hi,landmark: best on the paths,30962.70677863994,0.8677319433978353
-"3-year test, 365-day link",365,3,failures only,hi,recal: best on the paths,31402.71263904147,0.8800631372783411
-"3-year test, 365-day link",365,3,measured split,est,run to failure,35981.71816422825,1.0
-"3-year test, 365-day link",365,3,measured split,est,SMART rule,38828.67585055747,1.0791223385535702
-"3-year test, 365-day link",365,3,measured split,est,landmark: life rule,31614.900488457613,0.87863787782897
-"3-year test, 365-day link",365,3,measured split,est,landmark: best in hindsight,31614.900488457613,0.87863787782897
-"3-year test, 365-day link",365,3,measured split,est,recal: life rule,31867.797841378993,0.8856663735713662
-"3-year test, 365-day link",365,3,measured split,est,landmark: repriced life rule,31611.092431466845,0.8785320447230192
-"3-year test, 365-day link",365,3,measured split,est,recal: repriced life rule,31877.620582444546,0.8859393661233261
-"3-year test, 365-day link",365,3,measured split,est,landmark: best on the paths,31319.18088278354,0.8704192706928587
-"3-year test, 365-day link",365,3,measured split,est,recal: best on the paths,31865.917813894695,0.885614124051882
-"3-year test, 365-day link",365,3,measured split,lo,run to failure,34966.38417035751,1.0
-"3-year test, 365-day link",365,3,measured split,lo,SMART rule,37726.40513968108,1.0789335538921225
-"3-year test, 365-day link",365,3,measured split,lo,landmark: life rule,30740.803435656882,0.8791530541415594
-"3-year test, 365-day link",365,3,measured split,lo,landmark: best in hindsight,30740.803435656882,0.8791530541415594
-"3-year test, 365-day link",365,3,measured split,lo,recal: life rule,30990.029037052773,0.8862806313077215
-"3-year test, 365-day link",365,3,measured split,lo,landmark: repriced life rule,30736.867434601103,0.8790404888549516
-"3-year test, 365-day link",365,3,measured split,lo,recal: repriced life rule,30999.531179586793,0.8865523820980727
-"3-year test, 365-day link",365,3,measured split,lo,landmark: best on the paths,30445.026027023818,0.8706941466608195
-"3-year test, 365-day link",365,3,measured split,lo,recal: best on the paths,30988.60156537985,0.8862398071931671
-"3-year test, 365-day link",365,3,measured split,hi,run to failure,37994.09264884622,1.0
-"3-year test, 365-day link",365,3,measured split,hi,SMART rule,40689.156456886485,1.0709337589121795
-"3-year test, 365-day link",365,3,measured split,hi,landmark: life rule,33269.93173474462,0.8756606465704068
-"3-year test, 365-day link",365,3,measured split,hi,landmark: best in hindsight,33269.93173474462,0.8756606465704068
-"3-year test, 365-day link",365,3,measured split,hi,recal: life rule,33496.15505583653,0.8816148174775195
-"3-year test, 365-day link",365,3,measured split,hi,landmark: repriced life rule,33199.991892289945,0.8738198382347246
-"3-year test, 365-day link",365,3,measured split,hi,recal: repriced life rule,33562.41627665625,0.8833588049292566
-"3-year test, 365-day link",365,3,measured split,hi,landmark: best on the paths,32994.10410732627,0.8684008962200657
-"3-year test, 365-day link",365,3,measured split,hi,recal: best on the paths,33489.58459518473,0.8814418837345683
-"3-year test, 365-day link",365,5,fresh,est,run to failure,56598.59213547479,1.0
-"3-year test, 365-day link",365,5,fresh,est,SMART rule,42204.89764040204,0.7456881178136039
-"3-year test, 365-day link",365,5,fresh,est,landmark: life rule,43499.41125393424,0.7685599519827938
-"3-year test, 365-day link",365,5,fresh,est,landmark: best in hindsight,43891.97680358341,0.7754959116036538
-"3-year test, 365-day link",365,5,fresh,est,recal: life rule,40431.66758594422,0.7143581856093998
-"3-year test, 365-day link",365,5,fresh,est,landmark: repriced life rule,43499.41125393424,0.7685599519827938
-"3-year test, 365-day link",365,5,fresh,est,recal: repriced life rule,40431.66758594422,0.7143581856093998
-"3-year test, 365-day link",365,5,fresh,est,landmark: best on the paths,43079.689209690776,0.7611441837029255
-"3-year test, 365-day link",365,5,fresh,est,recal: best on the paths,39915.3648068882,0.7052360014776782
-"3-year test, 365-day link",365,5,every removal,est,run to failure,58283.382875152194,1.0
-"3-year test, 365-day link",365,5,every removal,est,SMART rule,47246.13196106749,0.8106278261554
-"3-year test, 365-day link",365,5,every removal,est,landmark: life rule,46175.36551971739,0.7922560984256666
-"3-year test, 365-day link",365,5,every removal,est,landmark: best in hindsight,46415.54142331918,0.7963769282703629
-"3-year test, 365-day link",365,5,every removal,est,recal: life rule,43741.52076045195,0.7504972876085435
-"3-year test, 365-day link",365,5,every removal,est,landmark: repriced life rule,46415.54142331918,0.7963769282703629
-"3-year test, 365-day link",365,5,every removal,est,recal: repriced life rule,43835.57067753546,0.7521109536732771
-"3-year test, 365-day link",365,5,every removal,est,landmark: best on the paths,46081.90141692006,0.7906524834982775
-"3-year test, 365-day link",365,5,every removal,est,recal: best on the paths,43625.76140881124,0.7485111408557258
-"3-year test, 365-day link",365,5,every removal,lo,run to failure,57545.863988057354,1.0
-"3-year test, 365-day link",365,5,every removal,lo,SMART rule,45071.973491658486,0.7832356726977354
-"3-year test, 365-day link",365,5,every removal,lo,landmark: life rule,45007.87238210257,0.782121759288264
-"3-year test, 365-day link",365,5,every removal,lo,landmark: best in hindsight,45312.81570481108,0.7874208946487443
-"3-year test, 365-day link",365,5,every removal,lo,recal: life rule,42299.49554329378,0.7350570938003869
-"3-year test, 365-day link",365,5,every removal,lo,landmark: repriced life rule,45108.089506080956,0.7838632766977373
-"3-year test, 365-day link",365,5,every removal,lo,recal: repriced life rule,42441.46104645805,0.7375240913102988
-"3-year test, 365-day link",365,5,every removal,lo,landmark: best on the paths,44784.57401779932,0.7782414045793731
-"3-year test, 365-day link",365,5,every removal,lo,recal: best on the paths,42013.33417288508,0.7300843407547798
-"3-year test, 365-day link",365,5,every removal,hi,run to failure,59470.56771433586,1.0
-"3-year test, 365-day link",365,5,every removal,hi,SMART rule,50697.214599192885,0.8524757127376793
-"3-year test, 365-day link",365,5,every removal,hi,landmark: life rule,48049.36600366849,0.8079520315741967
-"3-year test, 365-day link",365,5,every removal,hi,landmark: best in hindsight,48188.294186631334,0.8102881145863882
-"3-year test, 365-day link",365,5,every removal,hi,recal: life rule,46052.885297682005,0.7743811278024942
-"3-year test, 365-day link",365,5,every removal,hi,landmark: repriced life rule,48188.294186631334,0.8102881145863882
-"3-year test, 365-day link",365,5,every removal,hi,recal: repriced life rule,46369.56974909844,0.7797061896538895
-"3-year test, 365-day link",365,5,every removal,hi,landmark: best on the paths,48036.469703388764,0.8077351797637066
-"3-year test, 365-day link",365,5,every removal,hi,recal: best on the paths,46039.82951350308,0.7741615942637925
-"3-year test, 365-day link",365,5,failures only,est,run to failure,58283.382875152194,1.0
-"3-year test, 365-day link",365,5,failures only,est,SMART rule,44039.90227443629,0.7556167830678838
-"3-year test, 365-day link",365,5,failures only,est,landmark: life rule,44955.94066044443,0.7713337565999516
-"3-year test, 365-day link",365,5,failures only,est,landmark: best in hindsight,45331.70832101236,0.7777810086644527
-"3-year test, 365-day link",365,5,failures only,est,recal: life rule,41891.47328416737,0.7187550073046095
-"3-year test, 365-day link",365,5,failures only,est,landmark: repriced life rule,45029.0087524872,0.7725874259725631
-"3-year test, 365-day link",365,5,failures only,est,recal: repriced life rule,41986.39487377758,0.7203836291334683
-"3-year test, 365-day link",365,5,failures only,est,landmark: best on the paths,44586.431579507014,0.7649938864223929
-"3-year test, 365-day link",365,5,failures only,est,recal: best on the paths,41431.914640175346,0.7108701073327525
-"3-year test, 365-day link",365,5,failures only,lo,run to failure,57545.863988057354,1.0
-"3-year test, 365-day link",365,5,failures only,lo,SMART rule,43892.27691873821,0.7627355621569482
-"3-year test, 365-day link",365,5,failures only,lo,landmark: life rule,44548.238309095264,0.7741344941547924
-"3-year test, 365-day link",365,5,failures only,lo,landmark: best in hindsight,44902.697043494474,0.7802940807842116
-"3-year test, 365-day link",365,5,failures only,lo,recal: life rule,41601.483441320546,0.722927427937379
-"3-year test, 365-day link",365,5,failures only,lo,landmark: repriced life rule,44617.547868974514,0.7753389171154701
-"3-year test, 365-day link",365,5,failures only,lo,recal: repriced life rule,41687.20731716422,0.7244170897462878
-"3-year test, 365-day link",365,5,failures only,lo,landmark: best on the paths,44219.24590220546,0.7684174471927713
-"3-year test, 365-day link",365,5,failures only,lo,recal: best on the paths,41190.239675021214,0.7157810626245795
-"3-year test, 365-day link",365,5,failures only,hi,run to failure,59470.56771433586,1.0
-"3-year test, 365-day link",365,5,failures only,hi,SMART rule,44276.3696870949,0.7445089460012287
-"3-year test, 365-day link",365,5,failures only,hi,landmark: life rule,45612.23134229206,0.7669715137307638
-"3-year test, 365-day link",365,5,failures only,hi,landmark: best in hindsight,46022.43372103126,0.7738690833102166
-"3-year test, 365-day link",365,5,failures only,hi,recal: life rule,42357.19637488501,0.7122379691807527
-"3-year test, 365-day link",365,5,failures only,hi,landmark: repriced life rule,45691.36678168642,0.7683021793429449
-"3-year test, 365-day link",365,5,failures only,hi,recal: repriced life rule,42466.81401739657,0.7140811942704829
-"3-year test, 365-day link",365,5,failures only,hi,landmark: best on the paths,45177.21289992051,0.7596566610382328
-"3-year test, 365-day link",365,5,failures only,hi,recal: best on the paths,41819.57484257331,0.7031978413835179
-"3-year test, 365-day link",365,5,measured split,est,run to failure,59969.53027371378,1.0
-"3-year test, 365-day link",365,5,measured split,est,SMART rule,45625.79308426216,0.7608162491187819
-"3-year test, 365-day link",365,5,measured split,est,landmark: life rule,46374.02402786102,0.7732931009497663
-"3-year test, 365-day link",365,5,measured split,est,landmark: best in hindsight,46746.20431746443,0.7794992574413162
-"3-year test, 365-day link",365,5,measured split,est,recal: life rule,43290.615811632146,0.7218768533627744
-"3-year test, 365-day link",365,5,measured split,est,landmark: repriced life rule,46491.539890707376,0.7752526938015026
-"3-year test, 365-day link",365,5,measured split,est,recal: repriced life rule,43478.47724464259,0.7250094680781641
-"3-year test, 365-day link",365,5,measured split,est,landmark: best on the paths,46023.590589670996,0.7674495761365725
-"3-year test, 365-day link",365,5,measured split,est,recal: best on the paths,42852.84988753469,0.7145770475764126
-"3-year test, 365-day link",365,5,measured split,lo,run to failure,58277.306950595856,1.0
-"3-year test, 365-day link",365,5,measured split,lo,SMART rule,43788.675232801776,0.7513846731099516
-"3-year test, 365-day link",365,5,measured split,lo,landmark: life rule,44882.38532713486,0.7701520141482098
-"3-year test, 365-day link",365,5,measured split,lo,landmark: best in hindsight,45269.5828539643,0.776796067332714
-"3-year test, 365-day link",365,5,measured split,lo,recal: life rule,41783.49932768317,0.7169771822693319
-"3-year test, 365-day link",365,5,measured split,lo,landmark: repriced life rule,44957.31024842481,0.7714376761873541
-"3-year test, 365-day link",365,5,measured split,lo,recal: repriced life rule,41884.31635113503,0.7187071356375843
-"3-year test, 365-day link",365,5,measured split,lo,landmark: best on the paths,44486.91449968628,0.7633659966030985
-"3-year test, 365-day link",365,5,measured split,lo,recal: best on the paths,41294.112347692106,0.7085796257314855
-"3-year test, 365-day link",365,5,measured split,hi,run to failure,63323.48774807707,1.0
-"3-year test, 365-day link",365,5,measured split,hi,SMART rule,48726.59409481041,0.7694868970051335
-"3-year test, 365-day link",365,5,measured split,hi,landmark: life rule,49142.93804882289,0.7760617710182145
-"3-year test, 365-day link",365,5,measured split,hi,landmark: best in hindsight,49509.41024100795,0.7818490737271715
-"3-year test, 365-day link",365,5,measured split,hi,recal: life rule,45989.54772372792,0.7262636560179754
-"3-year test, 365-day link",365,5,measured split,hi,landmark: repriced life rule,49509.41024100795,0.7818490737271715
-"3-year test, 365-day link",365,5,measured split,hi,recal: repriced life rule,46171.67130980352,0.7291397386936509
-"3-year test, 365-day link",365,5,measured split,hi,landmark: best on the paths,48829.439704916855,0.771111027541272
-"3-year test, 365-day link",365,5,measured split,hi,recal: best on the paths,45593.13724871436,0.7200035700828699
-"3-year test, 365-day link",365,10,fresh,est,run to failure,113197.18427094958,1.0
-"3-year test, 365-day link",365,10,fresh,est,SMART rule,55776.79528080439,0.4927401298895974
-"3-year test, 365-day link",365,10,fresh,est,landmark: life rule,73795.14119036871,0.6519167562837265
-"3-year test, 365-day link",365,10,fresh,est,landmark: best in hindsight,74092.55394922265,0.6545441428284487
-"3-year test, 365-day link",365,10,fresh,est,recal: life rule,61554.432400086465,0.5437805966334758
-"3-year test, 365-day link",365,10,fresh,est,landmark: repriced life rule,73795.14119036871,0.6519167562837265
-"3-year test, 365-day link",365,10,fresh,est,recal: repriced life rule,61554.432400086465,0.5437805966334758
-"3-year test, 365-day link",365,10,fresh,est,landmark: best on the paths,71782.22700438606,0.6341343865282693
-"3-year test, 365-day link",365,10,fresh,est,recal: best on the paths,59340.42159867022,0.5242217108212919
-"3-year test, 365-day link",365,10,every removal,est,run to failure,116566.76575030439,1.0
-"3-year test, 365-day link",365,10,every removal,est,SMART rule,65859.263922135,0.5649917752990673
-"3-year test, 365-day link",365,10,every removal,est,landmark: life rule,81063.25025992021,0.6954233459094539
-"3-year test, 365-day link",365,10,every removal,est,landmark: best in hindsight,81497.49769979133,0.6991486567823773
-"3-year test, 365-day link",365,10,every removal,est,recal: life rule,70962.68359406696,0.6087728619499907
-"3-year test, 365-day link",365,10,every removal,est,landmark: repriced life rule,78337.46860247436,0.6720394796770777
-"3-year test, 365-day link",365,10,every removal,est,recal: repriced life rule,67150.89175443246,0.5760723592372392
-"3-year test, 365-day link",365,10,every removal,est,landmark: best on the paths,78297.52713183843,0.6716968308064597
-"3-year test, 365-day link",365,10,every removal,est,recal: best on the paths,67150.89175443246,0.5760723592372392
-"3-year test, 365-day link",365,10,every removal,lo,run to failure,115091.72797611471,1.0
-"3-year test, 365-day link",365,10,every removal,lo,SMART rule,61510.94698331739,0.5344515028576418
-"3-year test, 365-day link",365,10,every removal,lo,landmark: life rule,77873.20136827983,0.6766185783954957
-"3-year test, 365-day link",365,10,every removal,lo,landmark: best in hindsight,78242.10327820016,0.6798238644434806
-"3-year test, 365-day link",365,10,every removal,lo,recal: life rule,66842.6480866585,0.5807771701935914
-"3-year test, 365-day link",365,10,every removal,lo,landmark: repriced life rule,75454.43903438456,0.655602625499235
-"3-year test, 365-day link",365,10,every removal,lo,recal: repriced life rule,64417.5638507068,0.5597062880494378
-"3-year test, 365-day link",365,10,every removal,lo,landmark: best on the paths,75454.43903438456,0.655602625499235
-"3-year test, 365-day link",365,10,every removal,lo,recal: best on the paths,63760.2947925755,0.5539954600890852
-"3-year test, 365-day link",365,10,every removal,hi,run to failure,118941.13542867173,1.0
-"3-year test, 365-day link",365,10,every removal,hi,SMART rule,72761.42919838593,0.6117431865447469
-"3-year test, 365-day link",365,10,every removal,hi,landmark: life rule,86216.39075865175,0.7248660477968548
-"3-year test, 365-day link",365,10,every removal,hi,landmark: best in hindsight,86766.88278822448,0.7294943206613161
-"3-year test, 365-day link",365,10,every removal,hi,recal: life rule,77605.58812013247,0.6524705505831669
-"3-year test, 365-day link",365,10,every removal,hi,landmark: repriced life rule,83339.85364102197,0.7006815038435578
-"3-year test, 365-day link",365,10,every removal,hi,recal: repriced life rule,72534.6540453983,0.6098365698627192
-"3-year test, 365-day link",365,10,every removal,hi,landmark: best on the paths,82539.45668180478,0.6939521502323575
-"3-year test, 365-day link",365,10,every removal,hi,recal: best on the paths,72357.82653482215,0.6083498889937425
-"3-year test, 365-day link",365,10,failures only,est,run to failure,116566.76575030439,1.0
-"3-year test, 365-day link",365,10,failures only,est,SMART rule,59446.804548872526,0.5099807322115506
-"3-year test, 365-day link",365,10,failures only,est,landmark: life rule,76974.17973994676,0.6603441319186276
-"3-year test, 365-day link",365,10,failures only,est,landmark: best in hindsight,77291.45424700664,0.6630659583759173
-"3-year test, 365-day link",365,10,failures only,est,recal: life rule,64925.175126398644,0.5569784381379657
-"3-year test, 365-day link",365,10,failures only,est,landmark: repriced life rule,76974.17973994676,0.6603441319186276
-"3-year test, 365-day link",365,10,failures only,est,recal: repriced life rule,65030.66198587242,0.5578833861203069
-"3-year test, 365-day link",365,10,failures only,est,landmark: best on the paths,74855.82699905403,0.6421712613988225
-"3-year test, 365-day link",365,10,failures only,est,recal: best on the paths,62445.47573044966,0.5357056561405591
-"3-year test, 365-day link",365,10,failures only,lo,run to failure,115091.72797611471,1.0
-"3-year test, 365-day link",365,10,failures only,lo,SMART rule,59151.5538374764,0.5139513923168508
-"3-year test, 365-day link",365,10,failures only,lo,landmark: life rule,76313.37313239757,0.6630656648776277
-"3-year test, 365-day link",365,10,failures only,lo,landmark: best in hindsight,76635.0500948028,0.6658606264970414
-"3-year test, 365-day link",365,10,failures only,lo,recal: life rule,64550.539098179026,0.560861672974233
-"3-year test, 365-day link",365,10,failures only,lo,landmark: repriced life rule,76313.37313239757,0.6630656648776277
-"3-year test, 365-day link",365,10,failures only,lo,recal: repriced life rule,64651.555683661165,0.5617393779775248
-"3-year test, 365-day link",365,10,failures only,lo,landmark: best on the paths,74158.5134566692,0.6443426887470098
-"3-year test, 365-day link",365,10,failures only,lo,recal: best on the paths,62000.100857212215,0.538701624760376
-"3-year test, 365-day link",365,10,failures only,hi,run to failure,118941.13542867173,1.0
-"3-year test, 365-day link",365,10,failures only,hi,SMART rule,59919.73937418977,0.5037764198082948
-"3-year test, 365-day link",365,10,failures only,hi,landmark: life rule,78037.161383179,0.6560990115146279
-"3-year test, 365-day link",365,10,failures only,hi,landmark: best in hindsight,78347.3755534971,0.6587071434212224
-"3-year test, 365-day link",365,10,failures only,hi,recal: life rule,65525.9191460293,0.5509104895448454
-"3-year test, 365-day link",365,10,failures only,hi,landmark: repriced life rule,78037.161383179,0.6560990115146279
-"3-year test, 365-day link",365,10,failures only,hi,recal: repriced life rule,65638.57732057958,0.5518576654242774
-"3-year test, 365-day link",365,10,failures only,hi,landmark: best on the paths,75977.49343856523,0.6387823116429595
-"3-year test, 365-day link",365,10,failures only,hi,recal: best on the paths,63159.6053250421,0.53101565827004
-"3-year test, 365-day link",365,10,measured split,est,run to failure,119939.06054742757,1.0
-"3-year test, 365-day link",365,10,measured split,est,SMART rule,62618.58616852458,0.5220866820426968
-"3-year test, 365-day link",365,10,measured split,est,landmark: life rule,80130.78076517831,0.6680957846380008
-"3-year test, 365-day link",365,10,measured split,est,landmark: best in hindsight,80487.55162028462,0.6710703856852154
-"3-year test, 365-day link",365,10,measured split,est,recal: life rule,68199.30301732388,0.568616284853722
-"3-year test, 365-day link",365,10,measured split,est,landmark: repriced life rule,77818.94020267806,0.6488206581533634
-"3-year test, 365-day link",365,10,measured split,est,recal: repriced life rule,65870.35742040524,0.549198543991914
-"3-year test, 365-day link",365,10,measured split,est,landmark: best on the paths,77818.94020267806,0.6488206581533634
-"3-year test, 365-day link",365,10,measured split,est,recal: best on the paths,65321.55495236309,0.5446228664308485
-"3-year test, 365-day link",365,10,measured split,lo,run to failure,116554.61390119171,1.0
-"3-year test, 365-day link",365,10,measured split,lo,SMART rule,58944.350465603544,0.5057230125233237
-"3-year test, 365-day link",365,10,measured split,lo,landmark: life rule,76782.14631179952,0.6587653953955954
-"3-year test, 365-day link",365,10,measured split,lo,landmark: best in hindsight,77102.8365320905,0.6615168113160569
-"3-year test, 365-day link",365,10,measured split,lo,recal: life rule,64620.35626967587,0.5544212631896089
-"3-year test, 365-day link",365,10,measured split,lo,landmark: repriced life rule,76782.14631179952,0.6587653953955954
-"3-year test, 365-day link",365,10,measured split,lo,recal: repriced life rule,64726.35956711673,0.5553307363875617
-"3-year test, 365-day link",365,10,measured split,lo,landmark: best on the paths,74651.81331679547,0.6404878435793282
-"3-year test, 365-day link",365,10,measured split,lo,recal: best on the paths,62139.292433096605,0.5331345568676905
-"3-year test, 365-day link",365,10,measured split,hi,run to failure,126646.97549615413,1.0
-"3-year test, 365-day link",365,10,measured split,hi,SMART rule,68820.18818962126,0.5434017505748576
-"3-year test, 365-day link",365,10,measured split,hi,landmark: life rule,86179.84251274467,0.6804729617515555
-"3-year test, 365-day link",365,10,measured split,hi,landmark: best in hindsight,86601.75635210206,0.6838043783740567
-"3-year test, 365-day link",365,10,measured split,hi,recal: life rule,74401.76278365747,0.5874736644296477
-"3-year test, 365-day link",365,10,measured split,hi,landmark: repriced life rule,83801.87940983377,0.661696649932067
-"3-year test, 365-day link",365,10,measured split,hi,recal: repriced life rule,70873.81952282168,0.5596171503122386
-"3-year test, 365-day link",365,10,measured split,hi,landmark: best on the paths,83568.79208323352,0.6598562007173336
-"3-year test, 365-day link",365,10,measured split,hi,recal: best on the paths,70873.81952282168,0.5596171503122386
-"3-year test, 365-day link",365,20,fresh,est,run to failure,226394.36854189917,1.0
-"3-year test, 365-day link",365,20,fresh,est,SMART rule,82920.59056160899,0.3662661359275937
-"3-year test, 365-day link",365,20,fresh,est,landmark: life rule,143086.8274999555,0.6320246763270271
-"3-year test, 365-day link",365,20,fresh,est,landmark: best in hindsight,130452.1349958179,0.5762163424646974
-"3-year test, 365-day link",365,20,fresh,est,recal: life rule,123401.32379973975,0.5450724087993455
-"3-year test, 365-day link",365,20,fresh,est,landmark: repriced life rule,143086.8274999555,0.6320246763270271
-"3-year test, 365-day link",365,20,fresh,est,recal: repriced life rule,123401.32379973975,0.5450724087993455
-"3-year test, 365-day link",365,20,fresh,est,landmark: best on the paths,127058.28238073707,0.5612254544980971
-"3-year test, 365-day link",365,20,fresh,est,recal: best on the paths,93995.8648001728,0.415186408591152
-"3-year test, 365-day link",365,20,every removal,est,run to failure,233133.53150060878,1.0
-"3-year test, 365-day link",365,20,every removal,est,SMART rule,103085.52784426998,0.4421737498709009
-"3-year test, 365-day link",365,20,every removal,est,landmark: life rule,175574.50568220677,0.7531070479312337
-"3-year test, 365-day link",365,20,every removal,est,landmark: best in hindsight,149698.01593609812,0.64211276246938
-"3-year test, 365-day link",365,20,every removal,est,recal: life rule,160468.80683041248,0.6883128557163106
-"3-year test, 365-day link",365,20,every removal,est,landmark: repriced life rule,149698.01593609812,0.64211276246938
-"3-year test, 365-day link",365,20,every removal,est,recal: repriced life rule,123001.59387788182,0.5276014697935489
-"3-year test, 365-day link",365,20,every removal,est,landmark: best on the paths,140549.0542636769,0.6028693228254465
-"3-year test, 365-day link",365,20,every removal,est,recal: best on the paths,111072.37295282558,0.4764324215306434
-"3-year test, 365-day link",365,20,every removal,lo,run to failure,230183.45595222941,1.0
-"3-year test, 365-day link",365,20,every removal,lo,SMART rule,94388.89396663502,0.4100594179375941
-"3-year test, 365-day link",365,20,every removal,lo,landmark: life rule,161084.8413678674,0.6998106823163597
-"3-year test, 365-day link",365,20,every removal,lo,landmark: best in hindsight,141141.84615073598,0.613171114174372
-"3-year test, 365-day link",365,20,every removal,lo,recal: life rule,144019.73465614225,0.6256737003984815
-"3-year test, 365-day link",365,20,every removal,lo,landmark: repriced life rule,153693.9033858142,0.6677017805211453
-"3-year test, 365-day link",365,20,every removal,lo,recal: repriced life rule,128721.2071361916,0.5592113760030845
-"3-year test, 365-day link",365,20,every removal,lo,landmark: best on the paths,134862.87806876918,0.5858930109067336
-"3-year test, 365-day link",365,20,every removal,lo,recal: best on the paths,103756.12770141411,0.4507540616774252
-"3-year test, 365-day link",365,20,every removal,hi,run to failure,237882.27085734345,1.0
-"3-year test, 365-day link",365,20,every removal,hi,SMART rule,116889.85839677202,0.49137692344828066
-"3-year test, 365-day link",365,20,every removal,hi,landmark: life rule,199336.10838367298,0.8379611799788713
-"3-year test, 365-day link",365,20,every removal,hi,landmark: best in hindsight,163690.74022659205,0.6881166033796458
-"3-year test, 365-day link",365,20,every removal,hi,recal: life rule,187306.23660433656,0.7873904849204293
-"3-year test, 365-day link",365,20,every removal,hi,landmark: repriced life rule,152414.76557644916,0.6407151109964448
-"3-year test, 365-day link",365,20,every removal,hi,recal: repriced life rule,129393.61124281253,0.5439397008296137
-"3-year test, 365-day link",365,20,every removal,hi,landmark: best on the paths,149680.19075522156,0.6292196144578754
-"3-year test, 365-day link",365,20,every removal,hi,recal: best on the paths,122795.71103714361,0.5162037111659467
-"3-year test, 365-day link",365,20,failures only,est,run to failure,233133.53150060878,1.0
-"3-year test, 365-day link",365,20,failures only,est,SMART rule,90260.60909774473,0.38716270678338277
-"3-year test, 365-day link",365,20,failures only,est,landmark: life rule,153271.66933727195,0.6574415458416015
-"3-year test, 365-day link",365,20,failures only,est,landmark: best in hindsight,137629.18277036323,0.5903448632399061
-"3-year test, 365-day link",365,20,failures only,est,recal: life rule,134397.01656432668,0.5764808506921096
-"3-year test, 365-day link",365,20,failures only,est,landmark: repriced life rule,153381.92254147635,0.6579144645311386
-"3-year test, 365-day link",365,20,failures only,est,recal: repriced life rule,129008.52747268988,0.5533675342294251
-"3-year test, 365-day link",365,20,failures only,est,landmark: best on the paths,133416.35947989335,0.5722744326872815
-"3-year test, 365-day link",365,20,failures only,est,recal: best on the paths,100659.41686195594,0.4317672203309505
-"3-year test, 365-day link",365,20,failures only,lo,run to failure,230183.45595222941,1.0
-"3-year test, 365-day link",365,20,failures only,lo,SMART rule,89670.1076749525,0.3895593073968008
-"3-year test, 365-day link",365,20,failures only,lo,landmark: life rule,152273.33301270125,0.6615303101726951
-"3-year test, 365-day link",365,20,failures only,lo,landmark: best in hindsight,136406.47014642938,0.5925989319351351
-"3-year test, 365-day link",365,20,failures only,lo,recal: life rule,133791.27018931945,0.581237559562428
-"3-year test, 365-day link",365,20,failures only,lo,landmark: repriced life rule,152371.37429476937,0.6619562368825994
-"3-year test, 365-day link",365,20,failures only,lo,recal: repriced life rule,128394.78290228322,0.5577932713327987
-"3-year test, 365-day link",365,20,failures only,lo,landmark: best on the paths,132094.74626479496,0.5738672474020415
-"3-year test, 365-day link",365,20,failures only,lo,recal: best on the paths,99841.2385483889,0.433746370412951
-"3-year test, 365-day link",365,20,failures only,hi,run to failure,237882.27085734345,1.0
-"3-year test, 365-day link",365,20,failures only,hi,SMART rule,91206.47874837922,0.38341015671182654
-"3-year test, 365-day link",365,20,failures only,hi,landmark: life rule,154874.05572382236,0.651053376805451
-"3-year test, 365-day link",365,20,failures only,hi,landmark: best in hindsight,139594.8348110626,0.5868231974915725
-"3-year test, 365-day link",365,20,failures only,hi,recal: life rule,135365.5475834675,0.5690442885701449
-"3-year test, 365-day link",365,20,failures only,hi,landmark: repriced life rule,155004.14829598865,0.6516002547703258
-"3-year test, 365-day link",365,20,failures only,hi,recal: repriced life rule,129990.56367201236,0.5464491456362753
-"3-year test, 365-day link",365,20,failures only,hi,landmark: best on the paths,135542.3227663578,0.5697874090315949
-"3-year test, 365-day link",365,20,failures only,hi,recal: best on the paths,101938.83829205872,0.42852642159781135
-"3-year test, 365-day link",365,20,measured split,est,run to failure,239878.12109485513,1.0
-"3-year test, 365-day link",365,20,measured split,est,SMART rule,96604.17233704914,0.4027218985046531
-"3-year test, 365-day link",365,20,measured split,est,landmark: life rule,164818.92977534776,0.6870944670696888
-"3-year test, 365-day link",365,20,measured split,est,landmark: best in hindsight,145406.57887694406,0.6061685751634092
-"3-year test, 365-day link",365,20,measured split,est,recal: life rule,146542.71110435223,0.610904864668357
-"3-year test, 365-day link",365,20,measured split,est,landmark: repriced life rule,157649.42273975763,0.6572063430387561
-"3-year test, 365-day link",365,20,measured split,est,recal: repriced life rule,131188.75101552426,0.5468975261968482
-"3-year test, 365-day link",365,20,measured split,est,landmark: best on the paths,139591.88040535618,0.5819283549838932
-"3-year test, 365-day link",365,20,measured split,est,recal: best on the paths,106661.71484081041,0.4446496177057895
-"3-year test, 365-day link",365,20,measured split,lo,run to failure,233109.22780238342,1.0
-"3-year test, 365-day link",365,20,measured split,lo,SMART rule,89255.70093120716,0.3828921822300102
-"3-year test, 365-day link",365,20,measured split,lo,landmark: life rule,152931.20671078912,0.6560495616262578
-"3-year test, 365-day link",365,20,measured split,lo,landmark: best in hindsight,137373.7460169581,0.5893106305230252
-"3-year test, 365-day link",365,20,measured split,lo,recal: life rule,133810.38808312305,0.5740244148402387
-"3-year test, 365-day link",365,20,measured split,lo,landmark: repriced life rule,147544.93257253987,0.6329433371793414
-"3-year test, 365-day link",365,20,measured split,lo,recal: repriced life rule,128576.29168325431,0.5515710077005355
-"3-year test, 365-day link",365,20,measured split,lo,landmark: best on the paths,133032.29262359906,0.5706865141193646
-"3-year test, 365-day link",365,20,measured split,lo,recal: best on the paths,100034.22819294535,0.429130279980802
-"3-year test, 365-day link",365,20,measured split,hi,run to failure,253293.95099230827,1.0
-"3-year test, 365-day link",365,20,measured split,hi,SMART rule,109007.37637924256,0.4303591773597182
-"3-year test, 365-day link",365,20,measured split,hi,landmark: life rule,185623.31428467433,0.7328375334565772
-"3-year test, 365-day link",365,20,measured split,hi,landmark: best in hindsight,159805.90166015047,0.6309108489724781
-"3-year test, 365-day link",365,20,measured split,hi,recal: life rule,168376.71613032432,0.6647482716057337
-"3-year test, 365-day link",365,20,measured split,hi,landmark: repriced life rule,159805.90166015047,0.6309108489724781
-"3-year test, 365-day link",365,20,measured split,hi,recal: repriced life rule,129848.41934737646,0.5126392432139825
-"3-year test, 365-day link",365,20,measured split,hi,landmark: best on the paths,151091.58416646693,0.5965068789623607
-"3-year test, 365-day link",365,20,measured split,hi,recal: best on the paths,118174.23375242251,0.4665497667412164
-"1-year test, 90-day link",90,2,fresh,est,run to failure,8995.224838750903,1.0
-"1-year test, 90-day link",90,2,fresh,est,SMART rule,28303.156553924608,3.1464646033077757
-"1-year test, 90-day link",90,2,fresh,est,landmark: life rule,8821.891867054732,0.9807305570674051
-"1-year test, 90-day link",90,2,fresh,est,landmark: best in hindsight,8794.444002057846,0.9776791753077584
-"1-year test, 90-day link",90,2,fresh,est,recal: life rule,8864.86303630781,0.9855076660361505
-"1-year test, 90-day link",90,2,fresh,est,landmark: repriced life rule,8821.891867054732,0.9807305570674051
-"1-year test, 90-day link",90,2,fresh,est,recal: repriced life rule,8864.86303630781,0.9855076660361505
-"1-year test, 90-day link",90,2,fresh,est,landmark: best on the paths,8762.108001164746,0.9740843790160861
-"1-year test, 90-day link",90,2,fresh,est,recal: best on the paths,8686.062104572495,0.9656303494664689
-"1-year test, 90-day link",90,2,every removal,est,run to failure,9161.838335791936,1.0
-"1-year test, 90-day link",90,2,every removal,est,SMART rule,29507.720577334083,3.220720503445063
-"1-year test, 90-day link",90,2,every removal,est,landmark: life rule,9021.377391805046,0.9846689126309771
-"1-year test, 90-day link",90,2,every removal,est,landmark: best in hindsight,8966.084877278907,0.9786338231107733
-"1-year test, 90-day link",90,2,every removal,est,recal: life rule,9073.313229087915,0.99033762619908
-"1-year test, 90-day link",90,2,every removal,est,landmark: repriced life rule,9004.959469203779,0.9828769226395003
-"1-year test, 90-day link",90,2,every removal,est,recal: repriced life rule,9073.313229087915,0.99033762619908
-"1-year test, 90-day link",90,2,every removal,est,landmark: best on the paths,8941.019990350163,0.9758980307937637
-"1-year test, 90-day link",90,2,every removal,est,recal: best on the paths,8871.069602696942,0.968263057866993
-"1-year test, 90-day link",90,2,every removal,lo,run to failure,9081.743814152678,1.0
-"1-year test, 90-day link",90,2,every removal,lo,SMART rule,28945.738600848057,3.1872445637301516
-"1-year test, 90-day link",90,2,every removal,lo,landmark: life rule,8925.886070532924,0.9828383461580505
-"1-year test, 90-day link",90,2,every removal,lo,landmark: best in hindsight,8883.603307585818,0.9781825483495709
-"1-year test, 90-day link",90,2,every removal,lo,recal: life rule,8973.501078199675,0.9880812828276084
-"1-year test, 90-day link",90,2,every removal,lo,landmark: repriced life rule,8909.979631446244,0.9810868720565799
-"1-year test, 90-day link",90,2,every removal,lo,recal: repriced life rule,8973.501078199675,0.9880812828276084
-"1-year test, 90-day link",90,2,every removal,lo,landmark: best on the paths,8856.317231812212,0.9751780509389432
-"1-year test, 90-day link",90,2,every removal,lo,recal: best on the paths,8782.754182491746,0.9670779491494798
-"1-year test, 90-day link",90,2,every removal,hi,run to failure,9302.45491938566,1.0
-"1-year test, 90-day link",90,2,every removal,hi,SMART rule,30465.606505336757,3.275007164167878
-"1-year test, 90-day link",90,2,every removal,hi,landmark: life rule,9188.34941113464,0.9877338284098285
-"1-year test, 90-day link",90,2,every removal,hi,landmark: best in hindsight,9110.842292923226,0.9794019290474467
-"1-year test, 90-day link",90,2,every removal,hi,recal: life rule,9247.892164718141,0.9941345854249921
-"1-year test, 90-day link",90,2,every removal,hi,landmark: repriced life rule,9171.0643940549,0.985875714908658
-"1-year test, 90-day link",90,2,every removal,hi,recal: repriced life rule,9247.892164718141,0.9941345854249921
-"1-year test, 90-day link",90,2,every removal,hi,landmark: best on the paths,9089.6003761588,0.9771184547443185
-"1-year test, 90-day link",90,2,every removal,hi,recal: best on the paths,9020.925848305102,0.9697360456438363
-"1-year test, 90-day link",90,2,failures only,est,run to failure,9161.838335791936,1.0
-"1-year test, 90-day link",90,2,failures only,est,SMART rule,28553.29997681573,3.1165470214933264
-"1-year test, 90-day link",90,2,failures only,est,landmark: life rule,8964.971305251329,0.9785122785051206
-"1-year test, 90-day link",90,2,failures only,est,landmark: best in hindsight,8951.992405570447,0.97709565236469
-"1-year test, 90-day link",90,2,failures only,est,recal: life rule,9003.226443852902,0.9826877656944245
-"1-year test, 90-day link",90,2,failures only,est,landmark: repriced life rule,8958.892729685227,0.9778488117047563
-"1-year test, 90-day link",90,2,failures only,est,recal: repriced life rule,9003.226443852902,0.9826877656944245
-"1-year test, 90-day link",90,2,failures only,est,landmark: best on the paths,8908.798374650918,0.9723810929786347
-"1-year test, 90-day link",90,2,failures only,est,recal: best on the paths,8832.275599170716,0.9640287544330771
-"1-year test, 90-day link",90,2,failures only,lo,run to failure,9081.743814152678,1.0
-"1-year test, 90-day link",90,2,failures only,lo,SMART rule,28534.054433458645,3.141913603529771
-"1-year test, 90-day link",90,2,failures only,lo,landmark: life rule,8901.414680647631,0.9801437766583959
-"1-year test, 90-day link",90,2,failures only,lo,landmark: best in hindsight,8877.469629391639,0.9775071628377464
-"1-year test, 90-day link",90,2,failures only,lo,recal: life rule,8943.071639590718,0.9847306665548242
-"1-year test, 90-day link",90,2,failures only,lo,landmark: repriced life rule,8895.311383853212,0.979471736473238
-"1-year test, 90-day link",90,2,failures only,lo,recal: repriced life rule,8943.071639590718,0.9847306665548242
-"1-year test, 90-day link",90,2,failures only,lo,landmark: best on the paths,8842.157622974471,0.9736189220835713
-"1-year test, 90-day link",90,2,failures only,lo,recal: best on the paths,8765.512212304913,0.9651794183673228
-"1-year test, 90-day link",90,2,failures only,hi,run to failure,9302.45491938566,1.0
-"1-year test, 90-day link",90,2,failures only,hi,SMART rule,28586.847423137515,3.0730433709025067
-"1-year test, 90-day link",90,2,failures only,hi,landmark: life rule,9076.36917846134,0.975696120767737
-"1-year test, 90-day link",90,2,failures only,hi,landmark: best in hindsight,9082.740540842158,0.9763810327007731
-"1-year test, 90-day link",90,2,failures only,hi,recal: life rule,9108.583432582762,0.979159104937033
-"1-year test, 90-day link",90,2,failures only,hi,landmark: repriced life rule,9070.331671137523,0.9750470977543348
-"1-year test, 90-day link",90,2,failures only,hi,recal: repriced life rule,9108.583432582762,0.979159104937033
-"1-year test, 90-day link",90,2,failures only,hi,landmark: best on the paths,9025.644127232974,0.9702432535764477
-"1-year test, 90-day link",90,2,failures only,hi,recal: best on the paths,8949.31903382637,0.9620384201138799
-"1-year test, 90-day link",90,2,measured split,est,run to failure,9364.32276995151,1.0
-"1-year test, 90-day link",90,2,measured split,est,SMART rule,29031.378515915847,3.10021121965942
-"1-year test, 90-day link",90,2,measured split,est,landmark: life rule,9150.864393001793,0.9772051452952191
-"1-year test, 90-day link",90,2,measured split,est,landmark: best in hindsight,9146.64087111991,0.976754122622716
-"1-year test, 90-day link",90,2,measured split,est,recal: life rule,9186.615165357132,0.9810229090816251
-"1-year test, 90-day link",90,2,measured split,est,landmark: repriced life rule,9135.70634375773,0.9755864431619796
-"1-year test, 90-day link",90,2,measured split,est,recal: repriced life rule,9186.615165357132,0.9810229090816251
-"1-year test, 90-day link",90,2,measured split,est,landmark: best on the paths,9096.363197011791,0.9713850558633503
-"1-year test, 90-day link",90,2,measured split,est,recal: best on the paths,9018.755458941338,0.9630974583534179
-"1-year test, 90-day link",90,2,measured split,lo,run to failure,9161.150183641133,1.0
-"1-year test, 90-day link",90,2,measured split,lo,SMART rule,28613.85391367868,3.12339098694985
-"1-year test, 90-day link",90,2,measured split,lo,landmark: life rule,8968.767309638375,0.9790001397044781
-"1-year test, 90-day link",90,2,measured split,lo,landmark: best in hindsight,8952.539436285359,0.9772287602349008
-"1-year test, 90-day link",90,2,measured split,lo,recal: life rule,9008.232990352984,0.9833080792015385
-"1-year test, 90-day link",90,2,measured split,lo,landmark: repriced life rule,8962.671001594483,0.9783346874499371
-"1-year test, 90-day link",90,2,measured split,lo,recal: repriced life rule,9008.232990352984,0.9833080792015385
-"1-year test, 90-day link",90,2,measured split,lo,landmark: best on the paths,8911.592544228919,0.9727591367448768
-"1-year test, 90-day link",90,2,measured split,lo,recal: best on the paths,8834.908751662917,0.9643885947246255
-"1-year test, 90-day link",90,2,measured split,hi,run to failure,9803.279346309857,1.0
-"1-year test, 90-day link",90,2,measured split,hi,SMART rule,29793.89364053102,3.039176237668471
-"1-year test, 90-day link",90,2,measured split,hi,landmark: life rule,9536.802150655662,0.9728175454110157
-"1-year test, 90-day link",90,2,measured split,hi,landmark: best in hindsight,9564.170913777383,0.9756093421307556
-"1-year test, 90-day link",90,2,measured split,hi,recal: life rule,9562.851605890679,0.9754747639105398
-"1-year test, 90-day link",90,2,measured split,hi,landmark: repriced life rule,9521.975678200686,0.9713051461483592
-"1-year test, 90-day link",90,2,measured split,hi,recal: repriced life rule,9562.851605890679,0.9754747639105398
-"1-year test, 90-day link",90,2,measured split,hi,landmark: best on the paths,9489.98711404482,0.9680420988530775
-"1-year test, 90-day link",90,2,measured split,hi,recal: best on the paths,9410.818868722796,0.9599664088186173
-"1-year test, 90-day link",90,3,fresh,est,run to failure,13492.837258126356,1.0
-"1-year test, 90-day link",90,3,fresh,est,SMART rule,29498.234830887268,2.186214379271588
-"1-year test, 90-day link",90,3,fresh,est,landmark: life rule,12317.65511096913,0.9129032593608548
-"1-year test, 90-day link",90,3,fresh,est,landmark: best in hindsight,12356.36749506923,0.91577236563995
-"1-year test, 90-day link",90,3,fresh,est,recal: life rule,12073.500423491138,0.8948081261574253
-"1-year test, 90-day link",90,3,fresh,est,landmark: repriced life rule,12317.65511096913,0.9129032593608548
-"1-year test, 90-day link",90,3,fresh,est,recal: repriced life rule,12073.500423491138,0.8948081261574253
-"1-year test, 90-day link",90,3,fresh,est,landmark: best on the paths,12284.508448633656,0.9104466476266913
-"1-year test, 90-day link",90,3,fresh,est,recal: best on the paths,12073.500423491138,0.8948081261574253
-"1-year test, 90-day link",90,3,every removal,est,run to failure,13742.757503687902,1.0
-"1-year test, 90-day link",90,3,every removal,est,SMART rule,31305.08086600092,2.2779330027179863
-"1-year test, 90-day link",90,3,every removal,est,landmark: life rule,12666.950490524878,0.921718256843699
-"1-year test, 90-day link",90,3,every removal,est,landmark: best in hindsight,12653.939203805669,0.9207714827544583
-"1-year test, 90-day link",90,3,every removal,est,recal: life rule,12474.35688635935,0.9077040676161117
-"1-year test, 90-day link",90,3,every removal,est,landmark: repriced life rule,12666.950490524878,0.921718256843699
-"1-year test, 90-day link",90,3,every removal,est,recal: repriced life rule,12457.500769367944,0.9064775221439324
-"1-year test, 90-day link",90,3,every removal,est,landmark: best on the paths,12634.789793139373,0.9193780643912837
-"1-year test, 90-day link",90,3,every removal,est,recal: best on the paths,12454.667612051253,0.9062713657509428
-"1-year test, 90-day link",90,3,every removal,lo,run to failure,13622.615721229018,1.0
-"1-year test, 90-day link",90,3,every removal,lo,SMART rule,30462.107901272044,2.2361423477431677
-"1-year test, 90-day link",90,3,every removal,lo,landmark: life rule,12500.45805557258,0.9176253893804179
-"1-year test, 90-day link",90,3,every removal,lo,landmark: best in hindsight,12511.469447169366,0.9184337063602198
-"1-year test, 90-day link",90,3,every removal,lo,recal: life rule,12283.476599129568,0.9016973575777681
-"1-year test, 90-day link",90,3,every removal,lo,landmark: repriced life rule,12500.45805557258,0.9176253893804179
-"1-year test, 90-day link",90,3,every removal,lo,recal: repriced life rule,12283.476599129568,0.9016973575777681
-"1-year test, 90-day link",90,3,every removal,lo,landmark: best on the paths,12480.57590216528,0.916165893361873
-"1-year test, 90-day link",90,3,every removal,lo,recal: best on the paths,12275.3509317295,0.9011008739386235
-"1-year test, 90-day link",90,3,every removal,hi,run to failure,13953.682379078491,1.0
-"1-year test, 90-day link",90,3,every removal,hi,SMART rule,32741.90975800481,2.3464709077151222
-"1-year test, 90-day link",90,3,every removal,hi,landmark: life rule,12956.87325156507,0.928563005776311
-"1-year test, 90-day link",90,3,every removal,hi,landmark: best in hindsight,12903.096591082354,0.9247090653595974
-"1-year test, 90-day link",90,3,every removal,hi,recal: life rule,12806.442208157056,0.9177822642257104
-"1-year test, 90-day link",90,3,every removal,hi,landmark: repriced life rule,12923.954983604408,0.9262038960398002
-"1-year test, 90-day link",90,3,every removal,hi,recal: repriced life rule,12775.866392624226,0.9155910279124435
-"1-year test, 90-day link",90,3,every removal,hi,landmark: best on the paths,12896.214131993358,0.9242158293160914
-"1-year test, 90-day link",90,3,every removal,hi,recal: best on the paths,12742.49016134512,0.9131990979277717
-"1-year test, 90-day link",90,3,failures only,est,run to failure,13742.757503687902,1.0
-"1-year test, 90-day link",90,3,failures only,est,SMART rule,29873.44996522372,2.173759520766273
-"1-year test, 90-day link",90,3,failures only,est,landmark: life rule,12523.3302593033,0.9112676444987575
-"1-year test, 90-day link",90,3,failures only,est,landmark: best in hindsight,12571.250338553138,0.9147545778334234
-"1-year test, 90-day link",90,3,failures only,est,recal: life rule,12261.889215885834,0.8922437300225465
-"1-year test, 90-day link",90,3,failures only,est,landmark: repriced life rule,12523.3302593033,0.9112676444987575
-"1-year test, 90-day link",90,3,failures only,est,recal: repriced life rule,12261.889215885834,0.8922437300225465
-"1-year test, 90-day link",90,3,failures only,est,landmark: best on the paths,12486.035926089868,0.9085538999534271
-"1-year test, 90-day link",90,3,failures only,est,recal: best on the paths,12261.889215885834,0.8922437300225465
-"1-year test, 90-day link",90,3,failures only,lo,run to failure,13622.615721229018,1.0
-"1-year test, 90-day link",90,3,failures only,lo,SMART rule,29844.581650188094,2.1908113875427992
-"1-year test, 90-day link",90,3,failures only,lo,landmark: life rule,12438.243839321287,0.9130584091818691
-"1-year test, 90-day link",90,3,failures only,lo,landmark: best in hindsight,12475.589620271534,0.9157998636656837
-"1-year test, 90-day link",90,3,failures only,lo,recal: life rule,12191.384371381195,0.8949371119955002
-"1-year test, 90-day link",90,3,failures only,lo,landmark: repriced life rule,12438.243839321287,0.9130584091818691
-"1-year test, 90-day link",90,3,failures only,lo,recal: repriced life rule,12191.384371381195,0.8949371119955002
-"1-year test, 90-day link",90,3,failures only,lo,landmark: best on the paths,12405.86826073196,0.9106818040384916
-"1-year test, 90-day link",90,3,failures only,lo,recal: best on the paths,12191.384371381195,0.8949371119955002
-"1-year test, 90-day link",90,3,failures only,hi,run to failure,13953.682379078491,1.0
-"1-year test, 90-day link",90,3,failures only,hi,SMART rule,29923.77113470639,2.1445071144497825
-"1-year test, 90-day link",90,3,failures only,hi,landmark: life rule,12672.35616895845,0.9081728983568378
-"1-year test, 90-day link",90,3,failures only,hi,landmark: best in hindsight,12738.924795720119,0.9129435836106085
-"1-year test, 90-day link",90,3,failures only,hi,recal: life rule,12385.136600043461,0.8875891154447635
-"1-year test, 90-day link",90,3,failures only,hi,landmark: repriced life rule,12672.35616895845,0.9081728983568378
-"1-year test, 90-day link",90,3,failures only,hi,recal: repriced life rule,12385.136600043461,0.8875891154447635
-"1-year test, 90-day link",90,3,failures only,hi,landmark: best on the paths,12626.352750449732,0.9048760325361214
-"1-year test, 90-day link",90,3,failures only,hi,recal: best on the paths,12385.136600043461,0.8875891154447635
-"1-year test, 90-day link",90,3,measured split,est,run to failure,14046.484154927266,1.0
-"1-year test, 90-day link",90,3,measured split,est,SMART rule,30590.56777387381,2.1778095811358718
-"1-year test, 90-day link",90,3,measured split,est,landmark: life rule,12802.751726096923,0.9114559618540514
-"1-year test, 90-day link",90,3,measured split,est,landmark: best in hindsight,12850.05951563659,0.9148239071005544
-"1-year test, 90-day link",90,3,measured split,est,recal: life rule,12535.31217288908,0.8924163537743292
-"1-year test, 90-day link",90,3,measured split,est,landmark: repriced life rule,12802.751726096923,0.9114559618540514
-"1-year test, 90-day link",90,3,measured split,est,recal: repriced life rule,12535.31217288908,0.8924163537743292
-"1-year test, 90-day link",90,3,measured split,est,landmark: best on the paths,12765.938317319393,0.9088351345800166
-"1-year test, 90-day link",90,3,measured split,est,recal: best on the paths,12535.31217288908,0.8924163537743292
-"1-year test, 90-day link",90,3,measured split,lo,run to failure,13741.725275461697,1.0
-"1-year test, 90-day link",90,3,measured split,lo,SMART rule,29964.280870517592,2.1805326674681935
-"1-year test, 90-day link",90,3,measured split,lo,landmark: life rule,12533.161514146843,0.9120515264940596
-"1-year test, 90-day link",90,3,measured split,lo,landmark: best in hindsight,12576.814674431218,0.9152282135118336
-"1-year test, 90-day link",90,3,measured split,lo,recal: life rule,12277.213138974204,0.8934258903354269
-"1-year test, 90-day link",90,3,measured split,lo,landmark: repriced life rule,12533.161514146843,0.9120515264940596
-"1-year test, 90-day link",90,3,measured split,lo,recal: repriced life rule,12277.213138974204,0.8934258903354269
-"1-year test, 90-day link",90,3,measured split,lo,landmark: best on the paths,12497.89858912523,0.9094854058421951
-"1-year test, 90-day link",90,3,measured split,lo,recal: best on the paths,12277.213138974204,0.8934258903354269
-"1-year test, 90-day link",90,3,measured split,hi,run to failure,14704.919019464776,1.0
-"1-year test, 90-day link",90,3,measured split,hi,SMART rule,31734.340460795916,2.158076519754338
-"1-year test, 90-day link",90,3,measured split,hi,landmark: life rule,13365.661063845964,0.9089244929641539
-"1-year test, 90-day link",90,3,measured split,hi,landmark: best in hindsight,13429.463517301025,0.9132633440228102
-"1-year test, 90-day link",90,3,measured split,hi,recal: life rule,13064.541030694265,0.8884469892966321
-"1-year test, 90-day link",90,3,measured split,hi,landmark: repriced life rule,13365.661063845964,0.9089244929641539
-"1-year test, 90-day link",90,3,measured split,hi,recal: repriced life rule,13074.601865613487,0.8891311708896015
-"1-year test, 90-day link",90,3,measured split,hi,landmark: best on the paths,13321.323570008732,0.9059093458709572
-"1-year test, 90-day link",90,3,measured split,hi,recal: best on the paths,13064.541030694265,0.8884469892966321
-"1-year test, 90-day link",90,5,fresh,est,run to failure,22488.062096877264,1.0
-"1-year test, 90-day link",90,5,fresh,est,SMART rule,31888.391384811894,1.4180142000426075
-"1-year test, 90-day link",90,5,fresh,est,landmark: life rule,17544.215963721366,0.7801568622561563
-"1-year test, 90-day link",90,5,fresh,est,landmark: best in hindsight,18083.086823304482,0.804119392120299
-"1-year test, 90-day link",90,5,fresh,est,recal: life rule,16890.06905698749,0.751068232746159
-"1-year test, 90-day link",90,5,fresh,est,landmark: repriced life rule,17544.215963721366,0.7801568622561563
-"1-year test, 90-day link",90,5,fresh,est,recal: repriced life rule,16890.06905698749,0.751068232746159
-"1-year test, 90-day link",90,5,fresh,est,landmark: best on the paths,17498.82147302424,0.7781382583185841
-"1-year test, 90-day link",90,5,fresh,est,recal: best on the paths,16551.44227229517,0.7360101640146901
-"1-year test, 90-day link",90,5,every removal,est,run to failure,22904.595839479836,1.0
-"1-year test, 90-day link",90,5,every removal,est,SMART rule,34899.80144333502,1.523703002136343
-"1-year test, 90-day link",90,5,every removal,est,landmark: life rule,18296.884450669913,0.7988302687765494
-"1-year test, 90-day link",90,5,every removal,est,landmark: best in hindsight,18720.47085604667,0.817323780224878
-"1-year test, 90-day link",90,5,every removal,est,recal: life rule,17866.196065349497,0.7800266894277249
-"1-year test, 90-day link",90,5,every removal,est,landmark: repriced life rule,18314.96280711642,0.7996195582524783
-"1-year test, 90-day link",90,5,every removal,est,recal: repriced life rule,17699.30689474818,0.7727404150148991
-"1-year test, 90-day link",90,5,every removal,est,landmark: best on the paths,18279.267424956794,0.7980611207052809
-"1-year test, 90-day link",90,5,every removal,est,recal: best on the paths,17394.83721809898,0.7594474637319781
-"1-year test, 90-day link",90,5,every removal,lo,run to failure,22704.3595353817,1.0
-"1-year test, 90-day link",90,5,every removal,lo,SMART rule,33494.84650212007,1.4752605749535828
-"1-year test, 90-day link",90,5,every removal,lo,landmark: life rule,17940.3377118074,0.7901714947673282
-"1-year test, 90-day link",90,5,every removal,lo,landmark: best in hindsight,18417.358311466247,0.8111815831124971
-"1-year test, 90-day link",90,5,every removal,lo,recal: life rule,17404.66616869617,0.7665781605322683
-"1-year test, 90-day link",90,5,every removal,lo,landmark: repriced life rule,17971.76373557731,0.7915556352765964
-"1-year test, 90-day link",90,5,every removal,lo,recal: repriced life rule,17257.099455088635,0.7600786724767884
-"1-year test, 90-day link",90,5,every removal,lo,landmark: best on the paths,17909.80724911936,0.7888267987127903
-"1-year test, 90-day link",90,5,every removal,lo,recal: best on the paths,16995.256866321433,0.7485459715274771
-"1-year test, 90-day link",90,5,every removal,hi,run to failure,23256.137298464157,1.0
-"1-year test, 90-day link",90,5,every removal,hi,SMART rule,37294.51626334169,1.6036419025529502
-"1-year test, 90-day link",90,5,every removal,hi,landmark: life rule,18913.988446157127,0.8132901953329204
-"1-year test, 90-day link",90,5,every removal,hi,landmark: best in hindsight,19247.117564451422,0.8276145482561503
-"1-year test, 90-day link",90,5,every removal,hi,recal: life rule,18663.53823932178,0.8025209861722964
-"1-year test, 90-day link",90,5,every removal,hi,landmark: repriced life rule,19010.685884452556,0.8174481273684271
-"1-year test, 90-day link",90,5,every removal,hi,recal: repriced life rule,18186.498308739545,0.7820085543587063
-"1-year test, 90-day link",90,5,every removal,hi,landmark: best on the paths,18909.49781997666,0.8130971010919105
-"1-year test, 90-day link",90,5,every removal,hi,recal: best on the paths,18075.16121887682,0.7772211260582172
-"1-year test, 90-day link",90,5,failures only,est,run to failure,22904.595839479836,1.0
-"1-year test, 90-day link",90,5,failures only,est,SMART rule,32513.74994203945,1.4195295201846196
-"1-year test, 90-day link",90,5,failures only,est,landmark: life rule,17869.588482751416,0.7801748002010253
-"1-year test, 90-day link",90,5,failures only,est,landmark: best in hindsight,18417.339121224762,0.8040892426261218
-"1-year test, 90-day link",90,5,failures only,est,recal: life rule,17196.572502414885,0.7507913530949001
-"1-year test, 90-day link",90,5,failures only,est,landmark: repriced life rule,17869.588482751416,0.7801748002010253
-"1-year test, 90-day link",90,5,failures only,est,recal: repriced life rule,17196.572502414885,0.7507913530949001
-"1-year test, 90-day link",90,5,failures only,est,landmark: best on the paths,17823.643759310442,0.778168882971009
-"1-year test, 90-day link",90,5,failures only,est,recal: best on the paths,16851.97104036089,0.7357462737375068
-"1-year test, 90-day link",90,5,failures only,lo,run to failure,22704.3595353817,1.0
-"1-year test, 90-day link",90,5,failures only,lo,SMART rule,32465.636083646725,1.4299296147532101
-"1-year test, 90-day link",90,5,failures only,lo,landmark: life rule,17755.473716379565,0.7820292701368668
-"1-year test, 90-day link",90,5,failures only,lo,landmark: best in hindsight,18286.11334020811,0.805400976482585
-"1-year test, 90-day link",90,5,failures only,lo,recal: life rule,17114.877203829827,0.7538145780839396
-"1-year test, 90-day link",90,5,failures only,lo,landmark: repriced life rule,17755.473716379565,0.7820292701368668
-"1-year test, 90-day link",90,5,failures only,lo,recal: repriced life rule,17114.877203829827,0.7538145780839396
-"1-year test, 90-day link",90,5,failures only,lo,landmark: best on the paths,17712.70059798826,0.7801453535998402
-"1-year test, 90-day link",90,5,failures only,lo,recal: best on the paths,16760.221248215537,0.7381939676429533
-"1-year test, 90-day link",90,5,failures only,hi,run to failure,23256.137298464157,1.0
-"1-year test, 90-day link",90,5,failures only,hi,SMART rule,32597.618557843904,1.4016781092875927
-"1-year test, 90-day link",90,5,failures only,hi,landmark: life rule,18069.10234640027,0.7769605981640622
-"1-year test, 90-day link",90,5,failures only,hi,landmark: best in hindsight,18646.993181536724,0.8018095585791101
-"1-year test, 90-day link",90,5,failures only,hi,recal: life rule,17339.135481666417,0.7455724593959763
-"1-year test, 90-day link",90,5,failures only,hi,landmark: repriced life rule,18069.10234640027,0.7769605981640622
-"1-year test, 90-day link",90,5,failures only,hi,recal: repriced life rule,17339.135481666417,0.7455724593959763
-"1-year test, 90-day link",90,5,failures only,hi,landmark: best on the paths,18017.56446180771,0.7747444999388439
-"1-year test, 90-day link",90,5,failures only,hi,recal: best on the paths,17012.092689738092,0.7315098148677328
-"1-year test, 90-day link",90,5,measured split,est,run to failure,23410.806924878772,1.0
-"1-year test, 90-day link",90,5,measured split,est,SMART rule,33708.946289789776,1.4398882703170357
-"1-year test, 90-day link",90,5,measured split,est,landmark: life rule,18349.604762484087,0.783809153668423
-"1-year test, 90-day link",90,5,measured split,est,landmark: best in hindsight,18884.808389530226,0.8066705453651516
-"1-year test, 90-day link",90,5,measured split,est,recal: life rule,17704.059137892487,0.7562344687520489
-"1-year test, 90-day link",90,5,measured split,est,landmark: repriced life rule,18392.28040705864,0.785632057283471
-"1-year test, 90-day link",90,5,measured split,est,recal: repriced life rule,17565.07354344405,0.7502976552584169
-"1-year test, 90-day link",90,5,measured split,est,landmark: best on the paths,18308.37926917219,0.7820481937218401
-"1-year test, 90-day link",90,5,measured split,est,recal: best on the paths,17327.56619379887,0.740152453924379
-"1-year test, 90-day link",90,5,measured split,lo,run to failure,22902.87545910283,1.0
-"1-year test, 90-day link",90,5,measured split,lo,SMART rule,32665.134784196285,1.4262460118829057
-"1-year test, 90-day link",90,5,measured split,lo,landmark: life rule,17898.76730478838,0.7815074284776958
-"1-year test, 90-day link",90,5,measured split,lo,landmark: best in hindsight,18438.169521697622,0.8050591531453011
-"1-year test, 90-day link",90,5,measured split,lo,recal: life rule,17243.505162995174,0.7528969536504937
-"1-year test, 90-day link",90,5,measured split,lo,landmark: repriced life rule,17898.76730478838,0.7815074284776958
-"1-year test, 90-day link",90,5,measured split,lo,recal: repriced life rule,17243.505162995174,0.7528969536504937
-"1-year test, 90-day link",90,5,measured split,lo,landmark: best on the paths,17854.74752330907,0.7795854086178788
-"1-year test, 90-day link",90,5,measured split,lo,recal: best on the paths,16890.37854249059,0.7374785132395876
-"1-year test, 90-day link",90,5,measured split,hi,run to failure,24508.19836577463,1.0
-"1-year test, 90-day link",90,5,measured split,hi,SMART rule,35615.23410132692,1.453196745423079
-"1-year test, 90-day link",90,5,measured split,hi,landmark: life rule,19263.990919611962,0.7860223192298731
-"1-year test, 90-day link",90,5,measured split,hi,landmark: best in hindsight,19808.013096213625,0.8082198781235281
-"1-year test, 90-day link",90,5,measured split,hi,recal: life rule,18607.678100851794,0.7592430020003904
-"1-year test, 90-day link",90,5,measured split,hi,landmark: repriced life rule,19304.732815907206,0.7876846974955941
-"1-year test, 90-day link",90,5,measured split,hi,recal: repriced life rule,18456.335380820263,0.7530678145070951
-"1-year test, 90-day link",90,5,measured split,hi,landmark: best on the paths,19224.749516431577,0.7844211650938275
-"1-year test, 90-day link",90,5,measured split,hi,recal: best on the paths,18198.22773942356,0.7425363328557493
-"1-year test, 90-day link",90,10,fresh,est,run to failure,44976.12419375453,1.0
-"1-year test, 90-day link",90,10,fresh,est,SMART rule,37863.782769623416,0.8418640656208712
-"1-year test, 90-day link",90,10,fresh,est,landmark: life rule,28357.20911587038,0.6304947263510118
-"1-year test, 90-day link",90,10,fresh,est,landmark: best in hindsight,28856.51821704289,0.6415963743947941
-"1-year test, 90-day link",90,10,fresh,est,recal: life rule,27851.710530025448,0.6192554611874046
-"1-year test, 90-day link",90,10,fresh,est,landmark: repriced life rule,28357.20911587038,0.6304947263510118
-"1-year test, 90-day link",90,10,fresh,est,recal: repriced life rule,27851.710530025448,0.6192554611874046
-"1-year test, 90-day link",90,10,fresh,est,landmark: best on the paths,28107.839255863004,0.6249502321448612
-"1-year test, 90-day link",90,10,fresh,est,recal: best on the paths,25805.662402425885,0.5737635882375411
-"1-year test, 90-day link",90,10,every removal,est,run to failure,45809.19167895967,1.0
-"1-year test, 90-day link",90,10,every removal,est,SMART rule,43886.6028866703,0.9580305017001113
-"1-year test, 90-day link",90,10,every removal,est,landmark: life rule,30505.415404679006,0.6659234596075673
-"1-year test, 90-day link",90,10,every removal,est,landmark: best in hindsight,30660.636166737408,0.6693118791882099
-"1-year test, 90-day link",90,10,every removal,est,recal: life rule,31072.88261536955,0.6783110872842892
-"1-year test, 90-day link",90,10,every removal,est,landmark: repriced life rule,30610.4090149626,0.6682154365326222
-"1-year test, 90-day link",90,10,every removal,est,recal: repriced life rule,29699.553050812323,0.6483317422178709
-"1-year test, 90-day link",90,10,every removal,est,landmark: best on the paths,30499.51119606029,0.6657945726221759
-"1-year test, 90-day link",90,10,every removal,est,recal: best on the paths,27886.001920310202,0.6087425011936708
-"1-year test, 90-day link",90,10,every removal,lo,run to failure,45408.7190707634,1.0
-"1-year test, 90-day link",90,10,every removal,lo,SMART rule,41076.69300423995,0.9045992453613904
-"1-year test, 90-day link",90,10,every removal,lo,landmark: life rule,29493.25879426873,0.6495065132382933
-"1-year test, 90-day link",90,10,every removal,lo,landmark: best in hindsight,29808.659939967292,0.6564523410914651
-"1-year test, 90-day link",90,10,every removal,lo,recal: life rule,29555.944809524706,0.6508869973510094
-"1-year test, 90-day link",90,10,every removal,lo,landmark: repriced life rule,29604.154305748536,0.6519486766322219
-"1-year test, 90-day link",90,10,every removal,lo,recal: repriced life rule,28326.45863098286,0.6238110039360474
-"1-year test, 90-day link",90,10,every removal,lo,landmark: best on the paths,29391.566763986695,0.6472670307696607
-"1-year test, 90-day link",90,10,every removal,lo,recal: best on the paths,26907.438058068423,0.5925610457352207
-"1-year test, 90-day link",90,10,every removal,hi,run to failure,46512.27459692831,1.0
-"1-year test, 90-day link",90,10,every removal,hi,SMART rule,48676.03252668354,1.0465201486813145
-"1-year test, 90-day link",90,10,every removal,hi,landmark: life rule,32247.86906946714,0.6933195451937068
-"1-year test, 90-day link",90,10,every removal,hi,landmark: best in hindsight,32130.69338920639,0.6908003030952246
-"1-year test, 90-day link",90,10,every removal,hi,recal: life rule,33683.122267881365,0.7241770599218514
-"1-year test, 90-day link",90,10,every removal,hi,landmark: repriced life rule,32130.69338920639,0.6908003030952246
-"1-year test, 90-day link",90,10,every removal,hi,recal: repriced life rule,31129.107881785432,0.6692665140879007
-"1-year test, 90-day link",90,10,every removal,hi,landmark: best on the paths,32130.69338920639,0.6908003030952246
-"1-year test, 90-day link",90,10,every removal,hi,recal: best on the paths,29485.076478643543,0.6339203303678197
-"1-year test, 90-day link",90,10,failures only,est,run to failure,45809.19167895967,1.0
-"1-year test, 90-day link",90,10,failures only,est,SMART rule,39114.49988407891,0.8538570197483826
-"1-year test, 90-day link",90,10,failures only,est,landmark: life rule,29040.177516605032,0.6339377852402336
-"1-year test, 90-day link",90,10,failures only,est,landmark: best in hindsight,29514.777687729755,0.644298155151382
-"1-year test, 90-day link",90,10,failures only,est,recal: life rule,28613.41810264442,0.6246217637537287
-"1-year test, 90-day link",90,10,failures only,est,landmark: repriced life rule,29040.177516605032,0.6339377852402336
-"1-year test, 90-day link",90,10,failures only,est,recal: repriced life rule,28613.41810264442,0.6246217637537287
-"1-year test, 90-day link",90,10,failures only,est,landmark: best on the paths,28812.85294514141,0.6289753625662698
-"1-year test, 90-day link",90,10,failures only,est,recal: best on the paths,26437.512875378554,0.5771224487141824
-"1-year test, 90-day link",90,10,failures only,lo,run to failure,45408.7190707634,1.0
-"1-year test, 90-day link",90,10,failures only,lo,SMART rule,39018.27216729347,0.8592682851610222
-"1-year test, 90-day link",90,10,failures only,lo,landmark: life rule,28859.93024680177,0.6355592238095824
-"1-year test, 90-day link",90,10,failures only,lo,landmark: best in hindsight,29313.221051468885,0.6455416856350464
-"1-year test, 90-day link",90,10,failures only,lo,recal: life rule,28492.425414593527,0.6274659580287192
-"1-year test, 90-day link",90,10,failures only,lo,landmark: repriced life rule,28859.93024680177,0.6355592238095824
-"1-year test, 90-day link",90,10,failures only,lo,recal: repriced life rule,28492.425414593527,0.6274659580287192
-"1-year test, 90-day link",90,10,failures only,lo,landmark: best on the paths,28648.255019038777,0.630897669110514
-"1-year test, 90-day link",90,10,failures only,lo,recal: best on the paths,26280.720783044562,0.5787593510860675
-"1-year test, 90-day link",90,10,failures only,hi,run to failure,46512.27459692831,1.0
-"1-year test, 90-day link",90,10,failures only,hi,SMART rule,39282.237115687836,0.844556355415954
-"1-year test, 90-day link",90,10,failures only,hi,landmark: life rule,29354.934840887974,0.6311223240590901
-"1-year test, 90-day link",90,10,failures only,hi,landmark: best in hindsight,29866.995666839117,0.6421314787475808
-"1-year test, 90-day link",90,10,failures only,hi,recal: life rule,28824.188296736953,0.6197114320149915
-"1-year test, 90-day link",90,10,failures only,hi,landmark: repriced life rule,29354.934840887974,0.6311223240590901
-"1-year test, 90-day link",90,10,failures only,hi,recal: repriced life rule,28824.188296736953,0.6197114320149915
-"1-year test, 90-day link",90,10,failures only,hi,landmark: best on the paths,29100.122262267534,0.625643929789435
-"1-year test, 90-day link",90,10,failures only,hi,recal: best on the paths,26703.453738629116,0.5741162729631937
-"1-year test, 90-day link",90,10,measured split,est,run to failure,46821.613849757545,1.0
-"1-year test, 90-day link",90,10,measured split,est,SMART rule,41504.892579579435,0.8864472872029028
-"1-year test, 90-day link",90,10,measured split,est,landmark: life rule,30154.04244023802,0.6440197157021781
-"1-year test, 90-day link",90,10,measured split,est,landmark: best in hindsight,30538.64676695691,0.6522339632493263
-"1-year test, 90-day link",90,10,measured split,est,recal: life rule,30026.480213795003,0.6412952853386212
-"1-year test, 90-day link",90,10,measured split,est,landmark: repriced life rule,30281.037845240804,0.6467320400874564
-"1-year test, 90-day link",90,10,measured split,est,recal: repriced life rule,28809.71456996796,0.6153080212573054
-"1-year test, 90-day link",90,10,measured split,est,landmark: best on the paths,30001.943948335793,0.640771248180527
-"1-year test, 90-day link",90,10,measured split,est,recal: best on the paths,27485.012056185966,0.5870154784578894
-"1-year test, 90-day link",90,10,measured split,lo,run to failure,45805.75091820566,1.0
-"1-year test, 90-day link",90,10,measured split,lo,SMART rule,39417.26956839203,0.8605310201939184
-"1-year test, 90-day link",90,10,measured split,lo,landmark: life rule,29138.77875236141,0.6361379994488879
-"1-year test, 90-day link",90,10,measured split,lo,landmark: best in hindsight,29592.322113395046,0.646039449636737
-"1-year test, 90-day link",90,10,measured split,lo,recal: life rule,28782.887299561466,0.6283684193052188
-"1-year test, 90-day link",90,10,measured split,lo,landmark: repriced life rule,29241.154347644522,0.6383729938159909
-"1-year test, 90-day link",90,10,measured split,lo,recal: repriced life rule,28782.887299561466,0.6283684193052188
-"1-year test, 90-day link",90,10,measured split,lo,landmark: best on the paths,28928.399146609692,0.6315451349824285
-"1-year test, 90-day link",90,10,measured split,lo,recal: best on the paths,26538.382240235213,0.5793679114140979
-"1-year test, 90-day link",90,10,measured split,hi,run to failure,49016.39673154926,1.0
-"1-year test, 90-day link",90,10,measured split,hi,SMART rule,45317.468202653574,0.9245369146746177
-"1-year test, 90-day link",90,10,measured split,hi,landmark: life rule,32140.991980546904,0.6557191903879676
-"1-year test, 90-day link",90,10,measured split,hi,landmark: best in hindsight,32422.33881651939,0.6614590418403979
-"1-year test, 90-day link",90,10,measured split,hi,recal: life rule,32374.63954737248,0.6604859130033652
-"1-year test, 90-day link",90,10,measured split,hi,landmark: repriced life rule,32322.417551850463,0.6594205145040013
-"1-year test, 90-day link",90,10,measured split,hi,recal: repriced life rule,31004.468069340044,0.6325325837218081
-"1-year test, 90-day link",90,10,measured split,hi,landmark: best on the paths,32078.793640000433,0.6544502611174805
-"1-year test, 90-day link",90,10,measured split,hi,recal: best on the paths,29331.412149437274,0.5984000070441367
-"1-year test, 90-day link",90,20,fresh,est,run to failure,89952.24838750905,1.0
-"1-year test, 90-day link",90,20,fresh,est,SMART rule,49814.565539246716,0.553788998410006
-"1-year test, 90-day link",90,20,fresh,est,landmark: life rule,43707.852104053556,0.48590060712838073
-"1-year test, 90-day link",90,20,fresh,est,landmark: best in hindsight,51099.0364340858,0.5680684735522576
-"1-year test, 90-day link",90,20,fresh,est,recal: life rule,44684.22237103911,0.4967549246633845
-"1-year test, 90-day link",90,20,fresh,est,landmark: repriced life rule,43707.852104053556,0.48590060712838073
-"1-year test, 90-day link",90,20,fresh,est,recal: repriced life rule,44684.22237103911,0.4967549246633845
-"1-year test, 90-day link",90,20,fresh,est,landmark: best on the paths,43105.42341801038,0.4792034017016976
-"1-year test, 90-day link",90,20,fresh,est,recal: best on the paths,40998.457156547665,0.45578023775379906
-"1-year test, 90-day link",90,20,every removal,est,run to failure,91618.38335791935,1.0
-"1-year test, 90-day link",90,20,every removal,est,SMART rule,61860.205773340815,0.675194251481995
-"1-year test, 90-day link",90,20,every removal,est,landmark: life rule,49856.44883547985,0.5441751645050211
-"1-year test, 90-day link",90,20,every removal,est,landmark: best in hindsight,54707.27233347479,0.5971211270968796
-"1-year test, 90-day link",90,20,every removal,est,recal: life rule,53591.0016596904,0.5849372112399108
-"1-year test, 90-day link",90,20,every removal,est,landmark: repriced life rule,50814.41603808474,0.5546312232946907
-"1-year test, 90-day link",90,20,every removal,est,recal: repriced life rule,52093.745132715136,0.5685948957340147
-"1-year test, 90-day link",90,20,every removal,est,landmark: best on the paths,49856.44883547985,0.5441751645050211
-"1-year test, 90-day link",90,20,every removal,est,recal: best on the paths,46276.56025959978,0.5051012533021267
-"1-year test, 90-day link",90,20,every removal,lo,run to failure,90817.4381415268,1.0
-"1-year test, 90-day link",90,20,every removal,lo,SMART rule,56240.38600847954,0.6192685805652923
-"1-year test, 90-day link",90,20,every removal,lo,landmark: life rule,46968.87453070029,0.5171790296210029
-"1-year test, 90-day link",90,20,every removal,lo,landmark: best in hindsight,53003.31987993455,0.5836249179076818
-"1-year test, 90-day link",90,20,every removal,lo,recal: life rule,49397.07839801969,0.5439162280821109
-"1-year test, 90-day link",90,20,every removal,lo,landmark: repriced life rule,47584.85275809551,0.5239616282055974
-"1-year test, 90-day link",90,20,every removal,lo,recal: repriced life rule,48726.60939052337,0.536533626004617
-"1-year test, 90-day link",90,20,every removal,lo,landmark: best on the paths,46874.80011520891,0.516143166713873
-"1-year test, 90-day link",90,20,every removal,lo,recal: best on the paths,43879.217998719294,0.48315850894559936
-"1-year test, 90-day link",90,20,every removal,hi,run to failure,93024.54919385663,1.0
-"1-year test, 90-day link",90,20,every removal,hi,SMART rule,71439.0650533674,0.7679592717454982
-"1-year test, 90-day link",90,20,every removal,hi,landmark: life rule,54811.358186337835,0.5892139081707863
-"1-year test, 90-day link",90,20,every removal,hi,landmark: best in hindsight,57647.386778412765,0.619700791651026
-"1-year test, 90-day link",90,20,every removal,hi,recal: life rule,60806.476442369254,0.6536605333679482
-"1-year test, 90-day link",90,20,every removal,hi,landmark: repriced life rule,55223.51724393092,0.5936445564369142
-"1-year test, 90-day link",90,20,every removal,hi,recal: repriced life rule,58080.39204595133,0.624355533558307
-"1-year test, 90-day link",90,20,every removal,hi,landmark: best on the paths,54784.81521994165,0.5889285752492489
-"1-year test, 90-day link",90,20,every removal,hi,recal: best on the paths,50359.893762459586,0.5413613309483833
-"1-year test, 90-day link",90,20,failures only,est,run to failure,91618.38335791935,1.0
-"1-year test, 90-day link",90,20,failures only,est,SMART rule,52315.999768157504,0.5710207695302604
-"1-year test, 90-day link",90,20,failures only,est,landmark: life rule,45252.32387722093,0.4939218770149735
-"1-year test, 90-day link",90,20,failures only,est,landmark: best in hindsight,52415.555375459495,0.5721074030600517
-"1-year test, 90-day link",90,20,failures only,est,recal: life rule,46568.33033680006,0.5082858770261719
-"1-year test, 90-day link",90,20,failures only,est,landmark: repriced life rule,45277.36998439317,0.494195251268636
-"1-year test, 90-day link",90,20,failures only,est,recal: repriced life rule,46439.88015544307,0.5068838638422546
-"1-year test, 90-day link",90,20,failures only,est,landmark: best on the paths,44774.46988665857,0.48870617714068554
-"1-year test, 90-day link",90,20,failures only,est,recal: best on the paths,42409.11032896411,0.46288865590748646
-"1-year test, 90-day link",90,20,failures only,lo,run to failure,90817.4381415268,1.0
-"1-year test, 90-day link",90,20,failures only,lo,SMART rule,52123.54433458662,0.5739376203649245
-"1-year test, 90-day link",90,20,failures only,lo,landmark: life rule,44979.7723063968,0.49527682377807064
-"1-year test, 90-day link",90,20,failures only,lo,landmark: best in hindsight,52012.442102937755,0.5727142624512633
-"1-year test, 90-day link",90,20,failures only,lo,recal: life rule,46359.824063157284,0.5104727133010701
-"1-year test, 90-day link",90,20,failures only,lo,landmark: repriced life rule,45003.9456551614,0.49554299896710124
-"1-year test, 90-day link",90,20,failures only,lo,recal: repriced life rule,46229.64819013953,0.509039333592485
-"1-year test, 90-day link",90,20,failures only,lo,landmark: best on the paths,44531.944473268304,0.4903457461976767
-"1-year test, 90-day link",90,20,failures only,lo,recal: best on the paths,42145.88833998097,0.4640726407003714
-"1-year test, 90-day link",90,20,failures only,hi,run to failure,93024.54919385663,1.0
-"1-year test, 90-day link",90,20,failures only,hi,SMART rule,52651.47423137534,0.5659954784801307
-"1-year test, 90-day link",90,20,failures only,hi,landmark: life rule,45727.31327805907,0.4915617831457217
-"1-year test, 90-day link",90,20,failures only,hi,landmark: best in hindsight,53119.99133367822,0.5710319673033823
-"1-year test, 90-day link",90,20,failures only,hi,recal: life rule,46931.49594975045,0.5045065668842803
-"1-year test, 90-day link",90,20,failures only,hi,landmark: repriced life rule,45753.91244670398,0.4918477202330327
-"1-year test, 90-day link",90,20,failures only,hi,recal: repriced life rule,46806.051478597845,0.5031580575688394
-"1-year test, 90-day link",90,20,failures only,hi,landmark: best on the paths,45196.7495456182,0.4858583023222327
-"1-year test, 90-day link",90,20,failures only,hi,recal: best on the paths,42868.004369092116,0.4608246397384652
-"1-year test, 90-day link",90,20,measured split,est,run to failure,93643.22769951509,1.0
-"1-year test, 90-day link",90,20,measured split,est,SMART rule,57096.7851591589,0.6097267956458379
-"1-year test, 90-day link",90,20,measured split,est,landmark: life rule,48011.708549031115,0.5127088175889492
-"1-year test, 90-day link",90,20,measured split,est,landmark: best in hindsight,54463.29353391382,0.5816041893459408
-"1-year test, 90-day link",90,20,measured split,est,recal: life rule,50260.374149462375,0.5367219326392637
-"1-year test, 90-day link",90,20,measured split,est,landmark: repriced life rule,48689.52693352035,0.5199471240969674
-"1-year test, 90-day link",90,20,measured split,est,recal: repriced life rule,49599.26162638469,0.5296620251657721
-"1-year test, 90-day link",90,20,measured split,est,landmark: best on the paths,47857.804254351926,0.5110652999693618
-"1-year test, 90-day link",90,20,measured split,est,recal: best on the paths,44878.17752726138,0.4792463761636633
-"1-year test, 90-day link",90,20,measured split,lo,run to failure,91611.50183641132,1.0
-"1-year test, 90-day link",90,20,measured split,lo,SMART rule,52921.53913678384,0.5776735243494282
-"1-year test, 90-day link",90,20,measured split,lo,landmark: life rule,45559.606905796914,0.49731317566599575
-"1-year test, 90-day link",90,20,measured split,lo,landmark: best in hindsight,52570.6442267901,0.573843274839707
-"1-year test, 90-day link",90,20,measured split,lo,recal: life rule,47055.14988552223,0.5136380142479008
-"1-year test, 90-day link",90,20,measured split,lo,landmark: repriced life rule,45583.119023361316,0.49756982594563404
-"1-year test, 90-day link",90,20,measured split,lo,recal: repriced life rule,46886.55726549488,0.5117977145404645
-"1-year test, 90-day link",90,20,measured split,lo,landmark: best on the paths,45141.82475573527,0.49275280778983466
-"1-year test, 90-day link",90,20,measured split,lo,recal: best on the paths,42683.70496625776,0.46592080809325814
-"1-year test, 90-day link",90,20,measured split,hi,run to failure,98032.79346309853,1.0
-"1-year test, 90-day link",90,20,measured split,hi,SMART rule,64721.936405306755,0.6602069993003858
-"1-year test, 90-day link",90,20,measured split,hi,landmark: life rule,52657.70862401252,0.5371438144709598
-"1-year test, 90-day link",90,20,measured split,hi,landmark: best in hindsight,58230.677633038795,0.5939918222870796
-"1-year test, 90-day link",90,20,measured split,hi,recal: life rule,56226.375808117285,0.5735466043746066
-"1-year test, 90-day link",90,20,measured split,hi,landmark: repriced life rule,53816.72224498205,0.5489665278715099
-"1-year test, 90-day link",90,20,measured split,hi,recal: repriced life rule,54717.20025765832,0.558152005310906
-"1-year test, 90-day link",90,20,measured split,hi,landmark: best on the paths,52636.38403477009,0.5369262894113433
-"1-year test, 90-day link",90,20,measured split,hi,recal: best on the paths,48955.798344314644,0.4993818559576451
+"3-year test, 365-day link",365,2,fresh,est,run to failure,22905.37085576863,1.0
+"3-year test, 365-day link",365,2,fresh,est,SMART rule,34523.196001679,1.5072096504817982
+"3-year test, 365-day link",365,2,fresh,est,landmark: life rule,21858.012129773986,0.9542745353223185
+"3-year test, 365-day link",365,2,fresh,est,landmark: best in hindsight,22376.717358581747,0.9769201074928789
+"3-year test, 365-day link",365,2,fresh,est,recal: life rule,23747.309386532044,1.0367572538364458
+"3-year test, 365-day link",365,2,fresh,est,landmark: repriced life rule,21858.012129773986,0.9542745353223185
+"3-year test, 365-day link",365,2,fresh,est,recal: repriced life rule,23747.309386532044,1.0367572538364458
+"3-year test, 365-day link",365,2,fresh,est,landmark: best on the paths,21770.276490039443,0.9504441830312773
+"3-year test, 365-day link",365,2,fresh,est,recal: best on the paths,23714.992644688817,1.0353463733033725
+"3-year test, 365-day link",365,2,every removal,est,run to failure,23687.641443523164,1.0
+"3-year test, 365-day link",365,2,every removal,est,SMART rule,36864.30855955239,1.5562675856710115
+"3-year test, 365-day link",365,2,every removal,est,landmark: life rule,22802.995595167005,0.9626536964237086
+"3-year test, 365-day link",365,2,every removal,est,landmark: best in hindsight,23376.02323309494,0.9868446923611541
+"3-year test, 365-day link",365,2,every removal,est,recal: life rule,24869.699764428366,1.0499019002682688
+"3-year test, 365-day link",365,2,every removal,est,landmark: repriced life rule,22800.543768188585,0.962550189834238
+"3-year test, 365-day link",365,2,every removal,est,recal: repriced life rule,24822.937117919,1.047927763390992
+"3-year test, 365-day link",365,2,every removal,est,landmark: best on the paths,22689.93489296783,0.9578807137496531
+"3-year test, 365-day link",365,2,every removal,est,recal: best on the paths,24774.747874405948,1.0458934011423087
+"3-year test, 365-day link",365,2,every removal,lo,run to failure,23373.23370040396,1.0
+"3-year test, 365-day link",365,2,every removal,lo,SMART rule,35937.864107120586,1.5375649158250393
+"3-year test, 365-day link",365,2,every removal,lo,landmark: life rule,22424.075964208878,0.9593912529023026
+"3-year test, 365-day link",365,2,every removal,lo,landmark: best in hindsight,22974.908177512327,0.9829580481675179
+"3-year test, 365-day link",365,2,every removal,lo,recal: life rule,24418.52750650383,1.0447218309412534
+"3-year test, 365-day link",365,2,every removal,lo,landmark: repriced life rule,22421.755521040188,0.9592919751045262
+"3-year test, 365-day link",365,2,every removal,lo,recal: repriced life rule,24377.44166675038,1.0429640151302242
+"3-year test, 365-day link",365,2,every removal,lo,landmark: best on the paths,22321.232180346702,0.9549911863483795
+"3-year test, 365-day link",365,2,every removal,lo,recal: best on the paths,24352.92147689804,1.0419149437793518
+"3-year test, 365-day link",365,2,every removal,hi,run to failure,24173.865104281158,1.0
+"3-year test, 365-day link",365,2,every removal,hi,SMART rule,38279.43257026855,1.5835048472860602
+"3-year test, 365-day link",365,2,every removal,hi,landmark: life rule,23388.019232833398,0.9674919228655501
+"3-year test, 365-day link",365,2,every removal,hi,landmark: best in hindsight,23995.906053539267,0.9926383699927913
+"3-year test, 365-day link",365,2,every removal,hi,recal: life rule,25567.64483449135,1.0576564700844366
+"3-year test, 365-day link",365,2,every removal,hi,landmark: repriced life rule,23259.09372387969,0.9621586628180753
+"3-year test, 365-day link",365,2,every removal,hi,recal: repriced life rule,25512.256269644695,1.055365211958865
+"3-year test, 365-day link",365,2,every removal,hi,landmark: best on the paths,23253.653070369706,0.9619335993668433
+"3-year test, 365-day link",365,2,every removal,hi,recal: best on the paths,25428.229960780445,1.0518892966055784
+"3-year test, 365-day link",365,2,failures only,est,run to failure,23687.641443523164,1.0
+"3-year test, 365-day link",365,2,failures only,est,SMART rule,35401.40007625642,1.494509284964549
+"3-year test, 365-day link",365,2,failures only,est,landmark: life rule,22531.16209779806,0.9511779444786675
+"3-year test, 365-day link",365,2,failures only,est,landmark: best in hindsight,23045.780439261467,0.9729031273209685
+"3-year test, 365-day link",365,2,failures only,est,recal: life rule,24427.34111847812,1.0312272404459757
+"3-year test, 365-day link",365,2,failures only,est,landmark: repriced life rule,22529.097989609534,0.9510908058670229
+"3-year test, 365-day link",365,2,failures only,est,recal: repriced life rule,24427.34111847812,1.0312272404459757
+"3-year test, 365-day link",365,2,failures only,est,landmark: best on the paths,22451.58171031653,0.9478183703449882
+"3-year test, 365-day link",365,2,failures only,est,recal: best on the paths,24398.298357353415,1.0300011681418186
+"3-year test, 365-day link",365,2,failures only,lo,run to failure,23373.23370040396,1.0
+"3-year test, 365-day link",365,2,failures only,lo,SMART rule,35337.270795772776,1.5118691426579132
+"3-year test, 365-day link",365,2,failures only,lo,landmark: life rule,22310.367578746835,0.9545263554337048
+"3-year test, 365-day link",365,2,failures only,lo,landmark: best in hindsight,22836.176144277742,0.9770225394136656
+"3-year test, 365-day link",365,2,failures only,lo,recal: life rule,24230.61655598445,1.0366822522963808
+"3-year test, 365-day link",365,2,failures only,lo,landmark: repriced life rule,22308.20997933914,0.9544340447403984
+"3-year test, 365-day link",365,2,failures only,lo,recal: repriced life rule,24230.61655598445,1.0366822522963808
+"3-year test, 365-day link",365,2,failures only,lo,landmark: best on the paths,22221.68781424712,0.9507322820232215
+"3-year test, 365-day link",365,2,failures only,lo,recal: best on the paths,24196.802389161996,1.0352355476060553
+"3-year test, 365-day link",365,2,failures only,hi,run to failure,24173.865104281158,1.0
+"3-year test, 365-day link",365,2,failures only,hi,SMART rule,35500.17696636236,1.4685354126541945
+"3-year test, 365-day link",365,2,failures only,hi,landmark: life rule,22872.56174829838,0.9461689990256329
+"3-year test, 365-day link",365,2,failures only,hi,landmark: best in hindsight,23369.90432688761,0.9667425637594391
+"3-year test, 365-day link",365,2,failures only,hi,recal: life rule,24731.205415036442,1.023055490230918
+"3-year test, 365-day link",365,2,failures only,hi,landmark: repriced life rule,22870.639881417555,0.946089497180457
+"3-year test, 365-day link",365,2,failures only,hi,recal: repriced life rule,24731.205415036442,1.023055490230918
+"3-year test, 365-day link",365,2,failures only,hi,landmark: best on the paths,22806.985327424132,0.943456299976831
+"3-year test, 365-day link",365,2,failures only,hi,recal: best on the paths,24709.49440685981,1.0221573712051446
+"3-year test, 365-day link",365,2,measured split,est,run to failure,24426.888344899384,1.0
+"3-year test, 365-day link",365,2,measured split,est,SMART rule,36139.03244209618,1.4794775303274526
+"3-year test, 365-day link",365,2,measured split,est,landmark: life rule,23161.533527299336,0.9481982805286672
+"3-year test, 365-day link",365,2,measured split,est,landmark: best in hindsight,23674.422311339742,0.9691951744759678
+"3-year test, 365-day link",365,2,measured split,est,recal: life rule,25073.31682195869,1.026463807748738
+"3-year test, 365-day link",365,2,measured split,est,landmark: repriced life rule,23159.525502624467,0.9481160750243672
+"3-year test, 365-day link",365,2,measured split,est,recal: repriced life rule,25048.292791592994,1.025439361654239
+"3-year test, 365-day link",365,2,measured split,est,landmark: best on the paths,23089.348000626982,0.9452431138429592
+"3-year test, 365-day link",365,2,measured split,est,recal: best on the paths,25048.292791592994,1.025439361654239
+"3-year test, 365-day link",365,2,measured split,lo,run to failure,23697.24796129899,1.0
+"3-year test, 365-day link",365,2,measured split,lo,SMART rule,35342.46441044011,1.4914164070089249
+"3-year test, 365-day link",365,2,measured split,lo,landmark: life rule,22531.591263712646,0.9508104612193775
+"3-year test, 365-day link",365,2,measured split,lo,landmark: best in hindsight,23045.940382817356,0.972515476077842
+"3-year test, 365-day link",365,2,measured split,lo,recal: life rule,24429.354863455268,1.0308941740134514
+"3-year test, 365-day link",365,2,measured split,lo,landmark: repriced life rule,22529.538493421398,0.9507238363802992
+"3-year test, 365-day link",365,2,measured split,lo,recal: repriced life rule,24429.354863455268,1.0308941740134514
+"3-year test, 365-day link",365,2,measured split,lo,landmark: best on the paths,22452.71925644087,0.9474821419394094
+"3-year test, 365-day link",365,2,measured split,lo,recal: best on the paths,24401.197103924387,1.029705944917108
+"3-year test, 365-day link",365,2,measured split,hi,run to failure,25814.43919653576,1.0
+"3-year test, 365-day link",365,2,measured split,hi,SMART rule,37439.49017503198,1.4503313393713497
+"3-year test, 365-day link",365,2,measured split,hi,landmark: life rule,24322.674523865306,0.9422120054085604
+"3-year test, 365-day link",365,2,measured split,hi,landmark: best in hindsight,24825.949269586992,0.9617078674681641
+"3-year test, 365-day link",365,2,measured split,hi,recal: life rule,26240.314056153748,1.0164975445089328
+"3-year test, 365-day link",365,2,measured split,hi,landmark: repriced life rule,24320.797593675812,0.9421392968683824
+"3-year test, 365-day link",365,2,measured split,hi,recal: repriced life rule,26223.679665600324,1.0158531613237403
+"3-year test, 365-day link",365,2,measured split,hi,landmark: best on the paths,24267.306726382998,0.940067167124034
+"3-year test, 365-day link",365,2,measured split,hi,recal: best on the paths,26223.679665600324,1.0158531613237403
+"3-year test, 365-day link",365,3,fresh,est,run to failure,34358.05628365296,1.0
+"3-year test, 365-day link",365,3,fresh,est,SMART rule,37322.79400251885,1.0862894482269205
+"3-year test, 365-day link",365,3,fresh,est,landmark: life rule,30253.85292823337,0.8805461135072328
+"3-year test, 365-day link",365,3,fresh,est,landmark: best in hindsight,30253.85292823337,0.8805461135072328
+"3-year test, 365-day link",365,3,fresh,est,recal: life rule,30585.76097972044,0.8902063820843288
+"3-year test, 365-day link",365,3,fresh,est,landmark: repriced life rule,30253.85292823337,0.8805461135072328
+"3-year test, 365-day link",365,3,fresh,est,recal: repriced life rule,30585.76097972044,0.8902063820843288
+"3-year test, 365-day link",365,3,fresh,est,landmark: best on the paths,29934.272576005806,0.8712446457644369
+"3-year test, 365-day link",365,3,fresh,est,recal: best on the paths,30583.515703722067,0.8901410327531607
+"3-year test, 365-day link",365,3,every removal,est,run to failure,35531.46216528474,1.0
+"3-year test, 365-day link",365,3,every removal,est,SMART rule,40834.46283932852,1.149248028391721
+"3-year test, 365-day link",365,3,every removal,est,landmark: life rule,31837.494175593587,0.8960367019936414
+"3-year test, 365-day link",365,3,every removal,est,landmark: best in hindsight,31837.494175593587,0.8960367019936414
+"3-year test, 365-day link",365,3,every removal,est,recal: life rule,32416.3694247202,0.9123286082043627
+"3-year test, 365-day link",365,3,every removal,est,landmark: repriced life rule,31744.794438884208,0.8934277540061322
+"3-year test, 365-day link",365,3,every removal,est,recal: repriced life rule,32421.51590573772,0.9124734511324015
+"3-year test, 365-day link",365,3,every removal,est,landmark: best on the paths,31376.102804449147,0.8830512704063301
+"3-year test, 365-day link",365,3,every removal,est,recal: best on the paths,32416.3694247202,0.9123286082043627
+"3-year test, 365-day link",365,3,every removal,lo,run to failure,35059.85055060596,1.0
+"3-year test, 365-day link",365,3,every removal,lo,SMART rule,39444.79616068047,1.1250702881275894
+"3-year test, 365-day link",365,3,every removal,lo,landmark: life rule,31201.527591936807,0.8899503877490867
+"3-year test, 365-day link",365,3,every removal,lo,landmark: best in hindsight,31201.527591936807,0.8899503877490867
+"3-year test, 365-day link",365,3,every removal,lo,recal: life rule,31681.587906890414,0.9036429821958509
+"3-year test, 365-day link",365,3,every removal,lo,landmark: repriced life rule,31123.068732962383,0.8877125328312179
+"3-year test, 365-day link",365,3,every removal,lo,recal: repriced life rule,31681.587906890414,0.9036429821958509
+"3-year test, 365-day link",365,3,every removal,lo,landmark: best on the paths,30797.857408123833,0.8784366426111744
+"3-year test, 365-day link",365,3,every removal,lo,recal: best on the paths,31681.587906890414,0.9036429821958509
+"3-year test, 365-day link",365,3,every removal,hi,run to failure,36260.79765642174,1.0
+"3-year test, 365-day link",365,3,every removal,hi,SMART rule,42957.148855402746,1.1846719220694002
+"3-year test, 365-day link",365,3,every removal,hi,landmark: life rule,32820.674127671344,0.9051282996765199
+"3-year test, 365-day link",365,3,every removal,hi,landmark: best in hindsight,32820.674127671344,0.9051282996765199
+"3-year test, 365-day link",365,3,every removal,hi,recal: life rule,33551.74270755854,0.92528970337244
+"3-year test, 365-day link",365,3,every removal,hi,landmark: repriced life rule,32651.98929547351,0.9004763106663454
+"3-year test, 365-day link",365,3,every removal,hi,recal: repriced life rule,33518.35244179284,0.9243688668789333
+"3-year test, 365-day link",365,3,every removal,hi,landmark: best on the paths,32260.459326321805,0.8896787001763189
+"3-year test, 365-day link",365,3,every removal,hi,recal: best on the paths,33516.99287539616,0.9243313727672602
+"3-year test, 365-day link",365,3,failures only,est,run to failure,35531.46216528474,1.0
+"3-year test, 365-day link",365,3,failures only,est,SMART rule,38640.10011438443,1.0874897276852546
+"3-year test, 365-day link",365,3,failures only,est,landmark: life rule,31255.09059869414,0.8796454942749657
+"3-year test, 365-day link",365,3,failures only,est,landmark: best in hindsight,31255.09059869414,0.8796454942749657
+"3-year test, 365-day link",365,3,failures only,est,recal: life rule,31588.894195640518,0.8890400864646593
+"3-year test, 365-day link",365,3,failures only,est,landmark: repriced life rule,31255.09059869414,0.8796454942749657
+"3-year test, 365-day link",365,3,failures only,est,recal: repriced life rule,31588.894195640518,0.8890400864646593
+"3-year test, 365-day link",365,3,failures only,est,landmark: best on the paths,30940.059327121682,0.8707792317466464
+"3-year test, 365-day link",365,3,failures only,est,recal: best on the paths,31586.241231561493,0.8889654212548044
+"3-year test, 365-day link",365,3,failures only,lo,run to failure,35059.85055060596,1.0
+"3-year test, 365-day link",365,3,failures only,lo,SMART rule,38543.90619365897,1.0993745149604695
+"3-year test, 365-day link",365,3,failures only,lo,landmark: life rule,30956.08995262644,0.8829498547902798
+"3-year test, 365-day link",365,3,failures only,lo,landmark: best in hindsight,30956.08995262644,0.8829498547902798
+"3-year test, 365-day link",365,3,failures only,lo,recal: life rule,31331.843782344848,0.8936673514086991
+"3-year test, 365-day link",365,3,failures only,lo,landmark: repriced life rule,30956.08995262644,0.8829498547902798
+"3-year test, 365-day link",365,3,failures only,lo,recal: repriced life rule,31331.843782344848,0.8936673514086991
+"3-year test, 365-day link",365,3,failures only,lo,landmark: best on the paths,30615.257904619146,0.8732284200820704
+"3-year test, 365-day link",365,3,failures only,lo,recal: best on the paths,31330.212897780093,0.8936208342519188
+"3-year test, 365-day link",365,3,failures only,hi,run to failure,36260.79765642174,1.0
+"3-year test, 365-day link",365,3,failures only,hi,SMART rule,38788.265449543345,1.0697024874375314
+"3-year test, 365-day link",365,3,failures only,hi,landmark: life rule,31717.515638901517,0.8747054033237569
+"3-year test, 365-day link",365,3,failures only,hi,landmark: best in hindsight,31717.515638901517,0.8747054033237569
+"3-year test, 365-day link",365,3,failures only,hi,recal: life rule,31986.024222015265,0.88211033097201
+"3-year test, 365-day link",365,3,failures only,hi,landmark: repriced life rule,31717.515638901517,0.8747054033237569
+"3-year test, 365-day link",365,3,failures only,hi,recal: repriced life rule,31986.024222015265,0.88211033097201
+"3-year test, 365-day link",365,3,failures only,hi,landmark: best on the paths,31442.27340403916,0.8671147750791625
+"3-year test, 365-day link",365,3,failures only,hi,recal: best on the paths,31973.9577905318,0.8817775630169916
+"3-year test, 365-day link",365,3,measured split,est,run to failure,36640.33251734909,1.0
+"3-year test, 365-day link",365,3,measured split,est,SMART rule,39746.548663144524,1.0847758721710468
+"3-year test, 365-day link",365,3,measured split,est,landmark: life rule,32198.545507111998,0.8787732887485692
+"3-year test, 365-day link",365,3,measured split,est,landmark: best in hindsight,32198.545507111998,0.8787732887485692
+"3-year test, 365-day link",365,3,measured split,est,recal: life rule,32535.14197279626,0.88795979014085
+"3-year test, 365-day link",365,3,measured split,est,landmark: repriced life rule,32141.917981020506,0.8772277916910662
+"3-year test, 365-day link",365,3,measured split,est,recal: repriced life rule,32535.14197279626,0.88795979014085
+"3-year test, 365-day link",365,3,measured split,est,landmark: best on the paths,31882.38083119084,0.8701444184791344
+"3-year test, 365-day link",365,3,measured split,est,recal: best on the paths,32532.18841171791,0.8878791805809627
+"3-year test, 365-day link",365,3,measured split,lo,run to failure,35545.8719419485,1.0
+"3-year test, 365-day link",365,3,measured split,lo,SMART rule,38551.696615659894,1.08456184950591
+"3-year test, 365-day link",365,3,measured split,lo,landmark: life rule,31254.816462314564,0.8792811866693876
+"3-year test, 365-day link",365,3,measured split,lo,landmark: best in hindsight,31254.816462314564,0.8792811866693876
+"3-year test, 365-day link",365,3,measured split,lo,recal: life rule,31585.227691678345,0.8885765340982926
+"3-year test, 365-day link",365,3,measured split,lo,landmark: repriced life rule,31254.816462314564,0.8792811866693876
+"3-year test, 365-day link",365,3,measured split,lo,recal: repriced life rule,31585.227691678345,0.8885765340982926
+"3-year test, 365-day link",365,3,measured split,lo,landmark: best on the paths,30940.333106333295,0.8704339327183559
+"3-year test, 365-day link",365,3,measured split,lo,recal: best on the paths,31582.510958355764,0.8885001051580484
+"3-year test, 365-day link",365,3,measured split,hi,run to failure,38721.65879480366,1.0
+"3-year test, 365-day link",365,3,measured split,hi,SMART rule,41697.23526254816,1.0768452736881151
+"3-year test, 365-day link",365,3,measured split,hi,landmark: life rule,33917.15707062101,0.8759221099064227
+"3-year test, 365-day link",365,3,measured split,hi,landmark: best in hindsight,33917.15707062101,0.8759221099064227
+"3-year test, 365-day link",365,3,measured split,hi,recal: life rule,34232.489920502456,0.8840656879373247
+"3-year test, 365-day link",365,3,measured split,hi,landmark: repriced life rule,33864.51497281303,0.8745626098373025
+"3-year test, 365-day link",365,3,measured split,hi,recal: repriced life rule,34326.03893512313,0.8864816230375334
+"3-year test, 365-day link",365,3,measured split,hi,landmark: best on the paths,33615.14232009041,0.8681224763181238
+"3-year test, 365-day link",365,3,measured split,hi,recal: best on the paths,34223.49219503029,0.8838333186186483
+"3-year test, 365-day link",365,5,fresh,est,run to failure,57263.42713942157,1.0
+"3-year test, 365-day link",365,5,fresh,est,SMART rule,42921.99000419792,0.7495532864230082
+"3-year test, 365-day link",365,5,fresh,est,landmark: life rule,44130.87904860651,0.7706643009884702
+"3-year test, 365-day link",365,5,fresh,est,landmark: best in hindsight,44711.648943521395,0.7808063746282622
+"3-year test, 365-day link",365,5,fresh,est,recal: life rule,40987.20729757406,0.7157658796386891
+"3-year test, 365-day link",365,5,fresh,est,landmark: repriced life rule,44130.87904860651,0.7706643009884702
+"3-year test, 365-day link",365,5,fresh,est,recal: repriced life rule,40987.20729757406,0.7157658796386891
+"3-year test, 365-day link",365,5,fresh,est,landmark: best on the paths,43711.45029355474,0.7633397523890548
+"3-year test, 365-day link",365,5,fresh,est,recal: best on the paths,40418.60317820394,0.7058362588008423
+"3-year test, 365-day link",365,5,every removal,est,run to failure,59219.10360880789,1.0
+"3-year test, 365-day link",365,5,every removal,est,SMART rule,48774.77139888085,0.8236323825682897
+"3-year test, 365-day link",365,5,every removal,est,landmark: life rule,47217.56844136898,0.7973367640496694
+"3-year test, 365-day link",365,5,every removal,est,landmark: best in hindsight,47503.12526500379,0.8021588029903659
+"3-year test, 365-day link",365,5,every removal,est,recal: life rule,44763.925543859696,0.7559034638478009
+"3-year test, 365-day link",365,5,every removal,est,landmark: repriced life rule,47397.68055142495,0.8003782168762059
+"3-year test, 365-day link",365,5,every removal,est,recal: repriced life rule,44876.91153143872,0.757811395253271
+"3-year test, 365-day link",365,5,every removal,est,landmark: best on the paths,47113.3864527461,0.7955775008681276
+"3-year test, 365-day link",365,5,every removal,est,recal: best on the paths,44752.334461261766,0.7557077316956479
+"3-year test, 365-day link",365,5,every removal,lo,run to failure,58433.08425100995,1.0
+"3-year test, 365-day link",365,5,every removal,lo,SMART rule,46458.66026780111,0.7950745859696449
+"3-year test, 365-day link",365,5,every removal,lo,landmark: life rule,45981.2285637021,0.7869040142769353
+"3-year test, 365-day link",365,5,every removal,lo,landmark: best in hindsight,46382.53103990349,0.7937717413761507
+"3-year test, 365-day link",365,5,every removal,lo,recal: life rule,43253.30138475744,0.7402193798115296
+"3-year test, 365-day link",365,5,every removal,lo,landmark: repriced life rule,46073.17309243993,0.7884775154863336
+"3-year test, 365-day link",365,5,every removal,lo,recal: repriced life rule,43418.34412291361,0.7430438539989128
+"3-year test, 365-day link",365,5,every removal,lo,landmark: best on the paths,45796.42762464872,0.7837414062882909
+"3-year test, 365-day link",365,5,every removal,lo,recal: best on the paths,43063.17265211703,0.7369655941338187
+"3-year test, 365-day link",365,5,every removal,hi,run to failure,60434.6627607029,1.0
+"3-year test, 365-day link",365,5,every removal,hi,SMART rule,52312.5814256712,0.8656055818960735
+"3-year test, 365-day link",365,5,every removal,hi,landmark: life rule,49124.81016795925,0.812858183100547
+"3-year test, 365-day link",365,5,every removal,hi,landmark: best in hindsight,49234.985660324615,0.8146812344312315
+"3-year test, 365-day link",365,5,every removal,hi,recal: life rule,47091.55517125175,0.7792143286662404
+"3-year test, 365-day link",365,5,every removal,hi,landmark: repriced life rule,49203.05485386691,0.8141528819096969
+"3-year test, 365-day link",365,5,every removal,hi,recal: repriced life rule,47625.94832853947,0.7880568229050798
+"3-year test, 365-day link",365,5,every removal,hi,landmark: best on the paths,49073.52190834637,0.8120095267621148
+"3-year test, 365-day link",365,5,every removal,hi,recal: best on the paths,47091.38086136374,0.7792114443961866
+"3-year test, 365-day link",365,5,failures only,est,run to failure,59219.10360880789,1.0
+"3-year test, 365-day link",365,5,failures only,est,SMART rule,45117.50019064072,0.7618740818618237
+"3-year test, 365-day link",365,5,failures only,est,landmark: life rule,45843.51705939229,0.7741339241172472
+"3-year test, 365-day link",365,5,failures only,est,landmark: best in hindsight,46391.00139269711,0.7833789869422676
+"3-year test, 365-day link",365,5,failures only,est,recal: life rule,42706.4834598042,0.721160585981114
+"3-year test, 365-day link",365,5,failures only,est,landmark: repriced life rule,45919.31993246528,0.7754139649901003
+"3-year test, 365-day link",365,5,failures only,est,recal: repriced life rule,42820.04610600335,0.7230782550993318
+"3-year test, 365-day link",365,5,failures only,est,landmark: best on the paths,45486.139210630834,0.768099083550895
+"3-year test, 365-day link",365,5,failures only,est,recal: best on the paths,42250.08764748227,0.713453684246552
+"3-year test, 365-day link",365,5,failures only,lo,run to failure,58433.08425100995,1.0
+"3-year test, 365-day link",365,5,failures only,lo,SMART rule,44957.17698943162,0.7693788128025192
+"3-year test, 365-day link",365,5,failures only,lo,landmark: life rule,45405.219664098906,0.7770464326177362
+"3-year test, 365-day link",365,5,failures only,lo,landmark: best in hindsight,45913.891969093114,0.78575164322769
+"3-year test, 365-day link",365,5,failures only,lo,recal: life rule,42390.230950409365,0.7254491439868964
+"3-year test, 365-day link",365,5,failures only,lo,landmark: repriced life rule,45477.182442012214,0.7782779742834847
+"3-year test, 365-day link",365,5,failures only,lo,recal: repriced life rule,42493.607816300995,0.7272182935571563
+"3-year test, 365-day link",365,5,failures only,lo,landmark: best on the paths,45089.89433754807,0.7716500834331493
+"3-year test, 365-day link",365,5,failures only,lo,recal: best on the paths,42005.72271309186,0.7188688266504749
+"3-year test, 365-day link",365,5,failures only,hi,run to failure,60434.6627607029,1.0
+"3-year test, 365-day link",365,5,failures only,hi,SMART rule,45364.442415905585,0.7506361472642056
+"3-year test, 365-day link",365,5,failures only,hi,landmark: life rule,46521.424294252145,0.7697804896911294
+"3-year test, 365-day link",365,5,failures only,hi,landmark: best in hindsight,47128.85070769895,0.7798314502773078
+"3-year test, 365-day link",365,5,failures only,hi,recal: life rule,43194.72707885329,0.7147343114974785
+"3-year test, 365-day link",365,5,failures only,hi,landmark: repriced life rule,46603.212761679475,0.7711338267280412
+"3-year test, 365-day link",365,5,failures only,hi,recal: repriced life rule,43323.909726926715,0.7168718703448727
+"3-year test, 365-day link",365,5,failures only,hi,landmark: best on the paths,46098.781518578515,0.7627871061531568
+"3-year test, 365-day link",365,5,failures only,hi,recal: best on the paths,42626.76028387259,0.7053362811447714
+"3-year test, 365-day link",365,5,measured split,est,run to failure,61067.22086224848,1.0
+"3-year test, 365-day link",365,5,measured split,est,SMART rule,46961.5811052407,0.7690145456459141
+"3-year test, 365-day link",365,5,measured split,est,landmark: life rule,47438.24868956664,0.776820166690978
+"3-year test, 365-day link",365,5,measured split,est,landmark: best in hindsight,47971.806310788925,0.7855573846892533
+"3-year test, 365-day link",365,5,measured split,est,recal: life rule,44293.67031431205,0.7253264466419205
+"3-year test, 365-day link",365,5,measured split,est,landmark: repriced life rule,47547.348139046764,0.778606713514948
+"3-year test, 365-day link",365,5,measured split,est,recal: repriced life rule,44517.98117974337,0.7289996261687457
+"3-year test, 365-day link",365,5,measured split,est,landmark: best on the paths,47109.18887520722,0.7714316815149178
+"3-year test, 365-day link",365,5,measured split,est,recal: best on the paths,43892.415092358846,0.7187557329875637
+"3-year test, 365-day link",365,5,measured split,lo,run to failure,59243.1199032475,1.0
+"3-year test, 365-day link",365,5,measured split,lo,SMART rule,44970.16102609996,0.7590782035035069
+"3-year test, 365-day link",365,5,measured split,lo,landmark: life rule,45827.1419790533,0.7735436967853074
+"3-year test, 365-day link",365,5,measured split,lo,landmark: best in hindsight,46387.32179355032,0.782999306405663
+"3-year test, 365-day link",365,5,measured split,lo,recal: life rule,42672.40184324264,0.7202929540667808
+"3-year test, 365-day link",365,5,measured split,lo,landmark: repriced life rule,45939.48777965826,0.7754400486450413
+"3-year test, 365-day link",365,5,measured split,lo,recal: repriced life rule,42790.129827537145,0.7222801550191745
+"3-year test, 365-day link",365,5,measured split,lo,landmark: best on the paths,45450.86942119761,0.767192367576613
+"3-year test, 365-day link",365,5,measured split,lo,recal: best on the paths,42183.9395465288,0.7120479072577748
+"3-year test, 365-day link",365,5,measured split,hi,run to failure,64536.097991339404,1.0
+"3-year test, 365-day link",365,5,measured split,hi,SMART rule,50212.72543758003,0.778056421141521
+"3-year test, 365-day link",365,5,measured split,hi,landmark: life rule,50317.77924012126,0.7796842512367852
+"3-year test, 365-day link",365,5,measured split,hi,landmark: best in hindsight,50839.22181723957,0.7877641103133022
+"3-year test, 365-day link",365,5,measured split,hi,recal: life rule,47097.48167016157,0.7297850836361681
+"3-year test, 365-day link",365,5,measured split,hi,landmark: repriced life rule,50632.79142149214,0.7845654292313574
+"3-year test, 365-day link",365,5,measured split,hi,recal: repriced life rule,47315.60561234068,0.7331649586048776
+"3-year test, 365-day link",365,5,measured split,hi,landmark: best on the paths,50028.14787412991,0.7751963541527344
+"3-year test, 365-day link",365,5,measured split,hi,recal: best on the paths,46774.47132911611,0.7247799725262772
+"3-year test, 365-day link",365,10,fresh,est,run to failure,114526.85427884314,1.0
+"3-year test, 365-day link",365,10,fresh,est,SMART rule,56919.98000839569,0.4970011650700745
+"3-year test, 365-day link",365,10,fresh,est,landmark: life rule,73694.20148424608,0.6434665646610693
+"3-year test, 365-day link",365,10,fresh,est,landmark: best in hindsight,73694.20148424608,0.6434665646610693
+"3-year test, 365-day link",365,10,fresh,est,recal: life rule,62095.29711887122,0.5421898428091397
+"3-year test, 365-day link",365,10,fresh,est,landmark: repriced life rule,73694.20148424608,0.6434665646610693
+"3-year test, 365-day link",365,10,fresh,est,recal: repriced life rule,62095.29711887122,0.5421898428091397
+"3-year test, 365-day link",365,10,fresh,est,landmark: best on the paths,73006.9398966121,0.6374656874697628
+"3-year test, 365-day link",365,10,fresh,est,recal: best on the paths,59683.206356407936,0.5211284875693419
+"3-year test, 365-day link",365,10,every removal,est,run to failure,118438.20721761578,1.0
+"3-year test, 365-day link",365,10,every removal,est,SMART rule,68625.54279776188,0.5794206482007179
+"3-year test, 365-day link",365,10,every removal,est,landmark: life rule,81737.4122789179,0.6901270645606392
+"3-year test, 365-day link",365,10,every removal,est,landmark: best in hindsight,81737.4122789179,0.6901270645606392
+"3-year test, 365-day link",365,10,every removal,est,recal: life rule,72596.3794511617,0.612947301015581
+"3-year test, 365-day link",365,10,every removal,est,landmark: repriced life rule,80603.73337754284,0.6805551626549302
+"3-year test, 365-day link",365,10,every removal,est,recal: repriced life rule,68594.24508183637,0.5791563946573659
+"3-year test, 365-day link",365,10,every removal,est,landmark: best on the paths,80345.19590911783,0.6783722735813902
+"3-year test, 365-day link",365,10,every removal,est,recal: best on the paths,68594.24508183637,0.5791563946573659
+"3-year test, 365-day link",365,10,every removal,lo,run to failure,116866.1685020199,1.0
+"3-year test, 365-day link",365,10,every removal,lo,SMART rule,63993.32053560209,0.5475778093511814
+"3-year test, 365-day link",365,10,every removal,lo,landmark: life rule,78500.3743432767,0.6717117139159047
+"3-year test, 365-day link",365,10,every removal,lo,landmark: best in hindsight,78500.3743432767,0.6717117139159047
+"3-year test, 365-day link",365,10,every removal,lo,recal: life rule,68381.94227252997,0.585130351658171
+"3-year test, 365-day link",365,10,every removal,lo,landmark: repriced life rule,77412.29763795271,0.662401263173223
+"3-year test, 365-day link",365,10,every removal,lo,recal: repriced life rule,65476.52750631389,0.5602693092927249
+"3-year test, 365-day link",365,10,every removal,lo,landmark: best on the paths,77412.29763795271,0.662401263173223
+"3-year test, 365-day link",365,10,every removal,lo,recal: best on the paths,65043.559409574365,0.5565644894779807
+"3-year test, 365-day link",365,10,every removal,hi,run to failure,120869.3255214058,1.0
+"3-year test, 365-day link",365,10,every removal,hi,SMART rule,75701.1628513426,0.6263058267660807
+"3-year test, 365-day link",365,10,every removal,hi,landmark: life rule,86756.64763970229,0.7177722492075775
+"3-year test, 365-day link",365,10,every removal,hi,landmark: best in hindsight,86756.64763970229,0.7177722492075775
+"3-year test, 365-day link",365,10,every removal,hi,recal: life rule,79110.86704506703,0.6545156656066274
+"3-year test, 365-day link",365,10,every removal,hi,landmark: repriced life rule,85595.10774156167,0.7081623676836262
+"3-year test, 365-day link",365,10,every removal,hi,recal: repriced life rule,75050.55687134952,0.6209231047463581
+"3-year test, 365-day link",365,10,every removal,hi,landmark: best on the paths,84863.69179220028,0.7021110726490405
+"3-year test, 365-day link",365,10,every removal,hi,recal: best on the paths,74048.23473874001,0.6126304951178548
+"3-year test, 365-day link",365,10,failures only,est,run to failure,118438.20721761578,1.0
+"3-year test, 365-day link",365,10,failures only,est,SMART rule,61311.00038128174,0.5176623474942528
+"3-year test, 365-day link",365,10,failures only,est,landmark: life rule,77385.18007521376,0.653380204692122
+"3-year test, 365-day link",365,10,failures only,est,landmark: best in hindsight,77385.18007521376,0.653380204692122
+"3-year test, 365-day link",365,10,failures only,est,recal: life rule,66035.16580349104,0.5575495218545437
+"3-year test, 365-day link",365,10,failures only,est,landmark: repriced life rule,77385.18007521376,0.653380204692122
+"3-year test, 365-day link",365,10,failures only,est,recal: repriced life rule,63515.20652090183,0.5362729478351558
+"3-year test, 365-day link",365,10,failures only,est,landmark: best on the paths,76610.49935399434,0.6468394038862127
+"3-year test, 365-day link",365,10,failures only,est,recal: best on the paths,63346.17529496464,0.5348457797792714
+"3-year test, 365-day link",365,10,failures only,lo,run to failure,116866.1685020199,1.0
+"3-year test, 365-day link",365,10,failures only,lo,SMART rule,60990.35397886352,0.5218820361840593
+"3-year test, 365-day link",365,10,failures only,lo,landmark: life rule,76669.54356286665,0.656045667840488
+"3-year test, 365-day link",365,10,failures only,lo,landmark: best in hindsight,76669.54356286665,0.656045667840488
+"3-year test, 365-day link",365,10,failures only,lo,recal: life rule,65619.64626112161,0.5614939473264878
+"3-year test, 365-day link",365,10,failures only,lo,landmark: repriced life rule,76669.54356286665,0.656045667840488
+"3-year test, 365-day link",365,10,failures only,lo,recal: repriced life rule,63062.788073478194,0.5396154326081823
+"3-year test, 365-day link",365,10,failures only,lo,landmark: best on the paths,75857.48922038218,0.6490970842350416
+"3-year test, 365-day link",365,10,failures only,lo,recal: best on the paths,62857.44542618379,0.537858357400477
+"3-year test, 365-day link",365,10,failures only,hi,run to failure,120869.3255214058,1.0
+"3-year test, 365-day link",365,10,failures only,hi,SMART rule,61804.88483181145,0.5113363921342134
+"3-year test, 365-day link",365,10,failures only,hi,landmark: life rule,78491.33665162574,0.6493900442732679
+"3-year test, 365-day link",365,10,failures only,hi,landmark: best in hindsight,78491.33665162574,0.6493900442732679
+"3-year test, 365-day link",365,10,failures only,hi,recal: life rule,66675.75530827696,0.551635040740496
+"3-year test, 365-day link",365,10,failures only,hi,landmark: repriced life rule,78491.33665162574,0.6493900442732679
+"3-year test, 365-day link",365,10,failures only,hi,recal: repriced life rule,64212.66656509056,0.5312569279930216
+"3-year test, 365-day link",365,10,failures only,hi,landmark: best on the paths,77774.42651863256,0.6434587616264874
+"3-year test, 365-day link",365,10,failures only,hi,recal: best on the paths,64099.520567745254,0.5303208261586048
+"3-year test, 365-day link",365,10,measured split,est,run to failure,122134.44172449697,1.0
+"3-year test, 365-day link",365,10,measured split,est,SMART rule,64999.16221048155,0.5321935507520679
+"3-year test, 365-day link",365,10,measured split,est,landmark: life rule,80859.89624952157,0.6620564609606202
+"3-year test, 365-day link",365,10,measured split,est,landmark: best in hindsight,80859.89624952157,0.6620564609606202
+"3-year test, 365-day link",365,10,measured split,est,recal: life rule,69713.85479264655,0.5707960327022462
+"3-year test, 365-day link",365,10,measured split,est,landmark: repriced life rule,79901.9745362453,0.6542132866704631
+"3-year test, 365-day link",365,10,measured split,est,recal: repriced life rule,66938.18479329257,0.5480696832780997
+"3-year test, 365-day link",365,10,measured split,est,landmark: best on the paths,79901.9745362453,0.6542132866704631
+"3-year test, 365-day link",365,10,measured split,est,recal: best on the paths,66630.83018471772,0.5455531563735254
+"3-year test, 365-day link",365,10,measured split,lo,run to failure,118486.239806495,1.0
+"3-year test, 365-day link",365,10,measured split,lo,SMART rule,61016.322052199714,0.514965469001701
+"3-year test, 365-day link",365,10,measured split,lo,landmark: life rule,77338.44059564301,0.6527208621182322
+"3-year test, 365-day link",365,10,measured split,lo,landmark: best in hindsight,77338.44059564301,0.6527208621182322
+"3-year test, 365-day link",365,10,measured split,lo,recal: life rule,65938.5498952753,0.5565080806257536
+"3-year test, 365-day link",365,10,measured split,lo,landmark: repriced life rule,76530.87320749502,0.6459051560120475
+"3-year test, 365-day link",365,10,measured split,lo,recal: repriced life rule,63389.88229582172,0.5349978394060482
+"3-year test, 365-day link",365,10,measured split,lo,landmark: best on the paths,76530.87320749502,0.6459051560120475
+"3-year test, 365-day link",365,10,measured split,lo,recal: best on the paths,63213.87909305764,0.5335124078230093
+"3-year test, 365-day link",365,10,measured split,hi,run to failure,129072.19598267881,1.0
+"3-year test, 365-day link",365,10,measured split,hi,SMART rule,71501.45087516039,0.55396478173158
+"3-year test, 365-day link",365,10,measured split,hi,landmark: life rule,87000.34535372183,0.6740440471423998
+"3-year test, 365-day link",365,10,measured split,hi,landmark: best in hindsight,87000.34535372183,0.6740440471423998
+"3-year test, 365-day link",365,10,measured split,hi,recal: life rule,76032.27939059203,0.589067837668117
+"3-year test, 365-day link",365,10,measured split,hi,landmark: repriced life rule,86295.29574825987,0.668581603429452
+"3-year test, 365-day link",365,10,measured split,hi,recal: repriced life rule,72394.94265823229,0.5608872004312031
+"3-year test, 365-day link",365,10,measured split,hi,landmark: best on the paths,85801.23670425087,0.6647538306062849
+"3-year test, 365-day link",365,10,measured split,hi,recal: best on the paths,72394.94265823229,0.5608872004312031
+"3-year test, 365-day link",365,20,fresh,est,run to failure,229053.70855768627,1.0
+"3-year test, 365-day link",365,20,fresh,est,SMART rule,84915.96001679137,0.3707251043936083
+"3-year test, 365-day link",365,20,fresh,est,landmark: life rule,145132.24900566234,0.6336166740959418
+"3-year test, 365-day link",365,20,fresh,est,landmark: best in hindsight,195655.600784727,0.8541909319728473
+"3-year test, 365-day link",365,20,fresh,est,recal: life rule,125542.03991719673,0.5480899685393195
+"3-year test, 365-day link",365,20,fresh,est,landmark: repriced life rule,145132.24900566234,0.6336166740959418
+"3-year test, 365-day link",365,20,fresh,est,recal: repriced life rule,125542.03991719673,0.5480899685393195
+"3-year test, 365-day link",365,20,fresh,est,landmark: best on the paths,127814.7702481348,0.5580122280183258
+"3-year test, 365-day link",365,20,fresh,est,recal: best on the paths,95513.26936809256,0.4169907135296957
+"3-year test, 365-day link",365,20,every removal,est,run to failure,236876.41443523156,1.0
+"3-year test, 365-day link",365,20,every removal,est,SMART rule,108327.08559552408,0.45731478101693257
+"3-year test, 365-day link",365,20,every removal,est,landmark: life rule,181951.50923678675,0.768128433852739
+"3-year test, 365-day link",365,20,every removal,est,landmark: best in hindsight,301440.1945807017,1.272563143525307
+"3-year test, 365-day link",365,20,every removal,est,recal: life rule,168747.88493199687,0.7123878725297791
+"3-year test, 365-day link",365,20,every removal,est,landmark: repriced life rule,152699.10790571268,0.6446361841037777
+"3-year test, 365-day link",365,20,every removal,est,recal: repriced life rule,128997.56659500957,0.5445775042761001
+"3-year test, 365-day link",365,20,every removal,est,landmark: best on the paths,144199.4586538166,0.6087539740823148
+"3-year test, 365-day link",365,20,every removal,est,recal: best on the paths,115008.89123112548,0.48552276302110287
+"3-year test, 365-day link",365,20,every removal,lo,run to failure,233732.3370040398,1.0
+"3-year test, 365-day link",365,20,every removal,lo,SMART rule,99062.64107120411,0.4238294210419499
+"3-year test, 365-day link",365,20,every removal,lo,landmark: life rule,166855.97463277914,0.7138762944465628
+"3-year test, 365-day link",365,20,every removal,lo,landmark: best in hindsight,261005.68110637923,1.1166862251579166
+"3-year test, 365-day link",365,20,every removal,lo,recal: life rule,151152.14998128545,0.6466890799909855
+"3-year test, 365-day link",365,20,every removal,lo,landmark: repriced life rule,145060.84799178495,0.6206280647819722
+"3-year test, 365-day link",365,20,every removal,lo,recal: repriced life rule,122359.91779040475,0.5235044468335158
+"3-year test, 365-day link",365,20,every removal,lo,landmark: best on the paths,137603.0127256114,0.588720476119798
+"3-year test, 365-day link",365,20,every removal,lo,recal: best on the paths,107382.05501262766,0.45942318632090556
+"3-year test, 365-day link",365,20,every removal,hi,run to failure,241738.6510428116,1.0
+"3-year test, 365-day link",365,20,every removal,hi,SMART rule,122478.32570268516,0.5066559492010834
+"3-year test, 365-day link",365,20,every removal,hi,landmark: life rule,205695.18978076876,0.8508990552128978
+"3-year test, 365-day link",365,20,every removal,hi,landmark: best in hindsight,361380.9367277941,1.494924105718593
+"3-year test, 365-day link",365,20,every removal,hi,recal: life rule,196259.99567501902,0.8118684985971135
+"3-year test, 365-day link",365,20,every removal,hi,landmark: repriced life rule,154463.295279404,0.638968136096899
+"3-year test, 365-day link",365,20,every removal,hi,recal: repriced life rule,129457.60320109462,0.5355271184092437
+"3-year test, 365-day link",365,20,every removal,hi,landmark: best on the paths,153829.3835844006,0.636345834316572
+"3-year test, 365-day link",365,20,every removal,hi,recal: best on the paths,126753.63458598207,0.5243416145460916
+"3-year test, 365-day link",365,20,failures only,est,run to failure,236876.41443523156,1.0
+"3-year test, 365-day link",365,20,failures only,est,SMART rule,93698.00076256388,0.3955564803104678
+"3-year test, 365-day link",365,20,failures only,est,landmark: life rule,157081.82217671556,0.663138297458762
+"3-year test, 365-day link",365,20,failures only,est,landmark: best in hindsight,236905.50058383442,1.0001227903954566
+"3-year test, 365-day link",365,20,failures only,est,recal: life rule,138840.4041475563,0.5861301323670578
+"3-year test, 365-day link",365,20,failures only,est,landmark: repriced life rule,150817.98935943647,0.6366948339665712
+"3-year test, 365-day link",365,20,failures only,est,recal: repriced life rule,134013.21694461204,0.5657516273375325
+"3-year test, 365-day link",365,20,failures only,est,landmark: best on the paths,135248.654207775,0.570967162476852
+"3-year test, 365-day link",365,20,failures only,est,recal: best on the paths,103459.41304180425,0.43676536259836396
+"3-year test, 365-day link",365,20,failures only,lo,run to failure,233732.3370040398,1.0
+"3-year test, 365-day link",365,20,failures only,lo,SMART rule,93056.70795772744,0.39813364787482985
+"3-year test, 365-day link",365,20,failures only,lo,landmark: life rule,156002.43211029246,0.6674405181153694
+"3-year test, 365-day link",365,20,failures only,lo,landmark: best in hindsight,236466.96669007273,1.011699834610329
+"3-year test, 365-day link",365,20,failures only,lo,recal: life rule,138186.62235190917,0.591217390469684
+"3-year test, 365-day link",365,20,failures only,lo,landmark: repriced life rule,149633.05488683912,0.6401897863377496
+"3-year test, 365-day link",365,20,failures only,lo,recal: repriced life rule,133349.6626620746,0.5705229510445096
+"3-year test, 365-day link",365,20,failures only,lo,landmark: best on the paths,133828.5191537908,0.5725716897764033
+"3-year test, 365-day link",365,20,failures only,lo,recal: best on the paths,102554.57614695696,0.4387693096363659
+"3-year test, 365-day link",365,20,failures only,hi,run to failure,241738.6510428116,1.0
+"3-year test, 365-day link",365,20,failures only,hi,SMART rule,94685.76966362333,0.391686514569218
+"3-year test, 365-day link",365,20,failures only,hi,landmark: life rule,158747.30330158464,0.6566897871597319
+"3-year test, 365-day link",365,20,failures only,hi,landmark: best in hindsight,237580.0762440448,0.9827972284083345
+"3-year test, 365-day link",365,20,failures only,hi,recal: life rule,139845.66881905784,0.5784994175147083
+"3-year test, 365-day link",365,20,failures only,hi,landmark: repriced life rule,152647.62645103593,0.6314572609408755
+"3-year test, 365-day link",365,20,failures only,hi,recal: repriced life rule,135034.2230319465,0.5585959152557367
+"3-year test, 365-day link",365,20,failures only,hi,landmark: best on the paths,137443.73945589105,0.5685633590780232
+"3-year test, 365-day link",365,20,failures only,hi,recal: best on the paths,104750.07403648517,0.43331951090408816
+"3-year test, 365-day link",365,20,measured split,est,run to failure,244268.88344899393,1.0
+"3-year test, 365-day link",365,20,measured split,est,SMART rule,101074.32442096311,0.4137830533051442
+"3-year test, 365-day link",365,20,measured split,est,landmark: life rule,170258.51396362908,0.6970126999380212
+"3-year test, 365-day link",365,20,measured split,est,landmark: best in hindsight,261854.52367003905,1.0719929610875598
+"3-year test, 365-day link",365,20,measured split,est,recal: life rule,153080.3570222655,0.6266879139938852
+"3-year test, 365-day link",365,20,measured split,est,landmark: repriced life rule,149181.20514617139,0.6107253737757478
+"3-year test, 365-day link",365,20,measured split,est,recal: repriced life rule,124481.31940459952,0.509607763571706
+"3-year test, 365-day link",365,20,measured split,est,landmark: best on the paths,142282.7321414315,0.5824840648241704
+"3-year test, 365-day link",365,20,measured split,est,recal: best on the paths,110305.36958658519,0.45157356118843595
+"3-year test, 365-day link",365,20,measured split,lo,run to failure,236972.47961299,1.0
+"3-year test, 365-day link",365,20,measured split,lo,SMART rule,93108.64410439957,0.3929091017507996
+"3-year test, 365-day link",365,20,measured split,lo,landmark: life rule,157605.81713893492,0.6650806768631016
+"3-year test, 365-day link",365,20,measured split,lo,landmark: best in hindsight,229740.63184015447,0.9694823306712823
+"3-year test, 365-day link",365,20,measured split,lo,recal: life rule,139203.37098552327,0.5874242072871175
+"3-year test, 365-day link",365,20,measured split,lo,landmark: repriced life rule,151180.75061084825,0.6379675431414993
+"3-year test, 365-day link",365,20,measured split,lo,recal: repriced life rule,133188.6375605564,0.5620426379386861
+"3-year test, 365-day link",365,20,measured split,lo,landmark: best on the paths,135168.0939219313,0.5703957444454316
+"3-year test, 365-day link",365,20,measured split,lo,recal: best on the paths,103208.76459164331,0.4355305930891132
+"3-year test, 365-day link",365,20,measured split,hi,run to failure,258144.39196535762,1.0
+"3-year test, 365-day link",365,20,measured split,hi,SMART rule,114078.90175032074,0.44191896202660824
+"3-year test, 365-day link",365,20,measured split,hi,landmark: life rule,191612.26770443897,0.7422677914697945
+"3-year test, 365-day link",365,20,measured split,hi,landmark: best in hindsight,310975.22299188876,1.2046561252960355
+"3-year test, 365-day link",365,20,measured split,hi,recal: life rule,176002.058683082,0.6817969483788013
+"3-year test, 365-day link",365,20,measured split,hi,landmark: repriced life rule,162453.56872442443,0.6293127946247437
+"3-year test, 365-day link",365,20,measured split,hi,recal: repriced life rule,135643.47558960665,0.5254558294173971
+"3-year test, 365-day link",365,20,measured split,hi,landmark: best on the paths,154672.54636072143,0.599170662523934
+"3-year test, 365-day link",365,20,measured split,hi,recal: best on the paths,122225.98699452395,0.47347914887465925
+"1-year test, 90-day link",90,2,fresh,est,run to failure,9084.784955431958,1.0
+"1-year test, 90-day link",90,2,fresh,est,SMART rule,28516.680775620884,3.13894945400664
+"1-year test, 90-day link",90,2,fresh,est,landmark: life rule,8892.60841485946,0.9788463302637018
+"1-year test, 90-day link",90,2,fresh,est,landmark: best in hindsight,8837.76848067507,0.9728098710130509
+"1-year test, 90-day link",90,2,fresh,est,recal: life rule,8943.549308325104,0.9844536059136538
+"1-year test, 90-day link",90,2,fresh,est,landmark: repriced life rule,8892.60841485946,0.9788463302637018
+"1-year test, 90-day link",90,2,fresh,est,recal: repriced life rule,8943.549308325104,0.9844536059136538
+"1-year test, 90-day link",90,2,fresh,est,landmark: best on the paths,8837.76848067507,0.9728098710130509
+"1-year test, 90-day link",90,2,fresh,est,recal: best on the paths,8757.63472299668,0.9639892155906596
+"1-year test, 90-day link",90,2,every removal,est,run to failure,9277.745278925402,1.0
+"1-year test, 90-day link",90,2,every removal,est,SMART rule,29911.421359550874,3.223996829002765
+"1-year test, 90-day link",90,2,every removal,est,landmark: life rule,9122.830499374573,0.9833025401222514
+"1-year test, 90-day link",90,2,every removal,est,landmark: best in hindsight,9039.438202995158,0.9743141174104484
+"1-year test, 90-day link",90,2,every removal,est,recal: life rule,9183.585464308897,0.989851002394904
+"1-year test, 90-day link",90,2,every removal,est,landmark: repriced life rule,9118.228382275267,0.9828065018111155
+"1-year test, 90-day link",90,2,every removal,est,recal: repriced life rule,9183.585464308897,0.989851002394904
+"1-year test, 90-day link",90,2,every removal,est,landmark: best on the paths,9039.438202995158,0.9743141174104484
+"1-year test, 90-day link",90,2,every removal,est,recal: best on the paths,8970.4407465796,0.9668772397703296
+"1-year test, 90-day link",90,2,every removal,lo,run to failure,9192.264036316164,1.0
+"1-year test, 90-day link",90,2,every removal,lo,SMART rule,29312.63069690722,3.1888368938382206
+"1-year test, 90-day link",90,2,every removal,lo,landmark: life rule,9021.28891106239,0.9814001072447116
+"1-year test, 90-day link",90,2,every removal,lo,landmark: best in hindsight,8950.178851293265,0.9736642481040051
+"1-year test, 90-day link",90,2,every removal,lo,recal: life rule,9077.683888387695,0.9875351548350011
+"1-year test, 90-day link",90,2,every removal,lo,landmark: repriced life rule,9017.236552198812,0.9809592627642258
+"1-year test, 90-day link",90,2,every removal,lo,recal: repriced life rule,9077.683888387695,0.9875351548350011
+"1-year test, 90-day link",90,2,every removal,lo,landmark: best on the paths,8950.178851293265,0.9736642481040051
+"1-year test, 90-day link",90,2,every removal,lo,recal: best on the paths,8877.167551067763,0.965721558475307
+"1-year test, 90-day link",90,2,every removal,hi,run to failure,9420.488055241436,1.0
+"1-year test, 90-day link",90,2,every removal,hi,SMART rule,30885.247359020846,3.27851881748703
+"1-year test, 90-day link",90,2,every removal,hi,landmark: life rule,9291.787148965961,0.9863381912358704
+"1-year test, 90-day link",90,2,every removal,hi,landmark: best in hindsight,9188.379005886514,0.9753612500760214
+"1-year test, 90-day link",90,2,every removal,hi,recal: life rule,9359.841402317174,0.9935622599839167
+"1-year test, 90-day link",90,2,every removal,hi,landmark: repriced life rule,9286.293549246415,0.985755036765812
+"1-year test, 90-day link",90,2,every removal,hi,recal: repriced life rule,9253.233115680558,0.9822456184244276
+"1-year test, 90-day link",90,2,every removal,hi,landmark: best on the paths,9188.379005886514,0.9753612500760214
+"1-year test, 90-day link",90,2,every removal,hi,recal: best on the paths,9125.813356429882,0.9687198054831564
+"1-year test, 90-day link",90,2,failures only,est,run to failure,9277.745278925402,1.0
+"1-year test, 90-day link",90,2,failures only,est,SMART rule,28818.627022934426,3.10621020048875
+"1-year test, 90-day link",90,2,failures only,est,landmark: life rule,9058.946695699397,0.9764168365644817
+"1-year test, 90-day link",90,2,failures only,est,landmark: best in hindsight,9017.360329901447,0.9719344580826739
+"1-year test, 90-day link",90,2,failures only,est,recal: life rule,9104.944312992377,0.9813746809447823
+"1-year test, 90-day link",90,2,failures only,est,landmark: repriced life rule,9058.946695699397,0.9764168365644817
+"1-year test, 90-day link",90,2,failures only,est,recal: repriced life rule,9104.944312992377,0.9813746809447823
+"1-year test, 90-day link",90,2,failures only,est,landmark: best on the paths,9010.137664692329,0.9711559644948489
+"1-year test, 90-day link",90,2,failures only,est,recal: best on the paths,8927.305389319721,0.9622279035401292
+"1-year test, 90-day link",90,2,failures only,lo,run to failure,9192.264036316164,1.0
+"1-year test, 90-day link",90,2,failures only,lo,SMART rule,28798.075064736517,3.132859864660443
+"1-year test, 90-day link",90,2,failures only,lo,landmark: life rule,8991.052919505219,0.9781108205752125
+"1-year test, 90-day link",90,2,failures only,lo,landmark: best in hindsight,8939.707005899727,0.972525046123713
+"1-year test, 90-day link",90,2,failures only,lo,recal: life rule,9040.43944304789,0.9834834386100686
+"1-year test, 90-day link",90,2,failures only,lo,landmark: repriced life rule,8991.052919505219,0.9781108205752125
+"1-year test, 90-day link",90,2,failures only,lo,recal: repriced life rule,9040.43944304789,0.9834834386100686
+"1-year test, 90-day link",90,2,failures only,lo,landmark: best on the paths,8938.980096979863,0.9724459677903459
+"1-year test, 90-day link",90,2,failures only,lo,recal: best on the paths,8856.036496378358,0.963422771733986
+"1-year test, 90-day link",90,2,failures only,hi,run to failure,9420.488055241436,1.0
+"1-year test, 90-day link",90,2,failures only,hi,SMART rule,28852.731225681604,3.06276395198318
+"1-year test, 90-day link",90,2,failures only,hi,landmark: life rule,9172.15420147604,0.9736389609212204
+"1-year test, 90-day link",90,2,failures only,hi,landmark: best in hindsight,9146.948846188958,0.9709633718074421
+"1-year test, 90-day link",90,2,failures only,hi,recal: life rule,9212.432086361565,0.9779145233601658
+"1-year test, 90-day link",90,2,failures only,hi,landmark: repriced life rule,9172.15420147604,0.9736389609212204
+"1-year test, 90-day link",90,2,failures only,hi,recal: repriced life rule,9212.432086361565,0.9779145233601658
+"1-year test, 90-day link",90,2,failures only,hi,landmark: best on the paths,9128.82568536198,0.9690395690574461
+"1-year test, 90-day link",90,2,failures only,hi,recal: best on the paths,9046.171418786234,0.9602656853593762
+"1-year test, 90-day link",90,2,measured split,est,run to failure,9498.111887759082,1.0
+"1-year test, 90-day link",90,2,measured split,est,SMART rule,29377.356449539337,3.0929680337204815
+"1-year test, 90-day link",90,2,measured split,est,landmark: life rule,9263.416818541498,0.975290344861061
+"1-year test, 90-day link",90,2,measured split,est,landmark: best in hindsight,9227.699098450688,0.9715298374557059
+"1-year test, 90-day link",90,2,measured split,est,recal: life rule,9307.46285181057,0.9799276910820333
+"1-year test, 90-day link",90,2,measured split,est,landmark: repriced life rule,9260.480000813912,0.9749811446997773
+"1-year test, 90-day link",90,2,measured split,est,recal: repriced life rule,9307.46285181057,0.9799276910820333
+"1-year test, 90-day link",90,2,measured split,est,landmark: best on the paths,9215.962296805457,0.9702941390575477
+"1-year test, 90-day link",90,2,measured split,est,recal: best on the paths,9131.560281168056,0.9614079502407813
+"1-year test, 90-day link",90,2,measured split,lo,run to failure,9280.459270320558,1.0
+"1-year test, 90-day link",90,2,measured split,lo,SMART rule,28923.55636171048,3.116608296984792
+"1-year test, 90-day link",90,2,measured split,lo,landmark: life rule,9068.011553122877,0.9771080599559225
+"1-year test, 90-day link",90,2,measured split,lo,landmark: best in hindsight,9022.315945976985,0.9721842080413918
+"1-year test, 90-day link",90,2,measured split,lo,recal: life rule,9115.629962958144,0.9822391001822994
+"1-year test, 90-day link",90,2,measured split,lo,landmark: repriced life rule,9064.862991733844,0.9767687921139632
+"1-year test, 90-day link",90,2,measured split,lo,recal: repriced life rule,9115.629962958144,0.9822391001822994
+"1-year test, 90-day link",90,2,measured split,lo,landmark: best on the paths,9017.738633265471,0.9716909875467821
+"1-year test, 90-day link",90,2,measured split,lo,recal: best on the paths,8934.535563838632,0.9627255832490736
+"1-year test, 90-day link",90,2,measured split,hi,run to failure,9946.766430787378,1.0
+"1-year test, 90-day link",90,2,measured split,hi,SMART rule,30170.71296757764,3.033218199855664
+"1-year test, 90-day link",90,2,measured split,hi,landmark: life rule,9658.603273504357,0.97102946376713
+"1-year test, 90-day link",90,2,measured split,hi,landmark: best in hindsight,9648.49050670625,0.970012774889546
+"1-year test, 90-day link",90,2,measured split,hi,recal: life rule,9693.646768421608,0.9745525680001582
+"1-year test, 90-day link",90,2,measured split,hi,landmark: repriced life rule,9656.328238520116,0.970800742704856
+"1-year test, 90-day link",90,2,measured split,hi,recal: repriced life rule,9693.646768421608,0.9745525680001582
+"1-year test, 90-day link",90,2,measured split,hi,landmark: best on the paths,9618.879191479105,0.9670357958448293
+"1-year test, 90-day link",90,2,measured split,hi,recal: best on the paths,9532.49690788221,0.9583513370111
+"1-year test, 90-day link",90,3,fresh,est,run to failure,13627.177433147945,1.0
+"1-year test, 90-day link",90,3,fresh,est,SMART rule,29729.021163431327,2.181597862747119
+"1-year test, 90-day link",90,3,fresh,est,landmark: life rule,12436.630686327502,0.91263438429117
+"1-year test, 90-day link",90,3,fresh,est,landmark: best in hindsight,12483.937299945565,0.9161058745429217
+"1-year test, 90-day link",90,3,fresh,est,recal: life rule,12200.119160108761,0.8952785138345758
+"1-year test, 90-day link",90,3,fresh,est,landmark: repriced life rule,12436.630686327502,0.91263438429117
+"1-year test, 90-day link",90,3,fresh,est,recal: repriced life rule,12200.119160108761,0.8952785138345758
+"1-year test, 90-day link",90,3,fresh,est,landmark: best on the paths,12386.35975690768,0.9089453643406747
+"1-year test, 90-day link",90,3,fresh,est,recal: best on the paths,12192.404905926025,0.8947124205096315
+"1-year test, 90-day link",90,3,every removal,est,run to failure,13916.617918388103,1.0
+"1-year test, 90-day link",90,3,every removal,est,SMART rule,31821.132039326323,2.2865564195220798
+"1-year test, 90-day link",90,3,every removal,est,landmark: life rule,12839.37108935659,0.922592771077796
+"1-year test, 90-day link",90,3,every removal,est,landmark: best in hindsight,12827.342573412903,0.9217284435512213
+"1-year test, 90-day link",90,3,every removal,est,recal: life rule,12658.955285010825,0.9096287157732826
+"1-year test, 90-day link",90,3,every removal,est,landmark: repriced life rule,12839.37108935659,0.922592771077796
+"1-year test, 90-day link",90,3,every removal,est,recal: repriced life rule,12631.91099070283,0.9076854063811163
+"1-year test, 90-day link",90,3,every removal,est,landmark: best on the paths,12806.8095289267,0.920253010036655
+"1-year test, 90-day link",90,3,every removal,est,recal: best on the paths,12618.72100236921,0.9067376194683067
+"1-year test, 90-day link",90,3,every removal,lo,run to failure,13788.396054474237,1.0
+"1-year test, 90-day link",90,3,every removal,lo,SMART rule,30922.946045360903,2.2426789833416936
+"1-year test, 90-day link",90,3,every removal,lo,landmark: life rule,12662.53170290754,0.9183469674704214
+"1-year test, 90-day link",90,3,every removal,lo,landmark: best in hindsight,12675.854828298208,0.9193132238310622
+"1-year test, 90-day link",90,3,every removal,lo,recal: life rule,12457.66124604748,0.903488788458833
+"1-year test, 90-day link",90,3,every removal,lo,landmark: repriced life rule,12662.53170290754,0.9183469674704214
+"1-year test, 90-day link",90,3,every removal,lo,recal: repriced life rule,12457.66124604748,0.903488788458833
+"1-year test, 90-day link",90,3,every removal,lo,landmark: best on the paths,12631.0344688769,0.9160626383935512
+"1-year test, 90-day link",90,3,every removal,lo,recal: best on the paths,12435.455912581587,0.9018783521631125
+"1-year test, 90-day link",90,3,every removal,hi,run to failure,14130.732082862149,1.0
+"1-year test, 90-day link",90,3,every removal,hi,SMART rule,33281.87103853137,2.3552828574887394
+"1-year test, 90-day link",90,3,every removal,hi,landmark: life rule,13132.530023031524,0.9293594943292959
+"1-year test, 90-day link",90,3,every removal,hi,landmark: best in hindsight,13079.44032386962,0.9256024562048315
+"1-year test, 90-day link",90,3,every removal,hi,recal: life rule,12992.426018674783,0.9194446503187255
+"1-year test, 90-day link",90,3,every removal,hi,landmark: repriced life rule,13105.321541774327,0.9274340115519247
+"1-year test, 90-day link",90,3,every removal,hi,recal: repriced life rule,12954.760436190674,0.9167791421013706
+"1-year test, 90-day link",90,3,every removal,hi,landmark: best on the paths,13066.482962856906,0.9246854930258022
+"1-year test, 90-day link",90,3,every removal,hi,recal: best on the paths,12910.432198566277,0.9136421328251025
+"1-year test, 90-day link",90,3,failures only,est,run to failure,13916.617918388103,1.0
+"1-year test, 90-day link",90,3,failures only,est,SMART rule,30181.94053440169,2.168769791008067
+"1-year test, 90-day link",90,3,failures only,est,landmark: life rule,12677.065648335054,0.9109300638041358
+"1-year test, 90-day link",90,3,failures only,est,landmark: best in hindsight,12733.93870354946,0.9150167647215519
+"1-year test, 90-day link",90,3,failures only,est,recal: life rule,12422.365687745058,0.8926282061197727
+"1-year test, 90-day link",90,3,failures only,est,landmark: repriced life rule,12677.065648335054,0.9109300638041358
+"1-year test, 90-day link",90,3,failures only,est,recal: repriced life rule,12422.365687745058,0.8926282061197727
+"1-year test, 90-day link",90,3,failures only,est,landmark: best on the paths,12619.542732300186,0.9067966661372455
+"1-year test, 90-day link",90,3,failures only,est,recal: best on the paths,12417.361515446819,0.8922686236172146
+"1-year test, 90-day link",90,3,failures only,lo,run to failure,13788.396054474237,1.0
+"1-year test, 90-day link",90,3,failures only,lo,SMART rule,30151.112597104828,2.1867019541639148
+"1-year test, 90-day link",90,3,failures only,lo,landmark: life rule,12585.819144748308,0.9127834082387196
+"1-year test, 90-day link",90,3,failures only,lo,landmark: best in hindsight,12631.645181679432,0.9161069301879063
+"1-year test, 90-day link",90,3,failures only,lo,recal: life rule,12345.779063658918,0.8953745609630063
+"1-year test, 90-day link",90,3,failures only,lo,landmark: repriced life rule,12585.819144748308,0.9127834082387196
+"1-year test, 90-day link",90,3,failures only,lo,recal: repriced life rule,12345.779063658918,0.8953745609630063
+"1-year test, 90-day link",90,3,failures only,lo,landmark: best on the paths,12536.501452571545,0.9092066548598696
+"1-year test, 90-day link",90,3,failures only,lo,recal: best on the paths,12337.421972830947,0.8947684650258897
+"1-year test, 90-day link",90,3,failures only,hi,run to failure,14130.732082862149,1.0
+"1-year test, 90-day link",90,3,failures only,hi,SMART rule,30233.09683852246,2.139527991984886
+"1-year test, 90-day link",90,3,failures only,hi,landmark: life rule,12829.116614824652,0.9078876125875952
+"1-year test, 90-day link",90,3,failures only,hi,landmark: best in hindsight,12904.524762569485,0.9132240769195662
+"1-year test, 90-day link",90,3,failures only,hi,recal: life rule,12549.778656865166,0.8881194960935977
+"1-year test, 90-day link",90,3,failures only,hi,landmark: repriced life rule,12829.116614824652,0.9078876125875952
+"1-year test, 90-day link",90,3,failures only,hi,recal: repriced life rule,12549.778656865166,0.8881194960935977
+"1-year test, 90-day link",90,3,failures only,hi,landmark: best on the paths,12757.819571469518,0.902842081829737
+"1-year test, 90-day link",90,3,failures only,hi,recal: best on the paths,12549.778656865166,0.8881194960935977
+"1-year test, 90-day link",90,3,measured split,est,run to failure,14247.167831638628,1.0
+"1-year test, 90-day link",90,3,measured split,est,SMART rule,31020.034674308932,2.177277269481087
+"1-year test, 90-day link",90,3,measured split,est,landmark: life rule,12987.180332779928,0.9115622477570138
+"1-year test, 90-day link",90,3,measured split,est,landmark: best in hindsight,13040.720001220867,0.9153201643530438
+"1-year test, 90-day link",90,3,measured split,est,recal: life rule,12729.002894605423,0.8934409312100737
+"1-year test, 90-day link",90,3,measured split,est,landmark: repriced life rule,12987.180332779928,0.9115622477570138
+"1-year test, 90-day link",90,3,measured split,est,recal: repriced life rule,12729.002894605423,0.8934409312100737
+"1-year test, 90-day link",90,3,measured split,est,landmark: best on the paths,12931.880905950598,0.907680814795543
+"1-year test, 90-day link",90,3,measured split,est,recal: best on the paths,12722.436051075294,0.8929800084773784
+"1-year test, 90-day link",90,3,measured split,lo,run to failure,13920.688905480823,1.0
+"1-year test, 90-day link",90,3,measured split,lo,SMART rule,30339.33454256541,2.1794420339801053
+"1-year test, 90-day link",90,3,measured split,lo,landmark: life rule,12696.973620847399,0.9120937697162655
+"1-year test, 90-day link",90,3,measured split,lo,landmark: best in hindsight,12747.294487600757,0.9157085956128163
+"1-year test, 90-day link",90,3,measured split,lo,recal: life rule,12449.932553729486,0.8943474448902975
+"1-year test, 90-day link",90,3,measured split,lo,landmark: repriced life rule,12696.973620847399,0.9120937697162655
+"1-year test, 90-day link",90,3,measured split,lo,recal: repriced life rule,12449.932553729486,0.8943474448902975
+"1-year test, 90-day link",90,3,measured split,lo,landmark: best on the paths,12644.281164977876,0.9083085794697702
+"1-year test, 90-day link",90,3,measured split,lo,recal: best on the paths,12442.801158030627,0.8938351573341801
+"1-year test, 90-day link",90,3,measured split,hi,run to failure,14920.149646181068,1.0
+"1-year test, 90-day link",90,3,measured split,hi,SMART rule,32210.069451366402,2.158830187042449
+"1-year test, 90-day link",90,3,measured split,hi,landmark: life rule,13565.601040958112,0.9092134705519082
+"1-year test, 90-day link",90,3,measured split,hi,landmark: best in hindsight,13634.492357780171,0.9138308047245377
+"1-year test, 90-day link",90,3,measured split,hi,recal: life rule,13275.897342588465,0.8897965273415698
+"1-year test, 90-day link",90,3,measured split,hi,landmark: repriced life rule,13565.601040958112,0.9092134705519082
+"1-year test, 90-day link",90,3,measured split,hi,recal: repriced life rule,13273.22697310301,0.8896175499486628
+"1-year test, 90-day link",90,3,measured split,hi,landmark: best on the paths,13498.520329153484,0.9047174893858078
+"1-year test, 90-day link",90,3,measured split,hi,recal: best on the paths,13273.22697310301,0.8896175499486628
+"1-year test, 90-day link",90,5,fresh,est,run to failure,22711.96238857991,1.0
+"1-year test, 90-day link",90,5,fresh,est,SMART rule,32153.701939052215,1.4157165897395034
+"1-year test, 90-day link",90,5,fresh,est,landmark: life rule,17724.577099379952,0.7804071174533238
+"1-year test, 90-day link",90,5,fresh,est,landmark: best in hindsight,18168.59959484613,0.7999572773148708
+"1-year test, 90-day link",90,5,fresh,est,recal: life rule,16945.34489375292,0.746097787757584
+"1-year test, 90-day link",90,5,fresh,est,landmark: repriced life rule,17724.577099379952,0.7804071174533238
+"1-year test, 90-day link",90,5,fresh,est,recal: repriced life rule,16945.34489375292,0.746097787757584
+"1-year test, 90-day link",90,5,fresh,est,landmark: best on the paths,17678.623664251038,0.7783838032921476
+"1-year test, 90-day link",90,5,fresh,est,recal: best on the paths,16717.284041392624,0.7360563457871194
+"1-year test, 90-day link",90,5,every removal,est,run to failure,23194.3631973135,1.0
+"1-year test, 90-day link",90,5,every removal,est,SMART rule,35640.553398876546,1.5366040919375028
+"1-year test, 90-day link",90,5,every removal,est,landmark: life rule,18591.983903021617,0.8015733712911352
+"1-year test, 90-day link",90,5,every removal,est,landmark: best in hindsight,18912.173351109715,0.8153779946543317
+"1-year test, 90-day link",90,5,every removal,est,recal: life rule,18048.45130402377,0.7781395484103758
+"1-year test, 90-day link",90,5,every removal,est,landmark: repriced life rule,18596.482971718422,0.8017673437946495
+"1-year test, 90-day link",90,5,every removal,est,recal: repriced life rule,17907.92432116104,0.772080878824698
+"1-year test, 90-day link",90,5,every removal,est,landmark: best on the paths,18578.557158209005,0.8009944916427314
+"1-year test, 90-day link",90,5,every removal,est,recal: best on the paths,17675.333745501794,0.7620529865441207
+"1-year test, 90-day link",90,5,every removal,lo,run to failure,22980.6600907904,1.0
+"1-year test, 90-day link",90,5,every removal,lo,SMART rule,34143.57674226827,1.4857526549444704
+"1-year test, 90-day link",90,5,every removal,lo,landmark: life rule,18213.538286010695,0.792559404910647
+"1-year test, 90-day link",90,5,every removal,lo,landmark: best in hindsight,18586.52049325279,0.8087896700887812
+"1-year test, 90-day link",90,5,every removal,lo,recal: life rule,17568.07941903553,0.7644723584800776
+"1-year test, 90-day link",90,5,every removal,lo,landmark: repriced life rule,18231.869371051394,0.7933570793450748
+"1-year test, 90-day link",90,5,every removal,lo,recal: repriced life rule,17448.105485865508,0.759251710652903
+"1-year test, 90-day link",90,5,every removal,lo,landmark: best on the paths,18186.222617949134,0.7913707676846646
+"1-year test, 90-day link",90,5,every removal,lo,recal: best on the paths,17257.216728944557,0.7509452148356897
+"1-year test, 90-day link",90,5,every removal,hi,run to failure,23551.220138103574,1.0
+"1-year test, 90-day link",90,5,every removal,hi,SMART rule,38075.1183975516,1.6166940894900719
+"1-year test, 90-day link",90,5,every removal,hi,landmark: life rule,19216.012740695103,0.8159242972556429
+"1-year test, 90-day link",90,5,every removal,hi,landmark: best in hindsight,19450.872122999208,0.8258965781365016
+"1-year test, 90-day link",90,5,every removal,hi,recal: life rule,18839.29873352923,0.7999287774924699
+"1-year test, 90-day link",90,5,every removal,hi,landmark: repriced life rule,19302.063718300415,0.8195780772764109
+"1-year test, 90-day link",90,5,every removal,hi,recal: repriced life rule,18496.942166829285,0.7853920968155292
+"1-year test, 90-day link",90,5,every removal,hi,landmark: best on the paths,19198.13834987078,0.8151653390904392
+"1-year test, 90-day link",90,5,every removal,hi,recal: best on the paths,18361.911175952304,0.7796585938341482
+"1-year test, 90-day link",90,5,failures only,est,run to failure,23194.3631973135,1.0
+"1-year test, 90-day link",90,5,failures only,est,SMART rule,32908.56755733619,1.41881746342352
+"1-year test, 90-day link",90,5,failures only,est,landmark: life rule,18106.51268082393,0.7806428021667404
+"1-year test, 90-day link",90,5,failures only,est,landmark: best in hindsight,18557.237887166983,0.8000753342224279
+"1-year test, 90-day link",90,5,failures only,est,recal: life rule,17306.067971018285,0.7461324902001522
+"1-year test, 90-day link",90,5,failures only,est,landmark: repriced life rule,18106.51268082393,0.7806428021667404
+"1-year test, 90-day link",90,5,failures only,est,recal: repriced life rule,17306.067971018285,0.7461324902001522
+"1-year test, 90-day link",90,5,failures only,est,landmark: best on the paths,18060.675123403304,0.7786665652237088
+"1-year test, 90-day link",90,5,failures only,est,recal: best on the paths,17072.092572026675,0.7360448927523934
+"1-year test, 90-day link",90,5,failures only,lo,run to failure,22980.6600907904,1.0
+"1-year test, 90-day link",90,5,failures only,lo,SMART rule,32857.18766184142,1.429775625766689
+"1-year test, 90-day link",90,5,failures only,lo,landmark: life rule,17984.337992202538,0.7825857882737598
+"1-year test, 90-day link",90,5,failures only,lo,landmark: best in hindsight,18418.835754285923,0.8014928936557115
+"1-year test, 90-day link",90,5,failures only,lo,recal: life rule,17217.47962686896,0.7492160607592356
+"1-year test, 90-day link",90,5,failures only,lo,landmark: repriced life rule,17984.337992202538,0.7825857882737598
+"1-year test, 90-day link",90,5,failures only,lo,recal: repriced life rule,17217.47962686896,0.7492160607592356
+"1-year test, 90-day link",90,5,failures only,lo,landmark: best on the paths,17941.738495093203,0.7807320775038761
+"1-year test, 90-day link",90,5,failures only,lo,recal: best on the paths,16972.21705400976,0.7385434964425348
+"1-year test, 90-day link",90,5,failures only,hi,run to failure,23551.220138103574,1.0
+"1-year test, 90-day link",90,5,failures only,hi,SMART rule,32993.82806420414,1.400939223986249
+"1-year test, 90-day link",90,5,failures only,hi,landmark: life rule,18309.793811033607,0.7774456568986907
+"1-year test, 90-day link",90,5,failures only,hi,landmark: best in hindsight,18787.69928578253,0.7977378316542449
+"1-year test, 90-day link",90,5,failures only,hi,recal: life rule,17453.203928541996,0.7410742979003629
+"1-year test, 90-day link",90,5,failures only,hi,landmark: repriced life rule,18309.793811033607,0.7774456568986907
+"1-year test, 90-day link",90,5,failures only,hi,recal: repriced life rule,17453.203928541996,0.7410742979003629
+"1-year test, 90-day link",90,5,failures only,hi,landmark: best on the paths,18258.530257464008,0.7752689733439113
+"1-year test, 90-day link",90,5,failures only,hi,recal: best on the paths,17238.0037632438,0.7319367600557728
+"1-year test, 90-day link",90,5,measured split,est,run to failure,23745.279719397713,1.0
+"1-year test, 90-day link",90,5,measured split,est,SMART rule,34305.39112384889,1.4447246580896047
+"1-year test, 90-day link",90,5,measured split,est,landmark: life rule,18645.60223370099,0.7852340530008263
+"1-year test, 90-day link",90,5,measured split,est,landmark: best in hindsight,19077.801509917674,0.8034355347826398
+"1-year test, 90-day link",90,5,measured split,est,recal: life rule,17877.90823985238,0.7529036697448449
+"1-year test, 90-day link",90,5,measured split,est,landmark: repriced life rule,18676.650439524536,0.7865416057519603
+"1-year test, 90-day link",90,5,measured split,est,recal: repriced life rule,17770.133550954528,0.7483648860298732
+"1-year test, 90-day link",90,5,measured split,est,landmark: best on the paths,18606.417236175577,0.7835838303886495
+"1-year test, 90-day link",90,5,measured split,est,recal: best on the paths,17608.362136749834,0.7415521040320877
+"1-year test, 90-day link",90,5,measured split,lo,run to failure,23201.14817580139,1.0
+"1-year test, 90-day link",90,5,measured split,lo,SMART rule,33170.8909042757,1.4297090235763708
+"1-year test, 90-day link",90,5,measured split,lo,landmark: life rule,18159.947795995515,0.7827176335581613
+"1-year test, 90-day link",90,5,measured split,lo,landmark: best in hindsight,18598.468608296458,0.8016184573009413
+"1-year test, 90-day link",90,5,measured split,lo,recal: life rule,17385.102218575466,0.749320770112058
+"1-year test, 90-day link",90,5,measured split,lo,landmark: repriced life rule,18159.947795995515,0.7827176335581613
+"1-year test, 90-day link",90,5,measured split,lo,recal: repriced life rule,17385.102218575466,0.749320770112058
+"1-year test, 90-day link",90,5,measured split,lo,landmark: best on the paths,18117.175359373552,0.7808740852864178
+"1-year test, 90-day link",90,5,measured split,lo,recal: best on the paths,17137.818773723233,0.7386625284173582
+"1-year test, 90-day link",90,5,measured split,hi,run to failure,24866.91607696845,1.0
+"1-year test, 90-day link",90,5,measured split,hi,SMART rule,36288.78241894427,1.4593197767918904
+"1-year test, 90-day link",90,5,measured split,hi,landmark: life rule,19586.24261733702,0.7876426074191665
+"1-year test, 90-day link",90,5,measured split,hi,landmark: best in hindsight,20022.20054858915,0.8051742518700805
+"1-year test, 90-day link",90,5,measured split,hi,recal: life rule,18803.064463651182,0.7561478232946802
+"1-year test, 90-day link",90,5,measured split,hi,landmark: repriced life rule,19615.00224076174,0.7887991490399973
+"1-year test, 90-day link",90,5,measured split,hi,recal: repriced life rule,18584.354224619587,0.7473525935864751
+"1-year test, 90-day link",90,5,measured split,hi,landmark: best on the paths,19550.28020300096,0.786196412232568
+"1-year test, 90-day link",90,5,measured split,hi,recal: best on the paths,18504.834062061884,0.7441547638953477
+"1-year test, 90-day link",90,10,fresh,est,run to failure,45423.92477715982,1.0
+"1-year test, 90-day link",90,10,fresh,est,SMART rule,38215.40387810446,0.8413056349837924
+"1-year test, 90-day link",90,10,fresh,est,landmark: life rule,28712.76521343374,0.6321066564435482
+"1-year test, 90-day link",90,10,fresh,est,landmark: best in hindsight,29497.05144684959,0.6493725848560179
+"1-year test, 90-day link",90,10,fresh,est,recal: life rule,27888.655320731756,0.6139640169260496
+"1-year test, 90-day link",90,10,fresh,est,landmark: repriced life rule,28712.76521343374,0.6321066564435482
+"1-year test, 90-day link",90,10,fresh,est,recal: repriced life rule,27888.655320731756,0.6139640169260496
+"1-year test, 90-day link",90,10,fresh,est,landmark: best on the paths,28370.259847916514,0.6245664589111358
+"1-year test, 90-day link",90,10,fresh,est,recal: best on the paths,25961.93413595665,0.5715475768181727
+"1-year test, 90-day link",90,10,every removal,est,run to failure,46388.726394627,1.0
+"1-year test, 90-day link",90,10,every removal,est,SMART rule,45189.106797753404,0.9741398462490976
+"1-year test, 90-day link",90,10,every removal,est,landmark: life rule,31183.1879349241,0.6722147892065411
+"1-year test, 90-day link",90,10,every removal,est,landmark: best in hindsight,31433.55915027083,0.677612031916264
+"1-year test, 90-day link",90,10,every removal,est,recal: life rule,31548.93458085923,0.6800991756590541
+"1-year test, 90-day link",90,10,every removal,est,landmark: repriced life rule,31145.78205536385,0.6714084320920551
+"1-year test, 90-day link",90,10,every removal,est,recal: repriced life rule,30271.86742919311,0.6525694879327267
+"1-year test, 90-day link",90,10,every removal,est,landmark: best on the paths,31145.78205536385,0.6714084320920551
+"1-year test, 90-day link",90,10,every removal,est,recal: best on the paths,28329.995436010155,0.6107086276740611
+"1-year test, 90-day link",90,10,every removal,lo,run to failure,45961.3201815808,1.0
+"1-year test, 90-day link",90,10,every removal,lo,SMART rule,42195.153484536975,0.9180579086465595
+"1-year test, 90-day link",90,10,every removal,lo,landmark: life rule,30111.517189563536,0.655149092119222
+"1-year test, 90-day link",90,10,every removal,lo,landmark: best in hindsight,30590.511768421777,0.665570780986423
+"1-year test, 90-day link",90,10,every removal,lo,recal: life rule,29962.537931404167,0.6519076870079068
+"1-year test, 90-day link",90,10,every removal,lo,landmark: repriced life rule,30149.536412491136,0.6559762925298586
+"1-year test, 90-day link",90,10,every removal,lo,recal: repriced life rule,28828.11640071654,0.6272255950617697
+"1-year test, 90-day link",90,10,every removal,lo,landmark: best on the paths,29960.46807378816,0.6518626522350189
+"1-year test, 90-day link",90,10,every removal,lo,recal: best on the paths,27311.65180642982,0.594231229619359
+"1-year test, 90-day link",90,10,every removal,hi,run to failure,47102.44027620715,1.0
+"1-year test, 90-day link",90,10,every removal,hi,SMART rule,50058.23679510323,1.0627525134910927
+"1-year test, 90-day link",90,10,every removal,hi,landmark: life rule,32941.718539424604,0.699363309974079
+"1-year test, 90-day link",90,10,every removal,hi,landmark: best in hindsight,32821.09253919989,0.6968023810812792
+"1-year test, 90-day link",90,10,every removal,hi,recal: life rule,34150.1339787037,0.7250183595255033
+"1-year test, 90-day link",90,10,every removal,hi,landmark: repriced life rule,32716.637900241738,0.6945847754042563
+"1-year test, 90-day link",90,10,every removal,hi,recal: repriced life rule,31663.805352138847,0.6722328008159097
+"1-year test, 90-day link",90,10,every removal,hi,landmark: best on the paths,32716.637900241738,0.6945847754042563
+"1-year test, 90-day link",90,10,every removal,hi,recal: best on the paths,30005.019900939507,0.6370162506441506
+"1-year test, 90-day link",90,10,failures only,est,run to failure,46388.726394627,1.0
+"1-year test, 90-day link",90,10,failures only,est,SMART rule,39725.13511467249,0.8563532177351106
+"1-year test, 90-day link",90,10,failures only,est,landmark: life rule,29521.477629190285,0.6363933637248904
+"1-year test, 90-day link",90,10,failures only,est,landmark: best in hindsight,30264.59635086023,0.6524127455753052
+"1-year test, 90-day link",90,10,failures only,est,recal: life rule,28792.00182171433,0.620668081653761
+"1-year test, 90-day link",90,10,failures only,est,landmark: repriced life rule,29521.477629190285,0.6363933637248904
+"1-year test, 90-day link",90,10,failures only,est,recal: repriced life rule,28792.00182171433,0.620668081653761
+"1-year test, 90-day link",90,10,failures only,est,landmark: best on the paths,29212.1943016818,0.6297261548673455
+"1-year test, 90-day link",90,10,failures only,est,recal: best on the paths,26705.935577182554,0.5756988314358159
+"1-year test, 90-day link",90,10,failures only,lo,run to failure,45961.3201815808,1.0
+"1-year test, 90-day link",90,10,failures only,lo,SMART rule,39622.375323682936,0.8620808794687708
+"1-year test, 90-day link",90,10,failures only,lo,landmark: life rule,29327.659418188512,0.6380943650513698
+"1-year test, 90-day link",90,10,failures only,lo,landmark: best in hindsight,30038.782485436495,0.6535665722124899
+"1-year test, 90-day link",90,10,failures only,lo,recal: life rule,28661.630391114282,0.6236032881100869
+"1-year test, 90-day link",90,10,failures only,lo,landmark: repriced life rule,29327.659418188512,0.6380943650513698
+"1-year test, 90-day link",90,10,failures only,lo,recal: repriced life rule,28661.630391114282,0.6236032881100869
+"1-year test, 90-day link",90,10,failures only,lo,landmark: best on the paths,29036.059828304467,0.6317499086969394
+"1-year test, 90-day link",90,10,failures only,lo,recal: best on the paths,26542.46208799502,0.5774956416206692
+"1-year test, 90-day link",90,10,failures only,hi,run to failure,47102.44027620715,1.0
+"1-year test, 90-day link",90,10,failures only,hi,SMART rule,39895.656128408365,0.8469976479872712
+"1-year test, 90-day link",90,10,failures only,hi,landmark: life rule,29843.651014149964,0.6335903371279233
+"1-year test, 90-day link",90,10,failures only,hi,landmark: best in hindsight,30640.177962495196,0.6505008611618042
+"1-year test, 90-day link",90,10,failures only,hi,recal: life rule,29008.24953898064,0.6158544943505523
+"1-year test, 90-day link",90,10,failures only,hi,landmark: repriced life rule,29843.651014149964,0.6335903371279233
+"1-year test, 90-day link",90,10,failures only,hi,recal: repriced life rule,29008.24953898064,0.6158544943505523
+"1-year test, 90-day link",90,10,failures only,hi,landmark: best on the paths,29504.80837341252,0.6263965985710571
+"1-year test, 90-day link",90,10,failures only,hi,recal: best on the paths,26977.45054584032,0.5727399766900705
+"1-year test, 90-day link",90,10,measured split,est,run to failure,47490.559438795426,1.0
+"1-year test, 90-day link",90,10,measured split,est,SMART rule,42518.78224769736,0.8953101995459632
+"1-year test, 90-day link",90,10,measured split,est,landmark: life rule,30789.526703540898,0.6483294167806471
+"1-year test, 90-day link",90,10,measured split,est,landmark: best in hindsight,31386.7468810582,0.6609049725242467
+"1-year test, 90-day link",90,10,measured split,est,recal: life rule,30405.222357133705,0.6402371906424718
+"1-year test, 90-day link",90,10,measured split,est,landmark: repriced life rule,30843.486083028743,0.6494656295379929
+"1-year test, 90-day link",90,10,measured split,est,recal: repriced life rule,29292.053155613234,0.6167973909291183
+"1-year test, 90-day link",90,10,measured split,est,landmark: best on the paths,30572.86359774885,0.643767181499522
+"1-year test, 90-day link",90,10,measured split,est,recal: best on the paths,27900.46026272392,0.587494874611475
+"1-year test, 90-day link",90,10,measured split,lo,run to failure,46402.29635160278,1.0
+"1-year test, 90-day link",90,10,measured split,lo,SMART rule,40249.78180855157,0.8674092657735741
+"1-year test, 90-day link",90,10,measured split,lo,landmark: life rule,29693.617106295074,0.6399169748259544
+"1-year test, 90-day link",90,10,measured split,lo,landmark: best in hindsight,30390.099854683755,0.6549266360528739
+"1-year test, 90-day link",90,10,measured split,lo,recal: life rule,29073.58007763476,0.6265547691290181
+"1-year test, 90-day link",90,10,measured split,lo,landmark: repriced life rule,29725.850942391207,0.6406116351904305
+"1-year test, 90-day link",90,10,measured split,lo,recal: repriced life rule,29073.58007763476,0.6265547691290181
+"1-year test, 90-day link",90,10,measured split,lo,landmark: best on the paths,29412.958812389963,0.6338686040345934
+"1-year test, 90-day link",90,10,measured split,lo,recal: best on the paths,26885.464364225973,0.5793994366250221
+"1-year test, 90-day link",90,10,measured split,hi,run to failure,49733.8321539369,1.0
+"1-year test, 90-day link",90,10,measured split,hi,SMART rule,46485.56483788894,0.9346869691039719
+"1-year test, 90-day link",90,10,measured split,hi,landmark: life rule,32839.665647911235,0.6603083700903122
+"1-year test, 90-day link",90,10,measured split,hi,landmark: best in hindsight,33294.952229420735,0.669462834200383
+"1-year test, 90-day link",90,10,measured split,hi,recal: life rule,32810.02696083456,0.6597124239145795
+"1-year test, 90-day link",90,10,measured split,hi,landmark: repriced life rule,32880.50528254837,0.6611295341323415
+"1-year test, 90-day link",90,10,measured split,hi,recal: repriced life rule,30768.468845850402,0.6186627394932162
+"1-year test, 90-day link",90,10,measured split,hi,landmark: best on the paths,32717.3225711722,0.6578484133276731
+"1-year test, 90-day link",90,10,measured split,hi,recal: best on the paths,29785.644072464755,0.5989010454748748
+"1-year test, 90-day link",90,20,fresh,est,run to failure,90847.84955431963,1.0
+"1-year test, 90-day link",90,20,fresh,est,SMART rule,50338.80775620885,0.5541001576059358
+"1-year test, 90-day link",90,20,fresh,est,landmark: life rule,44333.05086951771,0.48799229796859583
+"1-year test, 90-day link",90,20,fresh,est,landmark: best in hindsight,51701.872019458344,0.5691039718947318
+"1-year test, 90-day link",90,20,fresh,est,recal: life rule,45155.68905351564,0.4970474180185873
+"1-year test, 90-day link",90,20,fresh,est,landmark: repriced life rule,44333.05086951771,0.48799229796859583
+"1-year test, 90-day link",90,20,fresh,est,recal: repriced life rule,45155.68905351564,0.4970474180185873
+"1-year test, 90-day link",90,20,fresh,est,landmark: best on the paths,43559.91156344912,0.47948203261986766
+"1-year test, 90-day link",90,20,fresh,est,recal: best on the paths,41374.76560363757,0.45542922376934
+"1-year test, 90-day link",90,20,every removal,est,run to failure,92777.452789254,1.0
+"1-year test, 90-day link",90,20,every removal,est,SMART rule,64286.21359550727,0.6929077234048967
+"1-year test, 90-day link",90,20,every removal,est,landmark: life rule,51422.59680226355,0.5542574758877148
+"1-year test, 90-day link",90,20,every removal,est,landmark: best in hindsight,55856.868104338835,0.6020521842868323
+"1-year test, 90-day link",90,20,every removal,est,recal: life rule,55440.10053594467,0.5975600630239123
+"1-year test, 90-day link",90,20,every removal,est,landmark: repriced life rule,52094.74098566427,0.5615021691099733
+"1-year test, 90-day link",90,20,every removal,est,recal: repriced life rule,53849.605163747736,0.5804169390818293
+"1-year test, 90-day link",90,20,every removal,est,landmark: best on the paths,51367.10154896959,0.5536593213617438
+"1-year test, 90-day link",90,20,every removal,est,recal: best on the paths,47472.588141349945,0.5116823831021202
+"1-year test, 90-day link",90,20,every removal,lo,run to failure,91922.6403631616,1.0
+"1-year test, 90-day link",90,20,every removal,lo,SMART rule,58298.30696907391,0.6342105354975988
+"1-year test, 90-day link",90,20,every removal,lo,landmark: life rule,48357.6925763473,0.5260694469316708
+"1-year test, 90-day link",90,20,every removal,lo,landmark: best in hindsight,54050.23899403567,0.5879970242423165
+"1-year test, 90-day link",90,20,every removal,lo,recal: life rule,50982.00883238058,0.5546186296538523
+"1-year test, 90-day link",90,20,every removal,lo,landmark: repriced life rule,48833.49528544795,0.5312455679310337
+"1-year test, 90-day link",90,20,every removal,lo,recal: repriced life rule,50292.554141622524,0.5471182501169481
+"1-year test, 90-day link",90,20,every removal,lo,landmark: best on the paths,48203.95586755277,0.5243969894371172
+"1-year test, 90-day link",90,20,every removal,lo,recal: best on the paths,44866.444944014474,0.4880891667902405
+"1-year test, 90-day link",90,20,every removal,hi,run to failure,94204.8805524143,1.0
+"1-year test, 90-day link",90,20,every removal,hi,SMART rule,74024.47359020657,0.7857817254916042
+"1-year test, 90-day link",90,20,every removal,hi,landmark: life rule,56437.16677844048,0.5990896272835845
+"1-year test, 90-day link",90,20,every removal,hi,landmark: best in hindsight,58827.27580048347,0.62446102001852
+"1-year test, 90-day link",90,20,every removal,hi,recal: life rule,62750.89859970754,0.6661109088163836
+"1-year test, 90-day link",90,20,every removal,hi,landmark: repriced life rule,56533.34325828322,0.6001105561280219
+"1-year test, 90-day link",90,20,every removal,hi,recal: repriced life rule,58169.35147634567,0.6174770472107445
+"1-year test, 90-day link",90,20,every removal,hi,landmark: best on the paths,56256.86732694203,0.5971757195280503
+"1-year test, 90-day link",90,20,every removal,hi,recal: best on the paths,51578.857508191824,0.5475178908537978
+"1-year test, 90-day link",90,20,failures only,est,run to failure,92777.452789254,1.0
+"1-year test, 90-day link",90,20,failures only,est,SMART rule,53358.27022934528,0.5751210948909079
+"1-year test, 90-day link",90,20,failures only,est,landmark: life rule,46177.679267570704,0.4977252325784833
+"1-year test, 90-day link",90,20,failures only,est,landmark: best in hindsight,53253.39317662776,0.5739906795845537
+"1-year test, 90-day link",90,20,failures only,est,recal: life rule,47420.09648001163,0.5111166027345826
+"1-year test, 90-day link",90,20,failures only,est,landmark: repriced life rule,46179.370129822295,0.49774345750491483
+"1-year test, 90-day link",90,20,failures only,est,recal: repriced life rule,47287.670186465,0.5096892484629856
+"1-year test, 90-day link",90,20,failures only,est,landmark: best on the paths,45555.637013760796,0.491020562045839
+"1-year test, 90-day link",90,20,failures only,est,recal: best on the paths,43011.009618946206,0.4635933443510962
+"1-year test, 90-day link",90,20,failures only,lo,run to failure,91922.6403631616,1.0
+"1-year test, 90-day link",90,20,failures only,lo,SMART rule,53152.75064736618,0.5782335063198139
+"1-year test, 90-day link",90,20,failures only,lo,landmark: life rule,45884.57175427184,0.49916507590506815
+"1-year test, 90-day link",90,20,failures only,lo,landmark: best in hindsight,52821.78009666621,0.5746329727690761
+"1-year test, 90-day link",90,20,failures only,lo,recal: life rule,47196.79169158593,0.5134403396717514
+"1-year test, 90-day link",90,20,failures only,lo,landmark: repriced life rule,45885.81115433484,0.4991785589823395
+"1-year test, 90-day link",90,20,failures only,lo,recal: repriced life rule,47062.68660361712,0.5119814489410347
+"1-year test, 90-day link",90,20,failures only,lo,landmark: best on the paths,45295.90399088505,0.4927611284002845
+"1-year test, 90-day link",90,20,failures only,lo,recal: best on the paths,42729.65669935352,0.4648436612627766
+"1-year test, 90-day link",90,20,failures only,hi,run to failure,94204.8805524143,1.0
+"1-year test, 90-day link",90,20,failures only,hi,SMART rule,53699.312256817044,0.5700268599877847
+"1-year test, 90-day link",90,20,failures only,hi,landmark: life rule,46664.02036204673,0.49534610190481065
+"1-year test, 90-day link",90,20,failures only,hi,landmark: best in hindsight,53971.21234707515,0.5729131232966885
+"1-year test, 90-day link",90,20,failures only,hi,recal: life rule,47790.373317013764,0.5073025201748848
+"1-year test, 90-day link",90,20,failures only,hi,landmark: repriced life rule,46666.44935790534,0.49537188608758725
+"1-year test, 90-day link",90,20,failures only,hi,recal: repriced life rule,47660.733644685366,0.5059263741454201
+"1-year test, 90-day link",90,20,failures only,hi,landmark: best on the paths,45986.196813602706,0.48815089562176794
+"1-year test, 90-day link",90,20,failures only,hi,recal: best on the paths,43478.01421223685,0.46152613279994853
+"1-year test, 90-day link",90,20,measured split,est,run to failure,94981.11887759085,1.0
+"1-year test, 90-day link",90,20,measured split,est,SMART rule,58945.56449539421,0.6206029702741415
+"1-year test, 90-day link",90,20,measured split,est,landmark: life rule,49360.45655538752,0.5196870403158965
+"1-year test, 90-day link",90,20,measured split,est,landmark: best in hindsight,55569.19788454306,0.5850552040364903
+"1-year test, 90-day link",90,20,measured split,est,recal: life rule,51714.85664674973,0.5444751257710332
+"1-year test, 90-day link",90,20,measured split,est,landmark: repriced life rule,49913.57982778723,0.5255105479660072
+"1-year test, 90-day link",90,20,measured split,est,recal: repriced life rule,51046.39362562186,0.5374372741534988
+"1-year test, 90-day link",90,20,measured split,est,landmark: best on the paths,49120.48970980174,0.5171605713879506
+"1-year test, 90-day link",90,20,measured split,est,recal: best on the paths,45833.26291467181,0.48255130552568565
+"1-year test, 90-day link",90,20,measured split,lo,run to failure,92804.59270320556,1.0
+"1-year test, 90-day link",90,20,measured split,lo,SMART rule,54407.56361710302,0.5862593868721728
+"1-year test, 90-day link",90,20,measured split,lo,landmark: life rule,46705.59405218771,0.5032681324463639
+"1-year test, 90-day link",90,20,measured split,lo,landmark: best in hindsight,53529.16109931944,0.5767943109292962
+"1-year test, 90-day link",90,20,measured split,lo,recal: life rule,48237.83028343365,0.5197784816286087
+"1-year test, 90-day link",90,20,measured split,lo,landmark: repriced life rule,46705.95060715843,0.5032719744434067
+"1-year test, 90-day link",90,20,measured split,lo,recal: repriced life rule,48081.861778759674,0.5180978697091883
+"1-year test, 90-day link",90,20,measured split,lo,landmark: best on the paths,46182.4481169818,0.49763106298710813
+"1-year test, 90-day link",90,20,measured split,lo,recal: best on the paths,43475.63517674218,0.4684642635713059
+"1-year test, 90-day link",90,20,measured split,hi,run to failure,99467.6643078738,1.0
+"1-year test, 90-day link",90,20,measured split,hi,SMART rule,66879.12967577843,0.672370565260014
+"1-year test, 90-day link",90,20,measured split,hi,landmark: life rule,54171.102590360686,0.5446101802761698
+"1-year test, 90-day link",90,20,measured split,hi,landmark: best in hindsight,59448.084574317545,0.5976624161025129
+"1-year test, 90-day link",90,20,measured split,hi,recal: life rule,57902.861617853734,0.5821274885738941
+"1-year test, 90-day link",90,20,measured split,hi,landmark: repriced life rule,55079.11131534523,0.5537388627611034
+"1-year test, 90-day link",90,20,measured split,hi,recal: repriced life rule,56329.003930052044,0.5663046812449689
+"1-year test, 90-day link",90,20,measured split,hi,landmark: best on the paths,54073.09969334417,0.5436249063411834
+"1-year test, 90-day link",90,20,measured split,hi,recal: best on the paths,50124.306054886,0.5039256365741183

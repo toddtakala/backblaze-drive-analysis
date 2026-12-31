@@ -1,69 +1,69 @@
 {
  "current models": {
   "build": "current models",
-  "drives": 432696,
-  "failures": 22938,
+  "drives": 432708,
+  "failures": 22953,
   "models": 49,
-  "age_ok_drives": 426820,
-  "age_ok_failures": 22601,
-  "afr_pct_all_years": 1.4079318109020114,
+  "age_ok_drives": 432125,
+  "age_ok_failures": 22824,
+  "afr_pct_all_years": 1.408606681559819,
   "glm_dispersion": null,
   "brand_meta": {
-   "tau2": 0.326242529221684,
-   "tau2_with_vintage": 0.26007609773167883,
-   "models": 33
+   "tau2": 0.3363395057393082,
+   "tau2_with_vintage": 0.30100601686216466,
+   "models": 35
   },
   "weibull": {
-   "models": 27,
+   "models": 28,
    "regimes": {
     "wear-out (increasing hazard)": 19,
-    "random / constant hazard": 5,
-    "infant mortality (decreasing hazard)": 3
+    "infant mortality (decreasing hazard)": 5,
+    "random / constant hazard": 4
    }
   },
   "workload": {
-   "rr_per_doubling": 1.1210903452054473,
-   "lo": 1.07840156830251,
-   "hi": 1.1654689672709218,
-   "p": 7.891480011721067e-09,
-   "drives": 164137,
-   "drive_origins": 744973,
+   "rr_per_doubling": 1.1263960669608657,
+   "lo": 1.083337952685736,
+   "hi": 1.1711655596662756,
+   "p": 2.159575595373028e-09,
+   "drives": 166308,
+   "drive_origins": 751295,
    "origins": 9,
-   "failures": 12193,
+   "failures": 12248,
    "models": 15
   }
  },
  "all models": {
   "build": "all models",
-  "drives": 501242,
-  "failures": 29851,
+  "drives": 501254,
+  "failures": 29866,
   "models": 72,
-  "age_ok_drives": 458286,
-  "age_ok_failures": 23721,
-  "afr_pct_all_years": 1.4648351590057764,
+  "age_ok_drives": 463614,
+  "age_ok_failures": 23945,
+  "afr_pct_all_years": 1.4653651483423848,
   "glm_dispersion": null,
   "brand_meta": {
-   "tau2": 0.5391748852401419,
-   "tau2_with_vintage": 0.4735820117671332,
-   "models": 42
+   "tau2": 0.5425358581105345,
+   "tau2_with_vintage": 0.5120526565495527,
+   "models": 44
   },
   "weibull": {
-   "models": 34,
+   "models": 35,
    "regimes": {
     "wear-out (increasing hazard)": 20,
-    "infant mortality (decreasing hazard)": 9,
-    "random / constant hazard": 5
+    "infant mortality (decreasing hazard)": 11,
+    "random / constant hazard": 4
    }
   },
   "workload": {
-   "rr_per_doubling": 1.123762130443971,
-   "lo": 1.0811326869731976,
-   "hi": 1.1680724679183434,
-   "p": 3.3464196220371834e-09,
-   "drives": 166405,
-   "drive_origins": 752190,
+   "rr_per_doubling": 1.1289951280774122,
+   "lo": 1.0860164810136521,
+   "hi": 1.1736746370854656,
+   "p": 8.948893566133324e-10,
+   "drives": 168578,
+   "drive_origins": 758514,
    "origins": 9,
-   "failures": 12233,
+   "failures": 12288,
    "models": 18
   }
  },

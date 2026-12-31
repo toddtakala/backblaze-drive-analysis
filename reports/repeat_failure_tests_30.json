@@ -1,0 +1,202 @@
+{
+ "check": {
+  "here": 4.003072244957706,
+  "location_study": 4.003072244958989
+ },
+ "start_day": 30,
+ "draws": 500,
+ "failures_before_the_start": {
+  "after a drive left": 1,
+  "after a failure": 40,
+  "refresh or new pod": 112
+ },
+ "heat": {
+  "drives_after_a_failure": 5210,
+  "their_failures": 125,
+  "new_pod_failures": 1550,
+  "ratio_without": 2.902792429998602,
+  "ratio_without_95": [
+   1.9779509970342353,
+   4.317734103792478
+  ],
+  "ratio_with": 2.848365571381379,
+  "ratio_with_95": [
+   1.9457106324055702,
+   4.301539532483758
+  ],
+  "share_explained": 0.017761387717856403,
+  "share_95": [
+   -0.008009402023027624,
+   0.057350140979919154
+  ],
+  "verdict": "not supported",
+  "mean_temperature": {
+   "after a drive left": 33.32434947003784,
+   "after a failure": 33.682412094570495,
+   "refresh or new pod": 33.897577377843696
+  },
+  "above_pod": {
+   "after a drive left": -0.6060588643828058,
+   "after a failure": -0.3308823158114996,
+   "refresh or new pod": 0.04874387834200908
+  }
+ },
+ "writing": {
+  "drives_after_a_failure": 3402,
+  "their_failures": 83,
+  "new_pod_failures": 674,
+  "ratio_without": 2.9551980211035747,
+  "ratio_without_95": [
+   1.020386960407961,
+   6.22358631461213
+  ],
+  "ratio_with": 2.217145469921696,
+  "ratio_with_95": [
+   0.47038064228007304,
+   4.2184991998044925
+  ],
+  "share_explained": 0.26518477566669496,
+  "share_95": [
+   -0.10694189459539716,
+   2.4579170472783134
+  ],
+  "verdict": "open",
+  "median_share_of_capacity_written": {
+   "after a drive left": 0.029482268723941076,
+   "after a failure": 0.8268674758492569,
+   "refresh or new pod": 0.5882456275336471
+  },
+  "models": 29,
+  "drives_and_failures_by_band": {
+   "('after a drive left', '(-1.0, 0.02]')": [
+    185,
+    1
+   ],
+   "('after a drive left', '(0.02, 0.1]')": [
+    149,
+    1
+   ],
+   "('after a drive left', '(0.1, 0.25]')": [
+    12,
+    0
+   ],
+   "('after a drive left', '(0.25, 0.5]')": [
+    23,
+    0
+   ],
+   "('after a drive left', '(0.5, 1000000000.0]')": [
+    94,
+    0
+   ],
+   "('after a failure', '(-1.0, 0.02]')": [
+    35,
+    0
+   ],
+   "('after a failure', '(0.02, 0.1]')": [
+    25,
+    1
+   ],
+   "('after a failure', '(0.1, 0.25]')": [
+    85,
+    4
+   ],
+   "('after a failure', '(0.25, 0.5]')": [
+    288,
+    3
+   ],
+   "('after a failure', '(0.5, 1000000000.0]')": [
+    2969,
+    75
+   ],
+   "('refresh or new pod', '(-1.0, 0.02]')": [
+    10538,
+    32
+   ],
+   "('refresh or new pod', '(0.02, 0.1]')": [
+    1234,
+    4
+   ],
+   "('refresh or new pod', '(0.1, 0.25]')": [
+    1202,
+    3
+   ],
+   "('refresh or new pod', '(0.25, 0.5]')": [
+    8770,
+    205
+   ],
+   "('refresh or new pod', '(0.5, 1000000000.0]')": [
+    33535,
+    430
+   ]
+  }
+ },
+ "batch": {
+  "drives_after_a_failure": 5210,
+  "their_failures": 125,
+  "new_pod_failures": 1550,
+  "ratio_without": 2.902792429998602,
+  "ratio_without_95": [
+   1.9779509970342353,
+   4.317734103792478
+  ],
+  "ratio_with": 2.1466041394525455,
+  "ratio_with_95": [
+   1.0155835016494346,
+   3.561178774910524
+  ],
+  "share_explained": 0.2831881881309466,
+  "share_95": [
+   -0.11826676786893948,
+   0.9848691109867472
+  ],
+  "verdict": "open"
+ },
+ "batch by month": {
+  "drives_after_a_failure": 5210,
+  "their_failures": 125,
+  "new_pod_failures": 1550,
+  "ratio_without": 2.902792429998602,
+  "ratio_without_95": [
+   1.9779509970342353,
+   4.317734103792478
+  ],
+  "ratio_with": 2.2640051415185054,
+  "ratio_with_95": [
+   0.6725456669582704,
+   4.27436736243224
+  ],
+  "share_explained": 0.233221360723461,
+  "share_95": [
+   -0.3983790583367253,
+   1.370779461684172
+  ],
+  "verdict": "open"
+ },
+ "connection": {
+  "drives_after_a_failure": 5210,
+  "their_failures": 125,
+  "new_pod_failures": 1550,
+  "ratio_without": 2.902792429998602,
+  "ratio_without_95": [
+   1.9779509970342353,
+   4.317734103792478
+  ],
+  "ratio_with": 2.8630126047094278,
+  "ratio_with_95": [
+   1.9610018171254575,
+   4.305018588120272
+  ],
+  "share_explained": 0.012948389912726288,
+  "share_95": [
+   -0.00045213218269857784,
+   0.07766036010925516
+  ],
+  "verdict": "not supported",
+  "share_with_new_errors": {
+   "after a drive left": 0.0074962518740629685,
+   "after a failure": 0.005950095969289827,
+   "refresh or new pod": 0.0003250270855904659
+  },
+  "ratio_of_later_failure_with_errors": 6.879020094224815
+ }
+}

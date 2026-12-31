@@ -5,8 +5,8 @@ Stats for Oct 2025 – Sep 2026. This rerun applies the same pipeline over the w
 method whose result depended on a single year was redesigned to use many years. This page sets the results
 against the one-year study and says which conclusions held.
 
-**Scope.** 80 models report in Q3 2026; 49 are data drives. Their history covers 432,696 drives, 595.9 million
-drive-days and 22,938 failures, from 2015-02-05 to 2026-09-30. The one-year study had 378,409 drives and 4,670
+**Scope.** 80 models report in Q3 2026; 49 are data drives. Their history covers 432,708 drives, 596.0 million
+drive-days and 22,953 failures, from 2015-02-05 to 2026-09-30. The one-year study had 378,409 drives and 4,670
 failures. The fleet was small before Oct 2016 (under 9,000 drives), so that period counts toward life models
 and pooled tables but is never a test year. Test years run Oct–Sep, from 2017–18 to 2025–26.
 
@@ -20,13 +20,13 @@ failure together. `scripts/check_against_study.py` runs these checks against the
 
 | Question | One-year study | Full history |
 |---|---|---|
-| Fleet AFR | 1.36 % (1.32–1.40) | 1.41 % (1.39–1.42); by year from 0.94 % (2020–21) to 1.92 % (2018–19) |
-| Does manufacturer matter, adjusted for age, capacity and year? | No: every rate ratio's interval includes 1 | WDC fails at 0.57× Toshiba's rate (0.43–0.76), and that holds with errors clustered by drive model (0.36–0.90). HGST and Seagate do not differ from Toshiba. See "Brand, model and vintage" below |
-| Weibull regime by model | 8 wear-out, 8 constant, 3 infant mortality, 1 not identifiable | 19 wear-out, 5 constant, 3 infant mortality |
+| Fleet AFR | 1.36 % (1.32–1.40) | 1.41 % (1.39–1.42); by year from 0.94 % (2020–21) to 1.93 % (2018–19) |
+| Does manufacturer matter, adjusted for age, capacity and year? | No: every rate ratio's interval includes 1 | WDC fails at 0.57× Toshiba's rate (0.43–0.76), and that holds with errors clustered by drive model (0.37–0.88). HGST and Seagate do not differ from Toshiba. See "Brand, model and vintage" below |
+| Weibull regime by model | 8 wear-out, 8 constant, 3 infant mortality, 1 not identifiable | 19 wear-out, 4 constant, 5 infant mortality |
 | Hazard by age | About 1 % to 1.5 y, a dip to 0.5–0.6 % at 2–3 y, 1.0–1.5 % at 3–6 y, 4.5 % at 6.5–7.5 y | 0.8–1.1 % to 2.5 y, then a steady rise: 1.5 % at 3, 2.2 % at 5, 3.7 % at 6.5 y; 1.8–2.6 % past 8 y (survivors); the dip is gone |
-| Does heavier workload raise failure rate? | 0.95× per doubling of workload, no effect | 1.12× per doubling (1.08–1.17), 9 stacked yearly landmarks, 15 models, 12,193 failures |
+| Does heavier workload raise failure rate? | 0.95× per doubling of workload, no effect | 1.13× per doubling (1.08–1.17), 9 stacked yearly landmarks, 15 models, 12,248 failures |
 | Batch heterogeneity (install cohorts, τ²) | 0.16 | 0.49: 22 of 23 models show significant cohort effects |
-| Temperature (activation energy) | −0.02 eV (−0.29 to 0.26) | −0.06 eV (−0.16 to 0.04): still no acceleration in the fleet's range; curvature is significant (p = 0.0005) |
+| Temperature (activation energy) | −0.02 eV (−0.29 to 0.26) | −0.06 eV (−0.16 to 0.04): still no acceleration in the fleet's range; curvature is significant (p = 0.0006) |
 
 The manufacturer and workload findings are the two conclusions that changed. In one year the intervals were
 too wide to see either effect. Over twelve years both are clearly away from 1, and they survive the year term
@@ -43,36 +43,37 @@ are back in (see "What was fixed"), and all three with enough failures wear out.
 ## Brand, model and vintage
 
 Drives of one model share a design, firmware and usually purchase batches. So a brand comparison has about as
-many independent units as the brand has models: 14 Seagate, 9 Toshiba, 5 HGST and 5 WDC models with at least
+many independent units as the brand has models: 16 Seagate, 9 Toshiba, 5 HGST and 5 WDC models with at least
 10 failures. Treating each drive-year as independent, as the GLM above does, overstates the precision.
 
 | Rate ratio vs Toshiba | GLM, quasi-Poisson | GLM, errors clustered by model | Random-effects meta-regression of model rates | Meta-regression with vintage |
 |---|---|---|---|---|
-| HGST | 1.03 (0.81–1.32) | 1.03 (0.49–2.17) | 0.71 (0.35–1.45) | 0.97 (0.49–1.93) |
-| Seagate | 1.13 (0.94–1.36) | 1.13 (0.59–2.19) | 1.13 (0.65–1.97) | 1.40 (0.82–2.38) |
-| WDC | 0.57 (0.45–0.72) | 0.57 (0.36–0.90) | 0.61 (0.30–1.22) | 0.52 (0.27–0.99) |
-| per year later the model entered the fleet | | | | 1.14 (1.03–1.25) |
+| HGST | 1.05 (0.82–1.34) | 1.05 (0.50–2.18) | 0.78 (0.38–1.60) | 0.98 (0.47–2.03) |
+| Seagate | 1.13 (0.94–1.36) | 1.13 (0.59–2.17) | 1.27 (0.73–2.22) | 1.47 (0.85–2.56) |
+| WDC | 0.57 (0.45–0.73) | 0.57 (0.37–0.88) | 0.60 (0.29–1.21) | 0.53 (0.27–1.06) |
+| per year later the model entered the fleet | | | | 1.10 (1.00–1.22) |
 
-- **The spread between models of one brand is large.** τ² between models is 0.33: one standard deviation is
+- **The spread between models of one brand is large.** τ² between models is 0.34: one standard deviation is
   a factor of 1.8 either way. That spread is bigger than any brand difference.
-- **WDC's advantage holds with clustered errors** (p = 0.015). In the meta-regression, which weighs each model
-  equally rather than by its drive count, it is borderline (0.61, 0.30–1.22). Once vintage is in, it is
-  significant again (0.52, 0.27–0.99).
-- **Newer generations fail more, at the same age and in the same year.** A model that entered the fleet a year
-  later fails 1.14× as often (1.03–1.25). Brand and vintage are confounded: Seagate's models skew older, so
-  vintage raises its ratio from 1.13 to 1.40.
+- **WDC's advantage holds with clustered errors** (p = 0.011). In the meta-regression, which weighs each model
+  equally rather than by its drive count, it points the same way but could be chance, both
+  without vintage (0.60, 0.29–1.21) and with it (0.53, 0.27–1.06).
+- **Newer generations may fail more, at the same age and in the same year, but it could be chance.** A model that
+  entered the fleet a year later fails 1.10× as often (1.00–1.22, p = 0.057). Brand and vintage are
+  confounded: Seagate's models skew older, so vintage raises its ratio from 1.27 to 1.47.
 
 The one-year advice "buy by model, not by brand" still stands, now with a reason. Model-to-model differences
-are larger than brand differences, and WDC's lower rate is the one brand effect that survives every check.
+are larger than brand differences, and WDC's lower rate is the one brand effect that holds with errors
+clustered by model, though it is not clear of chance when every model counts equally.
 
 **Where the year-to-year swings come from.** A GLM with one rate per model, plus age band and study year,
 splits each year's AFR into two parts: what the fleet's age and model mix predicts, and a calendar-year effect
 on top. In `afr_year_decomposition.csv` (years from 2016–17 on, with at least 10,000 drive-years):
-- the mix alone predicts a steady rise, from 0.36 % in 2016–17 to 1.35 % in 2025–26. **The fleet's aging is
-  the upward trend;**
-- the observed swings are calendar years. 2018–19 runs at 2.1× its mix prediction (1.42–3.23), and 2021–24 at
-  1.6–1.8×. Both rise above the mix line and fall back, and the mix and year effects are negatively correlated
-  (−0.77);
+- the mix alone predicts a rise, from 0.46 % in 2016–17 to 1.34 % in 2025–26, with a dip in 2020–22. **The
+  fleet's aging is the upward trend;**
+- the observed swings are calendar years. 2018–19 runs at 1.8× its mix prediction (1.21–2.72), and 2021–24 at
+  1.5–1.6×. Both rise above the mix line and fall back, and the mix and year effects are negatively correlated
+  (−0.65);
 - the model is the "cohort" here, which avoids the exact age + period = install-year collinearity. A linear
   trend shared by vintage and the year effects is still only weakly identified, so read the year effects'
   shape, not their slope.
@@ -80,23 +81,25 @@ on top. In `afr_year_decomposition.csv` (years from 2016–17 on, with at least 
 ![Brand, model and years](figures/41_model_level_and_years.png)
 
 **Survivorship.** `scripts/survivorship.py` reruns the brand, wear-out and workload results on every data
-drive model, without the Q3 2026 filter (`data/processed_all`: 501,242 drives, 72 models, 29,851 failures).
+drive model, without the Q3 2026 filter (`data/processed_all`: 501,254 drives, 72 models, 29,866 failures).
 The 23 retired models add 6,913 failures. 5,782 of those are one model, ST4000DM000 (2.6 % AFR), whose
 power-on counters reset too often to give ages, so the age-adjusted results cannot see it.
 
 | | Current models | All models |
 |---|---|---|
 | Fleet AFR, all years | 1.41 % | 1.47 % |
-| WDC vs Toshiba, clustered by model | 0.57 (0.36–0.90) | 0.59 (0.39–0.88) |
-| HGST vs Toshiba, clustered by model | 1.03 (0.49–2.17) | 0.66 (0.29–1.53) |
-| Seagate vs Toshiba, clustered by model | 1.13 (0.59–2.19) | 1.09 (0.58–2.08) |
-| Vintage, per year later | 1.14 (1.03–1.25) | 1.10 (1.01–1.19) |
-| Weibull regimes | 19 of 27 wear-out | 20 of 34 wear-out, 9 infant mortality |
-| Workload, per doubling | 1.12 (1.08–1.17) | 1.12 (1.08–1.17) |
+| WDC vs Toshiba, clustered by model | 0.57 (0.37–0.88) | 0.59 (0.40–0.87) |
+| HGST vs Toshiba, clustered by model | 1.05 (0.50–2.18) | 0.67 (0.29–1.54) |
+| Seagate vs Toshiba, clustered by model | 1.13 (0.59–2.17) | 1.10 (0.58–2.06) |
+| Vintage, per year later | 1.10 (1.00–1.22) | 1.07 (0.99–1.17) |
+| Weibull regimes | 19 of 28 wear-out | 20 of 35 wear-out, 11 infant mortality |
+| Workload, per doubling | 1.13 (1.08–1.17) | 1.13 (1.09–1.17) |
 
-WDC, vintage and workload do not depend on the filter. HGST does: its retired 4 TB models were very reliable
-(0.40–0.56 % AFR), and with them HGST drops to 0.66×, though not significantly once models are the unit. The
-extra infant-mortality fits are models retired young, which were seen only early in life.
+WDC, vintage and workload do not depend on the filter, though vintage could be chance in both. HGST does:
+its retired 4 TB models were very reliable
+(0.40–0.56 % AFR), and with them HGST drops to 0.67×, though not significantly once models are the unit. The
+six extra infant-mortality fits are all retired models, and five of them had drives of nearly 9 years or more, so a
+short record doesn't explain them.
 
 ## Calendar time: control charts, holiday and clusters
 
@@ -107,7 +110,7 @@ weeks. Five years have a significant within-year trend. See `spc_by_year.csv`.
 
 **The holiday dip recurs.** The study found failures recorded at 0.17× the normal rate over Dec 19 2025 – Jan 4 2026.
 Tested in every year, the window is below 1 in 8 of 9 years, and significantly below in 5. The pooled ratio is
-0.55× (0.48–0.62). The size varies between years (F-test p = 1e-9): 2025–26 was the deepest by far.
+0.55× (0.48–0.62). The size varies between years (F-test p = 2e-9): 2025–26 was the deepest by far.
 
 **Failure clusters are a regular event, not an April 2026 anomaly.** Clusters are now detected from each year's
 weekly chart: runs of weeks above the year's Laney limit, with one quiet week allowed. Eight are found, in six of
@@ -118,7 +121,7 @@ long:
 |---|---|---|---|
 | Oct – Nov 2019 | 7 | 314 | 2.81 (2.38–3.32) |
 | Mar – May 2023 | 7 | 777 | 2.15 (1.91–2.42) |
-| Apr – May 2026 | 4 | 690 | 2.08 (1.82–2.38) |
+| Apr – May 2026 | 4 | 690 | 2.08 (1.81–2.38) |
 
 The other five each last one week. Pooled, clusters run at 2.10× (1.97–2.25) their year's rate, for 2.6 weeks a
 year on average. The redundancy model now takes its cluster stress from these: the study assumed 2.09× for 4
@@ -128,11 +131,11 @@ weeks. Because clusters are selected for being high, treat that ratio as a stres
 carried older media warnings and were less often silent, as a technician pulling flagged drives would produce.
 The 2026 cluster still shows that signature against the rest of its year:
 - silent: odds ratio 0.59 (0.45–0.78);
-- above the RED limit: 1.63 (1.29–2.06);
-- warning 90 or more days old: 1.48 (1.15–1.93).
+- above the RED limit: 1.63 (1.29–2.05);
+- warning 90 or more days old: 1.48 (1.14–1.92).
 
 The 2019 cluster shows the opposite. Warnings were *younger* than usual (odds ratio 0.42, 0.29–0.60), and
-failures were more often silent (1.34, 0.96–1.88). That is the pattern of an acute stressor, not a sweep. The
+failures may have been more often silent (1.34, 0.95–1.88). That is the pattern of an acute stressor, not a sweep. The
 2023 cluster is in between. See `cluster_fingerprint.csv` and figure 16.
 
 ![Special causes](figures/12_special_causes.png)
@@ -147,8 +150,8 @@ week by week from Oct 2017:
 
 It flags **all 8 clusters, each in its first week** (median delay 6 days, measured to the end of the first
 cluster week). It also raises 11 alarm episodes away from any cluster, 1.2 a year. Most of those fall in
-2018–19, when the whole year ran at 2.1× its mix prediction. A trailing baseline reads a level shift as an
-alarm until the baseline catches up. A higher threshold trades detection for quiet: at h = 6, 6 of 8 clusters
+2018–19, when the whole year ran at 1.8× its mix prediction. A trailing baseline reads a level shift as an
+alarm until the baseline catches up. A higher threshold trades detection for quiet: at h = 6, 7 of 8 clusters
 are caught and 0.7 false episodes a year remain (`cusum_grid.csv`).
 
 ![Prospective CUSUM](figures/43_prospective_cusum.png)
@@ -163,8 +166,8 @@ failures of drives added after the freeze:
 
 | Horizon | Origins | Median actual / forecast | Inside the 90 % interval | Mean absolute error |
 |---|---|---|---|---|
-| 6 months | 17 | 1.00 | 7 of 17 | 25 % |
-| 12 months | 16 | 1.16 | 1 of 16 | 33 % |
+| 6 months | 17 | 1.02 | 7 of 17 | 25 % |
+| 12 months | 16 | 1.18 | 1 of 16 | 33 % |
 
 The point forecast is unbiased at six months. Its interval, though, is far too narrow, because the fleet's rate
 moves between years (from 0.47× to 2.1× of forecast). The study's single backtest fell inside its interval, so
@@ -180,17 +183,18 @@ months and 0.40 at 12:
 | 12 months | 12 | 8 % | 92 % | ±90 % of the forecast |
 
 Correcting for the mean error, or using only the last 4 or 8 errors, did not help: the bias does not carry from
-one origin to the next, and shorter windows under-cover (78–83 %). An honest 90 % interval for next year's
+one origin to the next, and the 4-error window under-covers (79–83 %). An honest 90 % interval for next year's
 failures is wide:
 
-- **Forecast:** 5,621 failures for Oct 2026 – Sep 2027. The model's own interval is 5,145–6,140; the
-  calibrated one is **2,890–10,940**.
+- **Forecast:** 5,522 failures for Oct 2026 – Sep 2027. The model's own interval is 5,028–6,023; the
+  calibrated one is **2,840–10,730**.
 - **Last year's actual:** 4,669 failures.
 
 Planning figures that take the forecast's interval (spares, the warranty reserve) should use the calibrated
 range, or plan on the forecast plus a review when the year's rate becomes clear. A second frozen set of
 predictions, `predictions/frozen_2026-09-30_full_history.json`, records both intervals for scoring once Q4 2026
-data is out. The one-year study's frozen set is unchanged.
+data is out. It keeps the numbers it was frozen with (5,621 failures, calibrated 2,890–10,940).
+The one-year study's frozen set is unchanged.
 
 ![Calibrated forecast](figures/42_calibrated_forecast.png)
 
@@ -198,17 +202,17 @@ data is out. The one-year study's frozen set is unchanged.
 
 | Stock set from | Mean share of windows short (target 5 %) |
 |---|---|
-| The forecast plus the dispersion measured at the lead time | 8.3 % |
-| The forecast alone (Poisson) | 12.3 % |
+| The forecast plus the dispersion measured at the lead time | 8.5 % |
+| The forecast alone (Poisson) | 12.6 % |
 | Last half-year's rate | 15.9 % |
 
 The study's method stays the best of the three. It reached the 5 % target at only 5 of 17 origins, though.
 Year-to-year shifts are larger than a one-year dispersion estimate captures.
 
 **Shrunk model ratios.** The ratios were fit on all years before each study year and scored on that year. The
-shrunk ratio beat the raw ratio in 7 of 9 years. On small models it beat the raw ratio by a wide margin (mean
-absolute error 40 vs 55 failures). It did not beat "every model is average" (24): the first two years have only
-two and five age-usable models, and those years dominate that mean.
+shrunk ratio beat the raw ratio in 8 of 9 years. On small models it beat the raw ratio by a wide margin (mean
+absolute error 8 vs 26 failures), but the first two years, with only five and nine age-usable models, make up
+most of that gap. Against "every model is average" (10) it won in 6 of 9 years, not in the last three.
 
 ![Rolling backtests](figures/39_rolling_backtests.png)
 
@@ -225,9 +229,10 @@ are now tied to a fixed one-year follow-up:
 - a catch is a failure whose first alarm came at most a year before it;
 - a false alarm is a first alarm with no failure in the following year.
 
-On that basis catch is 0.51 (study: 0.76), median lead is 76 days, and the false-alarm rate is 0.021 per
+On that basis catch is 0.51 (study: 0.76), median lead is 77 days, and the false-alarm rate is 0.021 per
 drive-year (study: 0.045). In the policy simulation with these inputs:
-- monitoring is the cheapest policy at a failure-to-planned cost ratio of 5 and 10;
+- monitoring is the cheapest policy at a failure-to-planned cost ratio of 5;
+- at 10, "later age + monitoring" costs slightly less (66.3 % of the run-to-failure cost, against 66.6 % for monitoring);
 - age replacement plus monitoring is cheapest at 20. In the study, "later age + monitoring" was cheapest from
   10 on.
 
@@ -238,20 +243,20 @@ share is 27 % over the history.
 
 **7-day failure prediction.** The model was trained on the three years before each test year and tested on that
 year, for seven test years (2019–20 to 2025–26):
-- **Logistic regression beats gradient boosting in all seven years.** Median PR-AUC is 0.058 against 0.042, and
+- **Logistic regression beats gradient boosting in all seven years.** Median PR-AUC is 0.057 against 0.041, and
   prevalence is 0.0002. The study saw the same order in its single split (0.039 vs 0.034); it is not an accident
   of one quarter.
-- **Both are 15–35× the SMART rule of thumb** on PR-AUC.
+- **Both are 13–38× the SMART rule of thumb** on PR-AUC.
 - **At the rule's flag rate, gradient boosting catches slightly fewer failures than the rule.** Median recall is
-  0.70 against 0.74. The rule's strength is recall at a high flag rate (8.8 % of drive-days), not ranking.
+  0.69 against 0.74. The rule's strength is recall at a high flag rate (8.8 % of drive-days), not ranking.
 
-- **Training on every earlier year does not help.** It beat the three-year window in 3 of 7 years (median
-  PR-AUC 0.052 against 0.058). Older SMART behaviour is not more of the same evidence.
-- **Longer horizons are easier to rank, but the gain over chance shrinks.** Median PR-AUC is 0.058 at 7 days,
-  0.107 at 30 and 0.134 at 90. Lift over prevalence falls from 243× to 97× and 37×, and ROC-AUC from 0.85 to
+- **Training on every earlier year does not help.** It beat the three-year window in 2 of 7 years (median
+  PR-AUC 0.053 against 0.057). Older SMART behaviour is not more of the same evidence.
+- **Longer horizons are easier to rank, but the gain over chance shrinks.** Median PR-AUC is 0.057 at 7 days,
+  0.107 at 30 and 0.133 at 90. Lift over prevalence falls from 223× to 95× and 37×, and ROC-AUC from 0.84 to
   0.78.
-- **On models new to the fleet** (under 12 months), the model's ranking degrades. ROC-AUC falls to 0.50–0.57
-  in 2024–25 and 2025–26, against 0.90 for established models, while PR-AUC is noisy (6–17 models a year).
+- **On models new to the fleet** (under 12 months), the model's ranking degrades. ROC-AUC falls to 0.39–0.57
+  in 2024–25 and 2025–26, against 0.89–0.90 for established models, while PR-AUC is noisy (6–17 models a year).
   Retrain or fall back to the SMART rule for a model's first year.
 
 ![Prediction by year](figures/40_prediction_by_year.png)
@@ -261,10 +266,10 @@ those drives would have had never appear, and AFR and alarm recall are biased lo
 retired when it leaves with no failure, more than 30 days before the data ends. From the high-severity alarm
 (pending or offline sectors, or reported uncorrectables) onward:
 - alarmed drives are retired at 0.040 per drive-year, unalarmed at 0.025;
-- net of model, study year and age, the ratio is 1.13 (0.14–9.3). Retirements come in whole-model
-  decommissions (dispersion 1,800), so the interval is wide;
+- net of model, study year and age, the ratio is 1.14 (0.13–10.0). Retirements come in whole-model
+  decommissions (dispersion 2,000), so the interval is wide;
 - the excess retirements of alarmed drives, times their one-year failure risk, come to about 170 hidden
-  failures over nine years: 0.8 % of the observed count. No year exceeds 2.7 %.
+  failures over nine years: 0.8 % of the observed count. No year exceeds 2.6 %.
 
 So retirement here is not a disguised failure channel, and the AFR and alarm results stand.
 
@@ -280,7 +285,7 @@ groups matters more. For 17+3 groups, against groups mixing models and batches:
 
 Spreading batches is now worth 7× on its own, more than spreading models; in the study it was worth 2.2×.
 Same-batch failures also bunch in time: 1.3 % more same-cohort failure pairs within 14 days than an age-matched
-shuffle gives (p = 0.012).
+shuffle gives (p = 0.016).
 
 ## What was fixed along the way
 
@@ -295,6 +300,14 @@ shuffle gives (p = 0.012).
   at about 78,156 h (8.9 years). `prep` read the wrap as a reset and left the four models out of every age
   method. A drop from 70,000+ h to under 1,000 h is now a wrap, not a reset (21,511 drives), and ages run on
   by calendar time, as they always did.
+- **New drives with no reading on their first day.** Age is counted back from the first power-on reading, so these
+  drives came out a few hours below zero and were left out of every age method; up to a day below zero now counts
+  as new.
+- **Days logged with an impossible capacity.** On some days Backblaze logged a capacity of -1. The study keeps drives of
+  4 TB or more, so it dropped those days: 129,020 drive-days and 16 failures over all drives. It now reads files
+  written by a separate [data pipeline](https://github.com/toddtakala/backblaze-drive-data-engineering), which gives
+  each model its usual capacity. Building the files with this repository's own code still drops those days, so its
+  counts come out slightly lower.
 - **A model spelled with two spaces.** "WDC  WUH721414ALE6L4" and "WDC  WUH721816ALE6L0" in 2020–22 did not
   match their one-space spelling. That cut 120,000 drive-days and a failure from the current-models build.
   "Hitachi " is stripped as well.

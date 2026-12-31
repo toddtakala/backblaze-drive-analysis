@@ -3,36 +3,36 @@
  "drives": 366068,
  "pods": 6415,
  "full_tomes": 15402,
- "afr_scale": 1.1083509640541716,
+ "afr_scale": 1.1084351884760115,
  "check": {
-  "whole_group": 7.234860976717739e-08,
-  "tree_whole_group": 7.234860976717737e-08,
-  "stripe": 4.518381352810509e-06,
-  "tree_stripe": 4.518381352810509e-06
+  "whole_group": 7.260880922689642e-08,
+  "tree_whole_group": 7.26088092268964e-08,
+  "stripe": 4.524029823145586e-06,
+  "tree_stripe": 4.524029823145588e-06
  },
  "calibration": {
   "observed_3_down": 2,
-  "tree_expected_3_down": 0.7162680064893914,
-  "models_expected_3_down": 0.8161834667630053,
-  "models_expected_2_down": 118.00000000000001,
-  "q_lse_failure_weighted": 0.34654946290014177,
-  "q_base_average_tome": 0.2883371397637659,
-  "target_two_down_per_tome_year": 0.002380402069320228,
-  "equal_drives_at_tree_frailty": 0.0024065543387294173,
-  "models_alone": 0.0018155498531061845,
-  "tau2_residual": 0.3118768439929244,
-  "tau2_tree": 1.074502102606386
+  "tree_expected_3_down": 0.7171307606943197,
+  "models_expected_3_down": 0.8185697936923633,
+  "models_expected_2_down": 117.9999999999995,
+  "q_lse_failure_weighted": 0.346520691007817,
+  "q_base_average_tome": 0.2883919423574966,
+  "target_two_down_per_tome_year": 0.0023800823167921563,
+  "equal_drives_at_tree_frailty": 0.0024062596447473345,
+  "models_alone": 0.0018052855156335552,
+  "tau2_residual": 0.3191716316401838,
+  "tau2_tree": 1.0851715323169493
  },
  "draws": 20,
  "arrangements": [
   {
    "arrangement": "as they stand",
    "tomes": 15402.0,
-   "whole_group": 1.0017160125848682e-07,
-   "stripe": 7.872670292121892e-06,
-   "top": 7.97284189338038e-06,
-   "fleet_events_per_year": 0.1227977108418446,
-   "top5pct_share": 0.7131075748277985,
+   "whole_group": 1.0102670104228499e-07,
+   "stripe": 7.896561211494025e-06,
+   "top": 7.99758791253631e-06,
+   "fleet_events_per_year": 0.12317884902888425,
+   "top5pct_share": 0.7130399009621169,
    "modal_share": 0.9440689520841449,
    "models_per_tome": 1.558304116348526,
    "single_model_tomes": 0.668679392286716,
@@ -40,66 +40,66 @@
    "top_hi": NaN,
    "replaced_drives": NaN,
    "vs_as_they_stand": 1.0,
-   "fleet_years_between_events": 8.143474280949215
+   "fleet_years_between_events": 8.118276862332994
   },
   {
    "arrangement": "shuffled at random",
    "tomes": 15398.55,
-   "whole_group": 2.4011789700122444e-08,
-   "stripe": 2.6340857733909793e-06,
-   "top": 2.6580975630911015e-06,
-   "fleet_events_per_year": 0.040931085317939694,
-   "top5pct_share": 0.35080457507293905,
+   "whole_group": 2.4229465963043014e-08,
+   "stripe": 2.6432215656031333e-06,
+   "top": 2.667451031566176e-06,
+   "fleet_events_per_year": 0.0410751159037975,
+   "top5pct_share": 0.3506834701172756,
    "modal_share": 0.2793813241244694,
    "models_per_tome": 8.758344893334819,
    "single_model_tomes": 0.0022307481103870925,
-   "top_lo": 2.572943276991953e-06,
-   "top_hi": 2.7449533983512473e-06,
+   "top_lo": 2.5820306910946543e-06,
+   "top_hi": 2.7545824472962453e-06,
    "replaced_drives": NaN,
-   "vs_as_they_stand": 0.33339398907408957,
-   "fleet_years_between_events": 24.431309168381855
+   "vs_as_they_stand": 0.3335319424729194,
+   "fleet_years_between_events": 24.345640371219197
   },
   {
    "arrangement": "dealt across vaults",
    "tomes": 15365.0,
-   "whole_group": 2.1633793877893975e-08,
-   "stripe": 2.3907162994831855e-06,
-   "top": 2.4123500933610797e-06,
-   "fleet_events_per_year": 0.03706575918449299,
-   "top5pct_share": 0.32845108486614477,
+   "whole_group": 2.1830766881683004e-08,
+   "stripe": 2.3991184542923046e-06,
+   "top": 2.420949221173988e-06,
+   "fleet_events_per_year": 0.037197884783338325,
+   "top5pct_share": 0.328309949428432,
    "modal_share": 0.23000650829808006,
    "models_per_tome": 10.352749755938822,
    "single_model_tomes": 0.0022128213472177027,
    "top_lo": NaN,
    "top_hi": NaN,
    "replaced_drives": NaN,
-   "vs_as_they_stand": 0.3025709183276272,
-   "fleet_years_between_events": 26.979077779644264
+   "vs_as_they_stand": 0.3027099229980483,
+   "fleet_years_between_events": 26.883249029469546
   },
   {
    "arrangement": "segregated by model",
    "tomes": 15450.0,
-   "whole_group": 9.672414479101481e-08,
-   "stripe": 7.579277683884882e-06,
-   "top": 7.676001828675899e-06,
-   "fleet_events_per_year": 0.11859422825304262,
-   "top5pct_share": 0.6903456541073005,
+   "whole_group": 9.755741448522442e-08,
+   "stripe": 7.602430043893485e-06,
+   "top": 7.69998745837871e-06,
+   "fleet_events_per_year": 0.11896480623195106,
+   "top5pct_share": 0.690267249833723,
    "modal_share": 0.9461618122977347,
    "models_per_tome": 1.6790291262135921,
    "single_model_tomes": 0.5794822006472492,
    "top_lo": NaN,
    "top_hi": NaN,
    "replaced_drives": NaN,
-   "vs_as_they_stand": 0.962768600121001,
-   "fleet_years_between_events": 8.432113558396079
+   "vs_as_they_stand": 0.9627887236236432,
+   "fleet_years_between_events": 8.405847339844817
   },
   {
    "arrangement": "as they stand, HUH721212ALN604 replaced",
    "tomes": 15402.0,
-   "whole_group": 6.431775916982904e-08,
-   "stripe": 3.964194075576881e-06,
-   "top": 4.02851183474671e-06,
-   "fleet_events_per_year": 0.06204713927876883,
+   "whole_group": 6.486962785597594e-08,
+   "stripe": 3.976727924492678e-06,
+   "top": 4.041597552348655e-06,
+   "fleet_events_per_year": 0.06224868550127398,
    "top5pct_share": NaN,
    "modal_share": 0.9440689520841449,
    "models_per_tome": NaN,
@@ -107,8 +107,8 @@
    "top_lo": NaN,
    "top_hi": NaN,
    "replaced_drives": 9328.0,
-   "vs_as_they_stand": 0.5052792829231277,
-   "fleet_years_between_events": 16.116778494930195
+   "vs_as_they_stand": 0.505352063215636,
+   "fleet_years_between_events": 16.064596255282115
   }
  ],
  "by_model_as_they_stand": [
@@ -116,184 +116,184 @@
    "arrangement": "as they stand",
    "model": "HUH721212ALN604",
    "tomes": 440,
-   "top": 0.00013780506832517398,
-   "total": 0.06063423006307655
+   "top": 0.00013821362013188184,
+   "total": 0.060813992858028014
   },
   {
    "arrangement": "as they stand",
    "model": "HUH721212ALE604",
    "tomes": 647,
-   "top": 1.7285404649173698e-05,
-   "total": 0.011183656808015382
+   "top": 1.733926791503316e-05,
+   "total": 0.011218506341026455
   },
   {
    "arrangement": "as they stand",
    "model": "ST12000NM0007",
    "tomes": 53,
-   "top": 0.0001772445878786066,
-   "total": 0.00939396315756615
+   "top": 0.00017781517709314178,
+   "total": 0.009424204385936514
   },
   {
    "arrangement": "as they stand",
    "model": "ST10000NM0086",
    "tomes": 56,
-   "top": 0.00013695245504954747,
-   "total": 0.007669337482774659
+   "top": 0.00013736347220093674,
+   "total": 0.007692354443252457
   },
   {
    "arrangement": "as they stand",
    "model": "ST8000NM0055",
    "tomes": 498,
-   "top": 1.3610190800797825e-05,
-   "total": 0.006777875018797317
+   "top": 1.3651615613750974e-05,
+   "total": 0.006798504575647985
   },
   {
    "arrangement": "as they stand",
    "model": "MG08ACA16TEY",
    "tomes": 232,
-   "top": 2.4048243000433595e-05,
-   "total": 0.005579192376100594
+   "top": 2.412356386871494e-05,
+   "total": 0.005596666817541866
   },
   {
    "arrangement": "as they stand",
    "model": "ST14000NM0138",
    "tomes": 36,
-   "top": 0.0001261403956062182,
-   "total": 0.004541054241823855
+   "top": 0.0001265285082279477,
+   "total": 0.004555026296206117
   },
   {
    "arrangement": "as they stand",
    "model": "ST24000NM002H",
    "tomes": 379,
-   "top": 1.1754984397022543e-05,
-   "total": 0.004455139086471544
+   "top": 1.1784697508901643e-05,
+   "total": 0.0044664003558737226
   },
   {
    "arrangement": "as they stand",
    "model": "ST12000NM0008",
    "tomes": 670,
-   "top": 5.752446522837635e-06,
-   "total": 0.0038541391703012158
+   "top": 5.779665452449423e-06,
+   "total": 0.0038723758531411137
   },
   {
    "arrangement": "as they stand",
    "model": "WUH721816ALE6L0",
    "tomes": 150,
-   "top": 1.1498723725897207e-05,
-   "total": 0.0017248085588845812
+   "top": 1.153392911265488e-05,
+   "total": 0.001730089366898232
   },
   {
    "arrangement": "as they stand",
    "model": "ST8000DM002",
    "tomes": 272,
-   "top": 6.235945106432115e-06,
-   "total": 0.0016961770689495354
+   "top": 6.255220583113616e-06,
+   "total": 0.0017014199986069036
   },
   {
    "arrangement": "as they stand",
    "model": "ST14000NM001G",
    "tomes": 523,
-   "top": 2.436218497650237e-06,
-   "total": 0.001274142274271074
+   "top": 2.443799128733741e-06,
+   "total": 0.0012781069443277466
   },
   {
    "arrangement": "as they stand",
    "model": "MG08ACA16TA",
    "tomes": 1278,
-   "top": 7.988240689955605e-07,
-   "total": 0.0010208971601763264
+   "top": 8.044360014917132e-07,
+   "total": 0.0010280692099064095
   },
   {
    "arrangement": "as they stand",
    "model": "MG07ACA14TA",
    "tomes": 1640,
-   "top": 5.757740025947141e-07,
-   "total": 0.000944269364255331
+   "top": 5.776125146454086e-07,
+   "total": 0.0009472845240184701
   },
   {
    "arrangement": "as they stand",
    "model": "ST12000NM001G",
    "tomes": 526,
-   "top": 1.0341715863291011e-06,
-   "total": 0.0005439742544091072
+   "top": 1.0382355243602098e-06,
+   "total": 0.0005461118858134704
   }
  ],
  "with_deadline": {
   "deadline_d": 30,
-  "q_failure_weighted": 0.06661765764791293,
-  "q_base_average_tome": 0.04158521632070332,
+  "q_failure_weighted": 0.06660718292212593,
+  "q_base_average_tome": 0.04159021891352167,
   "rows": [
    {
     "arrangement": "as they stand",
     "deadline_d": NaN,
-    "top": 7.97284189338038e-06,
-    "fleet_events_per_year": 0.1227977108418446,
-    "fleet_years_between_events": 8.143474280949215,
-    "worst_share": 0.49377329306382156,
+    "top": 7.99758791253631e-06,
+    "fleet_events_per_year": 0.12317884902888425,
+    "fleet_years_between_events": 8.118276862332994,
+    "worst_share": 0.4937048311254128,
     "vs_as_they_stand_no_deadline": 1.0
    },
    {
     "arrangement": "as they stand",
     "deadline_d": 30.0,
-    "top": 1.982231534098936e-06,
-    "fleet_events_per_year": 0.030530330088191813,
-    "fleet_years_between_events": 32.75431340281411,
-    "worst_share": 0.6056115106999967,
-    "vs_as_they_stand_no_deadline": 0.24862295786208
+    "top": 1.9883444400468116e-06,
+    "fleet_events_per_year": 0.030624481065600992,
+    "fleet_years_between_events": 32.65361453334966,
+    "worst_share": 0.6055020444087968,
+    "vs_as_they_stand_no_deadline": 0.24861801605582343
    },
    {
     "arrangement": "dealt across vaults",
     "deadline_d": NaN,
-    "top": 2.4123500933610797e-06,
-    "fleet_events_per_year": 0.03706575918449299,
-    "fleet_years_between_events": 26.979077779644264,
-    "worst_share": 0.05775579823112811,
-    "vs_as_they_stand_no_deadline": 0.3025709183276272
+    "top": 2.420949221173988e-06,
+    "fleet_events_per_year": 0.037197884783338325,
+    "fleet_years_between_events": 26.883249029469546,
+    "worst_share": 0.05797995891804488,
+    "vs_as_they_stand_no_deadline": 0.3027099229980483
    },
    {
     "arrangement": "dealt across vaults",
     "deadline_d": 30.0,
-    "top": 4.134240975680439e-07,
-    "fleet_events_per_year": 0.006352261259132994,
-    "fleet_years_between_events": 157.42425558492974,
-    "worst_share": 0.05851295247848506,
-    "vs_as_they_stand_no_deadline": 0.051854044404329405
+    "top": 4.148852890467904e-07,
+    "fleet_events_per_year": 0.006374712466203934,
+    "fleet_years_between_events": 156.8698204509745,
+    "worst_share": 0.05873423139854802,
+    "vs_as_they_stand_no_deadline": 0.05187630240318497
    },
    {
     "arrangement": "as they stand, HUH721212ALN604 replaced",
     "deadline_d": NaN,
-    "top": 4.02851183474671e-06,
-    "fleet_events_per_year": 0.06204713927876883,
-    "fleet_years_between_events": 16.116778494930195,
-    "worst_share": 0.01106444820663218,
-    "vs_as_they_stand_no_deadline": 0.5052792829231277
+    "top": 4.041597552348655e-06,
+    "fleet_events_per_year": 0.06224868550127398,
+    "fleet_years_between_events": 16.064596255282115,
+    "worst_share": 0.011072520271153649,
+    "vs_as_they_stand_no_deadline": 0.505352063215636
    },
    {
     "arrangement": "as they stand, HUH721212ALN604 replaced",
     "deadline_d": 30.0,
-    "top": 7.777879291371642e-07,
-    "fleet_events_per_year": 0.011979489684570603,
-    "fleet_years_between_events": 83.4760099412235,
-    "worst_share": 0.00907944973207115,
-    "vs_as_they_stand_no_deadline": 0.09755466614519713
+    "top": 7.804098455448616e-07,
+    "fleet_events_per_year": 0.012019872441081958,
+    "fleet_years_between_events": 83.19555843056733,
+    "worst_share": 0.009085009330942551,
+    "vs_as_they_stand_no_deadline": 0.09758065232662967
    },
    {
     "arrangement": "dealt, HUH721212ALN604 replaced",
     "deadline_d": NaN,
-    "top": 1.7202809381515295e-06,
-    "fleet_events_per_year": 0.02643211661469825,
-    "fleet_years_between_events": 37.83276286863552,
-    "worst_share": 0.015327145115024556,
-    "vs_as_they_stand_no_deadline": 0.21576759719515184
+    "top": 1.7264993683060552e-06,
+    "fleet_events_per_year": 0.02652766279402254,
+    "fleet_years_between_events": 37.69649847273124,
+    "worst_share": 0.015388681960119945,
+    "vs_as_they_stand_no_deadline": 0.21587751046784343
    },
    {
     "arrangement": "dealt, HUH721212ALN604 replaced",
     "deadline_d": 30.0,
-    "top": 2.9151857740182786e-07,
-    "fleet_events_per_year": 0.004479182941779085,
-    "fleet_years_between_events": 223.25500275342858,
-    "worst_share": 0.013873365428993527,
-    "vs_as_they_stand_no_deadline": 0.036563948125431574
+    "top": 2.925693790351614e-07,
+    "fleet_events_per_year": 0.004495328508875255,
+    "fleet_years_between_events": 222.45315287318192,
+    "worst_share": 0.013929449043429841,
+    "vs_as_they_stand_no_deadline": 0.03658220231334445
    }
   ]
  }

@@ -23,7 +23,7 @@ one put in place of a drive that left without failing is close to the refresh ra
      failures only       the excess follows only unplanned failures; a drive swapped on an alarm is replaced like one
                          that left without failing;
      measured split      from slot_pull_split.py: a replacement after a drive that was warned and kept reporting to
-                         its last day (a pull) carries 2.6 times the new-pod rate, one after any other failure 5.8
+                         its last day (a pull) carries 2.9 times the new-pod rate, one after any other failure 6.3
                          times; alarm swaps get the first, unplanned failures the second (each the band shape of
                          the overall excess, scaled to its own ratio).
    The excess's own uncertainty runs through the first two as its interval's ends (every band's log ratio scaled by

@@ -14,8 +14,8 @@ averages r over them. A drive's prevalence for the rebuild's read is its model's
 on every tome's prevalence that gives the deadline's measured chance of meeting a pending sector, failure-weighted,
 with the base chance and residual frailty from scripts/model_mixing.py. So a uniform deadline reproduces the tree's.
 
-Action 1 also more than doubles removals: in the policy simulation, recorded removals go from 6,170 a year run to
-failure to 14,130 under monitoring, of which 2,960 unplanned. If a planned swap takes the slot out for the same
+Action 1 also more than doubles removals: in the policy simulation, recorded removals go from 6,010 a year run to
+failure to 13,950 under monitoring, of which 2,890 unplanned. If a planned swap takes the slot out for the same
 rebuild window as a failure, drives go down 2.3 times as often while the failures that can't wait fall to 0.48 of
 the rate; if the swap copies the drive before pulling it, the slot never goes down for it and both rates are 0.48.
 The tree's rates are today's removals, which already include the pulls Backblaze makes now, so the two are bounds,
@@ -25,8 +25,8 @@ not estimates.
 rates. Three orders, by pod (a pod's drives sit one per tome across its vault): oldest pod first; vault by vault,
 riskiest vault first; and greedily, the pod whose replacement removes the most risk per drive at each step.
 
-And whether replacing them all now pays on failures alone, against following the monitored replacement age (7.5
-years at 10:1, from the policy simulation): each drive's Weibull life (beta 2.21, eta 15.7 years), an alarm catching
+And whether replacing them all now pays on failures alone, against following the monitored replacement age (7.6
+years at 10:1, from the policy simulation): each drive's Weibull life (beta 2.17, eta 16.0 years), an alarm catching
 89% of its failures in time (a caught failure costs one planned swap, a missed one 10), and a new drive failing at
 1.0% a year with 53% caught, over 5 years. A programme that replaces them at an even pace through one year is priced
 by the fleet's expected data-loss events during it, for each order.

@@ -1,0 +1,24 @@
+{
+ "models_with_failures": 28,
+ "min_failures": 20,
+ "min_install_spread_y": 0.5,
+ "models_with_a_verdict": 24,
+ "verdicts": {
+  "no clear change": 23,
+  "can't tell: installed too close together": 4,
+  "getting worse": 1
+ },
+ "median_interval_factor": 1.8245167415690882,
+ "pooled": {
+  "models": 24,
+  "ratio": 0.9669692077888222,
+  "lo": 0.8104162310714896,
+  "hi": 1.1537644644351406,
+  "tau2": 0.076124568190381
+ },
+ "pooled_without_calendar_direction": 11,
+ "crow_amsaa_drive_years_says_worse": 15,
+ "crow_amsaa_drive_years_says_better": 2,
+ "crow_amsaa_age_adjusted_says_worse": 1,
+ "crow_amsaa_age_adjusted_says_better": 4
+}

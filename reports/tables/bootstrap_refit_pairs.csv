@@ -1,521 +1,521 @@
 design,cost_ratio,thresholds,metric,policy,against,mean_pts,lo_pts,hi_pts,sd_pts,replicates,clear
-"1-year test, 90-day link",2,fixed,sim,landmark: option to wait,landmark: life rule,-1.6590773629150084,-4.554357984497903,0.457847378779159,1.3054710248733903,200,False
-"1-year test, 90-day link",2,fixed,sim,landmark: life rule,landmark: best in hindsight,1.5796167332746203,-1.1538960191686392,5.30454658188934,1.705930125570238,200,False
-"1-year test, 90-day link",2,fixed,sim,recal: life rule,landmark: life rule,0.8361782405139199,-0.8596843389011751,3.1879880028656014,1.030302947431372,200,False
-"1-year test, 90-day link",2,fixed,sim,recal: option to wait,recal: life rule,-1.9557221203148865,-4.798198732963429,-0.11724594861077996,1.1659132834397463,200,True
-"1-year test, 90-day link",2,fixed,sim,recal: option to wait,landmark: life rule,-1.1195438798009665,-2.931856400224076,0.5845020590665452,0.8411852726004707,200,False
-"1-year test, 90-day link",2,fixed,sim,landmark: life rule,SMART rule,-129.03225784156047,-189.32022003055638,-73.36797233217317,29.318780245093432,200,True
-"1-year test, 90-day link",2,fixed,sim,recal: life rule,SMART rule,-128.19607960104653,-187.45409863452872,-74.38503636932647,29.07755972454755,200,True
+"1-year test, 90-day link",2,fixed,sim,landmark: option to wait,landmark: life rule,-1.4408634561466638,-4.097062747484374,0.6933010275441035,1.2574714724748919,200,False
+"1-year test, 90-day link",2,fixed,sim,landmark: life rule,landmark: best in hindsight,1.3856534841047767,-1.3953105592788964,4.844942718656949,1.6232312789730428,200,False
+"1-year test, 90-day link",2,fixed,sim,recal: life rule,landmark: life rule,0.8337422402944074,-0.7181997136580036,2.8963518045136274,0.9850240398273307,200,False
+"1-year test, 90-day link",2,fixed,sim,recal: option to wait,recal: life rule,-2.7625711163606814,-6.3629756376385975,0.15447227104495045,1.6312269899636551,200,False
+"1-year test, 90-day link",2,fixed,sim,recal: option to wait,landmark: life rule,-1.9288288760662744,-4.494507223558163,-0.0065787228324792795,1.1840304514955953,200,True
+"1-year test, 90-day link",2,fixed,sim,landmark: life rule,SMART rule,-130.2301885260941,-187.7179267061956,-76.11691270847892,30.26464848723445,200,True
+"1-year test, 90-day link",2,fixed,sim,recal: life rule,SMART rule,-129.39644628579973,-186.49021938305873,-75.74347768674505,30.02960427774936,200,True
 "1-year test, 90-day link",2,fixed,threshold,landmark: life rule,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
 "1-year test, 90-day link",2,fixed,threshold,landmark: option to wait,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
-"1-year test, 90-day link",2,fixed,threshold,landmark: best in hindsight,,0.8968105690610285,0.8968105690610285,0.8968105690610285,,200,False
+"1-year test, 90-day link",2,fixed,threshold,landmark: best in hindsight,,0.8465991545048056,0.8465991545048056,0.8465991545048056,,200,False
 "1-year test, 90-day link",2,fixed,threshold,recal: life rule,,0.5991568181578767,0.5991568181578767,0.5991568181578767,,200,False
-"1-year test, 90-day link",2,fixed,threshold,recal: option to wait,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
+"1-year test, 90-day link",2,fixed,threshold,recal: option to wait,,0.8465991545048056,0.8465991545048056,0.8465991545048056,,200,False
 "1-year test, 90-day link",2,fixed,threshold,recal: best in hindsight,,0.8968105690610285,0.8968105690610285,0.8968105690610285,,200,False
-"1-year test, 90-day link",2,fixed,path,landmark: option to wait,landmark: life rule,-0.5020406415731001,-2.1776335621751826,0.9433303642121447,0.8274231273786611,200,False
-"1-year test, 90-day link",2,fixed,path,landmark: life rule,landmark: best in hindsight,0.22389034963499868,-1.877816321102542,2.5461652123963043,1.1115600292608663,200,False
-"1-year test, 90-day link",2,fixed,path,recal: life rule,landmark: life rule,0.8552461665401873,-0.8518875167729689,3.3054130409138973,1.0778571576660947,200,False
-"1-year test, 90-day link",2,fixed,path,recal: option to wait,recal: life rule,-1.4907234489905736,-3.310360424473031,-0.11384714018886012,0.8356259861068286,200,True
-"1-year test, 90-day link",2,fixed,path,recal: option to wait,landmark: life rule,-0.6354772824503864,-1.9163406168739914,0.880210180967861,0.747151246272461,200,False
-"1-year test, 90-day link",2,fixed,path,landmark: life rule,SMART rule,-217.95591974079568,-326.47992053288687,-138.810886453658,50.70921781100766,200,True
-"1-year test, 90-day link",2,fixed,path,recal: life rule,SMART rule,-217.10067357425552,-324.2580038395996,-137.0494813656269,50.55744249334301,200,True
+"1-year test, 90-day link",2,fixed,path,landmark: option to wait,landmark: life rule,-0.3943166722298305,-2.1803945784493575,1.181701511053258,0.8987494681646025,200,False
+"1-year test, 90-day link",2,fixed,path,landmark: life rule,landmark: best in hindsight,0.3567248958304806,-1.7401197075427226,2.9129641059245523,1.1937716714562656,200,False
+"1-year test, 90-day link",2,fixed,path,recal: life rule,landmark: life rule,0.7237003925709149,-1.0909593814097311,2.990004546972412,1.0618024422868502,200,False
+"1-year test, 90-day link",2,fixed,path,recal: option to wait,recal: life rule,-2.062670322845834,-4.7614868981191245,-0.1721923288694227,1.147707164628819,200,True
+"1-year test, 90-day link",2,fixed,path,recal: option to wait,landmark: life rule,-1.3389699302749187,-3.4348299328160294,0.14006551131843983,0.9371413058087513,200,False
+"1-year test, 90-day link",2,fixed,path,landmark: life rule,SMART rule,-217.5417197011232,-332.2197998681921,-137.4133061114569,51.77312425644665,200,True
+"1-year test, 90-day link",2,fixed,path,recal: life rule,SMART rule,-216.81801930855232,-332.9750140022105,-136.76245818011526,51.62609396417999,200,True
 "1-year test, 90-day link",2,fixed,threshold,landmark: life rule,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
 "1-year test, 90-day link",2,fixed,threshold,landmark: option to wait,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
-"1-year test, 90-day link",2,fixed,threshold,landmark: best in hindsight,,0.8968105690610285,0.8968105690610285,0.8968105690610285,,200,False
+"1-year test, 90-day link",2,fixed,threshold,landmark: best in hindsight,,0.8465991545048056,0.8465991545048056,0.8465991545048056,,200,False
 "1-year test, 90-day link",2,fixed,threshold,recal: life rule,,0.5991568181578767,0.5991568181578767,0.5991568181578767,,200,False
-"1-year test, 90-day link",2,fixed,threshold,recal: option to wait,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
+"1-year test, 90-day link",2,fixed,threshold,recal: option to wait,,0.8465991545048056,0.8465991545048056,0.8465991545048056,,200,False
 "1-year test, 90-day link",2,fixed,threshold,recal: best in hindsight,,0.8968105690610285,0.8968105690610285,0.8968105690610285,,200,False
-"1-year test, 90-day link",2,refit,sim,landmark: option to wait,landmark: life rule,-1.5580869637034005,-4.564961247552585,0.27030980955569306,1.3199722312767335,200,False
-"1-year test, 90-day link",2,refit,sim,landmark: life rule,landmark: best in hindsight,1.983419981990541,0.14267002195487713,5.401360945738798,1.4557633365069256,200,True
-"1-year test, 90-day link",2,refit,sim,recal: life rule,landmark: life rule,0.4979673222605402,-1.0011667680756238,2.0118284667449666,0.8015877572210093,200,False
-"1-year test, 90-day link",2,refit,sim,recal: option to wait,recal: life rule,-2.3585075629535,-5.6114475048688615,-0.14974425948730186,1.4478122004666132,200,True
-"1-year test, 90-day link",2,refit,sim,recal: option to wait,landmark: life rule,-1.86054024069296,-4.653946552414473,0.19471918115819747,1.287218312987301,200,False
-"1-year test, 90-day link",2,refit,sim,landmark: life rule,SMART rule,-129.03225784156047,-189.32022003055638,-73.36797233217317,29.318780245093432,200,True
-"1-year test, 90-day link",2,refit,sim,recal: life rule,SMART rule,-128.5342905192999,-188.10228581833985,-74.35008714872028,29.346305989220276,200,True
+"1-year test, 90-day link",2,refit,sim,landmark: option to wait,landmark: life rule,-1.3525529168177444,-4.10842060683921,0.6963836561445066,1.2485473789154236,199,False
+"1-year test, 90-day link",2,refit,sim,landmark: life rule,landmark: best in hindsight,1.834667105967997,0.0,5.131776246771638,1.408674764163853,200,False
+"1-year test, 90-day link",2,refit,sim,recal: life rule,landmark: life rule,0.574625142376441,-1.1426224363048925,2.2682512521572638,0.8979504301408291,200,False
+"1-year test, 90-day link",2,refit,sim,recal: option to wait,recal: life rule,-2.2563627096469347,-5.4328754338148855,0.0715177509408679,1.3160429115809085,199,False
+"1-year test, 90-day link",2,refit,sim,recal: option to wait,landmark: life rule,-1.6931223120121015,-4.320929269761095,-0.03903512981238108,1.0245294279082289,199,True
+"1-year test, 90-day link",2,refit,sim,landmark: life rule,SMART rule,-130.2301885260941,-187.7179267061956,-76.11691270847892,30.26464848723445,200,True
+"1-year test, 90-day link",2,refit,sim,recal: life rule,SMART rule,-129.65556338371766,-186.59052407865542,-75.75106349341061,30.26055882439104,200,True
 "1-year test, 90-day link",2,refit,threshold,landmark: life rule,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
-"1-year test, 90-day link",2,refit,threshold,landmark: option to wait,,0.712211805341815,0.5991568181578767,0.7991990205453059,,200,False
-"1-year test, 90-day link",2,refit,threshold,landmark: best in hindsight,,0.7991990205453059,0.5339427954402612,0.95,,200,False
-"1-year test, 90-day link",2,refit,threshold,recal: life rule,,0.5991568181578767,0.5656107021568002,0.6356336224062827,,200,False
-"1-year test, 90-day link",2,refit,threshold,recal: option to wait,,0.7991990205453059,0.6723358678321851,0.8968105690610285,,200,False
-"1-year test, 90-day link",2,refit,threshold,recal: best in hindsight,,0.8968105690610285,0.712211805341815,0.95,,200,False
-"1-year test, 90-day link",2,refit,path,landmark: option to wait,landmark: life rule,-0.5544570616762853,-2.1766565772718076,0.7788688607619533,0.7698899712307585,200,False
-"1-year test, 90-day link",2,refit,path,landmark: life rule,landmark: best in hindsight,0.645950442864557,-0.6157567790371431,2.6984561247240375,0.8567140279886295,200,False
-"1-year test, 90-day link",2,refit,path,recal: life rule,landmark: life rule,0.631277816671838,-0.9152625519491614,2.726344423669118,0.8950012395960687,200,False
-"1-year test, 90-day link",2,refit,path,recal: option to wait,recal: life rule,-1.7318597241694764,-3.6096632999390597,-0.284380936014786,0.8525101372539576,200,True
-"1-year test, 90-day link",2,refit,path,recal: option to wait,landmark: life rule,-1.1005819074976382,-3.0840232159654453,0.45547554137358254,0.8736782184148154,200,False
-"1-year test, 90-day link",2,refit,path,landmark: life rule,SMART rule,-217.95591974079568,-326.47992053288687,-138.810886453658,50.70921781100766,200,True
-"1-year test, 90-day link",2,refit,path,recal: life rule,SMART rule,-217.32464192412385,-325.13639229799884,-137.27214151705826,50.61930908608069,200,True
+"1-year test, 90-day link",2,refit,threshold,landmark: option to wait,,0.712211805341815,0.6329157531386159,0.7991990205453059,,199,False
+"1-year test, 90-day link",2,refit,threshold,landmark: best in hindsight,,0.7544527667455284,0.5040479391840176,0.95,,200,False
+"1-year test, 90-day link",2,refit,threshold,recal: life rule,,0.5991568181578767,0.5656107021568002,0.6346925391902337,,200,False
+"1-year test, 90-day link",2,refit,threshold,recal: option to wait,,0.7991990205453059,0.6723358678321851,0.8968105690610285,,199,False
+"1-year test, 90-day link",2,refit,threshold,recal: best in hindsight,,0.8465991545048056,0.6723358678321851,0.95,,200,False
+"1-year test, 90-day link",2,refit,path,landmark: option to wait,landmark: life rule,-0.44844107619052603,-2.3398038054545123,1.0647824675893964,0.8838922528653317,199,False
+"1-year test, 90-day link",2,refit,path,landmark: life rule,landmark: best in hindsight,0.5710448918630318,-0.9874970915345366,2.797153100610865,0.9508161450120798,200,False
+"1-year test, 90-day link",2,refit,path,recal: life rule,landmark: life rule,0.557492707414882,-1.0982292394536939,2.635524116944265,0.9898757208156176,200,False
+"1-year test, 90-day link",2,refit,path,recal: option to wait,recal: life rule,-1.65215797264142,-4.036214528027306,0.015470638723604558,0.9692236347665959,199,False
+"1-year test, 90-day link",2,refit,path,recal: option to wait,landmark: life rule,-1.1044859973612582,-3.1030913488001,0.4765171893809937,0.876110917369737,199,False
+"1-year test, 90-day link",2,refit,path,landmark: life rule,SMART rule,-217.5417197011232,-332.2197998681921,-137.4133061114569,51.77312425644665,200,True
+"1-year test, 90-day link",2,refit,path,recal: life rule,SMART rule,-216.98422699370838,-333.00115365803447,-136.76245818011526,51.708983372287825,200,True
 "1-year test, 90-day link",2,refit,threshold,landmark: life rule,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
-"1-year test, 90-day link",2,refit,threshold,landmark: option to wait,,0.712211805341815,0.5991568181578767,0.7991990205453059,,200,False
-"1-year test, 90-day link",2,refit,threshold,landmark: best in hindsight,,0.7991990205453059,0.5339427954402612,0.95,,200,False
-"1-year test, 90-day link",2,refit,threshold,recal: life rule,,0.5991568181578767,0.5656107021568002,0.6356336224062827,,200,False
-"1-year test, 90-day link",2,refit,threshold,recal: option to wait,,0.7991990205453059,0.6723358678321851,0.8968105690610285,,200,False
-"1-year test, 90-day link",2,refit,threshold,recal: best in hindsight,,0.8968105690610285,0.712211805341815,0.95,,200,False
-"1-year test, 90-day link",3,fixed,sim,landmark: option to wait,landmark: life rule,-1.2786206459540017,-3.7651027985409486,0.2572017881136206,1.0660819432008584,200,False
-"1-year test, 90-day link",3,fixed,sim,landmark: life rule,landmark: best in hindsight,1.3214173444599029,-0.4541256854075171,3.870119809244243,1.1941459010964914,200,False
-"1-year test, 90-day link",3,fixed,sim,recal: life rule,landmark: life rule,0.11026895511059057,-3.147620882802385,4.907500405877586,2.200256054029451,200,False
-"1-year test, 90-day link",3,fixed,sim,recal: option to wait,recal: life rule,-1.7963807713293005,-4.756026785932494,0.5258083777226132,1.4350334554523076,200,False
-"1-year test, 90-day link",3,fixed,sim,recal: option to wait,landmark: life rule,-1.6861118162187096,-3.37479388360089,1.388231106743658,1.1602305491523879,200,False
-"1-year test, 90-day link",3,fixed,sim,landmark: life rule,SMART rule,-79.31156462183014,-119.27604913532254,-44.52254929400176,18.89309553548132,200,True
-"1-year test, 90-day link",3,fixed,sim,recal: life rule,SMART rule,-79.20129566671956,-118.22235485490275,-45.64498012893412,18.310315217519758,200,True
+"1-year test, 90-day link",2,refit,threshold,landmark: option to wait,,0.712211805341815,0.6329157531386159,0.7991990205453059,,199,False
+"1-year test, 90-day link",2,refit,threshold,landmark: best in hindsight,,0.7544527667455284,0.5040479391840176,0.95,,200,False
+"1-year test, 90-day link",2,refit,threshold,recal: life rule,,0.5991568181578767,0.5656107021568002,0.6346925391902337,,200,False
+"1-year test, 90-day link",2,refit,threshold,recal: option to wait,,0.7991990205453059,0.6723358678321851,0.8968105690610285,,199,False
+"1-year test, 90-day link",2,refit,threshold,recal: best in hindsight,,0.8465991545048056,0.6723358678321851,0.95,,200,False
+"1-year test, 90-day link",3,fixed,sim,landmark: option to wait,landmark: life rule,-1.2911973904659433,-3.723935400262833,0.6288345117327249,1.096392432651898,200,False
+"1-year test, 90-day link",3,fixed,sim,landmark: life rule,landmark: best in hindsight,1.5011876407728257,-0.6878466905473143,3.9909874568511623,1.2691426076767145,200,False
+"1-year test, 90-day link",3,fixed,sim,recal: life rule,landmark: life rule,-0.09618254947172726,-3.317359215062808,4.793555838000047,2.0493558881325034,200,False
+"1-year test, 90-day link",3,fixed,sim,recal: option to wait,recal: life rule,-1.939055923139714,-4.934047006288385,0.31568969206089376,1.4191827562574697,200,False
+"1-year test, 90-day link",3,fixed,sim,recal: option to wait,landmark: life rule,-2.0352384726114408,-4.006101716504156,0.15157692384945085,1.1546003632547963,200,False
+"1-year test, 90-day link",3,fixed,sim,landmark: life rule,SMART rule,-79.91813158037642,-116.41465174665976,-43.91995417458328,19.507907413693605,200,True
+"1-year test, 90-day link",3,fixed,sim,recal: life rule,SMART rule,-80.01431412984817,-118.00633802079344,-46.76653407607774,18.96854861628776,200,True
 "1-year test, 90-day link",3,fixed,threshold,landmark: life rule,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
 "1-year test, 90-day link",3,fixed,threshold,landmark: option to wait,,0.4758268622880607,0.4758268622880607,0.4758268622880607,,200,False
 "1-year test, 90-day link",3,fixed,threshold,landmark: best in hindsight,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
 "1-year test, 90-day link",3,fixed,threshold,recal: life rule,,0.4002951181997516,0.4002951181997516,0.4002951181997516,,200,False
 "1-year test, 90-day link",3,fixed,threshold,recal: option to wait,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
-"1-year test, 90-day link",3,fixed,threshold,recal: best in hindsight,,0.5991568181578767,0.5991568181578767,0.5991568181578767,,200,False
-"1-year test, 90-day link",3,fixed,path,landmark: option to wait,landmark: life rule,0.10317661961674457,-2.115295580286505,1.7736538871706546,0.8990627779904555,200,False
-"1-year test, 90-day link",3,fixed,path,landmark: life rule,landmark: best in hindsight,-0.2760065374564298,-2.2637190071786932,2.3919278882797337,1.0850476912489595,200,False
-"1-year test, 90-day link",3,fixed,path,recal: life rule,landmark: life rule,-1.3850789409123874,-3.9459171994804016,2.3479203590894873,1.8468069893100219,200,False
-"1-year test, 90-day link",3,fixed,path,recal: option to wait,recal: life rule,-0.035712330750243944,-2.1111158200457303,1.6082017021726294,1.0491386525563964,200,False
-"1-year test, 90-day link",3,fixed,path,recal: option to wait,landmark: life rule,-1.4207912716626314,-3.6100517812172135,1.18177192412254,1.234811990595273,200,False
-"1-year test, 90-day link",3,fixed,path,landmark: life rule,SMART rule,-128.32086518104308,-199.51165896914162,-77.33544976183475,33.10389767431707,200,True
-"1-year test, 90-day link",3,fixed,path,recal: life rule,SMART rule,-129.70594412195547,-199.16958127792998,-77.50611541242048,32.98258990256366,200,True
+"1-year test, 90-day link",3,fixed,threshold,recal: best in hindsight,,0.6723358678321851,0.6723358678321851,0.6723358678321851,,200,False
+"1-year test, 90-day link",3,fixed,path,landmark: option to wait,landmark: life rule,0.1869885783608909,-2.0210503125750106,1.9496421740378211,0.9854268301766448,200,False
+"1-year test, 90-day link",3,fixed,path,landmark: life rule,landmark: best in hindsight,-0.2827485027253689,-2.450871566674082,2.212003991110691,1.1804394163508265,200,False
+"1-year test, 90-day link",3,fixed,path,recal: life rule,landmark: life rule,-1.673447859063845,-4.595392198712325,2.1586806979809214,1.7995302828088386,200,False
+"1-year test, 90-day link",3,fixed,path,recal: option to wait,recal: life rule,0.18989962585176554,-2.0709877343189893,2.0300027437299057,1.0873402313263678,200,False
+"1-year test, 90-day link",3,fixed,path,recal: option to wait,landmark: life rule,-1.4835482332120795,-3.856027700494833,1.3041518008688833,1.3204066865918223,200,False
+"1-year test, 90-day link",3,fixed,path,landmark: life rule,SMART rule,-127.9911381671993,-203.81906901016114,-74.50003621609935,33.78971856137742,200,True
+"1-year test, 90-day link",3,fixed,path,recal: life rule,SMART rule,-129.66458602626312,-204.98278853687765,-75.88102641530105,33.75116135560716,200,True
 "1-year test, 90-day link",3,fixed,threshold,landmark: life rule,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
 "1-year test, 90-day link",3,fixed,threshold,landmark: option to wait,,0.4758268622880607,0.4758268622880607,0.4758268622880607,,200,False
 "1-year test, 90-day link",3,fixed,threshold,landmark: best in hindsight,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
 "1-year test, 90-day link",3,fixed,threshold,recal: life rule,,0.4002951181997516,0.4002951181997516,0.4002951181997516,,200,False
 "1-year test, 90-day link",3,fixed,threshold,recal: option to wait,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
-"1-year test, 90-day link",3,fixed,threshold,recal: best in hindsight,,0.5991568181578767,0.5991568181578767,0.5991568181578767,,200,False
-"1-year test, 90-day link",3,refit,sim,landmark: option to wait,landmark: life rule,-1.0705813879318276,-4.104426112360642,0.7988942932788383,1.3087823927811664,200,False
-"1-year test, 90-day link",3,refit,sim,landmark: life rule,landmark: best in hindsight,1.7790337474884905,0.15522890617098078,5.302428997742615,1.4276120318072876,200,True
-"1-year test, 90-day link",3,refit,sim,recal: life rule,landmark: life rule,-0.4911494897702661,-3.5714218038509875,3.133403524048236,1.7223251733821314,200,False
-"1-year test, 90-day link",3,refit,sim,recal: option to wait,recal: life rule,-1.4289145964664653,-4.882874962036653,0.7134918963925003,1.3789173145544578,200,False
-"1-year test, 90-day link",3,refit,sim,recal: option to wait,landmark: life rule,-1.9200640862367317,-3.742473100086179,0.1740881339953898,0.995027903375321,200,False
-"1-year test, 90-day link",3,refit,sim,landmark: life rule,SMART rule,-79.31156462183014,-119.27604913532254,-44.52254929400176,18.89309553548132,200,True
-"1-year test, 90-day link",3,refit,sim,recal: life rule,SMART rule,-79.80271411160042,-119.55825366262073,-46.445131714687086,18.688842454985355,200,True
+"1-year test, 90-day link",3,fixed,threshold,recal: best in hindsight,,0.6723358678321851,0.6723358678321851,0.6723358678321851,,200,False
+"1-year test, 90-day link",3,refit,sim,landmark: option to wait,landmark: life rule,-1.2120598087710361,-3.8448756462602893,0.649563270446635,1.2384666253850811,200,False
+"1-year test, 90-day link",3,refit,sim,landmark: life rule,landmark: best in hindsight,1.8712480668249458,0.09585651073627467,5.414811153680896,1.3817194474929075,200,True
+"1-year test, 90-day link",3,refit,sim,recal: life rule,landmark: life rule,-0.6784153090735535,-3.657389772757736,2.6049749234552864,1.6713914543175266,200,False
+"1-year test, 90-day link",3,refit,sim,recal: option to wait,recal: life rule,-1.4991808734531742,-4.525198077702882,0.7433288427197833,1.4111784829807528,200,False
+"1-year test, 90-day link",3,refit,sim,recal: option to wait,landmark: life rule,-2.177596182526728,-4.033685541038318,-0.22783112650407805,1.0299344841939373,200,True
+"1-year test, 90-day link",3,refit,sim,landmark: life rule,SMART rule,-79.91813158037642,-116.41465174665976,-43.91995417458328,19.507907413693605,200,True
+"1-year test, 90-day link",3,refit,sim,recal: life rule,SMART rule,-80.59654688945,-119.37472542507315,-46.9995518656272,19.358330624882164,200,True
 "1-year test, 90-day link",3,refit,threshold,landmark: life rule,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
-"1-year test, 90-day link",3,refit,threshold,landmark: option to wait,,0.44918585172955694,0.3778830449948116,0.6346925391902337,,200,False
-"1-year test, 90-day link",3,refit,threshold,landmark: best in hindsight,,0.5339427954402612,0.28329764808822866,0.712211805341815,,200,False
+"1-year test, 90-day link",3,refit,threshold,landmark: option to wait,,0.4758268622880607,0.3778830449948116,0.6356336224062827,,200,False
+"1-year test, 90-day link",3,refit,threshold,landmark: best in hindsight,,0.5339427954402612,0.26743613157437385,0.7544527667455284,,200,False
 "1-year test, 90-day link",3,refit,threshold,recal: life rule,,0.4002951181997516,0.3778830449948116,0.44918585172955694,,200,False
-"1-year test, 90-day link",3,refit,threshold,recal: option to wait,,0.5339427954402612,0.4758268622880607,0.5991568181578767,,200,False
-"1-year test, 90-day link",3,refit,threshold,recal: best in hindsight,,0.5991568181578767,0.4240364413723652,0.8465991545048056,,200,False
-"1-year test, 90-day link",3,refit,path,landmark: option to wait,landmark: life rule,0.27856695408058507,-1.9983158499133715,2.559016986342273,0.988607539986433,200,False
-"1-year test, 90-day link",3,refit,path,landmark: life rule,landmark: best in hindsight,-0.5208890153614899,-3.1690126348086403,2.019274466371764,1.2302963262701128,200,False
-"1-year test, 90-day link",3,refit,path,recal: life rule,landmark: life rule,-1.5422523595408433,-4.096224703463118,2.2574541357055535,1.6663631066005105,200,False
-"1-year test, 90-day link",3,refit,path,recal: option to wait,recal: life rule,0.1923827909928376,-2.2859225068506936,2.4773484302427184,1.1646676164754113,200,False
-"1-year test, 90-day link",3,refit,path,recal: option to wait,landmark: life rule,-1.3498695685480058,-3.3664032708846623,1.0758959176398089,1.2128604199635715,200,False
-"1-year test, 90-day link",3,refit,path,landmark: life rule,SMART rule,-128.32086518104308,-199.51165896914162,-77.33544976183475,33.10389767431707,200,True
-"1-year test, 90-day link",3,refit,path,recal: life rule,SMART rule,-129.86311754058391,-199.74381014910463,-77.84455551715175,33.054138362532385,200,True
+"1-year test, 90-day link",3,refit,threshold,recal: option to wait,,0.5339427954402612,0.4758268622880607,0.6346925391902337,,200,False
+"1-year test, 90-day link",3,refit,threshold,recal: best in hindsight,,0.6346925391902337,0.4240364413723652,0.8465991545048056,,200,False
+"1-year test, 90-day link",3,refit,path,landmark: option to wait,landmark: life rule,0.3154127404025628,-1.8844394675879346,2.7278769546346844,1.170642096385888,200,False
+"1-year test, 90-day link",3,refit,path,landmark: life rule,landmark: best in hindsight,-0.4120906261259587,-2.8334076045869527,1.8865977989063787,1.234960358680703,200,False
+"1-year test, 90-day link",3,refit,path,recal: life rule,landmark: life rule,-1.7063486332663609,-4.505775966418119,2.0438937871594325,1.7072639456053216,200,False
+"1-year test, 90-day link",3,refit,path,recal: option to wait,recal: life rule,0.356117459120255,-2.6372620682233396,3.346600924424469,1.3238523227953458,200,False
+"1-year test, 90-day link",3,refit,path,recal: option to wait,landmark: life rule,-1.3502311741461062,-3.8487613884917646,1.5468996604880125,1.4149873582459187,200,False
+"1-year test, 90-day link",3,refit,path,landmark: life rule,SMART rule,-127.9911381671993,-203.81906901016114,-74.50003621609935,33.78971856137742,200,True
+"1-year test, 90-day link",3,refit,path,recal: life rule,SMART rule,-129.69748680046567,-204.9988624076443,-75.88347672562728,33.855967893177116,200,True
 "1-year test, 90-day link",3,refit,threshold,landmark: life rule,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
-"1-year test, 90-day link",3,refit,threshold,landmark: option to wait,,0.44918585172955694,0.3778830449948116,0.6346925391902337,,200,False
-"1-year test, 90-day link",3,refit,threshold,landmark: best in hindsight,,0.5339427954402612,0.28329764808822866,0.712211805341815,,200,False
+"1-year test, 90-day link",3,refit,threshold,landmark: option to wait,,0.4758268622880607,0.3778830449948116,0.6356336224062827,,200,False
+"1-year test, 90-day link",3,refit,threshold,landmark: best in hindsight,,0.5339427954402612,0.26743613157437385,0.7544527667455284,,200,False
 "1-year test, 90-day link",3,refit,threshold,recal: life rule,,0.4002951181997516,0.3778830449948116,0.44918585172955694,,200,False
-"1-year test, 90-day link",3,refit,threshold,recal: option to wait,,0.5339427954402612,0.4758268622880607,0.5991568181578767,,200,False
-"1-year test, 90-day link",3,refit,threshold,recal: best in hindsight,,0.5991568181578767,0.4240364413723652,0.8465991545048056,,200,False
-"1-year test, 90-day link",5,fixed,sim,landmark: option to wait,landmark: life rule,-0.4020350638340044,-3.6403713900801855,1.7938580994197086,1.3270971072937583,200,False
-"1-year test, 90-day link",5,fixed,sim,landmark: life rule,landmark: best in hindsight,0.988573847056686,-0.7653021665417278,3.4186291442398167,1.1111067771730507,200,False
-"1-year test, 90-day link",5,fixed,sim,recal: life rule,landmark: life rule,1.3307228075350381,-3.4210217708397215,7.459080576666937,2.526023995037562,200,False
-"1-year test, 90-day link",5,fixed,sim,recal: option to wait,recal: life rule,-4.851004204980694,-10.348581335405997,-0.2746114585360659,2.892013588982013,200,True
-"1-year test, 90-day link",5,fixed,sim,recal: option to wait,landmark: life rule,-3.5202813974456557,-6.496007268230675,-1.0724542013645824,1.4106890208569622,200,True
-"1-year test, 90-day link",5,fixed,sim,landmark: life rule,SMART rule,-42.789842937997854,-65.73315586361716,-23.606960310138934,10.73970362228507,200,True
-"1-year test, 90-day link",5,fixed,sim,recal: life rule,SMART rule,-41.459120130462814,-63.7559770517219,-24.18763662074047,10.091944158429742,200,True
+"1-year test, 90-day link",3,refit,threshold,recal: option to wait,,0.5339427954402612,0.4758268622880607,0.6346925391902337,,200,False
+"1-year test, 90-day link",3,refit,threshold,recal: best in hindsight,,0.6346925391902337,0.4240364413723652,0.8465991545048056,,200,False
+"1-year test, 90-day link",5,fixed,sim,landmark: option to wait,landmark: life rule,-0.649146396544931,-3.300377537343628,1.4168237716985321,1.2670855156824643,200,False
+"1-year test, 90-day link",5,fixed,sim,landmark: life rule,landmark: best in hindsight,0.9660728432604344,-0.9134140009550964,3.2816870204708306,1.0937057213327381,200,False
+"1-year test, 90-day link",5,fixed,sim,recal: life rule,landmark: life rule,0.5221948197325691,-4.3072336441693135,5.7536248132761285,2.488330924617729,200,False
+"1-year test, 90-day link",5,fixed,sim,recal: option to wait,recal: life rule,-4.453464636692194,-10.035265688364165,0.4003460020821469,2.6801802424432317,200,False
+"1-year test, 90-day link",5,fixed,sim,recal: option to wait,landmark: life rule,-3.931269816959626,-7.091570286981558,-1.6283434090339315,1.4865911712371442,200,True
+"1-year test, 90-day link",5,fixed,sim,landmark: life rule,SMART rule,-43.33216806000516,-65.57600832170573,-23.9379903681737,11.05215459635214,200,True
+"1-year test, 90-day link",5,fixed,sim,recal: life rule,SMART rule,-42.80997324027259,-64.60339874874519,-25.56811724635166,10.368976995438128,200,True
 "1-year test, 90-day link",5,fixed,threshold,landmark: life rule,,0.20049596850759605,0.20049596850759605,0.20049596850759605,,200,False
-"1-year test, 90-day link",5,fixed,threshold,landmark: option to wait,,0.3178986941479274,0.3178986941479274,0.3178986941479274,,200,False
-"1-year test, 90-day link",5,fixed,threshold,landmark: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
+"1-year test, 90-day link",5,fixed,threshold,landmark: option to wait,,0.3000999040026952,0.3000999040026952,0.3000999040026952,,200,False
+"1-year test, 90-day link",5,fixed,threshold,landmark: best in hindsight,,0.26743613157437385,0.26743613157437385,0.26743613157437385,,200,False
 "1-year test, 90-day link",5,fixed,threshold,recal: life rule,,0.23832758197357992,0.23832758197357992,0.23832758197357992,,200,False
-"1-year test, 90-day link",5,fixed,threshold,recal: option to wait,,0.44918585172955694,0.44918585172955694,0.44918585172955694,,200,False
-"1-year test, 90-day link",5,fixed,threshold,recal: best in hindsight,,0.4002951181997516,0.4002951181997516,0.4002951181997516,,200,False
-"1-year test, 90-day link",5,fixed,path,landmark: option to wait,landmark: life rule,4.136422253564849,1.0461507342079392,7.511193423904295,1.6344885966040081,200,True
-"1-year test, 90-day link",5,fixed,path,landmark: life rule,landmark: best in hindsight,-2.829779084239295,-4.767142525497859,-0.7903746544228515,1.03978683645457,200,True
-"1-year test, 90-day link",5,fixed,path,recal: life rule,landmark: life rule,-2.754002189280267,-8.176645260838772,1.908380223367109,2.687559058764528,200,False
-"1-year test, 90-day link",5,fixed,path,recal: option to wait,recal: life rule,3.3004294876803364,-1.7835668581700663,7.956727330981436,2.349858474883619,200,False
-"1-year test, 90-day link",5,fixed,path,recal: option to wait,landmark: life rule,0.54642729840007,-2.5233812626137335,3.9612796797300383,1.6605100090239928,200,False
-"1-year test, 90-day link",5,fixed,path,landmark: life rule,SMART rule,-64.57429179072939,-106.34549356217697,-33.24234873666265,19.925177011899127,200,True
-"1-year test, 90-day link",5,fixed,path,recal: life rule,SMART rule,-67.32829398000963,-107.73056417564571,-37.19188405469133,18.773626091826646,200,True
+"1-year test, 90-day link",5,fixed,threshold,recal: option to wait,,0.4240364413723652,0.4240364413723652,0.4240364413723652,,200,False
+"1-year test, 90-day link",5,fixed,threshold,recal: best in hindsight,,0.4240364413723652,0.4240364413723652,0.4240364413723652,,200,False
+"1-year test, 90-day link",5,fixed,path,landmark: option to wait,landmark: life rule,3.490296916827771,0.6111553342838155,5.9222617033074,1.3990165733232907,200,True
+"1-year test, 90-day link",5,fixed,path,landmark: life rule,landmark: best in hindsight,-1.9893292230489075,-3.6417760691007968,-0.19364198048262432,0.9047157134001217,200,True
+"1-year test, 90-day link",5,fixed,path,recal: life rule,landmark: life rule,-3.238915920427237,-8.609328050772273,1.9408803168141484,2.676988033897462,200,False
+"1-year test, 90-day link",5,fixed,path,recal: option to wait,recal: life rule,2.9750258038689967,-1.8483144927045563,7.41006890964862,2.330393739713048,200,False
+"1-year test, 90-day link",5,fixed,path,recal: option to wait,landmark: life rule,-0.26389011655823913,-3.441993853563171,2.6461395795358658,1.5648044052737622,200,False
+"1-year test, 90-day link",5,fixed,path,landmark: life rule,SMART rule,-64.41834540638769,-108.99751642101674,-30.888776849806035,20.355225407749558,200,True
+"1-year test, 90-day link",5,fixed,path,recal: life rule,SMART rule,-67.65726132681492,-108.71232277928377,-36.48012695666043,19.214992999812605,200,True
 "1-year test, 90-day link",5,fixed,threshold,landmark: life rule,,0.20049596850759605,0.20049596850759605,0.20049596850759605,,200,False
-"1-year test, 90-day link",5,fixed,threshold,landmark: option to wait,,0.3178986941479274,0.3178986941479274,0.3178986941479274,,200,False
-"1-year test, 90-day link",5,fixed,threshold,landmark: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
+"1-year test, 90-day link",5,fixed,threshold,landmark: option to wait,,0.3000999040026952,0.3000999040026952,0.3000999040026952,,200,False
+"1-year test, 90-day link",5,fixed,threshold,landmark: best in hindsight,,0.26743613157437385,0.26743613157437385,0.26743613157437385,,200,False
 "1-year test, 90-day link",5,fixed,threshold,recal: life rule,,0.23832758197357992,0.23832758197357992,0.23832758197357992,,200,False
-"1-year test, 90-day link",5,fixed,threshold,recal: option to wait,,0.44918585172955694,0.44918585172955694,0.44918585172955694,,200,False
-"1-year test, 90-day link",5,fixed,threshold,recal: best in hindsight,,0.4002951181997516,0.4002951181997516,0.4002951181997516,,200,False
-"1-year test, 90-day link",5,refit,sim,landmark: option to wait,landmark: life rule,-0.38422794293328466,-3.4175207363974915,2.194158468396003,1.3372130853009607,200,False
-"1-year test, 90-day link",5,refit,sim,landmark: life rule,landmark: best in hindsight,1.3387599630188953,0.04322782986152823,4.01976018725155,1.1655092716380595,200,True
-"1-year test, 90-day link",5,refit,sim,recal: life rule,landmark: life rule,1.5395180003735132,-2.3445533811106283,5.685728217744486,2.0652182621585853,200,False
-"1-year test, 90-day link",5,refit,sim,recal: option to wait,recal: life rule,-5.204101860734381,-10.440718839610488,-1.0452073016141668,2.467522601518833,200,True
-"1-year test, 90-day link",5,refit,sim,recal: option to wait,landmark: life rule,-3.664583860360868,-6.725513662501859,-0.2881766031803352,1.466144065971025,200,True
-"1-year test, 90-day link",5,refit,sim,landmark: life rule,SMART rule,-42.789842937997854,-65.73315586361716,-23.606960310138934,10.73970362228507,200,True
-"1-year test, 90-day link",5,refit,sim,recal: life rule,SMART rule,-41.250324937624335,-64.60122598500573,-23.34052997564004,10.563441724370211,200,True
+"1-year test, 90-day link",5,fixed,threshold,recal: option to wait,,0.4240364413723652,0.4240364413723652,0.4240364413723652,,200,False
+"1-year test, 90-day link",5,fixed,threshold,recal: best in hindsight,,0.4240364413723652,0.4240364413723652,0.4240364413723652,,200,False
+"1-year test, 90-day link",5,refit,sim,landmark: option to wait,landmark: life rule,-0.39041736050751596,-2.6601420925841963,2.2030205801362617,1.300092306183796,200,False
+"1-year test, 90-day link",5,refit,sim,landmark: life rule,landmark: best in hindsight,1.2645196044453437,0.0,4.1888194044587355,1.125150672842658,200,False
+"1-year test, 90-day link",5,refit,sim,recal: life rule,landmark: life rule,1.022706380652928,-3.05856529238032,4.483848779918423,1.9419458864463766,200,False
+"1-year test, 90-day link",5,refit,sim,recal: option to wait,recal: life rule,-4.761556023064132,-8.995028719072737,-1.0739826745600385,2.1622674899498335,200,True
+"1-year test, 90-day link",5,refit,sim,recal: option to wait,landmark: life rule,-3.738849642411203,-6.847752368192431,-0.7973611050127581,1.587972117573681,200,True
+"1-year test, 90-day link",5,refit,sim,landmark: life rule,SMART rule,-43.33216806000516,-65.57600832170573,-23.9379903681737,11.05215459635214,200,True
+"1-year test, 90-day link",5,refit,sim,recal: life rule,SMART rule,-42.309461679352225,-64.62765989417848,-23.914991680810836,10.839623367009173,200,True
 "1-year test, 90-day link",5,refit,threshold,landmark: life rule,,0.20049596850759605,0.20049596850759605,0.20049596850759605,,200,False
-"1-year test, 90-day link",5,refit,threshold,landmark: option to wait,,0.3178986941479274,0.21238729409895535,0.4002951181997516,,200,False
-"1-year test, 90-day link",5,refit,threshold,landmark: best in hindsight,,0.26743613157437385,0.1684335742813014,0.47727976061686606,,200,False
-"1-year test, 90-day link",5,refit,threshold,recal: life rule,,0.23832758197357992,0.22498388885543708,0.252462683520731,,200,False
+"1-year test, 90-day link",5,refit,threshold,landmark: option to wait,,0.3000999040026952,0.22498388885543708,0.4240364413723652,,200,False
+"1-year test, 90-day link",5,refit,threshold,landmark: best in hindsight,,0.26743613157437385,0.16866966489952964,0.5040479391840176,,200,False
+"1-year test, 90-day link",5,refit,threshold,recal: life rule,,0.23832758197357992,0.21238729409895535,0.252462683520731,,200,False
 "1-year test, 90-day link",5,refit,threshold,recal: option to wait,,0.4240364413723652,0.3000999040026952,0.4758268622880607,,200,False
-"1-year test, 90-day link",5,refit,threshold,recal: best in hindsight,,0.4240364413723652,0.3000999040026952,0.5664493550568273,,200,False
-"1-year test, 90-day link",5,refit,path,landmark: option to wait,landmark: life rule,3.6365548270176977,0.05277182085320577,8.032667276071859,2.225829798957452,200,True
-"1-year test, 90-day link",5,refit,path,landmark: life rule,landmark: best in hindsight,-2.09656681135214,-7.836087241655676,0.5110941047005821,1.9562506974529665,200,False
-"1-year test, 90-day link",5,refit,path,recal: life rule,landmark: life rule,-2.6114119927533013,-7.198812010075543,1.2694357813382997,2.3242353698849945,200,False
-"1-year test, 90-day link",5,refit,path,recal: option to wait,recal: life rule,1.9959593322189895,-2.847786734980715,6.6044371700803,2.746096971222426,200,False
-"1-year test, 90-day link",5,refit,path,recal: option to wait,landmark: life rule,-0.6154526605343118,-6.376645516213856,4.697202601814272,2.9372115975537056,200,False
-"1-year test, 90-day link",5,refit,path,landmark: life rule,SMART rule,-64.57429179072939,-106.34549356217697,-33.24234873666265,19.925177011899127,200,True
-"1-year test, 90-day link",5,refit,path,recal: life rule,SMART rule,-67.18570378348268,-107.73155864209285,-37.24468990709972,18.967593502637932,200,True
+"1-year test, 90-day link",5,refit,threshold,recal: best in hindsight,,0.4240364413723652,0.28329764808822866,0.47653238921045976,,200,False
+"1-year test, 90-day link",5,refit,path,landmark: option to wait,landmark: life rule,3.372081900917257,0.0599189364851166,8.186931953072111,2.2443898143648844,200,True
+"1-year test, 90-day link",5,refit,path,landmark: life rule,landmark: best in hindsight,-1.8815382983170175,-7.6367932924083455,0.623934463183457,2.00533888122813,200,False
+"1-year test, 90-day link",5,refit,path,recal: life rule,landmark: life rule,-3.0352837316085277,-8.185375195422475,1.4928131580763886,2.430598742953713,200,False
+"1-year test, 90-day link",5,refit,path,recal: option to wait,recal: life rule,2.433774202457435,-2.1222614728996025,7.861163607428638,2.7902649321648316,200,False
+"1-year test, 90-day link",5,refit,path,recal: option to wait,landmark: life rule,-0.6015095291510923,-7.11162861087425,4.089871214901375,2.904761889342026,200,False
+"1-year test, 90-day link",5,refit,path,landmark: life rule,SMART rule,-64.41834540638769,-108.99751642101674,-30.888776849806035,20.355225407749558,200,True
+"1-year test, 90-day link",5,refit,path,recal: life rule,SMART rule,-67.45362913799622,-109.11486281207425,-36.24699433419669,19.30349392886431,200,True
 "1-year test, 90-day link",5,refit,threshold,landmark: life rule,,0.20049596850759605,0.20049596850759605,0.20049596850759605,,200,False
-"1-year test, 90-day link",5,refit,threshold,landmark: option to wait,,0.3178986941479274,0.21238729409895535,0.4002951181997516,,200,False
-"1-year test, 90-day link",5,refit,threshold,landmark: best in hindsight,,0.26743613157437385,0.1684335742813014,0.47727976061686606,,200,False
-"1-year test, 90-day link",5,refit,threshold,recal: life rule,,0.23832758197357992,0.22498388885543708,0.252462683520731,,200,False
+"1-year test, 90-day link",5,refit,threshold,landmark: option to wait,,0.3000999040026952,0.22498388885543708,0.4240364413723652,,200,False
+"1-year test, 90-day link",5,refit,threshold,landmark: best in hindsight,,0.26743613157437385,0.16866966489952964,0.5040479391840176,,200,False
+"1-year test, 90-day link",5,refit,threshold,recal: life rule,,0.23832758197357992,0.21238729409895535,0.252462683520731,,200,False
 "1-year test, 90-day link",5,refit,threshold,recal: option to wait,,0.4240364413723652,0.3000999040026952,0.4758268622880607,,200,False
-"1-year test, 90-day link",5,refit,threshold,recal: best in hindsight,,0.4240364413723652,0.3000999040026952,0.5664493550568273,,200,False
-"1-year test, 90-day link",10,fixed,sim,landmark: option to wait,landmark: life rule,-2.2883360792956537,-5.623142384644137,0.9444096221045424,1.7519566919894074,200,False
-"1-year test, 90-day link",10,fixed,sim,landmark: life rule,landmark: best in hindsight,2.1222276416805936,-0.09472859587728855,4.3660809968801795,1.221015632575607,200,False
-"1-year test, 90-day link",10,fixed,sim,recal: life rule,landmark: life rule,5.313849552649879,-0.7568391385709806,11.53258346469752,3.01719285468226,200,False
-"1-year test, 90-day link",10,fixed,sim,recal: option to wait,recal: life rule,-12.465724899296212,-19.81283910577807,-5.707772849074502,3.633439481732629,200,True
-"1-year test, 90-day link",10,fixed,sim,recal: option to wait,landmark: life rule,-7.151875346646334,-10.96091646113242,-3.2969955754960356,2.086400801563337,200,True
-"1-year test, 90-day link",10,fixed,sim,landmark: life rule,SMART rule,-16.831753363827453,-27.164997832005707,-7.062086211628208,4.906073833326519,200,True
-"1-year test, 90-day link",10,fixed,sim,recal: life rule,SMART rule,-11.517903811177574,-18.055604328887373,-5.111907154754538,3.4971325436647156,200,True
+"1-year test, 90-day link",5,refit,threshold,recal: best in hindsight,,0.4240364413723652,0.28329764808822866,0.47653238921045976,,200,False
+"1-year test, 90-day link",10,fixed,sim,landmark: option to wait,landmark: life rule,-2.268669522472099,-5.420483137015996,0.6646957464503277,1.7277869069552991,200,False
+"1-year test, 90-day link",10,fixed,sim,landmark: life rule,landmark: best in hindsight,2.1542428997879712,-0.22339125831684148,4.592924112614049,1.4117991250198259,200,False
+"1-year test, 90-day link",10,fixed,sim,recal: life rule,landmark: life rule,4.80582949329652,-0.24753276974120803,10.380526779807198,2.749066148302025,200,False
+"1-year test, 90-day link",10,fixed,sim,recal: option to wait,recal: life rule,-11.297788437973063,-17.86379417848661,-4.426273938750337,3.6995414631921655,200,True
+"1-year test, 90-day link",10,fixed,sim,recal: option to wait,landmark: life rule,-6.491958944676542,-10.70467309180982,-2.772070549010069,2.153377094702067,200,True
+"1-year test, 90-day link",10,fixed,sim,landmark: life rule,SMART rule,-17.13198354908112,-27.066394757973256,-7.9213124951572444,5.0437131939221365,200,True
+"1-year test, 90-day link",10,fixed,sim,recal: life rule,SMART rule,-12.3261540557846,-21.085240544770443,-5.521270833704063,3.848853684968475,200,True
 "1-year test, 90-day link",10,fixed,threshold,landmark: life rule,,0.10042249220671073,0.10042249220671073,0.10042249220671073,,200,False
 "1-year test, 90-day link",10,fixed,threshold,landmark: option to wait,,0.1786733867580558,0.1786733867580558,0.1786733867580558,,200,False
-"1-year test, 90-day link",10,fixed,threshold,landmark: best in hindsight,,0.14189540103516732,0.14189540103516732,0.14189540103516732,,200,False
+"1-year test, 90-day link",10,fixed,threshold,landmark: best in hindsight,,0.15922604017040007,0.15922604017040007,0.15922604017040007,,200,False
 "1-year test, 90-day link",10,fixed,threshold,recal: life rule,,0.10637850499048158,0.10637850499048158,0.10637850499048158,,200,False
-"1-year test, 90-day link",10,fixed,threshold,recal: option to wait,,0.3178986941479274,0.3178986941479274,0.3178986941479274,,200,False
+"1-year test, 90-day link",10,fixed,threshold,recal: option to wait,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
 "1-year test, 90-day link",10,fixed,threshold,recal: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
-"1-year test, 90-day link",10,fixed,path,landmark: option to wait,landmark: life rule,2.630560529649175,-0.021293041133191283,5.051530032338127,1.348240131375843,200,False
-"1-year test, 90-day link",10,fixed,path,landmark: life rule,landmark: best in hindsight,-1.0763675340428405,-2.741978809633189,0.8427764089738765,0.9404163591735923,200,False
-"1-year test, 90-day link",10,fixed,path,recal: life rule,landmark: life rule,-0.18024636695223925,-9.916540492844701,8.88360681207804,4.8598990923756755,200,False
-"1-year test, 90-day link",10,fixed,path,recal: option to wait,recal: life rule,-1.631077059184953,-9.831783081175034,4.014984676996679,3.6301240909245927,200,False
-"1-year test, 90-day link",10,fixed,path,recal: option to wait,landmark: life rule,-1.8113234261371922,-8.464530522215641,2.938414990862316,3.0572990570273273,200,False
-"1-year test, 90-day link",10,fixed,path,landmark: life rule,SMART rule,-21.763027916712414,-41.39379843023532,-4.060091954718642,9.979779090029414,200,True
-"1-year test, 90-day link",10,fixed,path,recal: life rule,SMART rule,-21.94327428366465,-35.43364187053972,-11.913567756669304,6.134522326030505,200,True
+"1-year test, 90-day link",10,fixed,path,landmark: option to wait,landmark: life rule,2.553798673079697,-0.12057089764325729,5.035031913612975,1.4625473933982105,200,False
+"1-year test, 90-day link",10,fixed,path,landmark: life rule,landmark: best in hindsight,-1.6691559984724416,-3.78324749388918,0.6772728482311084,1.2127578624634208,200,False
+"1-year test, 90-day link",10,fixed,path,recal: life rule,landmark: life rule,-0.9556260414814501,-10.480080153840264,6.894441551705831,4.483812272358063,200,False
+"1-year test, 90-day link",10,fixed,path,recal: option to wait,recal: life rule,1.155299243862808,-6.586935108019645,7.407340105301157,3.74112587657478,200,False
+"1-year test, 90-day link",10,fixed,path,recal: option to wait,landmark: life rule,0.19967320238135805,-5.459900425814879,4.879291614936722,2.5422175322447456,200,False
+"1-year test, 90-day link",10,fixed,path,landmark: life rule,SMART rule,-21.572790539452857,-42.818857881479225,-3.4053364850105914,10.154756960770095,200,True
+"1-year test, 90-day link",10,fixed,path,recal: life rule,SMART rule,-22.52841658093431,-36.69131376770499,-11.7488143494509,6.618255726252035,200,True
 "1-year test, 90-day link",10,fixed,threshold,landmark: life rule,,0.10042249220671073,0.10042249220671073,0.10042249220671073,,200,False
 "1-year test, 90-day link",10,fixed,threshold,landmark: option to wait,,0.1786733867580558,0.1786733867580558,0.1786733867580558,,200,False
-"1-year test, 90-day link",10,fixed,threshold,landmark: best in hindsight,,0.14189540103516732,0.14189540103516732,0.14189540103516732,,200,False
+"1-year test, 90-day link",10,fixed,threshold,landmark: best in hindsight,,0.15922604017040007,0.15922604017040007,0.15922604017040007,,200,False
 "1-year test, 90-day link",10,fixed,threshold,recal: life rule,,0.10637850499048158,0.10637850499048158,0.10637850499048158,,200,False
-"1-year test, 90-day link",10,fixed,threshold,recal: option to wait,,0.3178986941479274,0.3178986941479274,0.3178986941479274,,200,False
+"1-year test, 90-day link",10,fixed,threshold,recal: option to wait,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
 "1-year test, 90-day link",10,fixed,threshold,recal: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
-"1-year test, 90-day link",10,refit,sim,landmark: option to wait,landmark: life rule,-2.1950193161677465,-5.758815322595554,1.347461378655923,1.853625877711185,200,False
-"1-year test, 90-day link",10,refit,sim,landmark: life rule,landmark: best in hindsight,2.797261084058735,0.7617933120683429,6.3987708999034325,1.593999448513377,200,True
-"1-year test, 90-day link",10,refit,sim,recal: life rule,landmark: life rule,4.953463980702317,-0.7568391385709806,9.970252262125237,2.766348919938875,200,False
-"1-year test, 90-day link",10,refit,sim,recal: option to wait,recal: life rule,-11.404357751159052,-17.87392202625303,-3.3500418413290136,3.786880217149945,200,True
-"1-year test, 90-day link",10,refit,sim,recal: option to wait,landmark: life rule,-6.450893770456735,-10.426431749030964,-1.4042045022292151,2.232050477834368,200,True
-"1-year test, 90-day link",10,refit,sim,landmark: life rule,SMART rule,-16.831753363827453,-27.164997832005707,-7.062086211628208,4.906073833326519,200,True
-"1-year test, 90-day link",10,refit,sim,recal: life rule,SMART rule,-11.87828938312514,-20.747779939120807,-4.8581190291199094,3.9341733247330954,200,True
+"1-year test, 90-day link",10,refit,sim,landmark: option to wait,landmark: life rule,-2.2489778251136268,-5.626625063458527,1.5280406267944215,1.9003013667363915,200,False
+"1-year test, 90-day link",10,refit,sim,landmark: life rule,landmark: best in hindsight,2.782947481187682,0.5045523755276943,6.154043849830539,1.665812468452315,200,True
+"1-year test, 90-day link",10,refit,sim,recal: life rule,landmark: life rule,4.555431899955929,0.1105415888516533,9.217171130530119,2.5147804108187692,200,True
+"1-year test, 90-day link",10,refit,sim,recal: option to wait,recal: life rule,-10.769979845678131,-17.007556557062262,-3.5630465818436012,3.6360553555302713,200,True
+"1-year test, 90-day link",10,refit,sim,recal: option to wait,landmark: life rule,-6.2145479457222015,-10.740706797141574,-1.798189016215376,2.3532873254473112,200,True
+"1-year test, 90-day link",10,refit,sim,landmark: life rule,SMART rule,-17.13198354908112,-27.066394757973256,-7.9213124951572444,5.0437131939221365,200,True
+"1-year test, 90-day link",10,refit,sim,recal: life rule,SMART rule,-12.576551649125195,-22.071512104873598,-5.423168662451893,4.180524842840139,200,True
 "1-year test, 90-day link",10,refit,threshold,landmark: life rule,,0.10042249220671073,0.10042249220671073,0.10042249220671073,,200,False
-"1-year test, 90-day link",10,refit,threshold,landmark: option to wait,,0.1786733867580558,0.15031115336268497,0.3000999040026952,,200,False
-"1-year test, 90-day link",10,refit,threshold,landmark: best in hindsight,,0.16866966489952964,0.05029865196828041,0.252462683520731,,200,False
-"1-year test, 90-day link",10,refit,threshold,recal: life rule,,0.10637850499048158,0.10028192864844894,0.11285485272646516,,200,False
-"1-year test, 90-day link",10,refit,threshold,recal: option to wait,,0.3000999040026952,0.22498388885543708,0.44918585172955694,,200,False
-"1-year test, 90-day link",10,refit,threshold,recal: best in hindsight,,0.3000999040026952,0.252462683520731,0.4240364413723652,,200,False
-"1-year test, 90-day link",10,refit,path,landmark: option to wait,landmark: life rule,3.0090061461759605,0.18870795713695876,10.153345892710217,2.1260625641611086,200,True
-"1-year test, 90-day link",10,refit,path,landmark: life rule,landmark: best in hindsight,-2.367151372928688,-6.92967213697019,5.628795595508319,2.876902435932899,200,False
-"1-year test, 90-day link",10,refit,path,recal: life rule,landmark: life rule,-0.645646571567177,-9.681842889408225,7.586490865667274,4.448823968020981,200,False
-"1-year test, 90-day link",10,refit,path,recal: option to wait,recal: life rule,-0.9599424522146749,-9.676672134845123,10.396305917667497,5.34260284565109,200,False
-"1-year test, 90-day link",10,refit,path,recal: option to wait,landmark: life rule,-1.6055890237818522,-11.751400543960198,7.76623019335544,5.053707791976126,200,False
-"1-year test, 90-day link",10,refit,path,landmark: life rule,SMART rule,-21.763027916712414,-41.39379843023532,-4.060091954718642,9.979779090029414,200,True
-"1-year test, 90-day link",10,refit,path,recal: life rule,SMART rule,-22.408674488279594,-38.1995561602648,-11.915258860593802,6.875833976416576,200,True
+"1-year test, 90-day link",10,refit,threshold,landmark: option to wait,,0.1786733867580558,0.15031115336268497,0.2678326694872203,,200,False
+"1-year test, 90-day link",10,refit,threshold,landmark: best in hindsight,,0.1786733867580558,0.05962682018658112,0.252462683520731,,200,False
+"1-year test, 90-day link",10,refit,threshold,recal: life rule,,0.10637850499048158,0.10042249220671073,0.11937122687072542,,200,False
+"1-year test, 90-day link",10,refit,threshold,recal: option to wait,,0.3000999040026952,0.21238729409895535,0.4246651766312951,,200,False
+"1-year test, 90-day link",10,refit,threshold,recal: best in hindsight,,0.3000999040026952,0.252462683520731,0.35840856461831294,,200,False
+"1-year test, 90-day link",10,refit,path,landmark: option to wait,landmark: life rule,2.7559686308262927,-0.25545345981969503,8.258615190592385,2.0308631605055583,200,False
+"1-year test, 90-day link",10,refit,path,landmark: life rule,landmark: best in hindsight,-2.3194760912646903,-6.065301345170914,3.765790224911245,2.683811442690219,200,False
+"1-year test, 90-day link",10,refit,path,recal: life rule,landmark: life rule,-1.3203302778670862,-10.468589836753056,6.1887681872599005,4.1374909440508025,200,False
+"1-year test, 90-day link",10,refit,path,recal: option to wait,recal: life rule,-0.1130498107047048,-8.597331735421477,11.49997499908251,5.446670222314595,200,False
+"1-year test, 90-day link",10,refit,path,recal: option to wait,landmark: life rule,-1.433380088571791,-11.380299435084906,7.5088784046432036,4.987048822790116,200,False
+"1-year test, 90-day link",10,refit,path,landmark: life rule,SMART rule,-21.572790539452857,-42.818857881479225,-3.4053364850105914,10.154756960770095,200,True
+"1-year test, 90-day link",10,refit,path,recal: life rule,SMART rule,-22.893120817319947,-39.16591687943726,-11.816215311896917,7.127723707048969,200,True
 "1-year test, 90-day link",10,refit,threshold,landmark: life rule,,0.10042249220671073,0.10042249220671073,0.10042249220671073,,200,False
-"1-year test, 90-day link",10,refit,threshold,landmark: option to wait,,0.1786733867580558,0.15031115336268497,0.3000999040026952,,200,False
-"1-year test, 90-day link",10,refit,threshold,landmark: best in hindsight,,0.16866966489952964,0.05029865196828041,0.252462683520731,,200,False
-"1-year test, 90-day link",10,refit,threshold,recal: life rule,,0.10637850499048158,0.10028192864844894,0.11285485272646516,,200,False
-"1-year test, 90-day link",10,refit,threshold,recal: option to wait,,0.3000999040026952,0.22498388885543708,0.44918585172955694,,200,False
-"1-year test, 90-day link",10,refit,threshold,recal: best in hindsight,,0.3000999040026952,0.252462683520731,0.4240364413723652,,200,False
-"1-year test, 90-day link",20,fixed,sim,landmark: option to wait,landmark: life rule,-1.7234605506848688,-7.654584373673376,5.400973474644133,3.5105574738085132,200,False
-"1-year test, 90-day link",20,fixed,sim,landmark: life rule,landmark: best in hindsight,2.08335936857779,-4.799055720786976,7.844812943124985,3.400764204677721,200,False
-"1-year test, 90-day link",20,fixed,sim,recal: life rule,landmark: life rule,3.956422421535342,1.1343818753789157,6.893955941182107,1.664222061297397,200,True
-"1-year test, 90-day link",20,fixed,sim,recal: option to wait,recal: life rule,-11.13936923277096,-15.888461471371059,-5.234930390267675,2.8327293935365514,200,True
-"1-year test, 90-day link",20,fixed,sim,recal: option to wait,landmark: life rule,-7.1829468112356185,-11.253948054709547,-3.188417115038485,2.249946406927721,200,True
-"1-year test, 90-day link",20,fixed,sim,landmark: life rule,SMART rule,-6.124323714485388,-9.529476473209789,-3.152310477684641,1.6100218850016215,200,True
-"1-year test, 90-day link",20,fixed,sim,recal: life rule,SMART rule,-2.167901292950046,-4.527391082534724,0.4027545318969618,1.225730473913942,200,False
+"1-year test, 90-day link",10,refit,threshold,landmark: option to wait,,0.1786733867580558,0.15031115336268497,0.2678326694872203,,200,False
+"1-year test, 90-day link",10,refit,threshold,landmark: best in hindsight,,0.1786733867580558,0.05962682018658112,0.252462683520731,,200,False
+"1-year test, 90-day link",10,refit,threshold,recal: life rule,,0.10637850499048158,0.10042249220671073,0.11937122687072542,,200,False
+"1-year test, 90-day link",10,refit,threshold,recal: option to wait,,0.3000999040026952,0.21238729409895535,0.4246651766312951,,200,False
+"1-year test, 90-day link",10,refit,threshold,recal: best in hindsight,,0.3000999040026952,0.252462683520731,0.35840856461831294,,200,False
+"1-year test, 90-day link",20,fixed,sim,landmark: option to wait,landmark: life rule,-1.9573073487410482,-8.156887673390269,5.00520244726639,3.5150998335046157,200,False
+"1-year test, 90-day link",20,fixed,sim,landmark: life rule,landmark: best in hindsight,2.202554778846167,-4.683410109469363,8.418730715350723,3.4413268711368636,200,False
+"1-year test, 90-day link",20,fixed,sim,recal: life rule,landmark: life rule,3.9212736333523766,1.1106019334852035,7.735147227026685,1.8262285229748574,200,True
+"1-year test, 90-day link",20,fixed,sim,recal: option to wait,recal: life rule,-11.295647987828126,-17.006439364726397,-6.290574108877425,2.9105009054221025,200,True
+"1-year test, 90-day link",20,fixed,sim,recal: option to wait,landmark: life rule,-7.374374354475751,-12.402397609694603,-3.37644133852933,2.4140691019986584,200,True
+"1-year test, 90-day link",20,fixed,sim,landmark: life rule,SMART rule,-6.112259964482532,-9.69358229600072,-2.6664285615268444,1.7663824051913866,200,True
+"1-year test, 90-day link",20,fixed,sim,recal: life rule,SMART rule,-2.1909863311301554,-4.894360668657744,0.2154889524032415,1.3246503472088007,200,False
 "1-year test, 90-day link",20,fixed,threshold,landmark: life rule,,0.05328184236264803,0.05328184236264803,0.05328184236264803,,200,False
 "1-year test, 90-day link",20,fixed,threshold,landmark: option to wait,,0.15922604017040007,0.15922604017040007,0.15922604017040007,,200,False
 "1-year test, 90-day link",20,fixed,threshold,landmark: best in hindsight,,0.14189540103516732,0.14189540103516732,0.14189540103516732,,200,False
 "1-year test, 90-day link",20,fixed,threshold,recal: life rule,,0.05029865196828041,0.05029865196828041,0.05029865196828041,,200,False
-"1-year test, 90-day link",20,fixed,threshold,recal: option to wait,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
-"1-year test, 90-day link",20,fixed,threshold,recal: best in hindsight,,0.252462683520731,0.252462683520731,0.252462683520731,,200,False
-"1-year test, 90-day link",20,fixed,path,landmark: option to wait,landmark: life rule,9.189927505853923,3.7018779147090233,15.71093873659544,3.1990939829974234,200,True
-"1-year test, 90-day link",20,fixed,path,landmark: life rule,landmark: best in hindsight,-7.870345131533238,-14.449240106825663,-2.4621710076071497,3.1509425072021484,200,True
-"1-year test, 90-day link",20,fixed,path,recal: life rule,landmark: life rule,1.190755491519075,-6.311375289605969,7.921850103835422,3.593027164298913,200,False
-"1-year test, 90-day link",20,fixed,path,recal: option to wait,recal: life rule,1.896328811602024,-5.643277359376911,7.385374401806892,3.3303406962550146,200,False
-"1-year test, 90-day link",20,fixed,path,recal: option to wait,landmark: life rule,3.087084303121099,-2.1259859932959837,7.040226925874053,2.4034484607728954,200,False
-"1-year test, 90-day link",20,fixed,path,landmark: life rule,SMART rule,-7.007431078549575,-15.85143909365107,1.3094345763713562,4.32922153648224,200,False
-"1-year test, 90-day link",20,fixed,path,recal: life rule,SMART rule,-5.816675587030502,-9.800796379565726,-3.054629268541807,1.7055122433520282,200,True
+"1-year test, 90-day link",20,fixed,threshold,recal: option to wait,,0.26743613157437385,0.26743613157437385,0.26743613157437385,,200,False
+"1-year test, 90-day link",20,fixed,threshold,recal: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
+"1-year test, 90-day link",20,fixed,path,landmark: option to wait,landmark: life rule,8.969431980057914,3.028154754431588,15.153823426904422,3.197978084660641,200,True
+"1-year test, 90-day link",20,fixed,path,landmark: life rule,landmark: best in hindsight,-7.7547111851422414,-14.14823614940455,-2.110488084814119,3.158920737518318,200,True
+"1-year test, 90-day link",20,fixed,path,recal: life rule,landmark: life rule,0.8641893032119264,-7.100946889376935,8.137734298717346,3.783203369474191,200,False
+"1-year test, 90-day link",20,fixed,path,recal: option to wait,recal: life rule,1.6239179045984513,-5.768651974112683,6.798159438525059,3.456771715544247,200,False
+"1-year test, 90-day link",20,fixed,path,recal: option to wait,landmark: life rule,2.488107207810378,-2.3945224485052705,6.712737977965756,2.5181245488854422,200,False
+"1-year test, 90-day link",20,fixed,path,landmark: life rule,SMART rule,-6.700428007724067,-15.89635624705701,2.046487119972807,4.548783309177675,200,False
+"1-year test, 90-day link",20,fixed,path,recal: life rule,SMART rule,-5.836238704512141,-10.168359130065973,-2.7306927262359864,1.8627548702150392,200,True
 "1-year test, 90-day link",20,fixed,threshold,landmark: life rule,,0.05328184236264803,0.05328184236264803,0.05328184236264803,,200,False
 "1-year test, 90-day link",20,fixed,threshold,landmark: option to wait,,0.15922604017040007,0.15922604017040007,0.15922604017040007,,200,False
 "1-year test, 90-day link",20,fixed,threshold,landmark: best in hindsight,,0.14189540103516732,0.14189540103516732,0.14189540103516732,,200,False
 "1-year test, 90-day link",20,fixed,threshold,recal: life rule,,0.05029865196828041,0.05029865196828041,0.05029865196828041,,200,False
-"1-year test, 90-day link",20,fixed,threshold,recal: option to wait,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
-"1-year test, 90-day link",20,fixed,threshold,recal: best in hindsight,,0.252462683520731,0.252462683520731,0.252462683520731,,200,False
-"1-year test, 90-day link",20,refit,sim,landmark: option to wait,landmark: life rule,-1.79877906364197,-7.760794589031518,5.38416388840019,3.507913642454953,200,False
-"1-year test, 90-day link",20,refit,sim,landmark: life rule,landmark: best in hindsight,2.95778328904391,0.13658294855999845,7.849061264320087,2.374505453905193,200,True
-"1-year test, 90-day link",20,refit,sim,recal: life rule,landmark: life rule,4.192590593305585,1.2319374903387592,6.895749652813085,1.623550972330501,200,True
-"1-year test, 90-day link",20,refit,sim,recal: option to wait,recal: life rule,-10.771488367136696,-15.769519889211066,-3.8370695840490945,3.2765287171850805,200,True
-"1-year test, 90-day link",20,refit,sim,recal: option to wait,landmark: life rule,-6.578897773831111,-11.16779735657848,-1.3771571493361345,2.6520632103017614,200,True
-"1-year test, 90-day link",20,refit,sim,landmark: life rule,SMART rule,-6.124323714485388,-9.529476473209789,-3.152310477684641,1.6100218850016215,200,True
-"1-year test, 90-day link",20,refit,sim,recal: life rule,SMART rule,-1.9317331211798023,-4.360470253520127,0.4297109001098857,1.2078275233943447,200,False
+"1-year test, 90-day link",20,fixed,threshold,recal: option to wait,,0.26743613157437385,0.26743613157437385,0.26743613157437385,,200,False
+"1-year test, 90-day link",20,fixed,threshold,recal: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
+"1-year test, 90-day link",20,refit,sim,landmark: option to wait,landmark: life rule,-1.9977379899854981,-8.525985401160389,5.065359531044405,3.5284712548590615,200,False
+"1-year test, 90-day link",20,refit,sim,landmark: life rule,landmark: best in hindsight,3.1080743034484954,0.19679254208515962,8.639937548030382,2.4622138825897975,200,True
+"1-year test, 90-day link",20,refit,sim,recal: life rule,landmark: life rule,4.143646750776695,1.3672365104958808,7.662977931096108,1.7787379162006407,200,True
+"1-year test, 90-day link",20,refit,sim,recal: option to wait,recal: life rule,-10.741687230043217,-17.40886097983378,-3.9763622909381793,3.5980392840221733,200,True
+"1-year test, 90-day link",20,refit,sim,recal: option to wait,landmark: life rule,-6.598040479266521,-11.96982814029463,-1.3921334603459772,3.0033769239827626,200,True
+"1-year test, 90-day link",20,refit,sim,landmark: life rule,SMART rule,-6.112259964482532,-9.69358229600072,-2.6664285615268444,1.7663824051913866,200,True
+"1-year test, 90-day link",20,refit,sim,recal: life rule,SMART rule,-1.9686132137058365,-4.387839777515118,0.4274752502587604,1.2648117700369932,200,False
 "1-year test, 90-day link",20,refit,threshold,landmark: life rule,,0.05328184236264803,0.05328184236264803,0.05328184236264803,,200,False
-"1-year test, 90-day link",20,refit,threshold,landmark: option to wait,,0.15922604017040007,0.13395083720999085,0.18927042485446227,,200,False
-"1-year test, 90-day link",20,refit,threshold,landmark: best in hindsight,,0.13395083720999085,0.04482399603060809,0.1786733867580558,,200,False
+"1-year test, 90-day link",20,refit,threshold,landmark: option to wait,,0.15922604017040007,0.13395083720999085,0.18955106344579067,,200,False
+"1-year test, 90-day link",20,refit,threshold,landmark: best in hindsight,,0.13395083720999085,0.03994521804319957,0.20049596850759605,,200,False
 "1-year test, 90-day link",20,refit,threshold,recal: life rule,,0.05029865196828041,0.04482399603060809,0.05328184236264803,,200,False
-"1-year test, 90-day link",20,refit,threshold,recal: option to wait,,0.26743613157437385,0.21238729409895535,0.4240364413723652,,200,False
-"1-year test, 90-day link",20,refit,threshold,recal: best in hindsight,,0.3000999040026952,0.252462683520731,0.3000999040026952,,200,False
-"1-year test, 90-day link",20,refit,path,landmark: option to wait,landmark: life rule,9.25992279783701,4.304933974275648,15.682158874097821,2.991429525185655,200,True
-"1-year test, 90-day link",20,refit,path,landmark: life rule,landmark: best in hindsight,-4.789473010909954,-12.168183889814856,2.992534865046976,3.9738890532773534,200,False
-"1-year test, 90-day link",20,refit,path,recal: life rule,landmark: life rule,1.3440945631389196,-6.221684503040313,8.190566656642071,3.5976504958381326,200,False
-"1-year test, 90-day link",20,refit,path,recal: option to wait,recal: life rule,1.6241724932323955,-7.370762269817654,13.790809032428877,5.267766583233241,200,False
-"1-year test, 90-day link",20,refit,path,recal: option to wait,landmark: life rule,2.968267056371315,-5.055422124031778,13.146959181255962,4.531240795361101,200,False
-"1-year test, 90-day link",20,refit,path,landmark: life rule,SMART rule,-7.007431078549575,-15.85143909365107,1.3094345763713562,4.32922153648224,200,False
-"1-year test, 90-day link",20,refit,path,recal: life rule,SMART rule,-5.663336515410657,-9.15761570656814,-3.025965888572673,1.6547081748725172,200,True
+"1-year test, 90-day link",20,refit,threshold,recal: option to wait,,0.26743613157437385,0.20049596850759605,0.4008886512790671,,200,False
+"1-year test, 90-day link",20,refit,threshold,recal: best in hindsight,,0.28329764808822866,0.23832758197357992,0.3178986941479274,,200,False
+"1-year test, 90-day link",20,refit,path,landmark: option to wait,landmark: life rule,8.981855140910236,3.790435930349282,15.160931722490979,2.869164362930921,200,True
+"1-year test, 90-day link",20,refit,path,landmark: life rule,landmark: best in hindsight,-4.5570537737628944,-11.855235928618544,4.4828692710623494,4.328904584890475,200,False
+"1-year test, 90-day link",20,refit,path,recal: life rule,landmark: life rule,1.008136174425193,-7.113551417418319,8.305468895304815,3.7775996838371007,200,False
+"1-year test, 90-day link",20,refit,path,recal: option to wait,recal: life rule,1.6453753849455648,-7.779970533607555,15.545823234531795,5.751570379071328,200,False
+"1-year test, 90-day link",20,refit,path,recal: option to wait,landmark: life rule,2.6535115593707577,-5.217908060341228,13.082028649650919,4.911563297674275,200,False
+"1-year test, 90-day link",20,refit,path,landmark: life rule,SMART rule,-6.700428007724067,-15.89635624705701,2.046487119972807,4.548783309177675,200,False
+"1-year test, 90-day link",20,refit,path,recal: life rule,SMART rule,-5.692291833298875,-10.41982608660041,-2.7306927262359864,1.774038823419179,200,True
 "1-year test, 90-day link",20,refit,threshold,landmark: life rule,,0.05328184236264803,0.05328184236264803,0.05328184236264803,,200,False
-"1-year test, 90-day link",20,refit,threshold,landmark: option to wait,,0.15922604017040007,0.13395083720999085,0.18927042485446227,,200,False
-"1-year test, 90-day link",20,refit,threshold,landmark: best in hindsight,,0.13395083720999085,0.04482399603060809,0.1786733867580558,,200,False
+"1-year test, 90-day link",20,refit,threshold,landmark: option to wait,,0.15922604017040007,0.13395083720999085,0.18955106344579067,,200,False
+"1-year test, 90-day link",20,refit,threshold,landmark: best in hindsight,,0.13395083720999085,0.03994521804319957,0.20049596850759605,,200,False
 "1-year test, 90-day link",20,refit,threshold,recal: life rule,,0.05029865196828041,0.04482399603060809,0.05328184236264803,,200,False
-"1-year test, 90-day link",20,refit,threshold,recal: option to wait,,0.26743613157437385,0.21238729409895535,0.4240364413723652,,200,False
-"1-year test, 90-day link",20,refit,threshold,recal: best in hindsight,,0.3000999040026952,0.252462683520731,0.3000999040026952,,200,False
-"3-year test, 365-day link",2,fixed,sim,landmark: option to wait,landmark: life rule,2.3220106655744157,-0.7786865830849465,7.854034017593088,2.306097491634494,200,False
-"3-year test, 365-day link",2,fixed,sim,landmark: life rule,landmark: best in hindsight,0.08247276686372851,-2.023214548887096,2.7687180672994183,1.308113089029554,200,False
-"3-year test, 365-day link",2,fixed,sim,recal: life rule,landmark: life rule,5.795676059811083,-3.1781273049902086,26.221531274834874,7.613642823124478,200,False
-"3-year test, 365-day link",2,fixed,sim,recal: option to wait,recal: life rule,1.848103903653606,-1.5156473567551025,7.228805863572106,2.369436414580697,200,False
-"3-year test, 365-day link",2,fixed,sim,recal: option to wait,landmark: life rule,7.643779963464688,-2.3178517505216245,25.486794117891392,7.071128512358497,200,False
-"3-year test, 365-day link",2,fixed,sim,landmark: life rule,SMART rule,-59.50866297130821,-93.04661376020451,-26.464672649549996,17.978101216692888,200,True
-"3-year test, 365-day link",2,fixed,sim,recal: life rule,SMART rule,-53.71298691149714,-88.7152147728787,-22.89505983102379,16.95986282547178,200,True
+"1-year test, 90-day link",20,refit,threshold,recal: option to wait,,0.26743613157437385,0.20049596850759605,0.4008886512790671,,200,False
+"1-year test, 90-day link",20,refit,threshold,recal: best in hindsight,,0.28329764808822866,0.23832758197357992,0.3178986941479274,,200,False
+"3-year test, 365-day link",2,fixed,sim,landmark: option to wait,landmark: life rule,2.149106702162621,-0.7516174741392947,7.712156695750844,2.280086875032088,200,False
+"3-year test, 365-day link",2,fixed,sim,landmark: life rule,landmark: best in hindsight,0.054047547497917854,-2.010445281677535,2.7771133553737934,1.3227875611978188,200,False
+"3-year test, 365-day link",2,fixed,sim,recal: life rule,landmark: life rule,6.533724743108259,-2.9483502537393704,28.132686392679112,8.038562205800094,200,False
+"3-year test, 365-day link",2,fixed,sim,recal: option to wait,recal: life rule,1.7735575225069764,-1.6200155532266645,7.434662596046644,2.4262297075330794,200,False
+"3-year test, 365-day link",2,fixed,sim,recal: option to wait,landmark: life rule,8.307282265615235,-2.4013093672716748,26.923677203338904,7.476581311420045,200,False
+"3-year test, 365-day link",2,fixed,sim,landmark: life rule,SMART rule,-62.312153571841684,-97.96810349133989,-27.78084998632169,18.669774391808392,200,True
+"3-year test, 365-day link",2,fixed,sim,recal: life rule,SMART rule,-55.77842882873343,-93.22483321765768,-23.90167959575595,17.666584681249162,200,True
 "3-year test, 365-day link",2,fixed,threshold,landmark: life rule,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
-"3-year test, 365-day link",2,fixed,threshold,landmark: option to wait,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
+"3-year test, 365-day link",2,fixed,threshold,landmark: option to wait,,0.6723358678321851,0.6723358678321851,0.6723358678321851,,200,False
 "3-year test, 365-day link",2,fixed,threshold,landmark: best in hindsight,,0.4002951181997516,0.4002951181997516,0.4002951181997516,,200,False
 "3-year test, 365-day link",2,fixed,threshold,recal: life rule,,0.8968105690610285,0.8968105690610285,0.8968105690610285,,200,False
 "3-year test, 365-day link",2,fixed,threshold,recal: option to wait,,0.95,0.95,0.95,,200,False
 "3-year test, 365-day link",2,fixed,threshold,recal: best in hindsight,,0.8968105690610285,0.8968105690610285,0.8968105690610285,,200,False
-"3-year test, 365-day link",2,fixed,path,landmark: option to wait,landmark: life rule,-0.39130528812351417,-3.402695809416815,1.5153996477495766,1.3590414256412944,200,False
-"3-year test, 365-day link",2,fixed,path,landmark: life rule,landmark: best in hindsight,-2.555355098722481,-7.188871513652745,0.0741030973436327,2.155057344261756,200,False
-"3-year test, 365-day link",2,fixed,path,recal: life rule,landmark: life rule,7.180454734167117,-1.975640665104215,27.138029760882493,8.192591621663178,200,False
-"3-year test, 365-day link",2,fixed,path,recal: option to wait,recal: life rule,0.10424122715693768,-1.347831078059999,1.1869798283364694,0.6014410189531098,200,False
-"3-year test, 365-day link",2,fixed,path,recal: option to wait,landmark: life rule,7.284695961324055,-1.886228025294687,26.206329315239607,7.740213584179286,200,False
-"3-year test, 365-day link",2,fixed,path,landmark: life rule,SMART rule,-55.20337623556974,-81.4628445714202,-32.51189582468418,13.466116379575634,200,True
-"3-year test, 365-day link",2,fixed,path,recal: life rule,SMART rule,-48.022921501402614,-70.23936063229256,-26.942508364422665,11.603579870906804,200,True
+"3-year test, 365-day link",2,fixed,path,landmark: option to wait,landmark: life rule,-0.24984149209400883,-2.32998027214481,1.0679380053946141,0.9632499751701836,200,False
+"3-year test, 365-day link",2,fixed,path,landmark: life rule,landmark: best in hindsight,-2.456672980783795,-6.912047307312984,0.13286909670420624,2.070785741240779,200,False
+"3-year test, 365-day link",2,fixed,path,recal: life rule,landmark: life rule,7.703626750566384,-1.7861915102772283,28.295906549686574,8.521686213393194,200,False
+"3-year test, 365-day link",2,fixed,path,recal: option to wait,recal: life rule,0.0981591246241787,-1.4535984704799203,1.1615980163392015,0.63231304985493,200,False
+"3-year test, 365-day link",2,fixed,path,recal: option to wait,landmark: life rule,7.801785875190563,-1.77116586431021,27.6044360558331,8.060820260323428,200,False
+"3-year test, 365-day link",2,fixed,path,landmark: life rule,SMART rule,-55.77353727812907,-82.22787909550968,-32.727419469906636,13.64284137399856,200,True
+"3-year test, 365-day link",2,fixed,path,recal: life rule,SMART rule,-48.069910527562676,-70.5841633538275,-26.513619382137495,11.699432823890833,200,True
 "3-year test, 365-day link",2,fixed,threshold,landmark: life rule,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
-"3-year test, 365-day link",2,fixed,threshold,landmark: option to wait,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
+"3-year test, 365-day link",2,fixed,threshold,landmark: option to wait,,0.6723358678321851,0.6723358678321851,0.6723358678321851,,200,False
 "3-year test, 365-day link",2,fixed,threshold,landmark: best in hindsight,,0.4002951181997516,0.4002951181997516,0.4002951181997516,,200,False
 "3-year test, 365-day link",2,fixed,threshold,recal: life rule,,0.8968105690610285,0.8968105690610285,0.8968105690610285,,200,False
 "3-year test, 365-day link",2,fixed,threshold,recal: option to wait,,0.95,0.95,0.95,,200,False
 "3-year test, 365-day link",2,fixed,threshold,recal: best in hindsight,,0.8968105690610285,0.8968105690610285,0.8968105690610285,,200,False
-"3-year test, 365-day link",2,refit,sim,landmark: option to wait,landmark: life rule,2.0554437348206447,-0.7525261366150301,7.624705905889832,2.1990812937046345,200,False
-"3-year test, 365-day link",2,refit,sim,landmark: life rule,landmark: best in hindsight,0.8329720718085689,0.0,2.9489141730167785,0.9487979425469435,200,False
-"3-year test, 365-day link",2,refit,sim,recal: life rule,landmark: life rule,6.6609831903825985,-2.733863648622404,26.630063282448575,7.822701431797295,200,False
-"3-year test, 365-day link",2,refit,sim,recal: option to wait,recal: life rule,0.4771528353846607,-3.639902761279436,5.853206631017281,2.374142490789225,194,False
-"3-year test, 365-day link",2,refit,sim,recal: option to wait,landmark: life rule,6.956552570514092,-2.464746619602619,24.96745912362492,7.122306582590559,194,False
-"3-year test, 365-day link",2,refit,sim,landmark: life rule,SMART rule,-59.50866297130821,-93.04661376020451,-26.464672649549996,17.978101216692888,200,True
-"3-year test, 365-day link",2,refit,sim,recal: life rule,SMART rule,-52.84767978092562,-88.35925058134123,-22.11982092163767,16.850522910782338,200,True
+"3-year test, 365-day link",2,refit,sim,landmark: option to wait,landmark: life rule,2.1307480013200824,-0.5551412989344123,7.727239377498128,2.2532824757999776,200,False
+"3-year test, 365-day link",2,refit,sim,landmark: life rule,landmark: best in hindsight,0.6529270493224492,0.0,2.7771133553737934,0.9007877010916416,200,False
+"3-year test, 365-day link",2,refit,sim,recal: life rule,landmark: life rule,7.2671266727776445,-2.596654108540961,28.132686392679112,8.206135422925732,200,False
+"3-year test, 365-day link",2,refit,sim,recal: option to wait,recal: life rule,0.43664886260607505,-3.413073233875302,5.711052296647455,2.1498422980252903,195,False
+"3-year test, 365-day link",2,refit,sim,recal: option to wait,landmark: life rule,7.5515273923552755,-2.43327356340112,26.669887991885908,7.553390953774103,195,False
+"3-year test, 365-day link",2,refit,sim,landmark: life rule,SMART rule,-62.312153571841684,-97.96810349133989,-27.78084998632169,18.669774391808392,200,True
+"3-year test, 365-day link",2,refit,sim,recal: life rule,SMART rule,-55.045026899064034,-92.22775279487017,-23.08791724297933,17.585240649082596,200,True
 "3-year test, 365-day link",2,refit,threshold,landmark: life rule,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
 "3-year test, 365-day link",2,refit,threshold,landmark: option to wait,,0.712211805341815,0.5040479391840176,0.7991990205453059,,200,False
-"3-year test, 365-day link",2,refit,threshold,landmark: best in hindsight,,0.4240364413723652,0.4002951181997516,0.6733327662699261,,200,False
+"3-year test, 365-day link",2,refit,threshold,landmark: best in hindsight,,0.4758268622880607,0.3567257985476958,0.6733327662699261,,200,False
 "3-year test, 365-day link",2,refit,threshold,recal: life rule,,0.8968105690610285,0.7544527667455284,0.95,,200,False
-"3-year test, 365-day link",2,refit,threshold,recal: option to wait,,0.95,0.8465991545048056,0.95,,194,False
-"3-year test, 365-day link",2,refit,threshold,recal: best in hindsight,,0.8968105690610285,0.0016709572777967548,0.95,,200,False
-"3-year test, 365-day link",2,refit,path,landmark: option to wait,landmark: life rule,-0.48184037790422596,-3.4783266301913858,1.3318390975826353,1.2611769753828015,200,False
-"3-year test, 365-day link",2,refit,path,landmark: life rule,landmark: best in hindsight,-0.4580219992765607,-3.78563153239578,1.981224010540802,1.5201070069662512,200,False
-"3-year test, 365-day link",2,refit,path,recal: life rule,landmark: life rule,7.742402597083842,-1.6177201934730399,28.624603371820896,8.19273644654944,200,False
-"3-year test, 365-day link",2,refit,path,recal: option to wait,recal: life rule,-0.4915011396981076,-3.473644802517826,0.9507230284055156,1.0515647796622303,194,False
-"3-year test, 365-day link",2,refit,path,recal: option to wait,landmark: life rule,7.073229333596889,-1.7505183940288662,26.015920180312136,7.669056590709632,194,False
-"3-year test, 365-day link",2,refit,path,landmark: life rule,SMART rule,-55.20337623556974,-81.4628445714202,-32.51189582468418,13.466116379575634,200,True
-"3-year test, 365-day link",2,refit,path,recal: life rule,SMART rule,-47.4609736384859,-68.40536210230012,-26.777442523402097,11.537289736508063,200,True
+"3-year test, 365-day link",2,refit,threshold,recal: option to wait,,0.95,0.8465991545048056,0.95,,195,False
+"3-year test, 365-day link",2,refit,threshold,recal: best in hindsight,,0.8968105690610285,0.6338041461644248,0.95,,200,False
+"3-year test, 365-day link",2,refit,path,landmark: option to wait,landmark: life rule,-0.14931329547858574,-2.6181428420668533,1.4171486273484892,1.0247364458176895,200,False
+"3-year test, 365-day link",2,refit,path,landmark: life rule,landmark: best in hindsight,-0.6799563867842021,-5.04174088129149,1.3315053810311752,1.636079072113044,200,False
+"3-year test, 365-day link",2,refit,path,recal: life rule,landmark: life rule,8.109974934914007,-1.5383266475759336,29.210868337412286,8.499754270132465,200,False
+"3-year test, 365-day link",2,refit,path,recal: option to wait,recal: life rule,-0.37250433365248486,-2.7717296301926395,0.9671399692485645,0.9200628928073001,195,False
+"3-year test, 365-day link",2,refit,path,recal: option to wait,landmark: life rule,7.579659652516731,-1.6428622726294344,27.197266707460262,7.98545225780332,195,False
+"3-year test, 365-day link",2,refit,path,landmark: life rule,SMART rule,-55.77353727812907,-82.22787909550968,-32.727419469906636,13.64284137399856,200,True
+"3-year test, 365-day link",2,refit,path,recal: life rule,SMART rule,-47.66356234321506,-68.85609479215115,-26.76243190389032,11.654095554334907,200,True
 "3-year test, 365-day link",2,refit,threshold,landmark: life rule,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
 "3-year test, 365-day link",2,refit,threshold,landmark: option to wait,,0.712211805341815,0.5040479391840176,0.7991990205453059,,200,False
-"3-year test, 365-day link",2,refit,threshold,landmark: best in hindsight,,0.4240364413723652,0.4002951181997516,0.6733327662699261,,200,False
+"3-year test, 365-day link",2,refit,threshold,landmark: best in hindsight,,0.4758268622880607,0.3567257985476958,0.6733327662699261,,200,False
 "3-year test, 365-day link",2,refit,threshold,recal: life rule,,0.8968105690610285,0.7544527667455284,0.95,,200,False
-"3-year test, 365-day link",2,refit,threshold,recal: option to wait,,0.95,0.8465991545048056,0.95,,194,False
-"3-year test, 365-day link",2,refit,threshold,recal: best in hindsight,,0.8968105690610285,0.0016709572777967548,0.95,,200,False
-"3-year test, 365-day link",3,fixed,sim,landmark: option to wait,landmark: life rule,0.8744712194064417,-1.8143147666676194,3.1726623235674585,1.2871024932407074,200,False
+"3-year test, 365-day link",2,refit,threshold,recal: option to wait,,0.95,0.8465991545048056,0.95,,195,False
+"3-year test, 365-day link",2,refit,threshold,recal: best in hindsight,,0.8968105690610285,0.6338041461644248,0.95,,200,False
+"3-year test, 365-day link",3,fixed,sim,landmark: option to wait,landmark: life rule,0.7438412317001037,-1.7764906354225052,3.012177536235346,1.2963233590634466,200,False
 "3-year test, 365-day link",3,fixed,sim,landmark: life rule,landmark: best in hindsight,0.0,0.0,0.0,0.0,200,False
-"3-year test, 365-day link",3,fixed,sim,recal: life rule,landmark: life rule,1.519995821632181,-5.288550368170985,15.032107056830256,5.01263960167847,200,False
-"3-year test, 365-day link",3,fixed,sim,recal: option to wait,recal: life rule,0.38608918663906794,-1.4110872467401017,2.1890767376357276,0.989236400963257,200,False
-"3-year test, 365-day link",3,fixed,sim,recal: option to wait,landmark: life rule,1.9060850082712488,-4.871556980378329,13.588409947248268,4.605272502249558,200,False
-"3-year test, 365-day link",3,fixed,sim,landmark: life rule,SMART rule,-29.51123879440578,-52.98726142356874,-4.452490872782095,12.322564162699159,200,True
-"3-year test, 365-day link",3,fixed,sim,recal: life rule,SMART rule,-27.9912429727736,-50.624305748891715,-7.138904968698029,11.000695311456386,200,True
+"3-year test, 365-day link",3,fixed,sim,recal: life rule,landmark: life rule,1.768229948813037,-5.372417439392374,15.91843930320435,5.132042322273616,200,False
+"3-year test, 365-day link",3,fixed,sim,recal: option to wait,recal: life rule,0.5119491851815342,-1.180612704318047,2.393016176231678,0.9692198379404523,200,False
+"3-year test, 365-day link",3,fixed,sim,recal: option to wait,landmark: life rule,2.280179133994571,-4.619683015436661,14.540167768648717,4.773936063487355,200,False
+"3-year test, 365-day link",3,fixed,sim,landmark: life rule,SMART rule,-31.273142208122152,-55.59039251932954,-5.674063864061497,12.771281870611002,200,True
+"3-year test, 365-day link",3,fixed,sim,recal: life rule,SMART rule,-29.504912259309112,-53.22561907427544,-7.678869610270841,11.545671478578937,200,True
 "3-year test, 365-day link",3,fixed,threshold,landmark: life rule,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
 "3-year test, 365-day link",3,fixed,threshold,landmark: option to wait,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
 "3-year test, 365-day link",3,fixed,threshold,landmark: best in hindsight,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
 "3-year test, 365-day link",3,fixed,threshold,recal: life rule,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
 "3-year test, 365-day link",3,fixed,threshold,recal: option to wait,,0.7991990205453059,0.7991990205453059,0.7991990205453059,,200,False
 "3-year test, 365-day link",3,fixed,threshold,recal: best in hindsight,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
-"3-year test, 365-day link",3,fixed,path,landmark: option to wait,landmark: life rule,-0.9098057174125017,-6.034316203315389,2.2461260209214102,2.248625184630672,200,False
+"3-year test, 365-day link",3,fixed,path,landmark: option to wait,landmark: life rule,-0.9746292956344261,-6.331835684701585,2.2393469924054443,2.349796485570227,200,False
 "3-year test, 365-day link",3,fixed,path,landmark: life rule,landmark: best in hindsight,0.0,0.0,0.0,0.0,200,False
-"3-year test, 365-day link",3,fixed,path,recal: life rule,landmark: life rule,0.6604841932655344,-3.760640119783222,8.903912364768232,3.3273626489886956,200,False
-"3-year test, 365-day link",3,fixed,path,recal: option to wait,recal: life rule,0.2674124606142772,-0.8332971263776334,1.2305786949318747,0.5679354804654938,200,False
-"3-year test, 365-day link",3,fixed,path,recal: option to wait,landmark: life rule,0.9278966538798116,-3.3948174298504488,8.613398960943792,3.0440761621743557,200,False
-"3-year test, 365-day link",3,fixed,path,landmark: life rule,SMART rule,-20.376491451756046,-38.84495981927338,-5.3030143002342225,9.585685680424572,200,True
-"3-year test, 365-day link",3,fixed,path,recal: life rule,SMART rule,-19.716007258490514,-34.47567700440213,-5.309518791299934,8.546869307045002,200,True
+"3-year test, 365-day link",3,fixed,path,recal: life rule,landmark: life rule,0.8323529130484657,-3.6810679367787404,8.963100778849945,3.3139514131664565,200,False
+"3-year test, 365-day link",3,fixed,path,recal: option to wait,recal: life rule,0.32995589111710016,-0.8436878551604449,1.3576989840919949,0.5764654436537601,200,False
+"3-year test, 365-day link",3,fixed,path,recal: option to wait,landmark: life rule,1.162308804165566,-3.324212261748388,9.067514042137562,3.093133839176079,200,False
+"3-year test, 365-day link",3,fixed,path,landmark: life rule,SMART rule,-20.742617721348328,-39.4554408018532,-5.369064142108042,9.676265270568582,200,True
+"3-year test, 365-day link",3,fixed,path,recal: life rule,SMART rule,-19.91026480829986,-34.90254475629153,-5.160922821021398,8.666422943854853,200,True
 "3-year test, 365-day link",3,fixed,threshold,landmark: life rule,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
 "3-year test, 365-day link",3,fixed,threshold,landmark: option to wait,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
 "3-year test, 365-day link",3,fixed,threshold,landmark: best in hindsight,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
 "3-year test, 365-day link",3,fixed,threshold,recal: life rule,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
 "3-year test, 365-day link",3,fixed,threshold,recal: option to wait,,0.7991990205453059,0.7991990205453059,0.7991990205453059,,200,False
 "3-year test, 365-day link",3,fixed,threshold,recal: best in hindsight,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
-"3-year test, 365-day link",3,refit,sim,landmark: option to wait,landmark: life rule,1.087267244066432,-1.3277298589353652,4.417135097549537,1.4492335204986015,200,False
-"3-year test, 365-day link",3,refit,sim,landmark: life rule,landmark: best in hindsight,0.7306952553613073,0.0,3.2768431552699564,0.9635026098191392,200,False
-"3-year test, 365-day link",3,refit,sim,recal: life rule,landmark: life rule,2.3564804487385502,-4.747740749399324,14.245082157026685,5.2589410487478885,200,False
-"3-year test, 365-day link",3,refit,sim,recal: option to wait,recal: life rule,-0.3528100817733937,-5.362926816040395,3.367296723211442,2.1564090214025136,200,False
-"3-year test, 365-day link",3,refit,sim,recal: option to wait,landmark: life rule,2.003670366965157,-4.448922870119526,13.311372669592293,4.597268223786438,200,False
-"3-year test, 365-day link",3,refit,sim,landmark: life rule,SMART rule,-29.51123879440578,-52.98726142356874,-4.452490872782095,12.322564162699159,200,True
-"3-year test, 365-day link",3,refit,sim,recal: life rule,SMART rule,-27.154758345667222,-50.58933335777605,-6.17464882850251,10.871827673326129,200,True
+"3-year test, 365-day link",3,refit,sim,landmark: option to wait,landmark: life rule,1.0023957296049286,-1.279870659710494,4.0684109307352605,1.4216028929582425,200,False
+"3-year test, 365-day link",3,refit,sim,landmark: life rule,landmark: best in hindsight,0.7423544874150986,0.0,3.539506180623368,0.9001641949947105,200,False
+"3-year test, 365-day link",3,refit,sim,recal: life rule,landmark: life rule,2.6227485309560667,-4.827968301527546,14.901518943903874,5.328564538588873,200,False
+"3-year test, 365-day link",3,refit,sim,recal: option to wait,recal: life rule,-0.30375741458511607,-5.618352277850052,3.453412835526462,2.0142835275998943,200,False
+"3-year test, 365-day link",3,refit,sim,recal: option to wait,landmark: life rule,2.3189911163709507,-4.279942476190675,14.10600435508541,4.7478143685904435,200,False
+"3-year test, 365-day link",3,refit,sim,landmark: life rule,SMART rule,-31.273142208122152,-55.59039251932954,-5.674063864061497,12.771281870611002,200,True
+"3-year test, 365-day link",3,refit,sim,recal: life rule,SMART rule,-28.650393677166086,-53.154985135176545,-6.971991508867167,11.393857099773552,200,True
 "3-year test, 365-day link",3,refit,threshold,landmark: life rule,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
-"3-year test, 365-day link",3,refit,threshold,landmark: option to wait,,0.5040479391840176,0.42344290829304987,0.6723358678321851,,200,False
-"3-year test, 365-day link",3,refit,threshold,landmark: best in hindsight,,0.3778830449948116,0.044057387627364025,0.47653238921045976,,200,False
+"3-year test, 365-day link",3,refit,threshold,landmark: option to wait,,0.5040479391840176,0.4240364413723652,0.6723358678321851,,200,False
+"3-year test, 365-day link",3,refit,threshold,landmark: best in hindsight,,0.3778830449948116,0.08837550208032321,0.5040479391840176,,200,False
 "3-year test, 365-day link",3,refit,threshold,recal: life rule,,0.712211805341815,0.5339427954402612,0.8465991545048056,,200,False
-"3-year test, 365-day link",3,refit,threshold,recal: option to wait,,0.7991990205453059,0.712211805341815,0.95,,200,False
-"3-year test, 365-day link",3,refit,threshold,recal: best in hindsight,,0.712211805341815,0.0016796004679144807,0.8981403048345031,,200,False
-"3-year test, 365-day link",3,refit,path,landmark: option to wait,landmark: life rule,-0.802036648501216,-6.027297768950588,2.0964682605030065,2.2528441016196603,200,False
-"3-year test, 365-day link",3,refit,path,landmark: life rule,landmark: best in hindsight,-6.97236118428885,-7.418608855033341,4.11773852192029,50.4822035911065,200,False
-"3-year test, 365-day link",3,refit,path,recal: life rule,landmark: life rule,1.185967513551666,-3.9318759645173484,8.696207104194126,3.4600027501880515,200,False
-"3-year test, 365-day link",3,refit,path,recal: option to wait,recal: life rule,-0.2465067143481509,-4.06944450052464,2.3987072233786324,1.4776225748291583,200,False
-"3-year test, 365-day link",3,refit,path,recal: option to wait,landmark: life rule,0.9394607992035151,-3.3723383716569195,8.606437726848691,3.047375120114132,200,False
-"3-year test, 365-day link",3,refit,path,landmark: life rule,SMART rule,-20.376491451756046,-38.84495981927338,-5.3030143002342225,9.585685680424572,200,True
-"3-year test, 365-day link",3,refit,path,recal: life rule,SMART rule,-19.190523938204382,-34.12988088526276,-4.904017921936959,8.55573665642397,200,True
+"3-year test, 365-day link",3,refit,threshold,recal: option to wait,,0.7991990205453059,0.712211805341815,0.8968105690610285,,200,False
+"3-year test, 365-day link",3,refit,threshold,recal: best in hindsight,,0.712211805341815,0.5339427954402612,0.95,,200,False
+"3-year test, 365-day link",3,refit,path,landmark: option to wait,landmark: life rule,-0.7930071952798592,-6.429169042100911,2.238863840478256,2.286808972988021,200,False
+"3-year test, 365-day link",3,refit,path,landmark: life rule,landmark: best in hindsight,-4.457481510423329,-0.7438453693545282,4.281993193601687,45.57642605599026,200,False
+"3-year test, 365-day link",3,refit,path,recal: life rule,landmark: life rule,1.2699955131480638,-3.8056539726006937,8.827367272165594,3.4339931215590926,200,False
+"3-year test, 365-day link",3,refit,path,recal: option to wait,recal: life rule,-0.09759626026755196,-3.488502186919523,2.2904931976100387,1.3592437580693417,200,False
+"3-year test, 365-day link",3,refit,path,recal: option to wait,landmark: life rule,1.1723992528805118,-3.225163640777668,9.067514042137562,3.1195262973199593,200,False
+"3-year test, 365-day link",3,refit,path,landmark: life rule,SMART rule,-20.742617721348328,-39.4554408018532,-5.369064142108042,9.676265270568582,200,True
+"3-year test, 365-day link",3,refit,path,recal: life rule,SMART rule,-19.472622208200264,-34.668921420492694,-4.806903337611189,8.680606568120897,200,True
 "3-year test, 365-day link",3,refit,threshold,landmark: life rule,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
-"3-year test, 365-day link",3,refit,threshold,landmark: option to wait,,0.5040479391840176,0.42344290829304987,0.6723358678321851,,200,False
-"3-year test, 365-day link",3,refit,threshold,landmark: best in hindsight,,0.3778830449948116,0.044057387627364025,0.47653238921045976,,200,False
+"3-year test, 365-day link",3,refit,threshold,landmark: option to wait,,0.5040479391840176,0.4240364413723652,0.6723358678321851,,200,False
+"3-year test, 365-day link",3,refit,threshold,landmark: best in hindsight,,0.3778830449948116,0.08837550208032321,0.5040479391840176,,200,False
 "3-year test, 365-day link",3,refit,threshold,recal: life rule,,0.712211805341815,0.5339427954402612,0.8465991545048056,,200,False
-"3-year test, 365-day link",3,refit,threshold,recal: option to wait,,0.7991990205453059,0.712211805341815,0.95,,200,False
-"3-year test, 365-day link",3,refit,threshold,recal: best in hindsight,,0.712211805341815,0.0016796004679144807,0.8981403048345031,,200,False
-"3-year test, 365-day link",5,fixed,sim,landmark: option to wait,landmark: life rule,1.0866463858922983,-3.1659048686939086,4.458644924455193,1.9935044909201167,200,False
-"3-year test, 365-day link",5,fixed,sim,landmark: life rule,landmark: best in hindsight,0.11369471127911034,-1.254550851031288,1.710784800770506,0.8319377228640079,200,False
-"3-year test, 365-day link",5,fixed,sim,recal: life rule,landmark: life rule,-3.85340907237951,-13.291327991101921,5.11934058514363,4.692198021033313,200,False
-"3-year test, 365-day link",5,fixed,sim,recal: option to wait,recal: life rule,1.8001612394599222,-4.754400074889757,8.86330655753148,3.6128421402148474,200,False
-"3-year test, 365-day link",5,fixed,sim,recal: option to wait,landmark: life rule,-2.0532478329195873,-5.800861437969686,2.047494516588559,2.0379192600518614,200,False
-"3-year test, 365-day link",5,fixed,sim,landmark: life rule,SMART rule,-6.968184154976777,-22.280197092914715,10.618344308295415,8.116394171796784,200,False
-"3-year test, 365-day link",5,fixed,sim,recal: life rule,SMART rule,-10.821593227356287,-21.81656651111912,-1.9253759554690393,5.419787719031656,200,True
+"3-year test, 365-day link",3,refit,threshold,recal: option to wait,,0.7991990205453059,0.712211805341815,0.8968105690610285,,200,False
+"3-year test, 365-day link",3,refit,threshold,recal: best in hindsight,,0.712211805341815,0.5339427954402612,0.95,,200,False
+"3-year test, 365-day link",5,fixed,sim,landmark: option to wait,landmark: life rule,0.9314199636549609,-3.3965055575580245,4.1474150070585445,2.057906013619949,200,False
+"3-year test, 365-day link",5,fixed,sim,landmark: life rule,landmark: best in hindsight,0.05621277922711892,-1.792751536155897,2.4896653538121227,1.1883428032584638,200,False
+"3-year test, 365-day link",5,fixed,sim,recal: life rule,landmark: life rule,-3.9589253179442405,-13.172330402063931,4.681912924093735,4.592564819599002,200,False
+"3-year test, 365-day link",5,fixed,sim,recal: option to wait,recal: life rule,2.050311505321927,-4.5452278970711495,9.278856972427624,3.6454282091794927,200,False
+"3-year test, 365-day link",5,fixed,sim,recal: option to wait,landmark: life rule,-1.908613812622313,-5.564456967050311,2.118226459210062,1.983839041467886,200,False
+"3-year test, 365-day link",5,fixed,sim,landmark: life rule,SMART rule,-7.865180381496787,-23.638453725872616,9.51030136783649,8.340701030255921,200,False
+"3-year test, 365-day link",5,fixed,sim,recal: life rule,SMART rule,-11.824105699441025,-23.580699507989515,-2.4119121433515227,5.765440640222777,200,True
 "3-year test, 365-day link",5,fixed,threshold,landmark: life rule,,0.21238729409895535,0.21238729409895535,0.21238729409895535,,200,False
 "3-year test, 365-day link",5,fixed,threshold,landmark: option to wait,,0.4002951181997516,0.4002951181997516,0.4002951181997516,,200,False
-"3-year test, 365-day link",5,fixed,threshold,landmark: best in hindsight,,0.252462683520731,0.252462683520731,0.252462683520731,,200,False
+"3-year test, 365-day link",5,fixed,threshold,landmark: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
 "3-year test, 365-day link",5,fixed,threshold,recal: life rule,,0.4758268622880607,0.4758268622880607,0.4758268622880607,,200,False
 "3-year test, 365-day link",5,fixed,threshold,recal: option to wait,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
-"3-year test, 365-day link",5,fixed,threshold,recal: best in hindsight,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
-"3-year test, 365-day link",5,fixed,path,landmark: option to wait,landmark: life rule,2.3899811765349024,-0.9902347459468147,4.846347858868922,1.6579295179345928,200,False
-"3-year test, 365-day link",5,fixed,path,landmark: life rule,landmark: best in hindsight,-0.6733898106854989,-1.525418385343089,0.36546786253905966,0.5028577311454696,200,False
-"3-year test, 365-day link",5,fixed,path,recal: life rule,landmark: life rule,-5.087866608469161,-12.918645625346358,2.70456312853795,3.9585491866376707,200,False
-"3-year test, 365-day link",5,fixed,path,recal: option to wait,recal: life rule,3.6069031547955133,-2.7443501189234807,9.436679272122115,3.122047904764092,200,False
-"3-year test, 365-day link",5,fixed,path,recal: option to wait,landmark: life rule,-1.4809634536736491,-4.875546164803341,1.284730145922186,1.620123151133974,200,False
-"3-year test, 365-day link",5,fixed,path,landmark: life rule,SMART rule,2.337282450496213,-11.74433068189921,16.469187173348875,7.873697494358078,200,False
-"3-year test, 365-day link",5,fixed,path,recal: life rule,SMART rule,-2.7505841579729493,-12.874920998908,8.455268516460139,5.663738688845401,200,False
+"3-year test, 365-day link",5,fixed,threshold,recal: best in hindsight,,0.4758268622880607,0.4758268622880607,0.4758268622880607,,200,False
+"3-year test, 365-day link",5,fixed,path,landmark: option to wait,landmark: life rule,2.2750938701200814,-1.3894332321335534,4.937871288362703,1.7476894544321524,200,False
+"3-year test, 365-day link",5,fixed,path,landmark: life rule,landmark: best in hindsight,-0.8842423789814674,-2.017303581096282,0.6366713447903747,0.7370579178420147,200,False
+"3-year test, 365-day link",5,fixed,path,recal: life rule,landmark: life rule,-5.241801470882926,-12.91627128529801,2.176079197763174,3.854647456629557,200,False
+"3-year test, 365-day link",5,fixed,path,recal: option to wait,recal: life rule,3.943792097873885,-2.280254962538084,9.749479232837748,3.094766124172291,200,False
+"3-year test, 365-day link",5,fixed,path,recal: option to wait,landmark: life rule,-1.2980093730090405,-4.563106824686261,1.330060531364325,1.5407693420946573,200,False
+"3-year test, 365-day link",5,fixed,path,landmark: life rule,SMART rule,2.1854168495114,-11.94172702006408,16.227125656149813,7.885807599969878,200,False
+"3-year test, 365-day link",5,fixed,path,recal: life rule,SMART rule,-3.0563846213715253,-13.417662648486106,8.417854003546857,5.760451256470427,200,False
 "3-year test, 365-day link",5,fixed,threshold,landmark: life rule,,0.21238729409895535,0.21238729409895535,0.21238729409895535,,200,False
 "3-year test, 365-day link",5,fixed,threshold,landmark: option to wait,,0.4002951181997516,0.4002951181997516,0.4002951181997516,,200,False
-"3-year test, 365-day link",5,fixed,threshold,landmark: best in hindsight,,0.252462683520731,0.252462683520731,0.252462683520731,,200,False
+"3-year test, 365-day link",5,fixed,threshold,landmark: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
 "3-year test, 365-day link",5,fixed,threshold,recal: life rule,,0.4758268622880607,0.4758268622880607,0.4758268622880607,,200,False
 "3-year test, 365-day link",5,fixed,threshold,recal: option to wait,,0.712211805341815,0.712211805341815,0.712211805341815,,200,False
-"3-year test, 365-day link",5,fixed,threshold,recal: best in hindsight,,0.5040479391840176,0.5040479391840176,0.5040479391840176,,200,False
-"3-year test, 365-day link",5,refit,sim,landmark: option to wait,landmark: life rule,1.3627270967355138,-2.580900837135437,4.49306271083202,1.875839116143339,200,False
-"3-year test, 365-day link",5,refit,sim,landmark: life rule,landmark: best in hindsight,2.607493537227408,0.0,11.444854495389194,3.2201920942928313,200,False
-"3-year test, 365-day link",5,refit,sim,recal: life rule,landmark: life rule,-3.3536177945767722,-13.531143509741195,5.740146655196584,4.74630411015258,200,False
-"3-year test, 365-day link",5,refit,sim,recal: option to wait,recal: life rule,1.3053064778702375,-6.1606635715887315,9.210382698618885,3.695220516648861,200,False
-"3-year test, 365-day link",5,refit,sim,recal: option to wait,landmark: life rule,-2.0483113167065348,-6.2502362079711515,2.703845394947803,2.386446057479892,200,False
-"3-year test, 365-day link",5,refit,sim,landmark: life rule,SMART rule,-6.968184154976777,-22.280197092914715,10.618344308295415,8.116394171796784,200,False
-"3-year test, 365-day link",5,refit,sim,recal: life rule,SMART rule,-10.32180194955355,-21.010543209077813,-0.5907478473121622,5.481395267519484,200,True
+"3-year test, 365-day link",5,fixed,threshold,recal: best in hindsight,,0.4758268622880607,0.4758268622880607,0.4758268622880607,,200,False
+"3-year test, 365-day link",5,refit,sim,landmark: option to wait,landmark: life rule,1.274300814464529,-3.0223058031452457,4.236066567684529,1.9190101625702152,200,False
+"3-year test, 365-day link",5,refit,sim,landmark: life rule,landmark: best in hindsight,2.4913807092237046,0.029772154877747432,10.993859487888301,2.974934619802667,200,True
+"3-year test, 365-day link",5,refit,sim,recal: life rule,landmark: life rule,-3.309359513964713,-12.986486667099744,5.196214151446313,4.597201617050783,200,False
+"3-year test, 365-day link",5,refit,sim,recal: option to wait,recal: life rule,1.4351657612183317,-5.768906374133403,9.08600138227057,3.5983506294772067,200,False
+"3-year test, 365-day link",5,refit,sim,recal: option to wait,landmark: life rule,-1.8741937527463808,-6.006709507128896,2.809778839214492,2.2804570208726553,200,False
+"3-year test, 365-day link",5,refit,sim,landmark: life rule,SMART rule,-7.865180381496787,-23.638453725872616,9.51030136783649,8.340701030255921,200,False
+"3-year test, 365-day link",5,refit,sim,recal: life rule,SMART rule,-11.174539895461498,-22.867293812204576,-0.7760839102725039,5.872638002322444,200,True
 "3-year test, 365-day link",5,refit,threshold,landmark: life rule,,0.21238729409895535,0.21238729409895535,0.21238729409895535,,200,False
-"3-year test, 365-day link",5,refit,threshold,landmark: option to wait,,0.4002951181997516,0.37735411383363376,0.5339427954402612,,200,False
+"3-year test, 365-day link",5,refit,threshold,landmark: option to wait,,0.4002951181997516,0.3778830449948116,0.5047953105904238,,200,False
 "3-year test, 365-day link",5,refit,threshold,landmark: best in hindsight,,0.21238729409895535,0.008930375549882024,0.3567257985476958,,200,False
-"3-year test, 365-day link",5,refit,threshold,recal: life rule,,0.4625063570088088,0.3000999040026952,0.6346925391902337,,200,False
+"3-year test, 365-day link",5,refit,threshold,recal: life rule,,0.44918585172955694,0.3000999040026952,0.6346925391902337,,200,False
 "3-year test, 365-day link",5,refit,threshold,recal: option to wait,,0.712211805341815,0.5991568181578767,0.7991990205453059,,200,False
-"3-year test, 365-day link",5,refit,threshold,recal: best in hindsight,,0.5339427954402612,0.29967984760483357,0.7544527667455284,,200,False
-"3-year test, 365-day link",5,refit,path,landmark: option to wait,landmark: life rule,2.5025126377584352,-0.9903695597544473,5.237524666430954,1.695564630757263,200,False
-"3-year test, 365-day link",5,refit,path,landmark: life rule,landmark: best in hindsight,-20.72049168550581,-236.1996819705854,12.608747142791144,60.969064411320446,200,False
-"3-year test, 365-day link",5,refit,path,recal: life rule,landmark: life rule,-4.953431911334426,-13.620031154214109,2.806392920737561,4.076399282664875,200,False
-"3-year test, 365-day link",5,refit,path,recal: option to wait,recal: life rule,3.4037146548350927,-2.77048704702935,10.097864661950657,3.3253504670353315,200,False
-"3-year test, 365-day link",5,refit,path,recal: option to wait,landmark: life rule,-1.549717256499333,-5.356677387044849,1.4017221077590787,1.8553627063181102,200,False
-"3-year test, 365-day link",5,refit,path,landmark: life rule,SMART rule,2.337282450496213,-11.74433068189921,16.469187173348875,7.873697494358078,200,False
-"3-year test, 365-day link",5,refit,path,recal: life rule,SMART rule,-2.616149460838212,-11.898521815815725,9.650121651369576,5.676395934385634,200,False
+"3-year test, 365-day link",5,refit,threshold,recal: best in hindsight,,0.5040479391840176,0.28329764808822866,0.712211805341815,,200,False
+"3-year test, 365-day link",5,refit,path,landmark: option to wait,landmark: life rule,2.3743506696224688,-1.162227970304747,4.889803165523534,1.770255961250081,200,False
+"3-year test, 365-day link",5,refit,path,landmark: life rule,landmark: best in hindsight,-19.907612273162623,-256.7797249154624,13.908729303561977,66.95378458535954,200,False
+"3-year test, 365-day link",5,refit,path,recal: life rule,landmark: life rule,-5.034535980820553,-13.434275904407237,2.401299841406511,3.9498640391518496,200,False
+"3-year test, 365-day link",5,refit,path,recal: option to wait,recal: life rule,3.690679907987321,-2.706761561766794,10.306152964948076,3.242582019167187,200,False
+"3-year test, 365-day link",5,refit,path,recal: option to wait,landmark: life rule,-1.3438560728332314,-4.9155378838166515,1.3508330977628429,1.7820495227867164,200,False
+"3-year test, 365-day link",5,refit,path,landmark: life rule,SMART rule,2.1854168495114,-11.94172702006408,16.227125656149813,7.885807599969878,200,False
+"3-year test, 365-day link",5,refit,path,recal: life rule,SMART rule,-2.849119131309152,-12.468876252044637,10.190843006672951,5.891745334664069,200,False
 "3-year test, 365-day link",5,refit,threshold,landmark: life rule,,0.21238729409895535,0.21238729409895535,0.21238729409895535,,200,False
-"3-year test, 365-day link",5,refit,threshold,landmark: option to wait,,0.4002951181997516,0.37735411383363376,0.5339427954402612,,200,False
+"3-year test, 365-day link",5,refit,threshold,landmark: option to wait,,0.4002951181997516,0.3778830449948116,0.5047953105904238,,200,False
 "3-year test, 365-day link",5,refit,threshold,landmark: best in hindsight,,0.21238729409895535,0.008930375549882024,0.3567257985476958,,200,False
-"3-year test, 365-day link",5,refit,threshold,recal: life rule,,0.4625063570088088,0.3000999040026952,0.6346925391902337,,200,False
+"3-year test, 365-day link",5,refit,threshold,recal: life rule,,0.44918585172955694,0.3000999040026952,0.6346925391902337,,200,False
 "3-year test, 365-day link",5,refit,threshold,recal: option to wait,,0.712211805341815,0.5991568181578767,0.7991990205453059,,200,False
-"3-year test, 365-day link",5,refit,threshold,recal: best in hindsight,,0.5339427954402612,0.29967984760483357,0.7544527667455284,,200,False
-"3-year test, 365-day link",10,fixed,sim,landmark: option to wait,landmark: life rule,7.067891915701554,0.0801529372968932,11.992601176213004,2.9722354168591725,200,True
+"3-year test, 365-day link",5,refit,threshold,recal: best in hindsight,,0.5040479391840176,0.28329764808822866,0.712211805341815,,200,False
+"3-year test, 365-day link",10,fixed,sim,landmark: option to wait,landmark: life rule,7.023165302875939,0.2963437052586505,12.172048594433846,2.9617966474621604,200,True
 "3-year test, 365-day link",10,fixed,sim,landmark: life rule,landmark: best in hindsight,0.0,0.0,0.0,0.0,200,False
-"3-year test, 365-day link",10,fixed,sim,recal: life rule,landmark: life rule,-7.03186395304898,-16.2521779060542,1.6015597473086192,4.8671162474780125,200,False
-"3-year test, 365-day link",10,fixed,sim,recal: option to wait,recal: life rule,6.747176234682115,-4.190450274536016,18.540697476125644,5.661155200790738,200,False
-"3-year test, 365-day link",10,fixed,sim,recal: option to wait,landmark: life rule,-0.28468771836686285,-4.417985213093488,4.52822237599998,2.5846729299284723,200,False
-"3-year test, 365-day link",10,fixed,sim,landmark: life rule,SMART rule,4.395476524274401,-3.753915853746858,15.763712508638505,5.246228665247694,200,False
-"3-year test, 365-day link",10,fixed,sim,recal: life rule,SMART rule,-2.6363874287745785,-7.105661117902282,0.3970494905927725,2.0002182659917365,200,False
+"3-year test, 365-day link",10,fixed,sim,recal: life rule,landmark: life rule,-7.199976591626742,-16.25709034651861,0.877391402820529,4.714672840301116,200,False
+"3-year test, 365-day link",10,fixed,sim,recal: option to wait,recal: life rule,7.252984987804261,-3.406052376086101,18.83858648346057,5.620650404270943,200,False
+"3-year test, 365-day link",10,fixed,sim,recal: option to wait,landmark: life rule,0.05300839617751943,-4.100090797022012,5.031504767932634,2.602451885435825,200,False
+"3-year test, 365-day link",10,fixed,sim,landmark: life rule,SMART rule,3.9604766601467327,-4.523813138601294,15.472598438580619,5.314565143449717,200,False
+"3-year test, 365-day link",10,fixed,sim,recal: life rule,SMART rule,-3.239499931480009,-7.922067242582532,0.2832250437629633,2.1119687259288464,200,False
 "3-year test, 365-day link",10,fixed,threshold,landmark: life rule,,0.10637850499048158,0.10637850499048158,0.10637850499048158,,200,False
 "3-year test, 365-day link",10,fixed,threshold,landmark: option to wait,,0.3778830449948116,0.3778830449948116,0.3778830449948116,,200,False
 "3-year test, 365-day link",10,fixed,threshold,landmark: best in hindsight,,0.10637850499048158,0.10637850499048158,0.10637850499048158,,200,False
 "3-year test, 365-day link",10,fixed,threshold,recal: life rule,,0.21238729409895535,0.21238729409895535,0.21238729409895535,,200,False
 "3-year test, 365-day link",10,fixed,threshold,recal: option to wait,,0.6723358678321851,0.6723358678321851,0.6723358678321851,,200,False
 "3-year test, 365-day link",10,fixed,threshold,recal: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
-"3-year test, 365-day link",10,fixed,path,landmark: option to wait,landmark: life rule,7.095048168795388,-5.500417406251655,14.793403165114984,5.820893011218271,200,False
+"3-year test, 365-day link",10,fixed,path,landmark: option to wait,landmark: life rule,8.635502399967859,0.07368838476198716,14.713670985457508,4.257772112580984,200,True
 "3-year test, 365-day link",10,fixed,path,landmark: life rule,landmark: best in hindsight,0.0,0.0,0.0,0.0,200,False
-"3-year test, 365-day link",10,fixed,path,recal: life rule,landmark: life rule,-11.239453179195529,-22.329287423658727,-0.6468237637443246,5.709047278763703,200,True
-"3-year test, 365-day link",10,fixed,path,recal: option to wait,recal: life rule,10.055095385625004,-6.976239523619872,28.28264321400922,9.368054686659141,200,False
-"3-year test, 365-day link",10,fixed,path,recal: option to wait,landmark: life rule,-1.1843577935705247,-13.746086105613339,8.443020542159738,5.672577158863563,200,False
-"3-year test, 365-day link",10,fixed,path,landmark: life rule,SMART rule,16.140590820145736,3.6219924152107517,29.645971146787854,6.756378718695795,200,True
-"3-year test, 365-day link",10,fixed,path,recal: life rule,SMART rule,4.90113764095021,-1.2790807436181981,16.59300766268346,4.513274978787318,200,False
+"3-year test, 365-day link",10,fixed,path,recal: life rule,landmark: life rule,-9.984991039798734,-21.8066865180149,1.1925967697040922,6.0752220562342725,200,False
+"3-year test, 365-day link",10,fixed,path,recal: option to wait,recal: life rule,10.742232136892488,-5.532562098091437,28.089258471379456,9.065697599892466,200,False
+"3-year test, 365-day link",10,fixed,path,recal: option to wait,landmark: life rule,0.757241097093755,-9.169065399131819,8.759239396942986,4.363244993673828,200,False
+"3-year test, 365-day link",10,fixed,path,landmark: life rule,SMART rule,14.50063038455939,3.261331557932845,26.2933938172576,6.362745539520419,200,True
+"3-year test, 365-day link",10,fixed,path,recal: life rule,SMART rule,4.5156393447606575,-1.7679776307956614,15.708247984542712,4.298493849776703,200,False
 "3-year test, 365-day link",10,fixed,threshold,landmark: life rule,,0.10637850499048158,0.10637850499048158,0.10637850499048158,,200,False
 "3-year test, 365-day link",10,fixed,threshold,landmark: option to wait,,0.3778830449948116,0.3778830449948116,0.3778830449948116,,200,False
 "3-year test, 365-day link",10,fixed,threshold,landmark: best in hindsight,,0.10637850499048158,0.10637850499048158,0.10637850499048158,,200,False
 "3-year test, 365-day link",10,fixed,threshold,recal: life rule,,0.21238729409895535,0.21238729409895535,0.21238729409895535,,200,False
 "3-year test, 365-day link",10,fixed,threshold,recal: option to wait,,0.6723358678321851,0.6723358678321851,0.6723358678321851,,200,False
 "3-year test, 365-day link",10,fixed,threshold,recal: best in hindsight,,0.28329764808822866,0.28329764808822866,0.28329764808822866,,200,False
-"3-year test, 365-day link",10,refit,sim,landmark: option to wait,landmark: life rule,6.726907128033803,0.5920862569967965,11.977005012491194,2.8388991390427782,200,True
-"3-year test, 365-day link",10,refit,sim,landmark: life rule,landmark: best in hindsight,4.134592463169399,0.0,13.747968374776626,4.467175866269553,200,False
-"3-year test, 365-day link",10,refit,sim,recal: life rule,landmark: life rule,-4.926747582420385,-15.769898264466217,13.383418544721975,7.18419196282732,200,False
-"3-year test, 365-day link",10,refit,sim,recal: option to wait,recal: life rule,3.8708156445186286,-13.58761967089539,15.337366486614556,7.020943573299096,200,False
-"3-year test, 365-day link",10,refit,sim,recal: option to wait,landmark: life rule,-1.0559319379017564,-8.7772813764402,4.765995911977896,3.4928185847732682,200,False
-"3-year test, 365-day link",10,refit,sim,landmark: life rule,SMART rule,4.395476524274401,-3.753915853746858,15.763712508638505,5.246228665247694,200,False
-"3-year test, 365-day link",10,refit,sim,recal: life rule,SMART rule,-0.5312710581459841,-7.069867866658795,12.286296076634375,4.530465014917449,200,False
+"3-year test, 365-day link",10,refit,sim,landmark: option to wait,landmark: life rule,6.476109476288271,0.6960248757893975,11.52956133263257,2.7519610619475166,200,True
+"3-year test, 365-day link",10,refit,sim,landmark: life rule,landmark: best in hindsight,4.034766207143191,0.0,13.525535188385925,4.354835574362708,200,False
+"3-year test, 365-day link",10,refit,sim,recal: life rule,landmark: life rule,-4.811170804435868,-16.009555776649634,13.974304944487299,7.381165737648313,200,False
+"3-year test, 365-day link",10,refit,sim,recal: option to wait,recal: life rule,4.123666984395605,-15.815329024331275,15.404137746328566,7.267283393834872,200,False
+"3-year test, 365-day link",10,refit,sim,recal: option to wait,landmark: life rule,-0.6875038200402633,-7.841214693136544,4.687720056364648,3.346605797196353,200,False
+"3-year test, 365-day link",10,refit,sim,landmark: life rule,SMART rule,3.9604766601467327,-4.523813138601294,15.472598438580619,5.314565143449717,200,False
+"3-year test, 365-day link",10,refit,sim,recal: life rule,SMART rule,-0.850694144289135,-7.729492104612495,12.599691106749903,4.848110657460235,200,False
 "3-year test, 365-day link",10,refit,threshold,landmark: life rule,,0.10637850499048158,0.10637850499048158,0.10637850499048158,,200,False
-"3-year test, 365-day link",10,refit,threshold,landmark: option to wait,,0.3778830449948116,0.20049596850759605,0.4498518769935197,,200,False
-"3-year test, 365-day link",10,refit,threshold,landmark: best in hindsight,,0.04482399603060809,0.008930375549882024,0.23832758197357992,,200,False
+"3-year test, 365-day link",10,refit,threshold,landmark: option to wait,,0.3567257985476958,0.18927042485446227,0.44918585172955694,,200,False
+"3-year test, 365-day link",10,refit,threshold,landmark: best in hindsight,,0.04482399603060809,0.009446790687824919,0.23832758197357992,,200,False
 "3-year test, 365-day link",10,refit,threshold,recal: life rule,,0.21238729409895535,0.12645108057315055,0.3183700548572374,,200,False
 "3-year test, 365-day link",10,refit,threshold,recal: option to wait,,0.6723358678321851,0.5339427954402612,0.7544527667455284,,200,False
-"3-year test, 365-day link",10,refit,threshold,recal: best in hindsight,,0.2916987760454619,0.20049596850759605,0.6346925391902337,,200,False
-"3-year test, 365-day link",10,refit,path,landmark: option to wait,landmark: life rule,6.663081193694129,-7.92561137706155,14.918087362806277,5.978571986964572,200,False
-"3-year test, 365-day link",10,refit,path,landmark: life rule,landmark: best in hindsight,-11.459206125516072,-92.87367473531322,20.385668212697666,30.363985711919497,200,False
-"3-year test, 365-day link",10,refit,path,recal: life rule,landmark: life rule,-8.663487591101454,-25.642156552847872,23.613724304518357,11.322568174618866,200,False
-"3-year test, 365-day link",10,refit,path,recal: option to wait,recal: life rule,6.712691649343721,-26.54787992556771,25.906152232139526,13.00567759749539,200,False
-"3-year test, 365-day link",10,refit,path,recal: option to wait,landmark: life rule,-1.9507959417577319,-16.320302524275903,7.305259798208537,6.148560689015467,200,False
-"3-year test, 365-day link",10,refit,path,landmark: life rule,SMART rule,16.140590820145736,3.6219924152107517,29.645971146787854,6.756378718695795,200,True
-"3-year test, 365-day link",10,refit,path,recal: life rule,SMART rule,7.477103229044285,-1.1078573078194758,36.36261841288033,10.312269966997953,200,False
+"3-year test, 365-day link",10,refit,threshold,recal: best in hindsight,,0.28329764808822866,0.20049596850759605,0.6346925391902337,,200,False
+"3-year test, 365-day link",10,refit,path,landmark: option to wait,landmark: life rule,7.986737884283442,-2.6711261750065387,14.391390373210143,4.3907248344082275,200,False
+"3-year test, 365-day link",10,refit,path,landmark: life rule,landmark: best in hindsight,-10.546747081084755,-90.11511973912371,19.783129284932233,29.19907798545941,200,False
+"3-year test, 365-day link",10,refit,path,recal: life rule,landmark: life rule,-7.498571593982888,-23.481657992098512,26.243261502316447,11.384400440340066,200,False
+"3-year test, 365-day link",10,refit,path,recal: option to wait,recal: life rule,7.503705758662193,-26.268594621453037,25.946613440713442,12.573126173638823,200,False
+"3-year test, 365-day link",10,refit,path,recal: option to wait,landmark: life rule,0.005134164679305613,-11.216058810795351,7.489146200984182,4.895250151252534,200,False
+"3-year test, 365-day link",10,refit,path,landmark: life rule,SMART rule,14.50063038455939,3.261331557932845,26.2933938172576,6.362745539520419,200,True
+"3-year test, 365-day link",10,refit,path,recal: life rule,SMART rule,7.002058790576504,-1.4681218463152554,33.849238181910245,9.901402134226567,200,False
 "3-year test, 365-day link",10,refit,threshold,landmark: life rule,,0.10637850499048158,0.10637850499048158,0.10637850499048158,,200,False
-"3-year test, 365-day link",10,refit,threshold,landmark: option to wait,,0.3778830449948116,0.20049596850759605,0.4498518769935197,,200,False
-"3-year test, 365-day link",10,refit,threshold,landmark: best in hindsight,,0.04482399603060809,0.008930375549882024,0.23832758197357992,,200,False
+"3-year test, 365-day link",10,refit,threshold,landmark: option to wait,,0.3567257985476958,0.18927042485446227,0.44918585172955694,,200,False
+"3-year test, 365-day link",10,refit,threshold,landmark: best in hindsight,,0.04482399603060809,0.009446790687824919,0.23832758197357992,,200,False
 "3-year test, 365-day link",10,refit,threshold,recal: life rule,,0.21238729409895535,0.12645108057315055,0.3183700548572374,,200,False
 "3-year test, 365-day link",10,refit,threshold,recal: option to wait,,0.6723358678321851,0.5339427954402612,0.7544527667455284,,200,False
-"3-year test, 365-day link",10,refit,threshold,recal: best in hindsight,,0.2916987760454619,0.20049596850759605,0.6346925391902337,,200,False
-"3-year test, 365-day link",20,fixed,sim,landmark: option to wait,landmark: life rule,8.190712889792364,-13.213417573718361,23.415775249534775,9.533491673043105,200,False
-"3-year test, 365-day link",20,fixed,sim,landmark: life rule,landmark: best in hindsight,2.744790004116179,-6.718088756228096,18.6626265277356,6.8282723762493385,200,False
-"3-year test, 365-day link",20,fixed,sim,recal: life rule,landmark: life rule,-4.193069522727296,-10.549902630806336,0.5508568038124969,2.98488305530401,200,False
-"3-year test, 365-day link",20,fixed,sim,recal: option to wait,recal: life rule,2.2614681327816344,-19.716798302266902,19.79088331694052,10.279039429138795,200,False
-"3-year test, 365-day link",20,fixed,sim,recal: option to wait,landmark: life rule,-1.931601389945661,-19.463382436945185,12.97994477842684,8.586114156016754,200,False
-"3-year test, 365-day link",20,fixed,sim,landmark: life rule,SMART rule,11.436263535793133,1.7696903726054987,27.092248153752266,6.323263634495407,200,True
-"3-year test, 365-day link",20,fixed,sim,recal: life rule,SMART rule,7.243194013065835,-0.5213665132390498,26.32014591710687,7.142628726742466,200,False
+"3-year test, 365-day link",10,refit,threshold,recal: best in hindsight,,0.28329764808822866,0.20049596850759605,0.6346925391902337,,200,False
+"3-year test, 365-day link",20,fixed,sim,landmark: option to wait,landmark: life rule,7.214132427312995,-14.29325930634952,22.33267797867953,9.632030981314626,200,False
+"3-year test, 365-day link",20,fixed,sim,landmark: life rule,landmark: best in hindsight,3.065110395864691,-10.99004167156572,17.190075770464027,7.66192057524089,200,False
+"3-year test, 365-day link",20,fixed,sim,recal: life rule,landmark: life rule,-4.032902322082185,-10.780464446148656,1.0930813238223156,3.104725613113733,200,False
+"3-year test, 365-day link",20,fixed,sim,recal: option to wait,recal: life rule,2.389112927156818,-20.10746986406003,20.665444626418257,10.656002328693262,200,False
+"3-year test, 365-day link",20,fixed,sim,recal: option to wait,landmark: life rule,-1.6437893949253666,-19.57489561204642,13.21836878636454,8.750981899542454,200,False
+"3-year test, 365-day link",20,fixed,sim,landmark: life rule,SMART rule,11.504418923920056,1.469104267523221,27.364423504972763,6.458741731715879,200,True
+"3-year test, 365-day link",20,fixed,sim,recal: life rule,SMART rule,7.471516601837871,-0.4253334225513451,26.754944967995442,7.418807458435838,200,False
 "3-year test, 365-day link",20,fixed,threshold,landmark: life rule,,0.059789511925656326,0.059789511925656326,0.059789511925656326,,200,False
-"3-year test, 365-day link",20,fixed,threshold,landmark: option to wait,,0.3567257985476958,0.3567257985476958,0.3567257985476958,,200,False
-"3-year test, 365-day link",20,fixed,threshold,landmark: best in hindsight,,0.08949220736364923,0.08949220736364923,0.08949220736364923,,200,False
+"3-year test, 365-day link",20,fixed,threshold,landmark: option to wait,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
+"3-year test, 365-day link",20,fixed,threshold,landmark: best in hindsight,,0.009460032101618325,0.009460032101618325,0.009460032101618325,,200,False
 "3-year test, 365-day link",20,fixed,threshold,recal: life rule,,0.08949220736364923,0.08949220736364923,0.08949220736364923,,200,False
 "3-year test, 365-day link",20,fixed,threshold,recal: option to wait,,0.6346925391902337,0.6346925391902337,0.6346925391902337,,200,False
 "3-year test, 365-day link",20,fixed,threshold,recal: best in hindsight,,0.21238729409895535,0.21238729409895535,0.21238729409895535,,200,False
-"3-year test, 365-day link",20,fixed,path,landmark: option to wait,landmark: life rule,5.654638935497822,-33.70674190531612,27.655135959298487,17.28703324657198,200,False
-"3-year test, 365-day link",20,fixed,path,landmark: life rule,landmark: best in hindsight,5.219955894751009,-8.070487738691568,29.207988096059434,10.473141409060316,200,False
-"3-year test, 365-day link",20,fixed,path,recal: life rule,landmark: life rule,-9.187991334827927,-19.28813234665209,0.24638943613680145,5.1574574773414446,200,False
-"3-year test, 365-day link",20,fixed,path,recal: option to wait,recal: life rule,3.7612798425061635,-40.98623314538559,36.98816351310993,21.03710136609993,200,False
-"3-year test, 365-day link",20,fixed,path,recal: option to wait,landmark: life rule,-5.426711492321764,-43.2765240229084,17.5871785013494,17.27091520376795,200,False
-"3-year test, 365-day link",20,fixed,path,landmark: life rule,SMART rule,26.173844809022768,6.5070180590724975,60.86013901394973,14.317263357244354,200,True
-"3-year test, 365-day link",20,fixed,path,recal: life rule,SMART rule,16.985853474194837,-0.14560566813404852,57.201980672422884,16.480837130912917,200,False
+"3-year test, 365-day link",20,fixed,path,landmark: option to wait,landmark: life rule,5.116211776448934,-33.52849499398718,26.731178727219763,17.08500898330562,200,False
+"3-year test, 365-day link",20,fixed,path,landmark: life rule,landmark: best in hindsight,-22.128481036359073,-51.073302370231765,9.852787341165417,15.305111363865844,200,False
+"3-year test, 365-day link",20,fixed,path,recal: life rule,landmark: life rule,-9.021759612898414,-19.337542382286884,0.6731840830153439,5.266721500527226,200,False
+"3-year test, 365-day link",20,fixed,path,recal: option to wait,recal: life rule,4.3908225331412245,-40.49335060463315,37.6680866736549,21.054457529101622,200,False
+"3-year test, 365-day link",20,fixed,path,recal: option to wait,landmark: life rule,-4.63093707975719,-41.80541121938704,18.053196810708947,17.14899267064387,200,False
+"3-year test, 365-day link",20,fixed,path,landmark: life rule,SMART rule,25.87354125755709,6.158725072742894,60.03238946101114,14.157898058643182,200,True
+"3-year test, 365-day link",20,fixed,path,recal: life rule,SMART rule,16.851781644658672,-0.12495854483644095,56.78613927665436,16.417506768839477,200,False
 "3-year test, 365-day link",20,fixed,threshold,landmark: life rule,,0.059789511925656326,0.059789511925656326,0.059789511925656326,,200,False
-"3-year test, 365-day link",20,fixed,threshold,landmark: option to wait,,0.3567257985476958,0.3567257985476958,0.3567257985476958,,200,False
-"3-year test, 365-day link",20,fixed,threshold,landmark: best in hindsight,,0.08949220736364923,0.08949220736364923,0.08949220736364923,,200,False
+"3-year test, 365-day link",20,fixed,threshold,landmark: option to wait,,0.33675312252032497,0.33675312252032497,0.33675312252032497,,200,False
+"3-year test, 365-day link",20,fixed,threshold,landmark: best in hindsight,,0.009460032101618325,0.009460032101618325,0.009460032101618325,,200,False
 "3-year test, 365-day link",20,fixed,threshold,recal: life rule,,0.08949220736364923,0.08949220736364923,0.08949220736364923,,200,False
 "3-year test, 365-day link",20,fixed,threshold,recal: option to wait,,0.6346925391902337,0.6346925391902337,0.6346925391902337,,200,False
 "3-year test, 365-day link",20,fixed,threshold,recal: best in hindsight,,0.21238729409895535,0.21238729409895535,0.21238729409895535,,200,False
-"3-year test, 365-day link",20,refit,sim,landmark: option to wait,landmark: life rule,7.172513686292505,-13.677185414722606,21.182712570329425,9.429512227774058,200,False
-"3-year test, 365-day link",20,refit,sim,landmark: life rule,landmark: best in hindsight,8.344200414270853,1.6178987737035022,23.856784223836154,5.33070429142714,200,True
-"3-year test, 365-day link",20,refit,sim,recal: life rule,landmark: life rule,-3.6390517335596764,-15.46462400805151,14.097521742042296,6.1538882266288955,200,False
-"3-year test, 365-day link",20,refit,sim,recal: option to wait,recal: life rule,1.3729722841919718,-28.13698469656822,16.45012223994998,11.255488239180922,200,False
-"3-year test, 365-day link",20,refit,sim,recal: option to wait,landmark: life rule,-2.2660794493677043,-19.70858193033332,10.722320674718187,8.608365371908015,200,False
-"3-year test, 365-day link",20,refit,sim,landmark: life rule,SMART rule,11.436263535793133,1.7696903726054987,27.092248153752266,6.323263634495407,200,True
-"3-year test, 365-day link",20,refit,sim,recal: life rule,SMART rule,7.797211802233454,-0.4844108183042702,30.657144817082337,8.591113785759342,200,False
+"3-year test, 365-day link",20,refit,sim,landmark: option to wait,landmark: life rule,6.669039070835834,-15.067913694987036,20.632119469481786,9.461329889502872,200,False
+"3-year test, 365-day link",20,refit,sim,landmark: life rule,landmark: best in hindsight,8.734037022481333,1.447359331916065,24.41324123271877,5.512325582130946,200,True
+"3-year test, 365-day link",20,refit,sim,recal: life rule,landmark: life rule,-3.2764521701220906,-15.842244667129119,16.00772671394178,6.592145934688564,200,False
+"3-year test, 365-day link",20,refit,sim,recal: option to wait,recal: life rule,1.1259694577247852,-28.93143017041139,16.92516596968246,11.893320028248583,200,False
+"3-year test, 365-day link",20,refit,sim,recal: option to wait,landmark: life rule,-2.1504827123973054,-20.591252772995258,10.828467517310337,8.820421278585638,200,False
+"3-year test, 365-day link",20,refit,sim,landmark: life rule,SMART rule,11.504418923920056,1.469104267523221,27.364423504972763,6.458741731715879,200,True
+"3-year test, 365-day link",20,refit,sim,recal: life rule,SMART rule,8.227966753797965,-0.4821906154592434,31.569811557448915,9.196644241289418,200,False
 "3-year test, 365-day link",20,refit,threshold,landmark: life rule,,0.059789511925656326,0.059789511925656326,0.059789511925656326,,200,False
-"3-year test, 365-day link",20,refit,threshold,landmark: option to wait,,0.3567257985476958,0.18927042485446227,0.4246651766312951,,200,False
-"3-year test, 365-day link",20,refit,threshold,landmark: best in hindsight,,0.028270108251389946,0.010007075588805819,0.10637850499048158,,200,False
-"3-year test, 365-day link",20,refit,threshold,recal: life rule,,0.08949220736364923,0.05328184236264803,0.1341494513056203,,200,False
-"3-year test, 365-day link",20,refit,threshold,recal: option to wait,,0.6346925391902337,0.5339427954402612,0.7544527667455284,,200,False
-"3-year test, 365-day link",20,refit,threshold,recal: best in hindsight,,0.22498388885543708,0.15806258332138873,0.37844334682493525,,200,False
-"3-year test, 365-day link",20,refit,path,landmark: option to wait,landmark: life rule,4.470734225620252,-38.580529657704034,27.02970219192358,17.50505549581115,200,False
-"3-year test, 365-day link",20,refit,path,landmark: life rule,landmark: best in hindsight,6.402777853246241,-19.690027762945977,29.80611125119872,12.178202483514355,200,False
-"3-year test, 365-day link",20,refit,path,recal: life rule,landmark: life rule,-10.28114111497517,-24.02213402684817,0.0324282597602996,6.76544922968301,200,False
-"3-year test, 365-day link",20,refit,path,recal: option to wait,recal: life rule,4.529247146401245,-36.264627096211626,35.16013526889244,19.576426404527254,200,False
-"3-year test, 365-day link",20,refit,path,recal: option to wait,landmark: life rule,-5.751893968573926,-45.630018755070296,16.73363304429604,17.34165515264628,200,False
-"3-year test, 365-day link",20,refit,path,landmark: life rule,SMART rule,26.173844809022768,6.5070180590724975,60.86013901394973,14.317263357244354,200,True
-"3-year test, 365-day link",20,refit,path,recal: life rule,SMART rule,15.892703694047595,-0.25120360763874455,52.826536857863864,15.320681761535464,200,False
+"3-year test, 365-day link",20,refit,threshold,landmark: option to wait,,0.33675312252032497,0.1786733867580558,0.4246651766312951,,200,False
+"3-year test, 365-day link",20,refit,threshold,landmark: best in hindsight,,0.026687296703521976,0.009460032101618325,0.10057139252630504,,200,False
+"3-year test, 365-day link",20,refit,threshold,recal: life rule,,0.08949220736364923,0.05328184236264803,0.14189540103516732,,200,False
+"3-year test, 365-day link",20,refit,threshold,recal: option to wait,,0.6346925391902337,0.5331954240338551,0.712211805341815,,200,False
+"3-year test, 365-day link",20,refit,threshold,recal: best in hindsight,,0.22498388885543708,0.033604399090098706,0.3778830449948116,,200,False
+"3-year test, 365-day link",20,refit,path,landmark: option to wait,landmark: life rule,4.453964012157516,-37.91053293389073,26.846811355320746,17.31760753379602,200,False
+"3-year test, 365-day link",20,refit,path,landmark: life rule,landmark: best in hindsight,7.450908438288143,-15.12637619707063,29.75553402570694,11.420770456935786,200,False
+"3-year test, 365-day link",20,refit,path,recal: life rule,landmark: life rule,-10.13963956123125,-24.01723660198178,0.3344587579052065,6.992443359862524,200,False
+"3-year test, 365-day link",20,refit,path,recal: option to wait,recal: life rule,5.043788544153467,-35.80806355522116,35.69590030850239,19.6066155696705,200,False
+"3-year test, 365-day link",20,refit,path,recal: option to wait,landmark: life rule,-5.095851017077784,-44.64788402820753,17.093279900287527,17.318168214625455,200,False
+"3-year test, 365-day link",20,refit,path,landmark: life rule,SMART rule,25.87354125755709,6.158725072742894,60.03238946101114,14.157898058643182,200,True
+"3-year test, 365-day link",20,refit,path,recal: life rule,SMART rule,15.733901696325837,-0.22013246027105746,52.560898858450514,15.239206939753139,200,False
 "3-year test, 365-day link",20,refit,threshold,landmark: life rule,,0.059789511925656326,0.059789511925656326,0.059789511925656326,,200,False
-"3-year test, 365-day link",20,refit,threshold,landmark: option to wait,,0.3567257985476958,0.18927042485446227,0.4246651766312951,,200,False
-"3-year test, 365-day link",20,refit,threshold,landmark: best in hindsight,,0.028270108251389946,0.010007075588805819,0.10637850499048158,,200,False
-"3-year test, 365-day link",20,refit,threshold,recal: life rule,,0.08949220736364923,0.05328184236264803,0.1341494513056203,,200,False
-"3-year test, 365-day link",20,refit,threshold,recal: option to wait,,0.6346925391902337,0.5339427954402612,0.7544527667455284,,200,False
-"3-year test, 365-day link",20,refit,threshold,recal: best in hindsight,,0.22498388885543708,0.15806258332138873,0.37844334682493525,,200,False
+"3-year test, 365-day link",20,refit,threshold,landmark: option to wait,,0.33675312252032497,0.1786733867580558,0.4246651766312951,,200,False
+"3-year test, 365-day link",20,refit,threshold,landmark: best in hindsight,,0.026687296703521976,0.009460032101618325,0.10057139252630504,,200,False
+"3-year test, 365-day link",20,refit,threshold,recal: life rule,,0.08949220736364923,0.05328184236264803,0.14189540103516732,,200,False
+"3-year test, 365-day link",20,refit,threshold,recal: option to wait,,0.6346925391902337,0.5331954240338551,0.712211805341815,,200,False
+"3-year test, 365-day link",20,refit,threshold,recal: best in hindsight,,0.22498388885543708,0.033604399090098706,0.3778830449948116,,200,False

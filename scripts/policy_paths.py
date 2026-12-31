@@ -231,7 +231,7 @@ def figure() -> None:
     ax.set_ylim(lim)
     ax.set_xlabel("In the simulation: option to wait − life rule (points)")
     ax.set_ylabel("On the drives' histories: option to wait − life rule (points)")
-    ax.set_title("The simulation's gains from waiting don't appear on the drives", fontsize=10)
+    ax.set_title("The simulation's gains from waiting mostly don't appear on the drives", fontsize=10)
     ax.legend(fontsize=7.5, loc="upper left")
 
     # b, c: cost on the paths against the cost ratio, each design at its own link

@@ -2,15 +2,15 @@ design,link_d,cost_ratio,policy,column
 Oct 2022 - Sep 2023,90,2,run to failure,rule_first
 Oct 2022 - Sep 2023,90,2,SMART rule,rule_first
 Oct 2022 - Sep 2023,90,2,landmark: life rule,lmk_first_63
-Oct 2022 - Sep 2023,90,2,landmark: option to wait,lmk_first_69
+Oct 2022 - Sep 2023,90,2,landmark: option to wait,lmk_first_70
 Oct 2022 - Sep 2023,90,2,"landmark: option to wait, memory",mem_first_landmark_2
 Oct 2022 - Sep 2023,90,2,landmark: recent recalibration,lmk_first_56
 Oct 2022 - Sep 2023,90,2,landmark: switch,lmk_first_63
-Oct 2022 - Sep 2023,90,2,landmark: best in hindsight,lmk_first_49
-Oct 2022 - Sep 2023,90,2,recal: life rule,risk_first_70
+Oct 2022 - Sep 2023,90,2,landmark: best in hindsight,lmk_first_48
+Oct 2022 - Sep 2023,90,2,recal: life rule,risk_first_69
 Oct 2022 - Sep 2023,90,2,"recal: option to wait, memory",mem_first_recal_2
 Oct 2022 - Sep 2023,90,2,recal: recent recalibration,risk_first_67
-Oct 2022 - Sep 2023,90,2,recal: switch,risk_first_70
+Oct 2022 - Sep 2023,90,2,recal: switch,risk_first_69
 Oct 2022 - Sep 2023,90,2,recal: best in hindsight,risk_first_72
 Oct 2022 - Sep 2023,90,3,run to failure,rule_first
 Oct 2022 - Sep 2023,90,3,SMART rule,rule_first
@@ -34,12 +34,12 @@ Oct 2022 - Sep 2023,90,5,"landmark: option to wait, memory",mem_first_landmark_5
 Oct 2022 - Sep 2023,90,5,landmark: recent recalibration,lmk_first_40
 Oct 2022 - Sep 2023,90,5,landmark: switch,lmk_first_44
 Oct 2022 - Sep 2023,90,5,landmark: best in hindsight,lmk_first_34
-Oct 2022 - Sep 2023,90,5,recal: life rule,risk_first_52
+Oct 2022 - Sep 2023,90,5,recal: life rule,risk_first_53
 Oct 2022 - Sep 2023,90,5,recal: option to wait,risk_first_58
 Oct 2022 - Sep 2023,90,5,"recal: option to wait, memory",mem_first_recal_5
 Oct 2022 - Sep 2023,90,5,recal: recent recalibration,risk_first_50
-Oct 2022 - Sep 2023,90,5,recal: switch,risk_first_52
-Oct 2022 - Sep 2023,90,5,recal: best in hindsight,risk_first_50
+Oct 2022 - Sep 2023,90,5,recal: switch,risk_first_53
+Oct 2022 - Sep 2023,90,5,recal: best in hindsight,risk_first_51
 Oct 2022 - Sep 2023,90,10,run to failure,rule_first
 Oct 2022 - Sep 2023,90,10,SMART rule,rule_first
 Oct 2022 - Sep 2023,90,10,landmark: life rule,lmk_first_33
@@ -47,9 +47,9 @@ Oct 2022 - Sep 2023,90,10,landmark: option to wait,lmk_first_43
 Oct 2022 - Sep 2023,90,10,"landmark: option to wait, memory",mem_first_landmark_10
 Oct 2022 - Sep 2023,90,10,landmark: recent recalibration,lmk_first_30
 Oct 2022 - Sep 2023,90,10,landmark: switch,lmk_first_33
-Oct 2022 - Sep 2023,90,10,landmark: best in hindsight,lmk_first_34
+Oct 2022 - Sep 2023,90,10,landmark: best in hindsight,lmk_first_33
 Oct 2022 - Sep 2023,90,10,recal: life rule,risk_first_38
-Oct 2022 - Sep 2023,90,10,recal: option to wait,risk_first_53
+Oct 2022 - Sep 2023,90,10,recal: option to wait,risk_first_52
 Oct 2022 - Sep 2023,90,10,"recal: option to wait, memory",mem_first_recal_10
 Oct 2022 - Sep 2023,90,10,recal: recent recalibration,risk_first_36
 Oct 2022 - Sep 2023,90,10,recal: switch,risk_first_38
@@ -61,111 +61,111 @@ Oct 2022 - Sep 2023,90,20,landmark: option to wait,lmk_first_39
 Oct 2022 - Sep 2023,90,20,"landmark: option to wait, memory",mem_first_landmark_20
 Oct 2022 - Sep 2023,90,20,landmark: recent recalibration,lmk_first_21
 Oct 2022 - Sep 2023,90,20,landmark: switch,lmk_first_24
-Oct 2022 - Sep 2023,90,20,landmark: best in hindsight,lmk_first_11
+Oct 2022 - Sep 2023,90,20,landmark: best in hindsight,lmk_first_13
 Oct 2022 - Sep 2023,90,20,recal: life rule,risk_first_28
 Oct 2022 - Sep 2023,90,20,recal: option to wait,risk_first_49
 Oct 2022 - Sep 2023,90,20,"recal: option to wait, memory",mem_first_recal_20
 Oct 2022 - Sep 2023,90,20,recal: recent recalibration,risk_first_27
 Oct 2022 - Sep 2023,90,20,recal: switch,risk_first_28
-Oct 2022 - Sep 2023,90,20,recal: best in hindsight,risk_first_39
+Oct 2022 - Sep 2023,90,20,recal: best in hindsight,risk_first_37
 Oct 2023 - Sep 2024,90,2,run to failure,rule_first
 Oct 2023 - Sep 2024,90,2,SMART rule,rule_first
-Oct 2023 - Sep 2024,90,2,landmark: life rule,lmk_first_63
+Oct 2023 - Sep 2024,90,2,landmark: life rule,lmk_first_62
 Oct 2023 - Sep 2024,90,2,landmark: option to wait,lmk_first_70
 Oct 2023 - Sep 2024,90,2,"landmark: option to wait, memory",mem_first_landmark_2
-Oct 2023 - Sep 2024,90,2,landmark: recent recalibration,lmk_first_57
-Oct 2023 - Sep 2024,90,2,landmark: switch,lmk_first_63
-Oct 2023 - Sep 2024,90,2,landmark: best in hindsight,lmk_first_53
+Oct 2023 - Sep 2024,90,2,landmark: recent recalibration,lmk_first_56
+Oct 2023 - Sep 2024,90,2,landmark: switch,lmk_first_62
+Oct 2023 - Sep 2024,90,2,landmark: best in hindsight,lmk_first_57
 Oct 2023 - Sep 2024,90,2,recal: life rule,risk_first_68
 Oct 2023 - Sep 2024,90,2,recal: option to wait,risk_first_72
 Oct 2023 - Sep 2024,90,2,"recal: option to wait, memory",mem_first_recal_2
 Oct 2023 - Sep 2024,90,2,recal: recent recalibration,risk_first_67
 Oct 2023 - Sep 2024,90,2,recal: switch,risk_first_68
-Oct 2023 - Sep 2024,90,2,recal: best in hindsight,risk_first_70
+Oct 2023 - Sep 2024,90,2,recal: best in hindsight,risk_first_68
 Oct 2023 - Sep 2024,90,3,run to failure,rule_first
 Oct 2023 - Sep 2024,90,3,SMART rule,rule_first
 Oct 2023 - Sep 2024,90,3,landmark: life rule,lmk_first_55
-Oct 2023 - Sep 2024,90,3,landmark: option to wait,lmk_first_65
+Oct 2023 - Sep 2024,90,3,landmark: option to wait,lmk_first_64
 Oct 2023 - Sep 2024,90,3,"landmark: option to wait, memory",mem_first_landmark_3
 Oct 2023 - Sep 2024,90,3,landmark: recent recalibration,lmk_first_47
 Oct 2023 - Sep 2024,90,3,landmark: switch,lmk_first_55
 Oct 2023 - Sep 2024,90,3,landmark: best in hindsight,lmk_first_46
 Oct 2023 - Sep 2024,90,3,recal: life rule,risk_first_60
-Oct 2023 - Sep 2024,90,3,recal: option to wait,risk_first_62
+Oct 2023 - Sep 2024,90,3,recal: option to wait,risk_first_65
 Oct 2023 - Sep 2024,90,3,"recal: option to wait, memory",mem_first_recal_3
 Oct 2023 - Sep 2024,90,3,recal: recent recalibration,risk_first_59
 Oct 2023 - Sep 2024,90,3,recal: switch,risk_first_60
-Oct 2023 - Sep 2024,90,3,recal: best in hindsight,risk_first_63
+Oct 2023 - Sep 2024,90,3,recal: best in hindsight,risk_first_61
 Oct 2023 - Sep 2024,90,5,run to failure,rule_first
 Oct 2023 - Sep 2024,90,5,SMART rule,rule_first
 Oct 2023 - Sep 2024,90,5,landmark: life rule,lmk_first_44
-Oct 2023 - Sep 2024,90,5,landmark: option to wait,lmk_first_50
+Oct 2023 - Sep 2024,90,5,landmark: option to wait,lmk_first_48
 Oct 2023 - Sep 2024,90,5,"landmark: option to wait, memory",mem_first_landmark_5
-Oct 2023 - Sep 2024,90,5,landmark: recent recalibration,lmk_first_39
+Oct 2023 - Sep 2024,90,5,landmark: recent recalibration,lmk_first_38
 Oct 2023 - Sep 2024,90,5,landmark: switch,lmk_first_44
-Oct 2023 - Sep 2024,90,5,landmark: best in hindsight,lmk_first_43
-Oct 2023 - Sep 2024,90,5,recal: life rule,risk_first_48
-Oct 2023 - Sep 2024,90,5,recal: option to wait,risk_first_56
+Oct 2023 - Sep 2024,90,5,landmark: best in hindsight,lmk_first_45
+Oct 2023 - Sep 2024,90,5,recal: life rule,risk_first_49
+Oct 2023 - Sep 2024,90,5,recal: option to wait,risk_first_57
 Oct 2023 - Sep 2024,90,5,"recal: option to wait, memory",mem_first_recal_5
 Oct 2023 - Sep 2024,90,5,recal: recent recalibration,risk_first_46
-Oct 2023 - Sep 2024,90,5,recal: switch,risk_first_48
+Oct 2023 - Sep 2024,90,5,recal: switch,risk_first_49
 Oct 2023 - Sep 2024,90,5,recal: best in hindsight,risk_first_58
 Oct 2023 - Sep 2024,90,10,run to failure,rule_first
 Oct 2023 - Sep 2024,90,10,SMART rule,rule_first
 Oct 2023 - Sep 2024,90,10,landmark: life rule,lmk_first_33
-Oct 2023 - Sep 2024,90,10,landmark: option to wait,lmk_first_42
+Oct 2023 - Sep 2024,90,10,landmark: option to wait,lmk_first_43
 Oct 2023 - Sep 2024,90,10,"landmark: option to wait, memory",mem_first_landmark_10
 Oct 2023 - Sep 2024,90,10,landmark: recent recalibration,lmk_first_30
 Oct 2023 - Sep 2024,90,10,landmark: switch,lmk_first_33
-Oct 2023 - Sep 2024,90,10,landmark: best in hindsight,lmk_first_30
+Oct 2023 - Sep 2024,90,10,landmark: best in hindsight,lmk_first_32
 Oct 2023 - Sep 2024,90,10,recal: life rule,risk_first_36
 Oct 2023 - Sep 2024,90,10,recal: option to wait,risk_first_53
 Oct 2023 - Sep 2024,90,10,"recal: option to wait, memory",mem_first_recal_10
 Oct 2023 - Sep 2024,90,10,recal: recent recalibration,risk_first_35
 Oct 2023 - Sep 2024,90,10,recal: switch,risk_first_36
-Oct 2023 - Sep 2024,90,10,recal: best in hindsight,risk_first_44
+Oct 2023 - Sep 2024,90,10,recal: best in hindsight,risk_first_42
 Oct 2023 - Sep 2024,90,20,run to failure,rule_first
 Oct 2023 - Sep 2024,90,20,SMART rule,rule_first
 Oct 2023 - Sep 2024,90,20,landmark: life rule,lmk_first_25
 Oct 2023 - Sep 2024,90,20,landmark: option to wait,lmk_first_40
 Oct 2023 - Sep 2024,90,20,"landmark: option to wait, memory",mem_first_landmark_20
-Oct 2023 - Sep 2024,90,20,landmark: recent recalibration,lmk_first_22
+Oct 2023 - Sep 2024,90,20,landmark: recent recalibration,lmk_first_21
 Oct 2023 - Sep 2024,90,20,landmark: switch,lmk_first_25
-Oct 2023 - Sep 2024,90,20,landmark: best in hindsight,lmk_first_16
+Oct 2023 - Sep 2024,90,20,landmark: best in hindsight,lmk_first_15
 Oct 2023 - Sep 2024,90,20,recal: life rule,risk_first_27
 Oct 2023 - Sep 2024,90,20,recal: option to wait,risk_first_51
 Oct 2023 - Sep 2024,90,20,"recal: option to wait, memory",mem_first_recal_20
 Oct 2023 - Sep 2024,90,20,recal: recent recalibration,risk_first_24
 Oct 2023 - Sep 2024,90,20,recal: switch,risk_first_27
-Oct 2023 - Sep 2024,90,20,recal: best in hindsight,risk_first_37
+Oct 2023 - Sep 2024,90,20,recal: best in hindsight,risk_first_36
 Oct 2024 - Sep 2025,90,2,run to failure,rule_first
 Oct 2024 - Sep 2025,90,2,SMART rule,rule_first
-Oct 2024 - Sep 2025,90,2,landmark: life rule,lmk_first_63
+Oct 2024 - Sep 2025,90,2,landmark: life rule,lmk_first_62
 Oct 2024 - Sep 2025,90,2,landmark: option to wait,lmk_first_70
 Oct 2024 - Sep 2025,90,2,"landmark: option to wait, memory",mem_first_landmark_2
 Oct 2024 - Sep 2025,90,2,landmark: recent recalibration,lmk_first_59
-Oct 2024 - Sep 2025,90,2,landmark: switch,lmk_first_63
-Oct 2024 - Sep 2025,90,2,landmark: best in hindsight,lmk_first_67
-Oct 2024 - Sep 2025,90,2,recal: life rule,risk_first_66
+Oct 2024 - Sep 2025,90,2,landmark: switch,lmk_first_62
+Oct 2024 - Sep 2025,90,2,landmark: best in hindsight,lmk_first_65
+Oct 2024 - Sep 2025,90,2,recal: life rule,risk_first_67
 Oct 2024 - Sep 2025,90,2,recal: option to wait,risk_first_72
 Oct 2024 - Sep 2025,90,2,"recal: option to wait, memory",mem_first_recal_2
 Oct 2024 - Sep 2025,90,2,recal: recent recalibration,risk_first_68
-Oct 2024 - Sep 2025,90,2,recal: switch,risk_first_66
+Oct 2024 - Sep 2025,90,2,recal: switch,risk_first_67
 Oct 2024 - Sep 2025,90,2,recal: best in hindsight,risk_first_70
 Oct 2024 - Sep 2025,90,3,run to failure,rule_first
 Oct 2024 - Sep 2025,90,3,SMART rule,rule_first
 Oct 2024 - Sep 2025,90,3,landmark: life rule,lmk_first_55
-Oct 2024 - Sep 2025,90,3,landmark: option to wait,lmk_first_62
+Oct 2024 - Sep 2025,90,3,landmark: option to wait,lmk_first_66
 Oct 2024 - Sep 2025,90,3,"landmark: option to wait, memory",mem_first_landmark_3
 Oct 2024 - Sep 2025,90,3,landmark: recent recalibration,lmk_first_51
 Oct 2024 - Sep 2025,90,3,landmark: switch,lmk_first_55
-Oct 2024 - Sep 2025,90,3,landmark: best in hindsight,lmk_first_55
+Oct 2024 - Sep 2025,90,3,landmark: best in hindsight,lmk_first_54
 Oct 2024 - Sep 2025,90,3,recal: life rule,risk_first_58
-Oct 2024 - Sep 2025,90,3,recal: option to wait,risk_first_67
+Oct 2024 - Sep 2025,90,3,recal: option to wait,risk_first_65
 Oct 2024 - Sep 2025,90,3,"recal: option to wait, memory",mem_first_recal_3
 Oct 2024 - Sep 2025,90,3,recal: recent recalibration,risk_first_61
 Oct 2024 - Sep 2025,90,3,recal: switch,risk_first_58
-Oct 2024 - Sep 2025,90,3,recal: best in hindsight,risk_first_63
+Oct 2024 - Sep 2025,90,3,recal: best in hindsight,risk_first_64
 Oct 2024 - Sep 2025,90,5,run to failure,rule_first
 Oct 2024 - Sep 2025,90,5,SMART rule,rule_first
 Oct 2024 - Sep 2025,90,5,landmark: life rule,lmk_first_44
@@ -173,13 +173,13 @@ Oct 2024 - Sep 2025,90,5,landmark: option to wait,lmk_first_48
 Oct 2024 - Sep 2025,90,5,"landmark: option to wait, memory",mem_first_landmark_5
 Oct 2024 - Sep 2025,90,5,landmark: recent recalibration,lmk_first_40
 Oct 2024 - Sep 2025,90,5,landmark: switch,lmk_first_44
-Oct 2024 - Sep 2025,90,5,landmark: best in hindsight,lmk_first_46
+Oct 2024 - Sep 2025,90,5,landmark: best in hindsight,lmk_first_40
 Oct 2024 - Sep 2025,90,5,recal: life rule,risk_first_46
 Oct 2024 - Sep 2025,90,5,recal: option to wait,risk_first_56
 Oct 2024 - Sep 2025,90,5,"recal: option to wait, memory",mem_first_recal_5
-Oct 2024 - Sep 2025,90,5,recal: recent recalibration,risk_first_50
+Oct 2024 - Sep 2025,90,5,recal: recent recalibration,risk_first_49
 Oct 2024 - Sep 2025,90,5,recal: switch,risk_first_46
-Oct 2024 - Sep 2025,90,5,recal: best in hindsight,risk_first_55
+Oct 2024 - Sep 2025,90,5,recal: best in hindsight,risk_first_56
 Oct 2024 - Sep 2025,90,10,run to failure,rule_first
 Oct 2024 - Sep 2025,90,10,SMART rule,rule_first
 Oct 2024 - Sep 2025,90,10,landmark: life rule,lmk_first_33
@@ -193,7 +193,7 @@ Oct 2024 - Sep 2025,90,10,recal: option to wait,risk_first_53
 Oct 2024 - Sep 2025,90,10,"recal: option to wait, memory",mem_first_recal_10
 Oct 2024 - Sep 2025,90,10,recal: recent recalibration,risk_first_37
 Oct 2024 - Sep 2025,90,10,recal: switch,risk_first_35
-Oct 2024 - Sep 2025,90,10,recal: best in hindsight,risk_first_46
+Oct 2024 - Sep 2025,90,10,recal: best in hindsight,risk_first_45
 Oct 2024 - Sep 2025,90,20,run to failure,rule_first
 Oct 2024 - Sep 2025,90,20,SMART rule,rule_first
 Oct 2024 - Sep 2025,90,20,landmark: life rule,lmk_first_25
@@ -203,21 +203,21 @@ Oct 2024 - Sep 2025,90,20,landmark: recent recalibration,lmk_first_23
 Oct 2024 - Sep 2025,90,20,landmark: switch,lmk_first_25
 Oct 2024 - Sep 2025,90,20,landmark: best in hindsight,lmk_first_20
 Oct 2024 - Sep 2025,90,20,recal: life rule,risk_first_24
-Oct 2024 - Sep 2025,90,20,recal: option to wait,risk_first_49
+Oct 2024 - Sep 2025,90,20,recal: option to wait,risk_first_50
 Oct 2024 - Sep 2025,90,20,"recal: option to wait, memory",mem_first_recal_20
 Oct 2024 - Sep 2025,90,20,recal: recent recalibration,risk_first_27
 Oct 2024 - Sep 2025,90,20,recal: switch,risk_first_24
-Oct 2024 - Sep 2025,90,20,recal: best in hindsight,risk_first_46
+Oct 2024 - Sep 2025,90,20,recal: best in hindsight,risk_first_45
 Oct 2025 - Sep 2026,90,2,run to failure,rule_first
 Oct 2025 - Sep 2026,90,2,SMART rule,rule_first
-Oct 2025 - Sep 2026,90,2,landmark: life rule,lmk_first_63
+Oct 2025 - Sep 2026,90,2,landmark: life rule,lmk_first_64
 Oct 2025 - Sep 2026,90,2,landmark: option to wait,lmk_first_70
 Oct 2025 - Sep 2026,90,2,"landmark: option to wait, memory",mem_first_landmark_2
 Oct 2025 - Sep 2026,90,2,landmark: recent recalibration,lmk_first_62
-Oct 2025 - Sep 2026,90,2,landmark: switch,lmk_first_63
-Oct 2025 - Sep 2026,90,2,landmark: best in hindsight,lmk_first_73
+Oct 2025 - Sep 2026,90,2,landmark: switch,lmk_first_64
+Oct 2025 - Sep 2026,90,2,landmark: best in hindsight,lmk_first_72
 Oct 2025 - Sep 2026,90,2,recal: life rule,risk_first_67
-Oct 2025 - Sep 2026,90,2,recal: option to wait,risk_first_71
+Oct 2025 - Sep 2026,90,2,recal: option to wait,risk_first_72
 Oct 2025 - Sep 2026,90,2,"recal: option to wait, memory",mem_first_recal_2
 Oct 2025 - Sep 2026,90,2,recal: recent recalibration,risk_first_69
 Oct 2025 - Sep 2026,90,2,recal: switch,risk_first_67
@@ -231,11 +231,11 @@ Oct 2025 - Sep 2026,90,3,landmark: recent recalibration,lmk_first_55
 Oct 2025 - Sep 2026,90,3,landmark: switch,lmk_first_54
 Oct 2025 - Sep 2026,90,3,landmark: best in hindsight,lmk_first_65
 Oct 2025 - Sep 2026,90,3,recal: life rule,risk_first_57
-Oct 2025 - Sep 2026,90,3,recal: option to wait,risk_first_64
+Oct 2025 - Sep 2026,90,3,recal: option to wait,risk_first_63
 Oct 2025 - Sep 2026,90,3,"recal: option to wait, memory",mem_first_recal_3
 Oct 2025 - Sep 2026,90,3,recal: recent recalibration,risk_first_61
 Oct 2025 - Sep 2026,90,3,recal: switch,risk_first_57
-Oct 2025 - Sep 2026,90,3,recal: best in hindsight,risk_first_69
+Oct 2025 - Sep 2026,90,3,recal: best in hindsight,risk_first_68
 Oct 2025 - Sep 2026,90,5,run to failure,rule_first
 Oct 2025 - Sep 2026,90,5,SMART rule,rule_first
 Oct 2025 - Sep 2026,90,5,landmark: life rule,lmk_first_43
@@ -249,21 +249,21 @@ Oct 2025 - Sep 2026,90,5,recal: option to wait,risk_first_58
 Oct 2025 - Sep 2026,90,5,"recal: option to wait, memory",mem_first_recal_5
 Oct 2025 - Sep 2026,90,5,recal: recent recalibration,risk_first_50
 Oct 2025 - Sep 2026,90,5,recal: switch,risk_first_46
-Oct 2025 - Sep 2026,90,5,recal: best in hindsight,risk_first_57
+Oct 2025 - Sep 2026,90,5,recal: best in hindsight,risk_first_58
 Oct 2025 - Sep 2026,90,10,run to failure,rule_first
 Oct 2025 - Sep 2026,90,10,SMART rule,rule_first
 Oct 2025 - Sep 2026,90,10,landmark: life rule,lmk_first_32
 Oct 2025 - Sep 2026,90,10,landmark: option to wait,lmk_first_41
 Oct 2025 - Sep 2026,90,10,"landmark: option to wait, memory",mem_first_landmark_10
-Oct 2025 - Sep 2026,90,10,landmark: recent recalibration,lmk_first_34
+Oct 2025 - Sep 2026,90,10,landmark: recent recalibration,lmk_first_33
 Oct 2025 - Sep 2026,90,10,landmark: switch,lmk_first_32
-Oct 2025 - Sep 2026,90,10,landmark: best in hindsight,lmk_first_37
+Oct 2025 - Sep 2026,90,10,landmark: best in hindsight,lmk_first_40
 Oct 2025 - Sep 2026,90,10,recal: life rule,risk_first_35
 Oct 2025 - Sep 2026,90,10,recal: option to wait,risk_first_52
 Oct 2025 - Sep 2026,90,10,"recal: option to wait, memory",mem_first_recal_10
-Oct 2025 - Sep 2026,90,10,recal: recent recalibration,risk_first_38
+Oct 2025 - Sep 2026,90,10,recal: recent recalibration,risk_first_37
 Oct 2025 - Sep 2026,90,10,recal: switch,risk_first_35
-Oct 2025 - Sep 2026,90,10,recal: best in hindsight,risk_first_50
+Oct 2025 - Sep 2026,90,10,recal: best in hindsight,risk_first_49
 Oct 2025 - Sep 2026,90,20,run to failure,rule_first
 Oct 2025 - Sep 2026,90,20,SMART rule,rule_first
 Oct 2025 - Sep 2026,90,20,landmark: life rule,lmk_first_24
@@ -271,10 +271,10 @@ Oct 2025 - Sep 2026,90,20,landmark: option to wait,lmk_first_39
 Oct 2025 - Sep 2026,90,20,"landmark: option to wait, memory",mem_first_landmark_20
 Oct 2025 - Sep 2026,90,20,landmark: recent recalibration,lmk_first_26
 Oct 2025 - Sep 2026,90,20,landmark: switch,lmk_first_24
-Oct 2025 - Sep 2026,90,20,landmark: best in hindsight,lmk_first_37
+Oct 2025 - Sep 2026,90,20,landmark: best in hindsight,lmk_first_38
 Oct 2025 - Sep 2026,90,20,recal: life rule,risk_first_23
 Oct 2025 - Sep 2026,90,20,recal: option to wait,risk_first_48
 Oct 2025 - Sep 2026,90,20,"recal: option to wait, memory",mem_first_recal_20
 Oct 2025 - Sep 2026,90,20,recal: recent recalibration,risk_first_28
 Oct 2025 - Sep 2026,90,20,recal: switch,risk_first_23
-Oct 2025 - Sep 2026,90,20,recal: best in hindsight,risk_first_50
+Oct 2025 - Sep 2026,90,20,recal: best in hindsight,risk_first_49

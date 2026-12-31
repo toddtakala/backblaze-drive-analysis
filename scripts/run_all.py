@@ -3885,7 +3885,7 @@ def fig_model_level(eff: pd.DataFrame, meta: pd.DataFrame, g: pd.DataFrame) -> N
     a1.set_xlabel("year the model first appears in the fleet")
     a1.set_ylabel("AFR %, age 3-4, 2025–26 (model effect)")
     v = meta[meta.vintage & (meta.term == "vintage_per_year")].iloc[0]
-    a1.set_title(f"Drive models: newer generations fail more ({v.ratio:.2f}× per year)", fontsize=10)
+    a1.set_title(f"Drive models: {v.ratio:.2f}× the rate per later year of entry ({v.lo:.2f}–{v.hi:.2f})", fontsize=10)
     a1.legend(fontsize=8, loc="upper left")
     g = g[g.drive_years >= DECOMP_MIN_DRIVE_YEARS].reset_index(drop=True)   # the 2014-16 fleet is too small
     x = np.arange(len(g))

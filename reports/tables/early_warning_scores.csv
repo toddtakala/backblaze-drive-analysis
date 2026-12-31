@@ -1,7 +1,7 @@
 rule,flags,confirmed,precision,recall,models_flagged,unconfirmed_flags,screen
-flag_raw,511,361,0.7064579256360078,0.7248995983935743,22,150,proportion (same-window comparator)
-flag_ic,454,348,0.7665198237885462,0.6987951807228916,19,106,proportion (same-window comparator)
-flag_eb,514,363,0.7062256809338522,0.7289156626506024,22,151,proportion (same-window comparator)
-flag_raw,422,322,0.7630331753554502,0.6452905811623246,20,100,rate (reference-month level)
-flag_ic,373,297,0.7962466487935657,0.5951903807615231,18,76,rate (reference-month level)
-flag_eb,419,317,0.7565632458233891,0.6352705410821643,20,102,rate (reference-month level)
+flag_raw,518,362,0.6988416988416989,0.724,23,156,proportion (same-window comparator)
+flag_ic,462,349,0.7554112554112554,0.698,21,113,proportion (same-window comparator)
+flag_eb,518,365,0.7046332046332047,0.73,23,153,proportion (same-window comparator)
+flag_raw,426,321,0.7535211267605634,0.6407185628742516,21,105,rate (reference-month level)
+flag_ic,376,300,0.7978723404255319,0.5988023952095808,19,76,rate (reference-month level)
+flag_eb,423,316,0.7470449172576832,0.6307385229540918,20,107,rate (reference-month level)

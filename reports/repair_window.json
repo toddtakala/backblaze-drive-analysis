@@ -1,40 +1,40 @@
 {
- "failures": 14506,
- "replaced_in_slot": 14445,
- "replaced_in_a_refresh": 30,
+ "failures": 14513,
+ "replaced_in_slot": 14453,
+ "replaced_in_a_refresh": 29,
  "slack_days": 2,
  "horizon_days": 365,
  "overall": {
-  "mean_days": 3.006275639505446,
+  "mean_days": 2.981526080967815,
   "median_days": 1,
   "p90_days": 6,
   "p99_days": 35,
-  "replaced_within_0d": 0.28084930373638495,
-  "replaced_within_1d": 0.6517055823909883,
-  "replaced_within_3d": 0.8266502624037593,
-  "replaced_within_7d": 0.9298224979349109,
-  "replaced_within_14d": 0.9666891590245457,
-  "replaced_within_30d": 0.9886122334877477,
-  "not_replaced_by_horizon": 0.0007655892882850021
+  "replaced_within_0d": 0.28078274650313517,
+  "replaced_within_1d": 0.6531150843715381,
+  "replaced_within_3d": 0.827078504112228,
+  "replaced_within_7d": 0.9298559294840809,
+  "replaced_within_14d": 0.9667750701715072,
+  "replaced_within_30d": 0.9886888458751645,
+  "not_replaced_by_horizon": 0.0007158807099938619
  },
  "without_refresh_refills": {
-  "mean_days": 3.0103017223198183,
+  "mean_days": 2.9853616081728322,
   "median_days": 1,
   "p90_days": 6,
-  "p99_days": 36,
-  "replaced_within_0d": 0.2810859353412545,
-  "replaced_within_1d": 0.6511904735330476,
-  "replaced_within_3d": 0.8263597043019499,
-  "replaced_within_7d": 0.929676820019179,
-  "replaced_within_14d": 0.9666200107399561,
-  "replaced_within_30d": 0.9885885942010599,
-  "not_replaced_by_horizon": 0.0007671785362425687
+  "p99_days": 35,
+  "replaced_within_0d": 0.28099972383319527,
+  "replaced_within_1d": 0.6526271611445913,
+  "replaced_within_3d": 0.8268009474061275,
+  "replaced_within_7d": 0.9297152496419437,
+  "replaced_within_14d": 0.9667084347759718,
+  "replaced_within_30d": 0.9886661604027508,
+  "not_replaced_by_horizon": 0.0007173164690613109
  },
- "afr": 0.014631403566762383,
+ "afr": 0.014636497738815495,
  "kappa_tome": {
-  "est": 1.1148760690480752,
-  "lo": 0.9497920238737789,
-  "hi": 1.301778584950279
+  "est": 1.1150221960739908,
+  "lo": 0.9499922922366763,
+  "hi": 1.302442928327779
  },
  "tomes_in_service": 17461,
  "tomes_counted_on": "2026-06-15",
@@ -45,28 +45,28 @@
  ],
  "insensitivity": {
   "drives": 20,
-  "mean_window_days": 3.500932686287512,
-  "mean_up_days": 175.04663431437558,
+  "mean_window_days": 3.476740186287512,
+  "mean_up_days": 173.8370093143756,
   "cycles_per_drive": 200000,
   "measured": {
-   "found_1_down_per_drive_year": 0.5332882871167093,
-   "found_2_down_per_drive_year": 0.09617594470959304,
-   "found_3_down_per_drive_year": 0.010885518756052554
+   "found_1_down_per_drive_year": 0.536962773897829,
+   "found_2_down_per_drive_year": 0.09700561852345571,
+   "found_3_down_per_drive_year": 0.011056617720154989
   },
   "exponential": {
-   "found_1_down_per_drive_year": 0.5329482238579688,
-   "found_2_down_per_drive_year": 0.09629792414540124,
-   "found_3_down_per_drive_year": 0.01092191818047589
+   "found_1_down_per_drive_year": 0.5366566832811049,
+   "found_2_down_per_drive_year": 0.09696800226601177,
+   "found_3_down_per_drive_year": 0.01099791710228842
   },
   "engset": {
-   "found_1_down_per_drive_year": 0.5336009832156027,
-   "found_2_down_per_drive_year": 0.09604817697880849,
-   "found_3_down_per_drive_year": 0.010885460057598296
+   "found_1_down_per_drive_year": 0.5373139847902839,
+   "found_2_down_per_drive_year": 0.09671651726225114,
+   "found_3_down_per_drive_year": 0.010961205289721793
   }
  },
  "loss_at_measured_window_plus_1d": {
-  "est": 1.6189566541561937e-09,
-  "lo": 1.0010167530500336e-09,
-  "hi": 2.577308539452022e-09
+  "est": 1.5920072756355366e-09,
+  "lo": 9.845892761212592e-10,
+  "hi": 2.537290672342434e-09
  }
 }

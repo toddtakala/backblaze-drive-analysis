@@ -5,7 +5,7 @@ previous drive left.
     PYTHONPATH=src python scripts/slot_pull_split.py --figure
     PYTHONPATH=src BBREL_THEME=dark BBREL_FIG_DIR=figures_dark python scripts/slot_pull_split.py --figure
 
-A new drive put in a failed drive's slot fails 3.7 times as often as one in a new pod (location_study.py). Drive
+A new drive put in a failed drive's slot fails 4.0 times as often as one in a new pod (location_study.py). Drive
 Stats records a drive pulled on a SMART warning as a failure, so the repricing (slot_repricing.py) left open whether
 the excess follows every removal or only drives that died. The previous drive's own history tells the two apart,
 roughly:

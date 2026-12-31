@@ -14,21 +14,21 @@ Code: `scripts/risk_policy_study.py` (study and figures 47 and 49), `survival.fi
 Little beyond a good SMART rule, unless failures are cheap.
 
 - At the same false-alarm rate, a risk-threshold alarm catches the same share of failures as the study's SMART
-  rule: 62% against 61%. Monitoring with it costs 59.4% of running to failure at 10:1, against 59.8%. The
-  survival model's advantage over age alone is the SMART signal, and the rule already acts on it.
-- Its value is that it is a dial. At 2:1 and 3:1 the SMART rule costs more than running to failure (147% and
-  111%), because its false alarms outweigh the cheap failures it prevents; a risk alarm set by the decision rule
-  stays below (95% and 89%). At 10:1 and 20:1 the fixed rule wins (60% against 66%, 49% against 53%).
+  rule, 61%. Monitoring with it costs 60.1% of running to failure at 10:1, against 60.5%. The survival model's
+  advantage over age alone is the SMART signal, and the rule already acts on it.
+- Its value is that it is a dial. At 2:1 and 3:1 the SMART rule costs more than running to failure (150% and
+  113%), because its false alarms outweigh the cheap failures it prevents; a risk alarm set by the decision rule
+  stays below (96% and 90%). At 10:1 and 20:1 the fixed rule wins (60% against 67%, 49% against 54%).
 - The obvious threshold is too cautious. Replacing when the 30-day failure probability exceeds 1 / cost ratio
   ignores the risk beyond the month that a swap also removes: at 10:1 it sets 0.10, where the threshold that
-  turned out best was 0.028. Even that threshold, chosen on the test data itself, beats the rule by only 2.4
-  points (57.4% against 59.8%).
+  turned out best was 0.028. Even that threshold, chosen on the test data itself, beats the rule by only 2.7
+  points (57.7% against 60.5%).
 - A better-calibrated model does not help. The landmark Cox model (`docs/landmark-model.md`), whose top decile is
-  no longer over-predicted, ties the rule at matched false alarms (58.5%) and makes the decision rule worse, not
-  better: 81% at 10:1, against 66%. See [the landmark Cox model as the trigger](#the-landmark-cox-model-as-the-trigger).
+  less over-predicted, costs about the same as the SMART rule at matched false alarms (59.1% against 60.5%) and
+  makes the decision rule worse, not better: 81% at 10:1, against 67%. See [the landmark Cox model as the trigger](#the-landmark-cox-model-as-the-trigger).
 - The verdict depends on how alarms are credited. If an alarm counts only when the failure follows within 90 days,
-  the rule's early alarms become false alarms, monitoring with it barely beats running to failure (99%), and the
-  risk alarm, which fires closer to the failure, cuts cost to 75–76%.
+  the rule's early alarms become false alarms, monitoring with it costs about the same as running to failure (99%),
+  and the risk alarm, which fires closer to the failure, cuts cost to 76%.
 
 ## Method
 
@@ -52,11 +52,11 @@ known, so the test period has to be longer than the link.
 
 | Design | Survival model fitted on | Alarms measured on | Link | Drives | Failures |
 |---|---|---|---|---|---|
-| Main | Oct 2019 – Sep 2022 (229,381 drives, 4,539 failures) | Oct 2022 – Sep 2025 | 365 days, as the study | 265,411 | 11,173 |
-| Sensitivity | Oct 2022 – Sep 2025 (the published model) | Oct 2025 – Sep 2026 | 90 days | 347,503 | 4,479 |
+| Main | Oct 2019 – Sep 2022 (230,989 drives, 4,569 failures) | Oct 2022 – Sep 2025 | 365 days, as the study | 268,771 | 11,302 |
+| Sensitivity | Oct 2022 – Sep 2025 (the published model) | Oct 2025 – Sep 2026 | 90 days | 352,163 | 4,523 |
 
-Refitted on the earlier window, the hazard ratios hardly move (growth in the last 28 days 48× against 45×;
-pending sectors 1.54× against 1.50×).
+Refitted on the earlier window, the hazard ratios hardly move (growth in the last 28 days 47× against 44×;
+pending sectors 1.53× against 1.50×).
 
 **Three thresholds:**
 
@@ -72,26 +72,26 @@ pending sectors 1.54× against 1.50×).
 
 | Alarm | Catch | False alarms per drive-year | Median lead (10th–90th percentile) |
 |---|---|---|---|
-| SMART rule | 61.4% | 0.026 | 86 days (7–286) |
-| Risk, matched (threshold 0.015) | 61.8% | 0.026 | 85 days |
-| Risk, decision rule at 10:1 (0.10) | 41.8% | 0.007 | 39 days |
-| Risk, best in hindsight at 10:1 (0.028) | 59.2% | 0.018 | 71 days |
+| SMART rule | 61.1% | 0.026 | 86 days (7–285) |
+| Risk, matched (threshold 0.015) | 61.4% | 0.026 | 84 days |
+| Risk, decision rule at 10:1 (0.10) | 41.1% | 0.007 | 38 days |
+| Risk, best in hindsight at 10:1 (0.028) | 58.9% | 0.018 | 70 days |
 
 **Cost, % of running to failure,** main design:
 
 | Policy | 2:1 | 3:1 | 5:1 | 10:1 | 20:1 |
 |---|---|---|---|---|---|
-| Age replacement | 100 | 106 | 101 | 90 | 75 |
-| Monitoring: SMART rule | 147 | 111 | 82 | 60 | 49 |
-| Monitoring: risk, matched | 147 | 110 | 81 | 59 | 48 |
-| Monitoring: risk, decision rule | 95 | 89 | 79 | 66 | 53 |
-| Monitoring: risk, best in hindsight | 95 | 86 | 73 | 57 | 48 |
-| Age + SMART rule | 147 | 118 | 89 | 65 | 46 |
-| Age + risk, matched | 147 | 117 | 89 | 64 | 46 |
+| Age replacement | 100 | 107 | 102 | 91 | 76 |
+| Monitoring: SMART rule | 150 | 113 | 83 | 60 | 49 |
+| Monitoring: risk, matched | 149 | 112 | 82 | 60 | 49 |
+| Monitoring: risk, decision rule | 96 | 90 | 80 | 67 | 54 |
+| Monitoring: risk, best in hindsight | 96 | 87 | 73 | 58 | 48 |
+| Age + SMART rule | 150 | 120 | 90 | 66 | 47 |
+| Age + risk, matched | 149 | 119 | 90 | 66 | 47 |
 
-At 10:1 the seed-to-seed standard deviation of the 5-year cost is 0.2–0.5% of running to failure, so differences
-under about a point are noise. In the sensitivity design at 10:1: SMART rule 99%, risk matched 96%, decision rule
-76%, best in hindsight 75%, age replacement 90%.
+At 10:1 the seed-to-seed standard deviation of the 5-year cost is 0.2–0.3% of running to failure, so differences
+under about a point are noise. In the sensitivity design at 10:1: SMART rule 99%, risk matched 97%, decision rule
+76%, best in hindsight 76%, age replacement 91%.
 
 ## The landmark Cox model as the trigger
 
@@ -100,8 +100,8 @@ state today, will it fail in the next 30 days? Its calibration slope at 30 days 
 is 0.81–0.82, so it was the obvious fix for the too-cautious decision rule. It was run through the same simulation:
 
 - **Fit.** The 30-day landmark Cox model of `landmark_study.py`, on monthly landmarks: Oct 2019 – Jun 2022
-  (4.2 million drive-landmarks, 3,660 failures within 30 days) for the main design, Oct 2022 – Jun 2025 (8.1
-  million, 9,918) for the sensitivity design. The second reproduces `reports/landmark.json`'s hazard ratios exactly.
+  (4.2 million drive-landmarks, 3,676 failures within 30 days) for the main design, Oct 2022 – Jun 2025 (8.2
+  million, 10,017) for the sensitivity design. The second reproduces `reports/landmark.json`'s hazard ratios exactly.
   Its log-base-hazard term uses each design's own age-only Weibull curves.
 - **Alarm.** Risk recomputed daily, `1 - exp(-H0(30) exp(gamma · z))`, in the same DuckDB pass as the survival
   model's, on the same drives. On the 320,558 drives seen on 2025-10-01, it agrees with the Python model at that
@@ -113,49 +113,49 @@ is 0.81–0.82, so it was the obvious fix for the too-cautious decision rule. It
 
 | Design | Alarm | Threshold | Catch | False alarms per drive-year | Median lead |
 |---|---|---|---|---|---|
-| Main | Survival risk, matched | 0.015 | 61.8% | 0.026 | 85 days |
-| Main | Landmark risk, matched | 0.0019 | 61.5% | 0.024 | 83 days |
-| Main | Survival risk, decision rule | 0.10 | 41.8% | 0.007 | 39 days |
-| Main | Landmark risk, decision rule | 0.10 | 21.4% | 0.0007 | 17 days |
-| Main | Survival risk, best in hindsight | 0.028 | 59.2% | 0.018 | 71 days |
-| Main | Landmark risk, best in hindsight | 0.0019 | 61.5% | 0.024 | 83 days |
-| Sensitivity | Survival risk, decision rule | 0.10 | 34.4% | 0.013 | 28 days |
-| Sensitivity | Landmark risk, decision rule | 0.10 | 23.7% | 0.006 | 25 days |
+| Main | Survival risk, matched | 0.015 | 61.4% | 0.026 | 84 days |
+| Main | Landmark risk, matched | 0.0019 | 61.2% | 0.024 | 83 days |
+| Main | Survival risk, decision rule | 0.10 | 41.1% | 0.007 | 38 days |
+| Main | Landmark risk, decision rule | 0.10 | 21.2% | 0.0007 | 17 days |
+| Main | Survival risk, best in hindsight | 0.028 | 58.9% | 0.018 | 70 days |
+| Main | Landmark risk, best in hindsight | 0.0019 | 61.2% | 0.024 | 83 days |
+| Sensitivity | Survival risk, decision rule | 0.10 | 34.5% | 0.012 | 29 days |
+| Sensitivity | Landmark risk, decision rule | 0.10 | 23.6% | 0.006 | 24 days |
 
-The landmark threshold steps are coarse near the rule (the next lower one, 0.0012, has false alarms of 0.047), so
+The landmark threshold steps are coarse near the rule (the next lower one, 0.0016, has false alarms of 0.027), so
 its matched point has slightly fewer false alarms than the rule's.
 
 **Cost, % of running to failure:**
 
 | Policy | 2:1 | 3:1 | 5:1 | 10:1 | 20:1 | 10:1, sensitivity |
 |---|---|---|---|---|---|---|
-| Monitoring: SMART rule | 147 | 111 | 82 | 60 | 49 | 99 |
-| Survival risk, matched | 147 | 110 | 81 | 59 | 48 | 96 |
-| Landmark risk, matched | 141 | 107 | 79 | 58.5 | 48 | 98 |
-| Survival risk, decision rule | 95 | 89 | 79 | 66 | 53 | 76 |
-| Landmark risk, decision rule | 98 | 95 | 90 | 81 | 74 | 82 |
-| Survival risk, best in hindsight | 95 | 86 | 73 | 57 | 48 | 75 |
-| Landmark risk, best in hindsight | 91 | 82 | 73 | 58.5 | 48 | 80 |
-| Age + landmark risk, matched | 141 | 114 | 87 | 63 | 46 | 97 |
+| Monitoring: SMART rule | 150 | 113 | 83 | 60 | 49 | 99 |
+| Survival risk, matched | 149 | 112 | 82 | 60 | 49 | 97 |
+| Landmark risk, matched | 143 | 108 | 80 | 59.1 | 49 | 99 |
+| Survival risk, decision rule | 96 | 90 | 80 | 67 | 54 | 76 |
+| Landmark risk, decision rule | 98 | 95 | 90 | 81 | 75 | 82 |
+| Survival risk, best in hindsight | 96 | 87 | 73 | 58 | 48 | 76 |
+| Landmark risk, best in hindsight | 91 | 83 | 74 | 59.1 | 49 | 80 |
+| Age + landmark risk, matched | 143 | 115 | 88 | 65 | 46 | 98 |
 
 ![The landmark Cox model's risk as a replacement trigger](../reports/figures/49_risk_policy_landmark.png)
 
 What it shows:
 
 - **Calibration moves the decision rule the wrong way.** The survival model holds a growing-error state for the
-  whole horizon (45× the hazard), so its 30-day risks for the drives that matter are too high. The landmark
-  model's are right (6×), and far fewer drives cross 1 / cost ratio: at 10:1 it catches 21% against 42%, and costs
-  81% against 66%. The threshold that turned out best for it at 10:1 is 0.0019 in the main design and 0.046 in the
+  whole horizon (44× the hazard), so its 30-day risks for the drives that matter are too high. The landmark
+  model's are closer (6×), and far fewer drives cross 1 / cost ratio: at 10:1 it catches 21% against 41%, and costs
+  81% against 67%. The threshold that turned out best for it at 10:1 is 0.0019 in the main design and 0.054 in the
   sensitivity design, 50 and 2 times below the decision rule. The survival model's inflated top had been offsetting
   the rule's real flaw, that it counts only the month's risk while a swap removes the drive's risk for the rest
   of its life. A calibrated model exposes the flaw; it does not fix it.
-- **At matched false alarms it is a tie again.** 58.5% against the rule's 59.8% and the survival risk's 59.4% at
-  10:1, within about a point; the seed-to-seed standard deviation is 0.4–0.6%.
+- **At matched false alarms it costs about the same.** 59.1% against the rule's 60.5% and the survival risk's 60.1%
+  at 10:1, within about a point and a half; the seed-to-seed standard deviation is 0.2–0.3%.
 - **The ranking results carry over.** In the main design the landmark alarm catches more at strict thresholds
-  (36% against 25% at 0.003 false alarms per drive-year), which wins at 2:1 and 3:1 (91% and 82% against 95% and
-  86%). In the sensitivity design, scored on the year the landmark study tested, it catches less at every false-
+  (36% against 24% at 0.003 false alarms per drive-year), which wins at 2:1 and 3:1 (91% and 83% against 96% and
+  87%). In the sensitivity design, scored on the year the landmark study tested, it catches less at every false-
   alarm rate (28% against 33% at 0.01), as its lower PR-AUC predicted, and its best threshold costs 80% at 10:1
-  against 75%.
+  against 76%.
 
 The study's conclusion stands, and is sharper: what a risk trigger needs is a threshold set on the cost of the
 decision over the drive's remaining life, not a better-calibrated 30-day probability. That threshold is tested in
@@ -176,7 +176,7 @@ decision over the drive's remaining life, not a better-calibrated 30-day probabi
 
 - The simulation treats catch, lead and false-alarm rate as fleet-wide constants. A risk alarm's catch depends on
   the drive model and age, which the simulation does not carry.
-- The survival model over-predicts its top decile (see `docs/survival-model.md`). The landmark Cox model removes
+- The survival model over-predicts its top decile (see `docs/survival-model.md`). The landmark Cox model reduces
   that, and moves the decision-rule threshold the wrong way (see above).
 - Both alarms are measured on drives of the drive models the survival model was fitted on (25 drive models in the
   main design).

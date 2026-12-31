@@ -1,61 +1,61 @@
 design,policy,cost_ratio,cost,cost_sd,cost_vs_rtf
-"3-year test, 365-day link",run to failure,2,61687.333333333336,111.2894124943309,1.0
-"3-year test, 365-day link",monitoring: SMART rule,2,90809.66666666667,463.4137819846679,1.4720958381515383
-"3-year test, 365-day link","monitoring: landmark Cox, life rule",2,56767.666666666664,242.46511776610947,0.920248349201889
-"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",2,56767.666666666664,242.46511776610947,0.920248349201889
-"3-year test, 365-day link",run to failure,3,92531.0,166.93411874149635,1.0
-"3-year test, 365-day link",monitoring: SMART rule,3,102507.33333333333,523.3262207584609,1.1078161192825466
-"3-year test, 365-day link","monitoring: landmark Cox, life rule",3,77560.33333333333,364.5275481130793,0.8382091767443703
-"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",3,77560.33333333333,364.5275481130793,0.8382091767443703
-"3-year test, 365-day link",run to failure,5,154218.33333333334,278.22353123582724,1.0
-"3-year test, 365-day link",monitoring: SMART rule,5,125902.66666666667,693.0298213881805,0.8163923441873534
-"3-year test, 365-day link","monitoring: landmark Cox, life rule",5,117579.0,661.3720586780182,0.7624190811727961
-"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",5,117207.33333333333,546.1880018211068,0.7600090780387113
-"3-year test, 365-day link",run to failure,10,308436.6666666667,556.4470624716545,1.0
-"3-year test, 365-day link",monitoring: SMART rule,10,184391.0,1229.1244851519311,0.5978245128659584
-"3-year test, 365-day link","monitoring: landmark Cox, life rule",10,199448.66666666666,525.9584901238246,0.6466438274740357
-"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",10,199372.33333333334,821.0726723824959,0.646396342847262
-"3-year test, 365-day link",run to failure,20,616873.3333333334,1112.894124943309,1.0
-"3-year test, 365-day link",monitoring: SMART rule,20,301367.6666666667,2403.3851820574523,0.48854059720526094
-"3-year test, 365-day link","monitoring: landmark Cox, life rule",20,373311.6666666667,1664.0169269972387,0.6051674573926575
-"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",20,357173.6666666667,1733.0852065992985,0.5790064951205542
-"1-year test, 90-day link",run to failure,2,61687.333333333336,111.2894124943309,1.0
-"1-year test, 90-day link",monitoring: SMART rule,2,137833.66666666666,338.0315567122888,2.2343917173703947
-"1-year test, 90-day link","monitoring: landmark Cox, life rule",2,61212.666666666664,181.05892226933565,0.9923052814732359
-"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",2,60304.333333333336,168.25080485196298,0.9775804865396461
-"1-year test, 90-day link",run to failure,3,92531.0,166.93411874149635,1.0
-"1-year test, 90-day link",monitoring: SMART rule,3,158627.0,466.56510799672964,1.7143119603160022
-"1-year test, 90-day link","monitoring: landmark Cox, life rule",3,88191.33333333333,210.7138660205667,0.9531004023876682
-"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",3,86931.0,252.98023638221227,0.939479741924328
-"1-year test, 90-day link",run to failure,5,154218.33333333334,278.22353123582724,1.0
-"1-year test, 90-day link",monitoring: SMART rule,5,200213.66666666666,724.2349986940243,1.298248154672488
-"1-year test, 90-day link","monitoring: landmark Cox, life rule",5,136713.66666666666,994.0615339773153,0.8864942559790772
-"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",5,135677.0,698.0150428178464,0.8797721844571008
-"1-year test, 90-day link",run to failure,10,308436.6666666667,556.4470624716545,1.0
-"1-year test, 90-day link",monitoring: SMART rule,10,304180.3333333333,1369.2776684563776,0.9862003004398525
-"1-year test, 90-day link","monitoring: landmark Cox, life rule",10,253742.0,1910.3266736346432,0.8226713209627043
-"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",10,248010.0,1957.787782166392,0.8040872788578962
-"1-year test, 90-day link",run to failure,20,616873.3333333334,1112.894124943309,1.0
-"1-year test, 90-day link",monitoring: SMART rule,20,512113.6666666667,2660.0152881766176,0.8301763733235348
-"1-year test, 90-day link","monitoring: landmark Cox, life rule",20,475701.6666666667,3733.4228709501062,0.771149668759659
-"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",20,464320.0,3777.7867859369726,0.7526990954382855
-"3-year test, 365-day link","monitoring: landmark Cox, option to wait",2,58308.0,134.52509059651288,0.9452183592525748
-"3-year test, 365-day link","monitoring: landmark Cox, full renewal",2,56692.666666666664,202.42611820941815,0.9190325404459045
-"3-year test, 365-day link","monitoring: landmark Cox, option to wait",3,78475.33333333333,392.3331917303624,0.8480977546263774
-"3-year test, 365-day link","monitoring: landmark Cox, full renewal",3,84632.66666666667,530.6508582234965,0.9146412193391045
-"3-year test, 365-day link","monitoring: landmark Cox, option to wait",5,119500.66666666667,529.7559186392667,0.7748797700230193
-"3-year test, 365-day link","monitoring: landmark Cox, full renewal",5,118974.0,566.095398320813,0.7714646983173207
-"3-year test, 365-day link","monitoring: landmark Cox, option to wait",10,221404.66666666666,876.2444483894511,0.7178286195977563
-"3-year test, 365-day link","monitoring: landmark Cox, full renewal",10,295186.0,1183.4880650010798,0.9570392625174265
-"3-year test, 365-day link","monitoring: landmark Cox, option to wait",20,422108.0,2000.872809550872,0.6842701364947963
-"3-year test, 365-day link","monitoring: landmark Cox, full renewal",20,395175.0,1774.115836127957,0.640609633528223
-"1-year test, 90-day link","monitoring: landmark Cox, option to wait",2,60266.666666666664,92.77032571535649,0.9769698803644183
-"1-year test, 90-day link","monitoring: landmark Cox, full renewal",2,68669.66666666667,394.62682794424063,1.1131890933849198
-"1-year test, 90-day link","monitoring: landmark Cox, option to wait",3,87087.33333333333,234.3508765363026,0.9411692657956072
-"1-year test, 90-day link","monitoring: landmark Cox, full renewal",3,121384.33333333333,537.5949528532922,1.3118234249422716
-"1-year test, 90-day link","monitoring: landmark Cox, option to wait",5,136855.33333333334,316.7843640922534,0.8874128670391545
-"1-year test, 90-day link","monitoring: landmark Cox, full renewal",5,181422.66666666666,589.6247394176514,1.1764014222260646
-"1-year test, 90-day link","monitoring: landmark Cox, option to wait",10,248233.0,1669.041341609009,0.8048102797981217
-"1-year test, 90-day link","monitoring: landmark Cox, full renewal",10,297216.0,1267.099443611274,0.9636208405831559
-"1-year test, 90-day link","monitoring: landmark Cox, option to wait",20,467251.0,3759.107872886864,0.7574504760566728
-"1-year test, 90-day link","monitoring: landmark Cox, full renewal",20,521684.6666666667,2312.596016024704,0.8456917141282381
+"3-year test, 365-day link",run to failure,2,60057.333333333336,229.0356595234317,1.0
+"3-year test, 365-day link",monitoring: SMART rule,2,90054.0,415.52256256429683,1.4994671758097817
+"3-year test, 365-day link","monitoring: landmark Cox, life rule",2,55386.333333333336,178.08518560883533,0.9222243189840819
+"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",2,55356.333333333336,252.35755057721838,0.9217247963057523
+"3-year test, 365-day link",run to failure,3,90086.0,343.5534892851476,1.0
+"3-year test, 365-day link",monitoring: SMART rule,3,101488.66666666667,410.2856728345913,1.126575346520732
+"3-year test, 365-day link","monitoring: landmark Cox, life rule",3,75771.66666666667,311.6124730066711,0.8411036861073493
+"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",3,75771.66666666667,311.6124730066711,0.8411036861073493
+"3-year test, 365-day link",run to failure,5,150143.33333333334,572.5891488085792,1.0
+"3-year test, 365-day link",monitoring: SMART rule,5,124358.0,411.9842229988911,0.8282618830894922
+"3-year test, 365-day link","monitoring: landmark Cox, life rule",5,115327.33333333333,600.6332769114057,0.7681149124170237
+"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",5,115209.0,645.9465922195116,0.7673267766356592
+"3-year test, 365-day link",run to failure,10,300286.6666666667,1145.1782976171585,1.0
+"3-year test, 365-day link",monitoring: SMART rule,10,181531.33333333334,481.4813945868868,0.6045267855160624
+"3-year test, 365-day link","monitoring: landmark Cox, life rule",10,195937.0,596.726905711482,0.6524998334924406
+"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",10,195937.0,596.726905711482,0.6524998334924406
+"3-year test, 365-day link",run to failure,20,600573.3333333334,2290.356595234317,1.0
+"3-year test, 365-day link",monitoring: SMART rule,20,295878.0,779.20536445792,0.49265923672934747
+"3-year test, 365-day link","monitoring: landmark Cox, life rule",20,367893.0,762.5804875552482,0.612569655662367
+"3-year test, 365-day link","monitoring: landmark Cox, best in hindsight",20,347926.3333333333,530.4124181552817,0.5793236462935416
+"1-year test, 90-day link",run to failure,2,60057.333333333336,229.0356595234317,1.0
+"1-year test, 90-day link",monitoring: SMART rule,2,136021.0,352.2257798628601,2.2648524743023333
+"1-year test, 90-day link","monitoring: landmark Cox, life rule",2,59622.333333333336,280.68547047065573,0.9927569211642209
+"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",2,58740.666666666664,226.75390478078504,0.9780765046733121
+"1-year test, 90-day link",run to failure,3,90086.0,343.5534892851476,1.0
+"1-year test, 90-day link",monitoring: SMART rule,3,156275.66666666666,429.5163947200774,1.7347386571350338
+"1-year test, 90-day link","monitoring: landmark Cox, life rule",3,86043.66666666667,269.37210941991253,0.9551280628140518
+"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",3,84782.33333333333,380.18723457440456,0.9411266271488725
+"1-year test, 90-day link",run to failure,5,150143.33333333334,572.5891488085792,1.0
+"1-year test, 90-day link",monitoring: SMART rule,5,196785.0,584.1566570706868,1.3106476034011942
+"1-year test, 90-day link","monitoring: landmark Cox, life rule",5,133180.0,718.6536022312836,0.8870190706658082
+"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",5,132266.33333333334,575.4210052938051,0.8809337743933575
+"1-year test, 90-day link",run to failure,10,300286.6666666667,1145.1782976171585,1.0
+"1-year test, 90-day link",monitoring: SMART rule,10,298058.3333333333,970.8822448337045,0.9925793131008146
+"1-year test, 90-day link","monitoring: landmark Cox, life rule",10,246952.0,1117.7920200108783,0.8223874963923361
+"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",10,241689.0,1304.0180213478648,0.804860910685345
+"1-year test, 90-day link",run to failure,20,600573.3333333334,2290.356595234317,1.0
+"1-year test, 90-day link",monitoring: SMART rule,20,500605.0,1744.465247575887,0.8335451679506249
+"1-year test, 90-day link","monitoring: landmark Cox, life rule",20,464826.6666666667,1976.3909869591423,0.7739715383078392
+"1-year test, 90-day link","monitoring: landmark Cox, best in hindsight",20,453033.3333333333,1847.2889144184603,0.7543347467975046
+"3-year test, 365-day link","monitoring: landmark Cox, option to wait",2,56949.666666666664,267.3300082918738,0.9482550007770352
+"3-year test, 365-day link","monitoring: landmark Cox, full renewal",2,55230.0,204.39178065665948,0.9196212508047865
+"3-year test, 365-day link","monitoring: landmark Cox, option to wait",3,76746.33333333333,300.177169906929,0.8519229773031695
+"3-year test, 365-day link","monitoring: landmark Cox, full renewal",3,77647.0,318.854198655122,0.8619208312057367
+"3-year test, 365-day link","monitoring: landmark Cox, option to wait",5,117062.33333333333,439.15866532875486,0.7796705370423817
+"3-year test, 365-day link","monitoring: landmark Cox, full renewal",5,116647.0,513.1968433262231,0.776904291454832
+"3-year test, 365-day link","monitoring: landmark Cox, option to wait",10,216602.33333333334,740.4784489324003,0.7213185178607109
+"3-year test, 365-day link","monitoring: landmark Cox, full renewal",10,292504.0,918.5102068022978,0.9740825433474679
+"3-year test, 365-day link","monitoring: landmark Cox, option to wait",20,412203.3333333333,1679.9292643838708,0.6863497102768465
+"3-year test, 365-day link","monitoring: landmark Cox, full renewal",20,386982.6666666667,377.00044208638974,0.6443553937348756
+"1-year test, 90-day link","monitoring: landmark Cox, option to wait",2,58771.0,256.92216720244284,0.9785815776036232
+"1-year test, 90-day link","monitoring: landmark Cox, full renewal",2,66932.66666666667,380.6052197925474,1.1144794973691805
+"1-year test, 90-day link","monitoring: landmark Cox, option to wait",3,84960.0,388.6630931796843,0.9430988166862776
+"1-year test, 90-day link","monitoring: landmark Cox, full renewal",3,119984.0,570.3297291918071,1.3318828674821837
+"1-year test, 90-day link","monitoring: landmark Cox, option to wait",5,132712.0,427.14049211003163,0.8839020491530315
+"1-year test, 90-day link","monitoring: landmark Cox, full renewal",5,177358.33333333334,469.852459111723,1.1812601292098661
+"1-year test, 90-day link","monitoring: landmark Cox, option to wait",10,241669.0,1144.0799797216976,0.8047943076615678
+"1-year test, 90-day link","monitoring: landmark Cox, full renewal",10,290977.0,784.873875218178,0.9689974024820727
+"1-year test, 90-day link","monitoring: landmark Cox, option to wait",20,454732.6666666667,2170.753171904473,0.7571642652576427
+"1-year test, 90-day link","monitoring: landmark Cox, full renewal",20,510860.6666666667,1998.9490572131479,0.8506216282219212

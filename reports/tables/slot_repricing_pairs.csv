@@ -1,241 +1,241 @@
 design,link_d,cost_ratio,scenario,policy,against,point_pts,lo_pts,hi_pts,clear
-"3-year test, 365-day link",365,2,fresh,landmark: life rule,run to failure,-4.329619385402927,-10.752809488178237,3.7110097919700333,False
-"3-year test, 365-day link",365,2,fresh,landmark: life rule,SMART rule,-54.78282754396649,-82.6743219994394,-30.968932021870636,True
-"3-year test, 365-day link",365,2,fresh,recal: life rule,SMART rule,-46.74217378541555,-71.66488118131795,-26.92910797818164,True
+"3-year test, 365-day link",365,2,fresh,landmark: life rule,run to failure,-4.572546467768149,-10.242959730210243,3.507080545900559,False
+"3-year test, 365-day link",365,2,fresh,landmark: life rule,SMART rule,-55.29351151594797,-83.28452000462778,-31.93421446935015,True
+"3-year test, 365-day link",365,2,fresh,recal: life rule,SMART rule,-47.045239664535245,-74.2796713863729,-27.6231887799004,True
 "3-year test, 365-day link",365,2,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "3-year test, 365-day link",365,2,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"3-year test, 365-day link",365,2,fresh,SMART rule,run to failure,50.45320815856356,26.81917075992134,81.21136014986243,True
-"3-year test, 365-day link",365,2,every removal,landmark: life rule,run to failure,-3.5827837944200898,-9.898911442496676,4.828167940407994,False
-"3-year test, 365-day link",365,2,every removal,landmark: life rule,SMART rule,-58.336381666859474,-87.49814913008761,-34.90808780510261,True
-"3-year test, 365-day link",365,2,every removal,recal: life rule,SMART rule,-49.88127908302804,-75.82828403775216,-29.25990513626912,True
-"3-year test, 365-day link",365,2,every removal,landmark: repriced life rule,landmark: life rule,0.0024125830786211034,-0.01611821223263277,0.026330419526822014,False
-"3-year test, 365-day link",365,2,every removal,recal: repriced life rule,recal: life rule,-0.39157952518644934,-0.7881421704482314,-0.04214900062247029,True
-"3-year test, 365-day link",365,2,every removal,SMART rule,run to failure,54.75359787243939,30.677764241770188,84.83355765041763,True
-"3-year test, 365-day link",365,2,failures only,landmark: life rule,run to failure,-4.626771918194125,-10.792596311854194,4.234952693909922,False
-"3-year test, 365-day link",365,2,failures only,landmark: life rule,SMART rule,-53.879265481881404,-82.13976266349485,-31.506982154624026,True
-"3-year test, 365-day link",365,2,failures only,recal: life rule,SMART rule,-46.061137712029605,-71.20215358431854,-24.319818537615983,True
-"3-year test, 365-day link",365,2,failures only,landmark: repriced life rule,landmark: life rule,0.0043223162681234415,-0.015135017096844039,0.025251278778810785,False
+"3-year test, 365-day link",365,2,fresh,SMART rule,run to failure,50.72096504817982,26.548744996369226,80.72691165736562,True
+"3-year test, 365-day link",365,2,every removal,landmark: life rule,run to failure,-3.7346303576291433,-9.628502507626393,4.530172589596716,False
+"3-year test, 365-day link",365,2,every removal,landmark: life rule,SMART rule,-59.36138892473029,-89.75785273962467,-35.38495648136994,True
+"3-year test, 365-day link",365,2,every removal,recal: life rule,SMART rule,-50.636568540274276,-79.11413659848206,-30.327824006447827,True
+"3-year test, 365-day link",365,2,every removal,landmark: repriced life rule,landmark: life rule,-0.010350658947054777,-0.046336032559728485,0.016290589361095942,False
+"3-year test, 365-day link",365,2,every removal,recal: repriced life rule,recal: life rule,-0.19741368772767096,-0.6173623641122838,0.19735656307586844,False
+"3-year test, 365-day link",365,2,every removal,SMART rule,run to failure,55.626758567101156,32.250512291912685,87.78934861490467,True
+"3-year test, 365-day link",365,2,failures only,landmark: life rule,run to failure,-4.882205552133245,-11.311616294586276,3.1899738302001555,False
+"3-year test, 365-day link",365,2,failures only,landmark: life rule,SMART rule,-54.333134048588136,-81.86770533390359,-30.03799148883984,True
+"3-year test, 365-day link",365,2,failures only,recal: life rule,SMART rule,-46.3282044518573,-72.881297154019,-26.479453042900694,True
+"3-year test, 365-day link",365,2,failures only,landmark: repriced life rule,landmark: life rule,-0.008713861164469748,-0.041157294949243015,0.01778558648777646,False
 "3-year test, 365-day link",365,2,failures only,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"3-year test, 365-day link",365,2,failures only,SMART rule,run to failure,49.252493563687274,27.539088543154136,78.76083538519944,True
-"3-year test, 365-day link",365,2,measured split,landmark: life rule,run to failure,-4.942413694580467,-11.415870083371182,3.1299219288321747,False
-"3-year test, 365-day link",365,2,measured split,landmark: life rule,SMART rule,-52.64290872928438,-80.50897062725265,-28.76426048864484,True
-"3-year test, 365-day link",365,2,measured split,recal: life rule,SMART rule,-45.00966769810074,-70.47477732724786,-23.975196114095993,True
-"3-year test, 365-day link",365,2,measured split,landmark: repriced life rule,landmark: life rule,0.0049999829137097615,-0.01172607691237824,0.02818632704586751,False
-"3-year test, 365-day link",365,2,measured split,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"3-year test, 365-day link",365,2,measured split,SMART rule,run to failure,47.70049503470391,24.259029234984116,76.27320390382242,True
-"3-year test, 365-day link",365,3,fresh,landmark: life rule,run to failure,-11.907424424789646,-21.795996350441413,-0.9642719693705271,True
-"3-year test, 365-day link",365,3,fresh,landmark: life rule,SMART rule,-20.202634596018044,-41.16626097909307,-4.3376445029367385,True
-"3-year test, 365-day link",365,3,fresh,recal: life rule,SMART rule,-19.431914935016884,-39.077262262139605,-5.1079148976194375,True
+"3-year test, 365-day link",365,2,failures only,SMART rule,run to failure,49.450928496454885,25.8188602241344,79.55472639390996,True
+"3-year test, 365-day link",365,2,measured split,landmark: life rule,run to failure,-5.180171947133284,-10.848877499071088,2.486938776892377,False
+"3-year test, 365-day link",365,2,measured split,landmark: life rule,SMART rule,-53.12792497987854,-82.60600842477889,-27.5676828530768,True
+"3-year test, 365-day link",365,2,measured split,recal: life rule,SMART rule,-45.301372257871456,-72.72186905543235,-23.97559470915861,True
+"3-year test, 365-day link",365,2,measured split,landmark: repriced life rule,landmark: life rule,-0.008220550429988246,-0.03969194487066517,0.019715341884142455,False
+"3-year test, 365-day link",365,2,measured split,recal: repriced life rule,recal: life rule,-0.10244460944990853,-0.507417093338549,0.25138919885527966,False
+"3-year test, 365-day link",365,2,measured split,SMART rule,run to failure,47.94775303274526,23.560296464861864,77.75331630253093,True
+"3-year test, 365-day link",365,3,fresh,landmark: life rule,run to failure,-11.945388649276723,-21.194146508585952,-1.400139113889221,True
+"3-year test, 365-day link",365,3,fresh,landmark: life rule,SMART rule,-20.574333471968774,-40.95912078016698,-2.640205639129581,True
+"3-year test, 365-day link",365,3,fresh,recal: life rule,SMART rule,-19.608306614259174,-38.68842332263301,-4.208282906988937,True
 "3-year test, 365-day link",365,3,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "3-year test, 365-day link",365,3,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"3-year test, 365-day link",365,3,fresh,SMART rule,run to failure,8.295210171228398,-7.699690462139573,29.834143955111955,False
-"3-year test, 365-day link",365,3,every removal,landmark: life rule,run to failure,-10.52852428849367,-19.382480783050433,0.6319015207484446,False
-"3-year test, 365-day link",365,3,every removal,landmark: life rule,SMART rule,-24.342780351544942,-45.00277412320641,-6.50997814748453,True
-"3-year test, 365-day link",365,3,every removal,recal: life rule,SMART rule,-22.97484936814407,-42.62387026229018,-6.990366544087575,True
-"3-year test, 365-day link",365,3,every removal,landmark: repriced life rule,landmark: life rule,-0.3197397194536377,-1.5188096961759538,0.4039581834941758,False
-"3-year test, 365-day link",365,3,every removal,recal: repriced life rule,recal: life rule,0.003513702283122774,-0.14597434155639186,0.11997875714383699,False
-"3-year test, 365-day link",365,3,every removal,SMART rule,run to failure,13.814256063051273,-3.2002547395066676,34.74130943722857,False
-"3-year test, 365-day link",365,3,failures only,landmark: life rule,run to failure,-12.010725895183942,-21.18247308401808,-0.9708933515773728,True
-"3-year test, 365-day link",365,3,failures only,landmark: life rule,SMART rule,-20.32387764948277,-39.99946722168075,-3.986857646723914,True
-"3-year test, 365-day link",365,3,failures only,recal: life rule,SMART rule,-19.585183834866662,-37.4063265485371,-4.602684287656028,True
-"3-year test, 365-day link",365,3,failures only,landmark: repriced life rule,landmark: life rule,-0.01247461208027586,-0.2633373437023749,0.15872881494156157,False
-"3-year test, 365-day link",365,3,failures only,recal: repriced life rule,recal: life rule,0.025556496600958944,-0.12884795581056224,0.13952417799680872,False
-"3-year test, 365-day link",365,3,failures only,SMART rule,run to failure,8.313151754298826,-7.281439544735564,30.146065974702076,False
-"3-year test, 365-day link",365,3,measured split,landmark: life rule,run to failure,-12.136212217103001,-21.714170415653403,-1.2193947355749528,True
-"3-year test, 365-day link",365,3,measured split,landmark: life rule,SMART rule,-20.04844607246003,-41.54976766828582,-3.6305022010375163,True
-"3-year test, 365-day link",365,3,measured split,recal: life rule,SMART rule,-19.345596498220402,-39.27605840129242,-4.588333716458217,True
-"3-year test, 365-day link",365,3,measured split,landmark: repriced life rule,landmark: life rule,-0.010583310595086184,-0.26738904756942716,0.15584039679908132,False
-"3-year test, 365-day link",365,3,measured split,recal: repriced life rule,recal: life rule,0.02729925519598481,-0.12150582817739264,0.13638229794650603,False
-"3-year test, 365-day link",365,3,measured split,SMART rule,run to failure,7.9122338553570275,-7.5360740558570285,29.940792160558953,False
-"3-year test, 365-day link",365,5,fresh,landmark: life rule,run to failure,-23.144004801720616,-33.55499857202649,-11.01130344574708,True
-"3-year test, 365-day link",365,5,fresh,landmark: life rule,SMART rule,2.2871834169189906,-13.494421976028876,15.434241280212495,False
-"3-year test, 365-day link",365,5,fresh,recal: life rule,SMART rule,-3.1329932204204103,-14.613984910485616,7.0997076950159,False
+"3-year test, 365-day link",365,3,fresh,SMART rule,run to failure,8.628944822692054,-8.138395691180449,28.24651273940071,False
+"3-year test, 365-day link",365,3,every removal,landmark: life rule,run to failure,-10.396329800635865,-19.94385635841002,1.5108375138371506,False
+"3-year test, 365-day link",365,3,every removal,landmark: life rule,SMART rule,-25.321132639807956,-46.209314539718484,-7.769306203252822,True
+"3-year test, 365-day link",365,3,every removal,recal: life rule,SMART rule,-23.691942018735823,-44.06642225977408,-7.605400672695708,True
+"3-year test, 365-day link",365,3,every removal,landmark: repriced life rule,landmark: life rule,-0.2608947987509204,-1.4891560147570593,0.37909538793842384,False
+"3-year test, 365-day link",365,3,every removal,recal: repriced life rule,recal: life rule,0.01448429280388166,-0.9367093753492232,0.7731952371812567,False
+"3-year test, 365-day link",365,3,every removal,SMART rule,run to failure,14.924802839172093,-1.3577183621133955,36.485070441352015,False
+"3-year test, 365-day link",365,3,failures only,landmark: life rule,run to failure,-12.03545057250343,-21.111818110333488,-0.8912842947168561,True
+"3-year test, 365-day link",365,3,failures only,landmark: life rule,SMART rule,-20.784423341028898,-42.085906798256715,-3.8624283754647104,True
+"3-year test, 365-day link",365,3,failures only,recal: life rule,SMART rule,-19.844964122059537,-39.44934354346054,-3.878745907069855,True
+"3-year test, 365-day link",365,3,failures only,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
+"3-year test, 365-day link",365,3,failures only,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
+"3-year test, 365-day link",365,3,failures only,SMART rule,run to failure,8.748972768525467,-7.657194614717267,30.396989829672016,False
+"3-year test, 365-day link",365,3,measured split,landmark: life rule,run to failure,-12.122671125143086,-21.292208337754605,-1.9522017962270957,True
+"3-year test, 365-day link",365,3,measured split,landmark: life rule,SMART rule,-20.600258342247766,-41.882899518522784,-4.474557845425532,True
+"3-year test, 365-day link",365,3,measured split,recal: life rule,SMART rule,-19.681608203019675,-39.409854351557236,-5.074423052209666,True
+"3-year test, 365-day link",365,3,measured split,landmark: repriced life rule,landmark: life rule,-0.15454970575029248,-1.229194202904446,0.4494985048308835,False
+"3-year test, 365-day link",365,3,measured split,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
+"3-year test, 365-day link",365,3,measured split,SMART rule,run to failure,8.477587217104679,-7.2335470676820615,31.230702265811228,False
+"3-year test, 365-day link",365,5,fresh,landmark: life rule,run to failure,-22.93356990115299,-33.51830905649318,-11.330922322924657,True
+"3-year test, 365-day link",365,5,fresh,landmark: life rule,SMART rule,2.1111014565461845,-13.560641577349898,16.697007165872986,False
+"3-year test, 365-day link",365,5,fresh,recal: life rule,SMART rule,-3.37874067843192,-14.441627992439473,7.271706023147419,False
 "3-year test, 365-day link",365,5,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "3-year test, 365-day link",365,5,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"3-year test, 365-day link",365,5,fresh,SMART rule,run to failure,-25.43118821863961,-35.70878803378472,-11.239317409098067,True
-"3-year test, 365-day link",365,5,every removal,landmark: life rule,run to failure,-20.774390157433345,-31.731369339769703,-8.620292885878914,True
-"3-year test, 365-day link",365,5,every removal,landmark: life rule,SMART rule,-1.8371727729733434,-17.523608531514878,12.09969875139988,False
-"3-year test, 365-day link",365,5,every removal,recal: life rule,SMART rule,-6.013053854685655,-18.311420025512014,4.5692479780722195,False
-"3-year test, 365-day link",365,5,every removal,landmark: repriced life rule,landmark: life rule,0.4120829844696331,-0.7816402409274988,1.3401885023034197,False
-"3-year test, 365-day link",365,5,every removal,recal: repriced life rule,recal: life rule,0.16136660647336265,-0.5902834194342975,0.9161100375465744,False
-"3-year test, 365-day link",365,5,every removal,SMART rule,run to failure,-18.937217384460002,-29.665695075738086,-4.085149677892734,True
-"3-year test, 365-day link",365,5,failures only,landmark: life rule,run to failure,-22.86662434000484,-33.94437815893207,-10.778705178446137,True
-"3-year test, 365-day link",365,5,failures only,landmark: life rule,SMART rule,1.5716973532067822,-14.071164145453576,15.968603862348312,False
-"3-year test, 365-day link",365,5,failures only,recal: life rule,SMART rule,-3.686177576327427,-14.664497294731316,6.8415492016518815,False
-"3-year test, 365-day link",365,5,failures only,landmark: repriced life rule,landmark: life rule,0.1253669372611526,-0.12943501050132936,0.29878906711226194,False
-"3-year test, 365-day link",365,5,failures only,recal: repriced life rule,recal: life rule,0.16286218288588425,-0.3451154543965149,0.6477299102074429,False
-"3-year test, 365-day link",365,5,failures only,SMART rule,run to failure,-24.43832169321162,-35.4395507721807,-11.456963776479254,True
-"3-year test, 365-day link",365,5,measured split,landmark: life rule,run to failure,-22.670689905023362,-34.379308657592794,-11.20608611829708,True
-"3-year test, 365-day link",365,5,measured split,landmark: life rule,SMART rule,1.2476851830984472,-13.478156326803088,14.476666358747638,False
-"3-year test, 365-day link",365,5,measured split,recal: life rule,SMART rule,-3.893939575600746,-14.518711404037374,6.395472828695448,False
-"3-year test, 365-day link",365,5,measured split,landmark: repriced life rule,landmark: life rule,0.19595928517363162,-0.09746740370750928,0.41273802845581126,False
-"3-year test, 365-day link",365,5,measured split,recal: repriced life rule,recal: life rule,0.3132614715389743,-0.37175904850007974,0.988777553717884,False
-"3-year test, 365-day link",365,5,measured split,SMART rule,run to failure,-23.918375088121813,-35.16251698430895,-10.125992662685821,True
-"3-year test, 365-day link",365,10,fresh,landmark: life rule,run to failure,-34.80832437162736,-48.579393911609266,-18.892213510885345,True
-"3-year test, 365-day link",365,10,fresh,landmark: life rule,SMART rule,15.917662639412901,2.7090988740199045,28.957904717593575,True
-"3-year test, 365-day link",365,10,fresh,recal: life rule,SMART rule,5.1040466743878365,-1.5274629334198915,15.894291117384475,False
+"3-year test, 365-day link",365,5,fresh,SMART rule,run to failure,-25.044671357699173,-35.35639013548126,-11.540244145191387,True
+"3-year test, 365-day link",365,5,every removal,landmark: life rule,run to failure,-20.26632359503306,-31.523824963421262,-9.41169905148271,True
+"3-year test, 365-day link",365,5,every removal,landmark: life rule,SMART rule,-2.629561851862033,-18.806342131298788,11.071555726192235,False
+"3-year test, 365-day link",365,5,every removal,recal: life rule,SMART rule,-6.7728918720488736,-19.105837356036197,4.196006202572339,False
+"3-year test, 365-day link",365,5,every removal,landmark: repriced life rule,landmark: life rule,0.3041452826536532,-0.9820863646022814,1.152507360459381,False
+"3-year test, 365-day link",365,5,every removal,recal: repriced life rule,recal: life rule,0.19079314054700272,-0.5445210829225361,1.034542595339216,False
+"3-year test, 365-day link",365,5,every removal,SMART rule,run to failure,-17.63676174317103,-29.23107852788381,-3.2448120733008476,True
+"3-year test, 365-day link",365,5,failures only,landmark: life rule,run to failure,-22.586607588275278,-33.595155087600006,-11.019125755521499,True
+"3-year test, 365-day link",365,5,failures only,landmark: life rule,SMART rule,1.225984225542356,-14.231188851920777,14.96468623608745,False
+"3-year test, 365-day link",365,5,failures only,recal: life rule,SMART rule,-4.0713495880709685,-15.575372038280468,6.725717413766167,False
+"3-year test, 365-day link",365,5,failures only,landmark: repriced life rule,landmark: life rule,0.12800408728530382,-0.18229325267659835,0.3468641632494339,False
+"3-year test, 365-day link",365,5,failures only,recal: repriced life rule,recal: life rule,0.19176691182177588,-0.2051301314576693,0.5797719745613004,False
+"3-year test, 365-day link",365,5,failures only,SMART rule,run to failure,-23.812591813817633,-34.60136133483247,-9.403307384052372,True
+"3-year test, 365-day link",365,5,measured split,landmark: life rule,run to failure,-22.317983330902198,-32.67040791821101,-11.36233796136256,True
+"3-year test, 365-day link",365,5,measured split,landmark: life rule,SMART rule,0.7805621045063971,-14.5693408335024,15.646213058762111,False
+"3-year test, 365-day link",365,5,measured split,recal: life rule,SMART rule,-4.368809900399358,-14.767335434439806,6.026696981391132,False
+"3-year test, 365-day link",365,5,measured split,landmark: repriced life rule,landmark: life rule,0.17865468239700413,-0.16718027502659047,0.4363881440397263,False
+"3-year test, 365-day link",365,5,measured split,recal: repriced life rule,recal: life rule,0.3673179526825227,-0.3419707204213286,1.112213666805674,False
+"3-year test, 365-day link",365,5,measured split,SMART rule,run to failure,-23.098545435408596,-33.60187513717472,-10.113029669872532,True
+"3-year test, 365-day link",365,10,fresh,landmark: life rule,run to failure,-35.65334353389307,-49.02846196352779,-22.942476535825225,True
+"3-year test, 365-day link",365,10,fresh,landmark: life rule,SMART rule,14.646539959099478,1.8020274760774064,26.53732864028228,True
+"3-year test, 365-day link",365,10,fresh,recal: life rule,SMART rule,4.5188677739065275,-2.0264555105644826,13.706005699634112,False
 "3-year test, 365-day link",365,10,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "3-year test, 365-day link",365,10,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"3-year test, 365-day link",365,10,fresh,SMART rule,run to failure,-50.72598701104026,-57.559644557105024,-41.909426660609455,True
-"3-year test, 365-day link",365,10,every removal,landmark: life rule,run to failure,-30.45766540905461,-43.954403471039356,-13.13247145043944,True
-"3-year test, 365-day link",365,10,every removal,landmark: life rule,SMART rule,13.043157061038656,-1.203096642587717,25.92013831360415,False
-"3-year test, 365-day link",365,10,every removal,recal: life rule,SMART rule,4.378108665092333,-3.7249720662906785,17.348172210407462,False
-"3-year test, 365-day link",365,10,every removal,landmark: repriced life rule,landmark: life rule,-2.3383866232376254,-14.692427051514722,3.498734457952794,False
-"3-year test, 365-day link",365,10,every removal,recal: repriced life rule,recal: life rule,-3.270050271275144,-15.256329052225537,3.387221170070119,False
-"3-year test, 365-day link",365,10,every removal,SMART rule,run to failure,-43.50082247009327,-51.15762749130846,-33.22850109380226,True
-"3-year test, 365-day link",365,10,failures only,landmark: life rule,run to failure,-33.96558680813724,-49.14057173145717,-19.298682080618814,True
-"3-year test, 365-day link",365,10,failures only,landmark: life rule,SMART rule,15.036339970707703,1.1544539078804708,26.885462252044512,True
-"3-year test, 365-day link",365,10,failures only,recal: life rule,SMART rule,4.699770592641507,-2.5231412733165346,15.712525379164635,False
+"3-year test, 365-day link",365,10,fresh,SMART rule,run to failure,-50.29988349299254,-57.18297363737098,-42.26497708868965,True
+"3-year test, 365-day link",365,10,every removal,landmark: life rule,run to failure,-30.98729354393608,-43.94524117408305,-18.048346468307862,True
+"3-year test, 365-day link",365,10,every removal,landmark: life rule,SMART rule,11.070641635992132,-1.92031068510972,22.794381679888044,False
+"3-year test, 365-day link",365,10,every removal,recal: life rule,SMART rule,3.352665281486312,-4.471290577919156,13.711957133167607,False
+"3-year test, 365-day link",365,10,every removal,landmark: repriced life rule,landmark: life rule,-0.9571901905708993,-8.464948216227425,3.4670366695350276,False
+"3-year test, 365-day link",365,10,every removal,recal: repriced life rule,recal: life rule,-3.379090635821509,-13.34915363552904,3.3104210411755406,False
+"3-year test, 365-day link",365,10,every removal,SMART rule,run to failure,-42.05793517992821,-50.29614382549442,-32.657095210044154,True
+"3-year test, 365-day link",365,10,failures only,landmark: life rule,run to failure,-34.6619795307878,-47.76226450794092,-21.19662931233187,True
+"3-year test, 365-day link",365,10,failures only,landmark: life rule,SMART rule,13.571785719786925,0.5196649007663297,26.186374727340578,True
+"3-year test, 365-day link",365,10,failures only,recal: life rule,SMART rule,3.9887174360290847,-2.652226723635938,14.09452440955701,False
 "3-year test, 365-day link",365,10,failures only,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
-"3-year test, 365-day link",365,10,failures only,recal: repriced life rule,recal: life rule,0.09049479823412078,-0.11863068667486035,0.37758145594427145,False
-"3-year test, 365-day link",365,10,failures only,SMART rule,run to failure,-49.00192677884495,-56.16444163988721,-40.592775514131255,True
-"3-year test, 365-day link",365,10,measured split,landmark: life rule,run to failure,-33.19042153619992,-47.22079066311497,-18.47546751630138,True
-"3-year test, 365-day link",365,10,measured split,landmark: life rule,SMART rule,14.600910259530396,1.1744371369858313,27.029372581859352,True
-"3-year test, 365-day link",365,10,measured split,recal: life rule,SMART rule,4.652960281102511,-2.5608862314803487,16.08796208620471,False
-"3-year test, 365-day link",365,10,measured split,landmark: repriced life rule,landmark: life rule,-1.9275126484637393,-9.607392187780679,1.7346332625075451,False
-"3-year test, 365-day link",365,10,measured split,recal: repriced life rule,recal: life rule,-1.941774086180792,-8.557251995871827,1.7330297423814245,False
-"3-year test, 365-day link",365,10,measured split,SMART rule,run to failure,-47.79133179573031,-54.63138437951988,-37.9521470652566,True
-"3-year test, 365-day link",365,20,fresh,landmark: life rule,run to failure,-36.797532367297286,-60.76280908380494,5.1692491422918465,False
-"3-year test, 365-day link",365,20,fresh,landmark: life rule,SMART rule,26.575854039943344,4.936653042404873,64.70999407544063,True
-"3-year test, 365-day link",365,20,fresh,recal: life rule,SMART rule,17.88062728717518,-0.12302055786762965,61.13541124350719,False
+"3-year test, 365-day link",365,10,failures only,recal: repriced life rule,recal: life rule,-2.127657401938789,-9.355152606306302,1.9597297869073866,False
+"3-year test, 365-day link",365,10,failures only,SMART rule,run to failure,-48.23376525057473,-55.29829293720291,-39.372658370457536,True
+"3-year test, 365-day link",365,10,measured split,landmark: life rule,run to failure,-33.79435390393798,-46.86726134344522,-20.011628237343306,True
+"3-year test, 365-day link",365,10,measured split,landmark: life rule,SMART rule,12.986291020855237,0.5233994588897063,24.66143840896748,True
+"3-year test, 365-day link",365,10,measured split,recal: life rule,SMART rule,3.8602481950178382,-3.3212020210933093,13.43650128947659,False
+"3-year test, 365-day link",365,10,measured split,landmark: repriced life rule,landmark: life rule,-0.7843174290157151,-5.609873047421486,1.7920964102492996,False
+"3-year test, 365-day link",365,10,measured split,recal: repriced life rule,recal: life rule,-2.272634942414654,-9.283937796114083,1.753335500104384,False
+"3-year test, 365-day link",365,10,measured split,SMART rule,run to failure,-46.780644924793215,-53.70906049671454,-38.11009164192401,True
+"3-year test, 365-day link",365,20,fresh,landmark: life rule,run to failure,-36.63833259040582,-60.39489016913941,5.191239078382396,False
+"3-year test, 365-day link",365,20,fresh,landmark: life rule,SMART rule,26.289156970233346,4.599940893465512,63.23294792775784,True
+"3-year test, 365-day link",365,20,fresh,recal: life rule,SMART rule,17.73648641457112,-0.014783323305726563,59.32964840401406,False
 "3-year test, 365-day link",365,20,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "3-year test, 365-day link",365,20,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"3-year test, 365-day link",365,20,fresh,SMART rule,run to failure,-63.37338640724063,-69.04550110216583,-55.90117670571712,True
-"3-year test, 365-day link",365,20,every removal,landmark: life rule,run to failure,-24.689295206876622,-53.93872734639066,39.075577210812384,False
-"3-year test, 365-day link",365,20,every removal,landmark: life rule,SMART rule,31.09332980603329,4.102915424987573,87.69099995432794,True
-"3-year test, 365-day link",365,20,every removal,recal: life rule,SMART rule,24.61391058454097,-0.4667078127034999,87.68559855086393,False
-"3-year test, 365-day link",365,20,every removal,landmark: repriced life rule,landmark: life rule,-11.099428546185377,-47.8959947172826,6.817134192959699,False
-"3-year test, 365-day link",365,20,every removal,recal: repriced life rule,recal: life rule,-16.071138592276167,-56.557577934310615,0.3233161014578976,False
-"3-year test, 365-day link",365,20,every removal,SMART rule,run to failure,-55.78262501290992,-61.802152724754656,-47.83331663171291,True
-"3-year test, 365-day link",365,20,failures only,landmark: life rule,run to failure,-34.25584541583984,-58.89164252720036,9.591116779677728,False
-"3-year test, 365-day link",365,20,failures only,landmark: life rule,SMART rule,27.027883905821877,4.568313479971686,65.09238170204439,True
-"3-year test, 365-day link",365,20,failures only,recal: life rule,SMART rule,18.93181439087268,-0.2590151585210959,61.80233158546868,False
-"3-year test, 365-day link",365,20,failures only,landmark: repriced life rule,landmark: life rule,0.04729186895370138,-0.6106398479155865,0.5107308825109876,False
-"3-year test, 365-day link",365,20,failures only,recal: repriced life rule,recal: life rule,-2.311331646268452,-7.439150153813706,-0.0020286069365716333,True
-"3-year test, 365-day link",365,20,failures only,SMART rule,run to failure,-61.28372932166171,-66.76847116761563,-54.13756826572877,True
-"3-year test, 365-day link",365,20,measured split,landmark: life rule,run to failure,-31.29055329303112,-57.958867798165834,16.03812844222934,False
-"3-year test, 365-day link",365,20,measured split,landmark: life rule,SMART rule,28.437256856503566,4.059684602543909,72.06870967993191,True
-"3-year test, 365-day link",365,20,measured split,recal: life rule,SMART rule,20.81829661637039,-0.33989516455827085,70.89429296091403,False
-"3-year test, 365-day link",365,20,measured split,landmark: repriced life rule,landmark: life rule,-2.988812403093271,-15.574403490945194,3.3050807904403405,False
-"3-year test, 365-day link",365,20,measured split,recal: repriced life rule,recal: life rule,-6.400733847150881,-21.65460660193873,-0.00013356349262401396,True
-"3-year test, 365-day link",365,20,measured split,SMART rule,run to failure,-59.72781014953468,-65.98194078310489,-52.97727728263946,True
-"1-year test, 90-day link",90,2,fresh,landmark: life rule,run to failure,-1.9269442932594905,-4.928886575699606,1.2469639336007714,False
-"1-year test, 90-day link",90,2,fresh,landmark: life rule,SMART rule,-216.57340462403704,-324.3545960638473,-136.40818073521694,True
-"1-year test, 90-day link",90,2,fresh,recal: life rule,SMART rule,-216.09569372716248,-323.01274745046334,-136.15664003566152,True
+"3-year test, 365-day link",365,20,fresh,SMART rule,run to failure,-62.92748956063917,-68.50404113633714,-55.92350719936215,True
+"3-year test, 365-day link",365,20,every removal,landmark: life rule,run to failure,-23.187156614726106,-53.15267400806186,29.911025785899724,False
+"3-year test, 365-day link",365,20,every removal,landmark: life rule,SMART rule,31.081365283580638,2.865900196567964,79.68563772216795,True
+"3-year test, 365-day link",365,20,every removal,recal: life rule,SMART rule,25.507309151284655,-0.5658505082674139,80.62047498086845,False
+"3-year test, 365-day link",365,20,every removal,landmark: repriced life rule,landmark: life rule,-12.349224974896126,-47.45811318059131,6.44529144243308,False
+"3-year test, 365-day link",365,20,every removal,recal: repriced life rule,recal: life rule,-16.781036825367902,-54.229812316017515,0.6157378502852422,False
+"3-year test, 365-day link",365,20,every removal,SMART rule,run to failure,-54.268521898306744,-60.48126844649363,-46.92870800847086,True
+"3-year test, 365-day link",365,20,failures only,landmark: life rule,run to failure,-33.6861702541238,-57.58738376762025,5.302156866327395,False
+"3-year test, 365-day link",365,20,failures only,landmark: life rule,SMART rule,26.758181714829416,4.612521923766603,61.40392599097689,True
+"3-year test, 365-day link",365,20,failures only,recal: life rule,SMART rule,19.057365205659,-0.26996384850594296,61.08438382067597,False
+"3-year test, 365-day link",365,20,failures only,landmark: repriced life rule,landmark: life rule,-2.6443463492190755,-13.13503747541529,3.473597566225727,False
+"3-year test, 365-day link",365,20,failures only,recal: repriced life rule,recal: life rule,-2.037850502952525,-6.490556254120104,0.03507804095772476,False
+"3-year test, 365-day link",365,20,failures only,SMART rule,run to failure,-60.44435196895323,-66.0650561823722,-53.615320802106964,True
+"3-year test, 365-day link",365,20,measured split,landmark: life rule,run to failure,-30.29873000619788,-56.144356567865024,17.92533064250442,False
+"3-year test, 365-day link",365,20,measured split,landmark: life rule,SMART rule,28.322964663287703,4.4904434123105155,73.24379348896903,True
+"3-year test, 365-day link",365,20,measured split,recal: life rule,SMART rule,21.29048606887411,-0.3262416784975658,73.28318394461652,False
+"3-year test, 365-day link",365,20,measured split,landmark: repriced life rule,landmark: life rule,-8.628732616227344,-38.88429630170448,5.875987938148486,False
+"3-year test, 365-day link",365,20,measured split,recal: repriced life rule,recal: life rule,-11.708015042217923,-40.557893716937855,0.11411007731939196,False
+"3-year test, 365-day link",365,20,measured split,SMART rule,run to failure,-58.621694669485585,-64.47523686006497,-51.010087162012546,True
+"1-year test, 90-day link",90,2,fresh,landmark: life rule,run to failure,-2.1153669736298197,-5.184147147726946,1.0199404547829705,False
+"1-year test, 90-day link",90,2,fresh,landmark: life rule,SMART rule,-216.01031237429385,-307.60393595728215,-135.2790194979307,True
+"1-year test, 90-day link",90,2,fresh,recal: life rule,SMART rule,-215.44958480929867,-306.6783468730467,-135.056460298198,True
 "1-year test, 90-day link",90,2,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,2,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,2,fresh,SMART rule,run to failure,214.64646033077756,136.01573874420805,322.61383364663885,True
-"1-year test, 90-day link",90,2,every removal,landmark: life rule,run to failure,-1.5331087369022853,-4.600989250635189,1.5966794968986044,False
-"1-year test, 90-day link",90,2,every removal,landmark: life rule,SMART rule,-223.6051590814086,-324.3803951207958,-139.7610550017213,True
-"1-year test, 90-day link",90,2,every removal,recal: life rule,SMART rule,-223.03828772459835,-322.92850645177964,-139.92611518311531,True
-"1-year test, 90-day link",90,2,every removal,landmark: repriced life rule,landmark: life rule,-0.1791989991476787,-0.35575785611058147,-0.009503548934716869,True
+"1-year test, 90-day link",90,2,fresh,SMART rule,run to failure,213.894945400664,132.1640679466351,305.99480702709985,True
+"1-year test, 90-day link",90,2,every removal,landmark: life rule,run to failure,-1.6697459877748646,-4.840002907358394,1.7109688752652397,False
+"1-year test, 90-day link",90,2,every removal,landmark: life rule,SMART rule,-224.06942888805142,-318.46877696325373,-139.92239070162478,True
+"1-year test, 90-day link",90,2,every removal,recal: life rule,SMART rule,-223.41458266078615,-317.50513422100715,-139.5129749601067,True
+"1-year test, 90-day link",90,2,every removal,landmark: repriced life rule,landmark: life rule,-0.049603831113579695,-0.2747921258990224,0.1344843162418717,False
 "1-year test, 90-day link",90,2,every removal,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,2,every removal,SMART rule,run to failure,222.0720503445063,137.7502149265121,323.92713277966936,True
-"1-year test, 90-day link",90,2,failures only,landmark: life rule,run to failure,-2.1487721494879426,-5.504237516727653,0.9276322912079912,False
-"1-year test, 90-day link",90,2,failures only,landmark: life rule,SMART rule,-213.80347429882056,-311.10586277524413,-131.48983807944296,True
-"1-year test, 90-day link",90,2,failures only,recal: life rule,SMART rule,-213.3859255798902,-311.074684643994,-130.95899375957995,True
-"1-year test, 90-day link",90,2,failures only,landmark: repriced life rule,landmark: life rule,-0.06634668003641833,-0.13219693316181777,-0.009323792526737784,True
+"1-year test, 90-day link",90,2,every removal,SMART rule,run to failure,222.39968290027653,137.51458705582,319.4054764606176,True
+"1-year test, 90-day link",90,2,failures only,landmark: life rule,run to failure,-2.3583163435518246,-5.186167895104068,0.5848787154652992,False
+"1-year test, 90-day link",90,2,failures only,landmark: life rule,SMART rule,-212.9793363924268,-306.09399610384787,-139.12226210368368,True
+"1-year test, 90-day link",90,2,failures only,recal: life rule,SMART rule,-212.48355195439675,-305.12245948353285,-139.1179541345128,True
+"1-year test, 90-day link",90,2,failures only,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,2,failures only,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,2,failures only,SMART rule,run to failure,211.65470214933262,128.05091102422034,310.7080775898142,True
-"1-year test, 90-day link",90,2,measured split,landmark: life rule,run to failure,-2.2794854704780967,-5.378242175682288,0.9313958557454874,False
-"1-year test, 90-day link",90,2,measured split,landmark: life rule,SMART rule,-212.30060743642005,-312.7793867116362,-135.05031418987753,True
-"1-year test, 90-day link",90,2,measured split,recal: life rule,SMART rule,-211.91883105777944,-311.99129979047166,-134.6543341030251,True
-"1-year test, 90-day link",90,2,measured split,landmark: repriced life rule,landmark: life rule,-0.16187021332393756,-0.3278608954794756,0.0010852096671476641,False
+"1-year test, 90-day link",90,2,failures only,SMART rule,run to failure,210.62102004887498,136.22668553664283,304.8245258799041,True
+"1-year test, 90-day link",90,2,measured split,landmark: life rule,run to failure,-2.4709655138938946,-5.623737739796017,0.833440387064915,False
+"1-year test, 90-day link",90,2,measured split,landmark: life rule,SMART rule,-211.76776888594205,-315.5880996253289,-134.40342546758458,True
+"1-year test, 90-day link",90,2,measured split,recal: life rule,SMART rule,-211.3040342638448,-314.40882003972564,-133.413837759935,True
+"1-year test, 90-day link",90,2,measured split,landmark: repriced life rule,landmark: life rule,-0.030920016128377602,-0.2549657562807966,0.14151791651023093,False
 "1-year test, 90-day link",90,2,measured split,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,2,measured split,SMART rule,run to failure,210.021121965942,131.92550407549714,313.2211482215867,True
-"1-year test, 90-day link",90,3,fresh,landmark: life rule,run to failure,-8.709674063914516,-13.206486208147146,-3.1542809239825944,True
-"1-year test, 90-day link",90,3,fresh,landmark: life rule,SMART rule,-127.33111199107334,-195.32497873552344,-76.6098577824278,True
-"1-year test, 90-day link",90,3,fresh,recal: life rule,SMART rule,-129.14062531141627,-196.3211708365683,-78.93313946976406,True
+"1-year test, 90-day link",90,2,measured split,SMART rule,run to failure,209.29680337204815,131.1631276803997,312.40545876921794,True
+"1-year test, 90-day link",90,3,fresh,landmark: life rule,run to failure,-8.73656157088299,-13.949208499933194,-3.7114971986372516,True
+"1-year test, 90-day link",90,3,fresh,landmark: life rule,SMART rule,-126.8963478455949,-190.80928968107852,-73.56717667741927,True
+"1-year test, 90-day link",90,3,fresh,recal: life rule,SMART rule,-128.63193489125433,-193.65837443594464,-75.74593173258765,True
 "1-year test, 90-day link",90,3,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,3,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,3,fresh,SMART rule,run to failure,118.62143792715882,65.86998028167936,188.64034118008587,True
-"1-year test, 90-day link",90,3,every removal,landmark: life rule,run to failure,-7.8281743156301,-12.796723042804976,-2.786239999748249,True
-"1-year test, 90-day link",90,3,every removal,landmark: life rule,SMART rule,-135.62147458742874,-205.76300493052892,-80.77556898594793,True
-"1-year test, 90-day link",90,3,every removal,recal: life rule,SMART rule,-137.02289351018746,-204.73613044902146,-81.48237659199975,True
+"1-year test, 90-day link",90,3,fresh,SMART rule,run to failure,118.15978627471189,62.81630332311289,184.52875756229847,True
+"1-year test, 90-day link",90,3,every removal,landmark: life rule,run to failure,-7.740722892220399,-12.428728974513785,-2.688245543209404,True
+"1-year test, 90-day link",90,3,every removal,landmark: life rule,SMART rule,-136.3963648444284,-206.5162809656217,-80.14445546763598,True
+"1-year test, 90-day link",90,3,every removal,recal: life rule,SMART rule,-137.69277037487976,-204.897702096221,-81.88824493482024,True
 "1-year test, 90-day link",90,3,every removal,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,3,every removal,recal: repriced life rule,recal: life rule,-0.12265454721792968,-1.1844409753373768,0.8226234976169277,False
-"1-year test, 90-day link",90,3,every removal,SMART rule,run to failure,127.79330027179861,71.40938868668604,198.84480087450657,True
-"1-year test, 90-day link",90,3,failures only,landmark: life rule,run to failure,-8.873235550124244,-14.036323844378801,-3.9555800343082983,True
-"1-year test, 90-day link",90,3,failures only,landmark: life rule,SMART rule,-126.24918762675156,-189.06645591503818,-75.1024055982165,True
-"1-year test, 90-day link",90,3,failures only,recal: life rule,SMART rule,-128.15157907437268,-190.38105876366646,-78.34366094632196,True
+"1-year test, 90-day link",90,3,every removal,recal: repriced life rule,recal: life rule,-0.19433093921663613,-1.0842542358489389,0.541026377051551,False
+"1-year test, 90-day link",90,3,every removal,SMART rule,run to failure,128.655641952208,70.35545755682124,201.98471107897805,True
+"1-year test, 90-day link",90,3,failures only,landmark: life rule,run to failure,-8.906993619586423,-13.53668277852701,-4.122922475785189,True
+"1-year test, 90-day link",90,3,failures only,landmark: life rule,SMART rule,-125.78397272039314,-189.7288313007381,-71.20555289260912,True
+"1-year test, 90-day link",90,3,failures only,recal: life rule,SMART rule,-127.61415848882943,-191.32418485599013,-72.9620087846531,True
 "1-year test, 90-day link",90,3,failures only,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,3,failures only,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,3,failures only,SMART rule,run to failure,117.37595207662733,64.40404493636106,183.60239456915423,True
-"1-year test, 90-day link",90,3,measured split,landmark: life rule,run to failure,-8.85440381459486,-13.95621445398088,-3.923111418788645,True
-"1-year test, 90-day link",90,3,measured split,landmark: life rule,SMART rule,-126.63536192818202,-189.4313252561518,-73.79333809432879,True
-"1-year test, 90-day link",90,3,measured split,recal: life rule,SMART rule,-128.53932273615425,-189.10250617910486,-77.1918139128217,True
+"1-year test, 90-day link",90,3,failures only,SMART rule,run to failure,116.87697910080672,59.60194329548607,182.48049605700507,True
+"1-year test, 90-day link",90,3,measured split,landmark: life rule,run to failure,-8.84377522429862,-13.742592839596611,-3.7690419144835157,True
+"1-year test, 90-day link",90,3,measured split,landmark: life rule,SMART rule,-126.57150217240734,-190.54266361811673,-77.2606720182227,True
+"1-year test, 90-day link",90,3,measured split,recal: life rule,SMART rule,-128.38363382710133,-193.63288506672814,-77.93438882886987,True
 "1-year test, 90-day link",90,3,measured split,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,3,measured split,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,3,measured split,SMART rule,run to failure,117.78095811358716,62.35134122050936,182.11994791939134,True
-"1-year test, 90-day link",90,5,fresh,landmark: life rule,run to failure,-21.98431377438436,-29.74560559073535,-13.717497438062837,True
-"1-year test, 90-day link",90,5,fresh,landmark: life rule,SMART rule,-63.7857337786451,-103.27482731944649,-31.954426792963364,True
-"1-year test, 90-day link",90,5,fresh,recal: life rule,SMART rule,-66.69459672964484,-102.45990367663882,-36.69457040220244,True
+"1-year test, 90-day link",90,3,measured split,SMART rule,run to failure,117.72772694810871,66.412610126781,185.41134953549653,True
+"1-year test, 90-day link",90,5,fresh,landmark: life rule,run to failure,-21.959288254667623,-28.9607083541375,-13.420903269143615,True
+"1-year test, 90-day link",90,5,fresh,landmark: life rule,SMART rule,-63.53094722861797,-103.9979775071744,-32.411518765690644,True
+"1-year test, 90-day link",90,5,fresh,recal: life rule,SMART rule,-66.96188019819195,-104.34590069842208,-37.981274600960006,True
 "1-year test, 90-day link",90,5,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,5,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,5,fresh,SMART rule,run to failure,41.80142000426074,8.675649570470739,82.57616781275257,True
-"1-year test, 90-day link",90,5,every removal,landmark: life rule,run to failure,-20.11697312234506,-27.225286879311337,-12.341993000496503,True
-"1-year test, 90-day link",90,5,every removal,landmark: life rule,SMART rule,-72.48727333597937,-115.8773487945175,-38.09522445300917,True
-"1-year test, 90-day link",90,5,every removal,recal: life rule,SMART rule,-74.3676312708618,-115.536137392345,-42.24364425378833,True
-"1-year test, 90-day link",90,5,every removal,landmark: repriced life rule,landmark: life rule,0.07892894759288648,-0.35716412921276536,0.46586488541568266,False
-"1-year test, 90-day link",90,5,every removal,recal: repriced life rule,recal: life rule,-0.7286274412825723,-1.1469359813356332,-0.2798711276691976,True
-"1-year test, 90-day link",90,5,every removal,SMART rule,run to failure,52.3703002136343,17.05774374127797,97.71237258611728,True
-"1-year test, 90-day link",90,5,failures only,landmark: life rule,run to failure,-21.98251997989747,-29.418096182056335,-13.77872595150686,True
-"1-year test, 90-day link",90,5,failures only,landmark: life rule,SMART rule,-63.93547199835944,-103.70120879116074,-32.18877742182717,True
-"1-year test, 90-day link",90,5,failures only,recal: life rule,SMART rule,-66.87381670897197,-105.10656456750355,-37.58982273030585,True
+"1-year test, 90-day link",90,5,fresh,SMART rule,run to failure,41.57165897395034,10.403183232712028,82.73690795735543,True
+"1-year test, 90-day link",90,5,every removal,landmark: life rule,run to failure,-19.84266287088648,-26.894553426155184,-11.802749687848229,True
+"1-year test, 90-day link",90,5,every removal,landmark: life rule,SMART rule,-73.50307206463675,-117.08499523991564,-37.88309181834174,True
+"1-year test, 90-day link",90,5,every removal,recal: life rule,SMART rule,-75.8464543527127,-115.7990707642201,-41.403067650538866,True
+"1-year test, 90-day link",90,5,every removal,landmark: repriced life rule,landmark: life rule,0.019397250351438855,-0.4373013589892186,0.3999642747673204,False
+"1-year test, 90-day link",90,5,every removal,recal: repriced life rule,recal: life rule,-0.6058669585677804,-1.0388861379646828,-0.21341650800865486,True
+"1-year test, 90-day link",90,5,every removal,SMART rule,run to failure,53.66040919375027,16.269657530037453,98.869838918773,True
+"1-year test, 90-day link",90,5,failures only,landmark: life rule,run to failure,-21.935719783325954,-29.418153037982812,-13.561679883404205,True
+"1-year test, 90-day link",90,5,failures only,landmark: life rule,SMART rule,-63.81746612567796,-102.994842681623,-32.605053398769,True
+"1-year test, 90-day link",90,5,failures only,recal: life rule,SMART rule,-67.26849732233678,-104.40570505354216,-38.76824004451749,True
 "1-year test, 90-day link",90,5,failures only,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,5,failures only,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,5,failures only,SMART rule,run to failure,41.95295201846197,8.990023076971129,84.96558157541348,True
-"1-year test, 90-day link",90,5,measured split,landmark: life rule,run to failure,-21.6190846331577,-28.80925789677186,-13.910445553771893,True
-"1-year test, 90-day link",90,5,measured split,landmark: life rule,SMART rule,-65.60791166486126,-104.84579245107533,-33.52575808492175,True
-"1-year test, 90-day link",90,5,measured split,recal: life rule,SMART rule,-68.36538015649867,-104.12424520233229,-37.78244589725034,True
-"1-year test, 90-day link",90,5,measured split,landmark: repriced life rule,landmark: life rule,0.18229036150480005,-0.2186181413115937,0.5488776109142895,False
-"1-year test, 90-day link",90,5,measured split,recal: repriced life rule,recal: life rule,-0.593681349363214,-0.9784043680623936,-0.16377363151668245,True
-"1-year test, 90-day link",90,5,measured split,SMART rule,run to failure,43.988827031703565,10.448876945717611,86.39452407342544,True
-"1-year test, 90-day link",90,10,fresh,landmark: life rule,run to failure,-36.95052736489882,-46.66017692789148,-26.530907512156375,True
-"1-year test, 90-day link",90,10,fresh,landmark: life rule,SMART rule,-21.136933926985947,-42.00907768178295,-5.074113002194237,True
-"1-year test, 90-day link",90,10,fresh,recal: life rule,SMART rule,-22.260860443346658,-35.83370336145048,-12.155536240294706,True
+"1-year test, 90-day link",90,5,failures only,SMART rule,run to failure,41.881746342352,9.991947541906491,83.6156911354236,True
+"1-year test, 90-day link",90,5,measured split,landmark: life rule,run to failure,-21.476594699917374,-28.515909401993625,-13.17849264490287,True
+"1-year test, 90-day link",90,5,measured split,landmark: life rule,SMART rule,-65.94906050887785,-105.71046530459178,-34.13341776006464,True
+"1-year test, 90-day link",90,5,measured split,recal: life rule,SMART rule,-69.182098834476,-107.19328301859403,-40.00702624534302,True
+"1-year test, 90-day link",90,5,measured split,landmark: repriced life rule,landmark: life rule,0.13075527511340734,-0.26052305175858215,0.4983099852335317,False
+"1-year test, 90-day link",90,5,measured split,recal: repriced life rule,recal: life rule,-0.45387837149717314,-0.8275438120999327,-0.047970172461407355,True
+"1-year test, 90-day link",90,5,measured split,SMART rule,run to failure,44.47246580896047,13.122651110684751,86.23637787477875,True
+"1-year test, 90-day link",90,10,fresh,landmark: life rule,run to failure,-36.78933435564517,-46.87842674407728,-26.677255676137854,True
+"1-year test, 90-day link",90,10,fresh,landmark: life rule,SMART rule,-20.91989785402441,-39.109810199776106,-4.281716767775409,True
+"1-year test, 90-day link",90,10,fresh,recal: life rule,SMART rule,-22.73416180577427,-34.656410860860404,-12.066589348173606,True
 "1-year test, 90-day link",90,10,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,10,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,10,fresh,SMART rule,run to failure,-15.813593437912877,-33.988086979974604,8.351411503237443,False
-"1-year test, 90-day link",90,10,every removal,landmark: life rule,run to failure,-33.407654039243276,-42.775832800573106,-23.833000606047005,True
-"1-year test, 90-day link",90,10,every removal,landmark: life rule,SMART rule,-29.210704209254406,-51.99349140295433,-10.144696356297901,True
-"1-year test, 90-day link",90,10,every removal,recal: life rule,SMART rule,-27.9719414415822,-43.578135718571545,-15.221740853966068,True
-"1-year test, 90-day link",90,10,every removal,landmark: repriced life rule,landmark: life rule,0.22919769250549046,-1.1827439068534868,1.3637865353764669,False
-"1-year test, 90-day link",90,10,every removal,recal: repriced life rule,recal: life rule,-2.997934506641828,-7.036076443797174,-0.5820918585208691,True
-"1-year test, 90-day link",90,10,every removal,SMART rule,run to failure,-4.1969498299888714,-24.85425477071328,21.20365535276021,False
-"1-year test, 90-day link",90,10,failures only,landmark: life rule,run to failure,-36.606221475976646,-46.16846338440582,-26.554424383215125,True
-"1-year test, 90-day link",90,10,failures only,landmark: life rule,SMART rule,-21.9919234508149,-42.76147614811954,-5.638990647461836,True
-"1-year test, 90-day link",90,10,failures only,recal: life rule,SMART rule,-22.923525599465393,-36.474494038475115,-11.796393766560147,True
+"1-year test, 90-day link",90,10,fresh,SMART rule,run to failure,-15.869436501620763,-33.33743280824854,6.413069503236083,False
+"1-year test, 90-day link",90,10,every removal,landmark: life rule,run to failure,-32.77852107934589,-41.36522676133709,-22.791338754588075,True
+"1-year test, 90-day link",90,10,every removal,landmark: life rule,SMART rule,-30.192505704255655,-54.265443344835084,-10.321884976863785,True
+"1-year test, 90-day link",90,10,every removal,recal: life rule,SMART rule,-29.40406705900435,-46.3892970571748,-15.527947778283234,True
+"1-year test, 90-day link",90,10,every removal,landmark: repriced life rule,landmark: life rule,-0.08063571144859676,-1.4280256024668272,1.0614703838519353,False
+"1-year test, 90-day link",90,10,every removal,recal: repriced life rule,recal: life rule,-2.7529687726327348,-6.468347436347241,-0.536970360115895,True
+"1-year test, 90-day link",90,10,every removal,SMART rule,run to failure,-2.5860153750902413,-23.746393927640973,24.778557423016874,False
+"1-year test, 90-day link",90,10,failures only,landmark: life rule,run to failure,-36.36066362751096,-46.218049058279895,-25.644564536698464,True
+"1-year test, 90-day link",90,10,failures only,landmark: life rule,SMART rule,-21.995985401022025,-41.99770662246958,-4.158318502611728,True
+"1-year test, 90-day link",90,10,failures only,recal: life rule,SMART rule,-23.568513608134964,-37.223287390179514,-12.539027272574629,True
 "1-year test, 90-day link",90,10,failures only,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,10,failures only,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,10,failures only,SMART rule,run to failure,-14.614298025161741,-33.709530668737344,8.051393123630278,False
-"1-year test, 90-day link",90,10,measured split,landmark: life rule,run to failure,-35.59802842978219,-44.55580130054808,-25.073329496692995,True
-"1-year test, 90-day link",90,10,measured split,landmark: life rule,SMART rule,-24.24275715007246,-43.50472103283243,-5.52829827463461,True
-"1-year test, 90-day link",90,10,measured split,recal: life rule,SMART rule,-24.515200186428153,-37.938562254866746,-12.620809187930595,True
-"1-year test, 90-day link",90,10,measured split,landmark: repriced life rule,landmark: life rule,0.27123243852783635,-0.20109748002542072,0.6947809003816235,False
-"1-year test, 90-day link",90,10,measured split,recal: repriced life rule,recal: life rule,-2.5987264081315793,-6.06239631577328,-0.3952936492308555,True
-"1-year test, 90-day link",90,10,measured split,SMART rule,run to failure,-11.355271279709726,-30.2170460808529,11.963024925829892,False
-"1-year test, 90-day link",90,20,fresh,landmark: life rule,run to failure,-51.409939287161926,-60.31807015380951,-40.55918256320197,True
-"1-year test, 90-day link",90,20,fresh,landmark: life rule,SMART rule,-6.788839128162527,-15.881619777161932,0.1974443266451542,False
-"1-year test, 90-day link",90,20,fresh,recal: life rule,SMART rule,-5.703407374662148,-9.825841367463292,-2.8404364413620935,True
+"1-year test, 90-day link",90,10,failures only,SMART rule,run to failure,-14.364678226488936,-33.13762912636133,8.19234257330875,False
+"1-year test, 90-day link",90,10,measured split,landmark: life rule,run to failure,-35.16705832193528,-44.06197516948054,-24.801063083870275,True
+"1-year test, 90-day link",90,10,measured split,landmark: life rule,SMART rule,-24.698078276531604,-45.938245303313415,-7.418836537693679,True
+"1-year test, 90-day link",90,10,measured split,recal: life rule,SMART rule,-25.50730089034914,-41.442949679211004,-14.38407229123239,True
+"1-year test, 90-day link",90,10,measured split,landmark: repriced life rule,landmark: life rule,0.11362127573457415,-0.3368920988132942,0.4635569778400829,False
+"1-year test, 90-day link",90,10,measured split,recal: repriced life rule,recal: life rule,-2.343979971335344,-5.655054698114177,-0.38090220227766475,True
+"1-year test, 90-day link",90,10,measured split,SMART rule,run to failure,-10.46898004540368,-28.08335247547419,14.922542202013432,False
+"1-year test, 90-day link",90,20,fresh,landmark: life rule,run to failure,-51.20077020314042,-60.87747429205663,-41.44960337453587,True
+"1-year test, 90-day link",90,20,fresh,landmark: life rule,SMART rule,-6.610785963733995,-14.603240821283505,1.182048247584392,False
+"1-year test, 90-day link",90,20,fresh,recal: life rule,SMART rule,-5.705273958734846,-9.704672496599823,-2.9603394490526167,True
 "1-year test, 90-day link",90,20,fresh,landmark: repriced life rule,landmark: life rule,0.0,0.0,0.0,False
 "1-year test, 90-day link",90,20,fresh,recal: repriced life rule,recal: life rule,0.0,0.0,0.0,False
-"1-year test, 90-day link",90,20,fresh,SMART rule,run to failure,-44.621100158999404,-55.93215178427659,-28.57097542860614,True
-"1-year test, 90-day link",90,20,every removal,landmark: life rule,run to failure,-45.58248354949789,-54.63519330580994,-34.89779542582032,True
-"1-year test, 90-day link",90,20,every removal,landmark: life rule,SMART rule,-13.101908697697379,-24.091357999596067,-3.94940439390309,True
-"1-year test, 90-day link",90,20,every removal,recal: life rule,SMART rule,-9.025704024208409,-14.93741402337942,-4.476376345314695,True
-"1-year test, 90-day link",90,20,every removal,landmark: repriced life rule,landmark: life rule,1.0456058789669544,-2.3458725806723177,4.9868513927377505,False
-"1-year test, 90-day link",90,20,every removal,recal: repriced life rule,recal: life rule,-1.634231550589619,-3.4597436070802177,-0.46224476839338613,True
-"1-year test, 90-day link",90,20,every removal,SMART rule,run to failure,-32.480574851800505,-46.96516323621807,-15.420560934940815,True
-"1-year test, 90-day link",90,20,failures only,landmark: life rule,run to failure,-50.60781229850266,-60.239676315354636,-39.54918144065992,True
-"1-year test, 90-day link",90,20,failures only,landmark: life rule,SMART rule,-7.709889251528691,-15.495340337177788,-0.4997625369806963,True
-"1-year test, 90-day link",90,20,failures only,recal: life rule,SMART rule,-6.27348925040885,-10.471080382647564,-3.368936439240014,True
-"1-year test, 90-day link",90,20,failures only,landmark: repriced life rule,landmark: life rule,0.027337425366252614,-0.07066399045042017,0.17004645065684548,False
-"1-year test, 90-day link",90,20,failures only,recal: repriced life rule,recal: life rule,-0.140201318391733,-0.5175550845939114,0.1097166050427636,False
-"1-year test, 90-day link",90,20,failures only,SMART rule,run to failure,-42.897923046973965,-55.584896133850236,-28.436222236823998,True
-"1-year test, 90-day link",90,20,measured split,landmark: life rule,run to failure,-48.72911824110508,-57.63376340833931,-38.26270814562277,True
-"1-year test, 90-day link",90,20,measured split,landmark: life rule,SMART rule,-9.701797805688868,-19.543477304115317,-2.047654178585307,True
-"1-year test, 90-day link",90,20,measured split,recal: life rule,SMART rule,-7.300486300657409,-12.390300744366913,-3.8212648404080816,True
-"1-year test, 90-day link",90,20,measured split,landmark: repriced life rule,landmark: life rule,0.7238306508018237,-0.9581554293299117,2.542065680148368,False
-"1-year test, 90-day link",90,20,measured split,recal: repriced life rule,recal: life rule,-0.7059907473491671,-1.974554282241563,0.08965747587885016,False
-"1-year test, 90-day link",90,20,measured split,SMART rule,run to failure,-39.027320435416215,-51.50576429662961,-22.707624168092238,True
+"1-year test, 90-day link",90,20,fresh,SMART rule,run to failure,-44.58998423940642,-56.801743141836575,-30.78153337756629,True
+"1-year test, 90-day link",90,20,every removal,landmark: life rule,run to failure,-44.57425241122852,-53.174176435799744,-34.70462574910037,True
+"1-year test, 90-day link",90,20,every removal,landmark: life rule,SMART rule,-13.865024751718188,-26.258956218163846,-4.4077425442015326,True
+"1-year test, 90-day link",90,20,every removal,recal: life rule,SMART rule,-9.534766038098438,-15.629612600023277,-5.100900718068811,True
+"1-year test, 90-day link",90,20,every removal,landmark: repriced life rule,landmark: life rule,0.7244693222258539,-2.4586090683260906,4.443221461081525,False
+"1-year test, 90-day link",90,20,every removal,recal: repriced life rule,recal: life rule,-1.7143123942083005,-3.5966653075479473,-0.4349248845484019,True
+"1-year test, 90-day link",90,20,every removal,SMART rule,run to failure,-30.709227659510333,-44.27766677964173,-13.172716262283902,True
+"1-year test, 90-day link",90,20,failures only,landmark: life rule,run to failure,-50.227476742151666,-59.27256500914503,-40.26818731617111,True
+"1-year test, 90-day link",90,20,failures only,landmark: life rule,SMART rule,-7.739586231242462,-16.38326463744082,0.11559270702617681,False
+"1-year test, 90-day link",90,20,failures only,recal: life rule,SMART rule,-6.400449215632537,-10.713086190529744,-3.260385468903179,True
+"1-year test, 90-day link",90,20,failures only,landmark: repriced life rule,landmark: life rule,0.0018224926431554447,-0.045284816625366014,0.05544348578646572,False
+"1-year test, 90-day link",90,20,failures only,recal: repriced life rule,recal: life rule,-0.14273542715969378,-0.4999201773647309,0.09449941539795209,False
+"1-year test, 90-day link",90,20,failures only,SMART rule,run to failure,-42.48789051090921,-54.21671150050634,-28.748432860255516,True
+"1-year test, 90-day link",90,20,measured split,landmark: life rule,run to failure,-48.03129596841034,-57.73723431350212,-37.56816471676495,True
+"1-year test, 90-day link",90,20,measured split,landmark: life rule,SMART rule,-10.091592995824486,-19.399539376561627,-0.8991157152426097,True
+"1-year test, 90-day link",90,20,measured split,recal: life rule,SMART rule,-7.612784450310829,-12.72819963646688,-3.713816263582078,True
+"1-year test, 90-day link",90,20,measured split,landmark: repriced life rule,landmark: life rule,0.5823507650110541,-0.9617209739080057,2.5202656003279342,False
+"1-year test, 90-day link",90,20,measured split,recal: repriced life rule,recal: life rule,-0.7037851617534305,-1.9603664544802517,0.09234133059490916,False
+"1-year test, 90-day link",90,20,measured split,SMART rule,run to failure,-37.939702972585856,-52.9660098941412,-23.803690006165283,True

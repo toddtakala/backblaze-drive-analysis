@@ -15,8 +15,8 @@ are across the 7 years unless stated.
 
 The model predicts real deterioration, and technicians decide when it is recorded.
 
-- A drive the model flags that is *not* removed within the week still fails at 60–107 times the rate of unflagged
-  drives in the following 3 weeks, and 32–62 times in the 2 months after that.
+- A drive the model flags that is *not* removed within the week still fails at 60–102 times the rate of unflagged
+  drives in the following 3 weeks, and 33–62 times in the 2 months after that.
 - Drives whose first warning came during the holiday shutdown, when nobody pulls drives, go on to fail at the same
   rate as drives warned in the weeks around it: 32 % against 33 % within a year for pending sectors. They fail a
   few days later, not less.
@@ -29,15 +29,15 @@ The model predicts real deterioration, and technicians decide when it is recorde
 
 The 7-day label counts the failure day itself, whose SMART reading is the one a technician sees when deciding to
 pull the drive. Those rows are 15 % of positives (median), and leaving them out lowers PR-AUC to 74–79 % of the
-headline in every year (median 0.044 against 0.058).
+headline in every year (median 0.043 against 0.057).
 
 But the model does not depend on them. Refitted with failure-day positives removed from training, it scores
-86–105 % as well on the remaining rows (median 0.042). And recall falls gently with lead time, not off a cliff
+92–102 % as well on the remaining rows (median 0.040). And recall falls gently with lead time, not off a cliff
 after the failure day:
 
 | Days before failure | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|---|
-| Recall at the alarm threshold (median of 7 years) | 54 % | 48 % | 47 % | 46 % | 45 % | 44 % | 43 % |
+| Recall at the alarm threshold (median of 7 years) | 53 % | 48 % | 47 % | 45 % | 44 % | 43 % | 42 % |
 
 ### 2. It is a fresh-warning detector
 
@@ -46,14 +46,14 @@ Each drive-day falls into one of three states: a **fresh** warning (SMART 5, 187
 
 | State | Share of healthy drive-days | Share of failures within 7 days | Recall | Share of the model's alarms | ROC-AUC within the state |
 |---|---|---|---|---|---|
-| Fresh warning | 0.3–0.8 % | 44–53 % | 74–86 % | 35–50 % | 0.69–0.73 |
-| Older warning | 3.1–6.0 % | 14–26 % | 21–39 % | 44–57 % | 0.62–0.79 |
-| Silent | 93–97 % | 24–41 % | 1–7 % | 0.3–8 % | 0.50–0.64 |
+| Fresh warning | 0.3–0.8 % | 44–53 % | 75–86 % | 34–50 % | 0.69–0.74 |
+| Older warning | 3.1–6.0 % | 14–26 % | 21–40 % | 45–59 % | 0.58–0.80 |
+| Silent | 93–97 % | 24–41 % | 0.2–2 % | 1–7 % | 0.49–0.64 |
 
 Half the failures come from the half-percent of drive-days with a fresh warning, and the model catches most of
 them. A quarter to two fifths of failures give no SMART warning at all, and the model can't see them: within
 silent drive-days its ranking is close to chance. Without the 7-day change features, PR-AUC falls to about half
-(46–71 %), so growth in the error counts is the model's main signal.
+(42–63 %), so growth in the error counts is the model's main signal.
 
 This is where a technicians' rule could hide: a fresh warning is also what a technician would act on. Sections 3
 and 4 separate the two.
@@ -66,8 +66,8 @@ Between Dec 19 and Jan 4, recorded failures fall (the special-cause analysis fou
 | Holiday ÷ normal weeks | Median | Range | Years below 1 |
 |---|---|---|---|
 | Base rate of failure within 7 days | 0.71 | 0.29–0.99 | 7 of 7 |
-| Precision of the model's alarms | 0.68 | 0.30–1.35 | 6 of 7 |
-| Lift (precision ÷ base rate) | 1.09 | 0.88–1.36 | 1 of 7 |
+| Precision of the model's alarms | 0.70 | 0.32–1.37 | 6 of 7 |
+| Lift (precision ÷ base rate) | 1.11 | 0.90–1.38 | 2 of 7 |
 
 The model flags the same drives at the same rate and ranks them just as well, but fewer of its alarms turn into a
 recorded failure within the week because nobody is there to record it. The probabilities it gives are calibrated
@@ -94,13 +94,13 @@ And drives the model flags that are not removed within the week, the ones a tech
 
 | Failure share in the days after a drive-day | Flagged | Not flagged | Ratio (range over years) |
 |---|---|---|---|
-| Days 7–30 | 5.1 % | 0.057 % | 89× (60–107) |
-| Days 31–90 | 8.7 % | 0.15 % | 49× (32–62) |
+| Days 7–30 | 4.9 % | 0.056 % | 89× (60–102) |
+| Days 31–90 | 9.2 % | 0.15 % | 51× (33–62) |
 
 ## What it means
 
 - **For the published numbers:** the 7-day PR-AUC includes failure-day rows, which a deployed system can't act
-  on. Report the strictly-future figure beside it (0.044 median against 0.058), and the share of failing drives
+  on. Report the strictly-future figure beside it (0.043 median against 0.057), and the share of failing drives
   flagged at least a day ahead, which the study already does.
 - **For the service:** the probability is "recorded removal within 7 days, in a staffed week". The model card
   should say so, and over the holidays the alarm's precision is lower though its ranking is not. An alarm that

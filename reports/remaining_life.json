@@ -1,19 +1,19 @@
 {
  "3-year test": {
-  "train_landmarks": 2005664,
-  "train_failures": 47502,
-  "test_drive_landmarks": 2782628,
-  "test_drives": 264620,
-  "test_failures": 114980,
+  "train_landmarks": 2009492,
+  "train_failures": 47567,
+  "test_drive_landmarks": 2807273,
+  "test_drives": 267801,
+  "test_failures": 115591,
   "survival_model_train": [
    "2019-10-01",
    "2022-09-30"
   ],
   "group_rows": {
-   "clean, under 3 years": 1435234,
-   "clean, 3 years and over": 1142293,
-   "SMART counts, not growing": 172650,
-   "growing in the last 28 days": 32451
+   "clean, under 3 years": 1456719,
+   "clean, 3 years and over": 1144597,
+   "SMART counts, not growing": 173336,
+   "growing in the last 28 days": 32621
   },
   "designs": {
    "train_end": "2022-09-30",
@@ -37,20 +37,20 @@
   }
  },
  "1-year test": {
-  "train_landmarks": 4986255,
-  "train_failures": 228149,
-  "test_drive_landmarks": 1301459,
-  "test_drives": 336970,
-  "test_failures": 11427,
+  "train_landmarks": 5018101,
+  "train_failures": 228798,
+  "test_drive_landmarks": 1318043,
+  "test_drives": 341432,
+  "test_failures": 11523,
   "survival_model_train": [
    "2022-10-01",
    "2025-09-30"
   ],
   "group_rows": {
-   "clean, under 3 years": 513386,
-   "clean, 3 years and over": 676625,
-   "SMART counts, not growing": 90201,
-   "growing in the last 28 days": 21247
+   "clean, under 3 years": 524976,
+   "clean, 3 years and over": 680857,
+   "SMART counts, not growing": 90818,
+   "growing in the last 28 days": 21392
   },
   "designs": {
    "train_end": "2025-09-30",

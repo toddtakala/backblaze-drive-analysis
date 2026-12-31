@@ -1,0 +1,32 @@
+{
+ "quarters": 28,
+ "releases": 8,
+ "mean_pr_auc": {
+  "never": 0.055398228097798444,
+  "always": 0.06961123964643717,
+  "gated": 0.06960090668878685
+ },
+ "quarters_better_than_never": {
+  "always": 26,
+  "gated": 25
+ },
+ "compared": 27,
+ "sign_test_always_vs_never": 4.172325134277344e-07,
+ "alerts": {
+  "readings": {
+   "quarters": 26,
+   "next_quarter_vs_fresh_after_alert": 0.9941541005738503,
+   "next_quarter_vs_fresh_otherwise": 1.0381122641320357
+  },
+  "flagged": {
+   "quarters": 7,
+   "next_quarter_vs_fresh_after_alert": 0.9428696551430796,
+   "next_quarter_vs_fresh_otherwise": 1.0143015646525293
+  },
+  "accuracy": {
+   "quarters": 10,
+   "next_quarter_vs_fresh_after_alert": 0.960986227098876,
+   "next_quarter_vs_fresh_otherwise": 1.0162503887096108
+  }
+ }
+}

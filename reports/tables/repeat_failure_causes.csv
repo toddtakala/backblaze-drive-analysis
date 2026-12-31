@@ -1,0 +1,19 @@
+branch,cause,status,evidence,what_would_settle_it
+Machine,A fault that stays in the slot,supported,42 slots failed 3+ times; 17 by chance,"Move the drives of the 42 worst slots to other slots, and see whether the failures follow the drive or stay"
+Machine,Something the whole pod shares,supported,5.0× before allowing for the pod,Inspect the pods with the most failures for their drives' age
+Machine,"Power, backplane or contacts",not recorded,No reading shows these,"Test the connector and power at each repeat slot, and record the result"
+Machine,Errors on the data link,not supported,New errors on only 0.3% of drives,"Little: it can matter in a few slots, since new pods show it on 0.02% of drives"
+Machine,The slot's place in the pod,not supported,Last quarter of slots: only 1.14×,Nothing: too small to matter here
+Material,The drive model,not supported,Same model compared throughout,Nothing: already allowed for
+Material,A bad production batch,open,"3.3×, or 2.4× with it held equal","Build dates or lot numbers of the drives, which aren't published"
+Material,Refurbished replacement drives,not recorded,Can't be told from new ones,Record whether each replacement was new or refurbished
+Method,"Swapped, but the fault stayed",hint,"2.9× after an early pull, 6.3× after others",Test returned drives: a good drive points to the slot
+Method,Handling during the swap,hint,13.3× in the first 30 days,"Record who swapped the drive, when and how"
+Method,Filling the new drive at once,open,"First week: 49% of it written, against 8%","Refill some replacements slowly, and compare"
+Method,Being swapped in alone,open,1.8× after a healthy drive (8 failures),Wait for more swaps of healthy drives
+Measurement,A removal counted as a failure,not recorded,The data has one mark for both,Record why each drive was removed
+Measurement,A closer watch on that slot,not recorded,Would find more failures there,Record what started each removal
+Environment,Heat,not supported,"3.3×, or 3.3× with it held equal",Nothing: these drives run no hotter than their neighbors
+Environment,Vibration,not recorded,No reading in this data,Measure it at the repeat slots
+People,Training or experience,not recorded,No technician in this data,Record who did the swap
+People,Work order or slot mix-up,not recorded,No work orders in this data,Check the slot on the work order against the slot that changed

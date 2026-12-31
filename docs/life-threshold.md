@@ -20,40 +20,42 @@ bootstrap_refit}.json` and the matching `reports/tables/*.csv`.
 The rule sets the threshold right, but only on a calibrated model, and the calibrated model ranks drives less well.
 
 - With the landmark Cox model's risk over the link, the rule lands on the best threshold without looking at the
-  outcomes: within 0.2 points of the best in hindsight from 2:1 to 10:1 in the main design (0.109 against 0.107 at
-  10:1), and within 2 points at every cost ratio in the sensitivity design.
+  outcomes: within 0.1 points of the best in hindsight from 2:1 to 10:1 in the main design (at 10:1 the rule's
+  0.109 is itself the best), and within 2 points at every cost ratio in the sensitivity design.
 - With the survival model's risk (SMART state held fixed for the whole link), the same rule fires far too often:
-  its best threshold at 10:1 is 0.29, not 0.11, and it costs 74.7% of running to failure against 57.0% at the
+  its best threshold at 10:1 is 0.29, not 0.11, and it costs 75.8% of running to failure against 57.2% at the
   best threshold.
-- The landmark model's risk over a year ranks drives less well at the false-alarm rates that matter: at about 0.0125
-  false alarms per drive-year it catches 47% of failures, against 53% for the survival model's 30-day risk. So the
+- The landmark model's risk over a year ranks drives less well at the false-alarm rates that matter: at about 0.0122
+  false alarms per drive-year it catches 47% of failures, against 52% for the survival model's 30-day risk. So the
   best trigger chosen without hindsight depends on the cost ratio. From 2:1 to 5:1 it is the life rule on the
-  landmark Cox model (92.0%, 83.8%, 76.2%, against 95.5%, 89.3%, 78.9% for the 30-day decision rule). At 10:1 and
-  20:1 it is still the SMART rule (59.8% and 48.9%, against 64.7% and 60.5%).
+  landmark Cox model (92.2%, 84.1%, 76.8%, against 95.8%, 90.1%, 79.9% for the 30-day decision rule). At 10:1 and
+  20:1 it is still the SMART rule (60.5% and 49.3%, against 65.2% and 61.3%).
 - The rule ignores the option to wait a month and decide again (below). A dynamic programme on how the risk moves
   month to month raises the threshold 1.4 to 6 times. On the landmark Cox model that helps in the 1-year test and
-  costs 1 to 8 points in the 3-year test. The split follows the test period, not the link: in the 3-year test waiting
+  costs 1 to 7 points in the 3-year test. The split follows the test period, not the link: in the 3-year test waiting
   costs more at every link from 30 to 365 days. Giving the chain a memory of the drive's past risk doesn't change it.
-  The 1-year test's saving, 1.2 to 1.8 points, is within the noise once whole drive models are resampled.
-- On the recalibrated survival model, waiting is the best trigger without hindsight in the 1-year test: 84.8%, 75.5%
-  and 70.1% of running to failure at 5, 10 and 20:1, the best threshold in hindsight. That is 11 points under its own
-  life rule at 10:1 and 20:1, and 4 to 7 points under both landmark Cox triggers, and it holds when drive models are
+  The 1-year test's saving, 0.3 to 1.8 points, is within the noise once whole drive models are resampled.
+- On the recalibrated survival model, waiting is the cheapest trigger without hindsight at 5:1 and 20:1 in the 1-year
+  test, and within 0.3 points of the 30-day decision rule at 10:1: 85.0%, 76.0% and 70.4% of running to failure at 5,
+  10 and 20:1, within 0.6 points of the best threshold in hindsight. That is 11 points under its own life rule at 10:1
+  and 20:1, and 3 to 7 points under both landmark Cox triggers, and those gaps hold when drive models are
   resampled. The test year failed about half as often as the models predicted above 10% risk, which a higher
   threshold rewards. In the 3-year test the recalibrated life rule stays best at 5:1 and 10:1, and waiting costs more.
 - Many of the study's one- and two-point differences are noise. Resampling drive models gives a policy's cost a
   standard deviation of about 4 points. The life rule against the best threshold in hindsight is a tie at every cost
   ratio in both tests. Refitting the recalibration, chains and best threshold inside each replicate widens the
-  intervals by a median of 4% and leaves the same comparisons clear.
-- Scored on the drives' own histories instead of the simulation, waiting never pays: not in either test, nor in any
-  of four single test years from 2022-23 to 2025-26. The simulation's 11-point saving from waiting on the
-  recalibrated risk becomes 0.6. In the simulation the four years split two and two on waiting. On the drives the
-  recalibrated life rule is never clearly beaten by a trigger set without hindsight, except by itself recalibrated
-  on the latest twelve months.
+  intervals by a median of 3% and changes whether a comparison is clear in 5 cases of 100.
+- Scored on the drives' own histories instead of the simulation, waiting is clearly cheaper in only one case: on the
+  recalibrated risk at 2:1 in the 1-year test, which is also the 2025-26 test year, by 2.0 points, and that is no longer
+  clear once the thresholds are refitted. The simulation's 11-point saving at 10:1 from waiting on the recalibrated risk
+  becomes a cost of 0.9. In the simulation the four years split two and two on waiting. On the drives the recalibrated
+  life rule is clearly beaten without hindsight only by that case, by the SMART rule at 20:1 in the 3-year test (barely),
+  and by itself recalibrated on the latest twelve months.
 - A check on the twelve months before each year doesn't tell the years apart: the fleet's failure rate kept falling,
-  and the check lagged it. Recalibrating the risk on those twelve months before applying the life rule is a small,
-  safe gain on the drives (up to 3.6 points, never clearly worse).
+  and the check lagged it. Recalibrating the risk on those twelve months before applying the life rule is a small
+  gain on the drives (up to 3.5 points; clearly worse in 1 case of 40, by 0.1 points).
 - Every result here prices a swap's replacement as a generic new drive. A new drive put into a failed drive's slot
-  fails 3.7 times as often, 12 times in its first month (`docs/location.md`). Repriced for that, in the simulation and
+  fails 4.0 times as often, 13 times in its first month (`docs/location.md`). Repriced for that, in the simulation and
   on the drives, no clear comparison between triggers flips. If the excess follows every removal, SMART pulls
   included, false alarms cost more and a higher threshold is the safer side (`scripts/slot_repricing.py`, figure 69).
 
@@ -68,17 +70,17 @@ drive in state x today:
 
     swap when  P(fail within L | x)  ≥  1 / c + P_new(L)
 
-P_new(L) is a new drive's chance of failing within L, from the fleet's failure rate by age year: 0.0086 over 365
-days, 0.0021 over 90. The rule needs the risk over L, not over 30 days. Two models supply it:
+P_new(L) is a new drive's chance of failing within L, from the fleet's failure rate by age year: 0.0089 over 365
+days, 0.0022 over 90. The rule needs the risk over L, not over 30 days. Two models supply it:
 
 - **Landmark Cox** (`landmark_study.py`'s model), fitted directly on an L-day window, on the design's training
-  landmarks with a full L days of follow-up. Main design: Oct 2019 – Sep 2021, 2.7 million drive-landmarks, 26,309
-  failures within 365 days. Sensitivity design: Oct 2022 – Jun 2025, 8.1 million, 30,540 failures within 90 days.
+  landmarks with a full L days of follow-up. Main design: Oct 2019 – Sep 2021, 2.7 million drive-landmarks, 26,366
+  failures within 365 days. Sensitivity design: Oct 2022 – Jun 2025, 8.2 million, 30,825 failures within 90 days.
 - **Survival model** (Weibull baseline, SMART state held fixed), over L days: the 30-day alarm's model, read
   further out.
 
 Each model's L-day risk is recomputed daily for every drive (`survival.first_alarms`, as in the risk-policy study),
-on a grid of 44 thresholds plus the rule's, and run through `policy_sim.simulate` unchanged: the same 365,900 slots,
+on a grid of 44 thresholds plus the rule's, and run through `policy_sim.simulate` unchanged: the same 365,902 slots,
 5 years, 3 seeds. The run-to-failure and SMART-rule costs reproduce `risk_policy_summary.csv` exactly (the script
 checks this).
 
@@ -88,18 +90,18 @@ checks this).
 
 | Policy | 2:1 | 3:1 | 5:1 | 10:1 | 20:1 |
 |---|---|---|---|---|---|
-| SMART rule | 147.2 | 110.8 | 81.6 | 59.8 | 48.9 |
-| 30-day risk > 1 / c, survival model (risk-policy study) | 95.5 | 89.3 | 78.9 | 66.3 | 53.0 |
-| 30-day risk > 1 / c, landmark Cox (risk-policy study) | 98.0 | 94.8 | 90.1 | 81.2 | 74.2 |
-| **Life rule, landmark Cox** | **92.0** | **83.8** | **76.2** | **64.7** | **60.5** |
-| Life rule, survival model | 109.5 | 93.5 | 77.5 | 74.7 | 64.2 |
-| Landmark Cox, best threshold in hindsight | 92.0 | 83.8 | 76.0 | 64.6 | 57.9 |
-| Survival model (365-day), best threshold in hindsight | 98.3 | 85.8 | 71.8 | 57.0 | 47.8 |
-| Age + life rule, landmark Cox | 92.0 | 90.5 | 81.7 | 66.1 | 56.5 |
+| SMART rule | 149.9 | 112.7 | 82.8 | 60.5 | 49.3 |
+| 30-day risk > 1 / c, survival model (risk-policy study) | 95.8 | 90.1 | 79.9 | 67.1 | 53.8 |
+| 30-day risk > 1 / c, landmark Cox (risk-policy study) | 98.1 | 95.1 | 90.4 | 81.5 | 74.6 |
+| **Life rule, landmark Cox** | **92.2** | **84.1** | **76.8** | **65.2** | **61.3** |
+| Life rule, survival model | 109.3 | 93.9 | 77.4 | 75.8 | 64.9 |
+| Landmark Cox, best threshold in hindsight | 92.2 | 84.1 | 76.7 | 65.2 | 57.9 |
+| Survival model (365-day), best threshold in hindsight | 99.2 | 86.5 | 72.5 | 57.2 | 48.0 |
+| Age + life rule, landmark Cox | 92.2 | 91.3 | 82.4 | 67.2 | 57.6 |
 
-Sensitivity design (1-year test, 90-day link), 10:1: SMART rule 98.6%, 30-day decision rule 75.7%, life rule on
-the landmark Cox 82.3% (best in hindsight 80.4%), life rule on the survival model 88.4%. Seed-to-seed standard deviations at
-10:1 are 0.1–0.6% of running to failure.
+Sensitivity design (1-year test, 90-day link), 10:1: SMART rule 99.3%, 30-day decision rule 75.7%, life rule on
+the landmark Cox 82.2% (best in hindsight 80.5%), life rule on the survival model 88.4%. Seed-to-seed standard deviations at
+10:1 are 0.1–0.5% of running to failure.
 
 **The thresholds,** on the risk of failing within the link:
 
@@ -107,9 +109,9 @@ the landmark Cox 82.3% (best in hindsight 80.4%), life rule on the survival mode
 |---|---|---|---|
 | 2:1 | 0.51 / 0.50 | 0.51 / 0.90 | 0.90 / 0.90 |
 | 3:1 | 0.34 / 0.34 | 0.34 / 0.51 | 0.68 / 0.68 |
-| 5:1 | 0.21 / 0.20 | 0.25 / 0.25 | 0.51 / 0.44 |
-| 10:1 | 0.109 / 0.102 | 0.107 / 0.142 | 0.29 / 0.29 |
-| 20:1 | 0.059 / 0.052 | 0.093 / 0.142 | 0.21 / 0.25 |
+| 5:1 | 0.21 / 0.20 | 0.29 / 0.29 | 0.51 / 0.38 |
+| 10:1 | 0.109 / 0.102 | 0.109 / 0.164 | 0.29 / 0.29 |
+| 20:1 | 0.059 / 0.052 | 0.010 / 0.142 | 0.21 / 0.29 |
 
 ## What it shows
 
@@ -118,13 +120,14 @@ the landmark Cox 82.3% (best in hindsight 80.4%), life rule on the survival mode
   (0.10) and the best 30-day threshold (0.028, or 0.0019 for the landmark model) was the gap between one month's
   risk and the risk over the link.
 - **Calibration is now what matters for the threshold.** Held fixed for a year, the survival model's SMART state
-  inflates its risk, so its best threshold sits 1.8–3.6 times above the rule. At 20:1 the landmark model drifts
-  the same way (best 0.093 against 0.059), and in the sensitivity design, scored on the quieter test year that
+  inflates its risk, so its best threshold sits 1.8–3.5 times above the rule. At 20:1 the landmark model's
+  best is far below the rule (0.010 against 0.059), where 36% of the drives alarm on their first day in the window
+  and aren't counted as false alarms (see Caveats). In the sensitivity design, scored on the quieter test year that
   every model over-predicts (`docs/landmark-model.md`), its best thresholds sit above the rule at every cost
   ratio. The rule's thresholds still cost within 2 points of those.
 - **Ranking is what is left.** The survival model's 30-day and 365-day risks rank drives almost the same (panel d),
   and both beat the landmark model's year risk where most failures are caught. The landmark model wins only at
-  strict thresholds (34% against 25% for the 30-day survival risk at 0.003 false alarms per drive-year), which is
+  strict thresholds (34% against 24% for the 30-day survival risk at 0.003 false alarms per drive-year), which is
   why it wins when failures are cheap. This study does not settle why its year risk ranks worse in the middle.
 
 The next step follows: rank with the survival model and set the threshold on a calibrated version of its risk over
@@ -143,7 +146,7 @@ drives or more are in another bin a month later, in both designs.
 
 `scripts/wait_option_study.py` puts every drive on the design's monthly training landmarks into one of 34 bins of
 the landmark Cox model's risk over the link. The life study's model is refitted the same way. Main design: 4.0
-million drive-landmarks and 3,492 failures within a month. Sensitivity design: 7.8 million and 9,689. From one
+million drive-landmarks and 3,507 failures within a month. Sensitivity design: 7.9 million and 9,785. From one
 landmark to the next, the data give each bin's chance of failing within the month and of moving to each other bin.
 Drives that leave without failing drop out. The chain's own risk over the link comes within 4 to 7% of the model's
 overall. Two problems are solved on it.
@@ -165,48 +168,49 @@ life rule (`wait_option_summary.csv`).
 
 | Cost ratio | Life rule (main / sensitivity) | Option to wait | Full renewal | Best in hindsight |
 |---|---|---|---|---|
-| 2:1 | 0.51 / 0.50 | 0.69 / 0.70 | 0.39 / 0.22 | 0.51 / 0.90 |
-| 3:1 | 0.34 / 0.34 | 0.50 / 0.46 | 0.13 / 0.055 | 0.34 / 0.51 |
-| 5:1 | 0.21 / 0.20 | 0.41 / 0.32 | 0.10 / 0.035 | 0.25 / 0.25 |
-| 10:1 | 0.109 / 0.102 | 0.37 / 0.18 | 0.025 / 0.027 | 0.107 / 0.142 |
-| 20:1 | 0.059 / 0.052 | 0.35 / 0.16 | 0.012 / 0.004 | 0.093 / 0.142 |
+| 2:1 | 0.51 / 0.50 | 0.69 / 0.70 | 0.40 / 0.22 | 0.51 / 0.90 |
+| 3:1 | 0.34 / 0.34 | 0.49 / 0.47 | 0.24 / 0.053 | 0.34 / 0.51 |
+| 5:1 | 0.21 / 0.20 | 0.41 / 0.30 | 0.10 / 0.035 | 0.29 / 0.29 |
+| 10:1 | 0.109 / 0.102 | 0.37 / 0.18 | 0.028 / 0.027 | 0.109 / 0.164 |
+| 20:1 | 0.059 / 0.052 | 0.34 / 0.16 | 0.012 / 0.004 | 0.010 / 0.142 |
 
 **Cost, % of running to failure,** in the simulation:
 
 | Design | Policy | 2:1 | 3:1 | 5:1 | 10:1 | 20:1 |
 |---|---|---|---|---|---|---|
-| 3-year test, 365-day link | life rule | 92.0 | 83.8 | 76.2 | 64.7 | 60.5 |
-| | option to wait | 94.5 | 84.8 | 77.5 | 71.8 | 68.4 |
-| | full renewal | 91.9 | 91.5 | 77.1 | 95.7 | 64.1 |
-| | best in hindsight | 92.0 | 83.8 | 76.0 | 64.6 | 57.9 |
-| 1-year test, 90-day link | life rule | 99.2 | 95.3 | 88.6 | 82.3 | 77.1 |
-| | **option to wait** | **97.7** | **94.1** | **88.7** | **80.5** | **75.7** |
-| | full renewal | 111.3 | 131.2 | 117.6 | 96.4 | 84.6 |
-| | best in hindsight | 97.8 | 93.9 | 88.0 | 80.4 | 75.3 |
+| 3-year test, 365-day link | life rule | 92.2 | 84.1 | 76.8 | 65.2 | 61.3 |
+| | option to wait | 94.8 | 85.2 | 78.0 | 72.1 | 68.6 |
+| | full renewal | 92.0 | 86.2 | 77.7 | 97.4 | 64.4 |
+| | best in hindsight | 92.2 | 84.1 | 76.7 | 65.2 | 57.9 |
+| 1-year test, 90-day link | life rule | 99.3 | 95.5 | 88.7 | 82.2 | 77.4 |
+| | **option to wait** | **97.9** | **94.3** | **88.4** | **80.5** | **75.7** |
+| | full renewal | 111.4 | 133.2 | 118.1 | 96.9 | 85.1 |
+| | best in hindsight | 97.8 | 94.1 | 88.1 | 80.5 | 75.4 |
 
 What it shows:
 
 - **In the sensitivity design it lands on the best threshold in hindsight.** There, every best threshold
   in hindsight sat above the life rule. The option to wait moves the threshold up by about that much, with no
-  outcomes used: it comes within 0.7 points of the best at every cost ratio. Against the life rule it saves 1.5, 1.2,
-  1.8 and 1.4 points at 2, 3, 10 and 20:1, and costs 0.1 more at 5:1. Those savings don't survive resampling drive
+  outcomes used: it comes within 0.3 points of the best at every cost ratio. Against the life rule it saves 1.4, 1.2,
+  0.3, 1.8 and 1.7 points at 2, 3, 5, 10 and 20:1. Those savings don't survive resampling drive
   models (next section).
-- **With a year's link it overshoots.** In the main design the best thresholds sit at or a little above the life rule. Waiting
-  moves the threshold well above them, to 0.37 at 10:1 against 0.107, and costs 7 points there and 8 at 20:1. The chain moves the
+- **With a year's link it overshoots.** In the main design the best thresholds sit at or a little above the life
+  rule from 2:1 to 10:1, and far below it at 20:1. Waiting moves the threshold well above them, to 0.37 at 10:1
+  against 0.109, and costs 7 points there and 7 at 20:1. The chain moves the
   threshold most at high cost ratios, which is where the simulation punishes it most.
 - **The chain forgets.** It treats a drive that has dropped to a bin as no riskier than any other drive in that bin,
   and the data say otherwise (`wait_option_memory.csv`, `--memory`). In the main design, drives at 1–3% risk whose
   risk was 10% or more on one of the last six landmarks failed at 0.61% a month, against 0.07% for the rest. That is
-  nine times as often, at about twice the mean risk (0.026 against 0.012), on 3,958 drive-landmarks. And above 10%,
-  a drive that was high before fails less often than one newly high: 4.6% a month against 8.2%, though its risk is
-  higher (0.32 against 0.21). In the sensitivity design, drives under 1% risk that were high before fail at 1.6% a
+  nine times as often, at about twice the mean risk (0.026 against 0.012), on 4,104 drive-landmarks. And above 10%,
+  a drive that was high before fails less often than one newly high: 4.6% a month against 8.1%, though its risk is
+  higher (0.32 against 0.21). In the sensitivity design, drives under 1% risk that were high before fail at 1.7% a
   month, against 0.05%. A new rise means more than a lasting one, which a chain on today's risk can't tell
   apart. That suggested the overshoot came from the long link, where the error would compound. The next section
   tests it, and it doesn't hold.
 - **Counting every later failure lowers the threshold, and the simulation can't credit it.** Without a link, a swap
   also removes the failures a lasting high risk would bring after the link, and the new drive is much safer. That
   lowers the threshold 1.3 to 12 times below the life rule. The simulation books a failure past the link as uncaught,
-  so it can't credit those savings. There the full-renewal thresholds cost up to 36 points more than the life rule
+  so it can't credit those savings. There the full-renewal thresholds cost up to 38 points more than the life rule
   (at 3:1 in the sensitivity design). Whether they would pay in practice depends on how long a drive's high risk lasts, which is
   where the chain is weakest.
 
@@ -236,40 +240,41 @@ every alarm. The two designs at their own links reproduce the earlier studies to
 
 | Test window, link | SMART rule | Landmark: life rule | wait | wait + memory | best | Recalibrated: life rule | wait | best |
 |---|---|---|---|---|---|---|---|---|
-| 3-year, 30 days | 103.4 | 89.4 | 90.4 | 90.4 | 88.5 | 89.1 | 89.0 | 89.0 |
-| 3-year, 90 days | 90.0 | 80.7 | 82.6 | 82.9 | 80.4 | 80.1 | 79.4 | 78.8 |
-| 3-year, 180 days | 77.1 | 74.3 | 76.6 | 77.9 | 74.2 | 70.1 | 72.6 | 69.3 |
-| 3-year, 365 days | 59.8 | 64.7 | 71.8 | 72.4 | 64.6 | 57.6 | 64.7 | 57.0 |
-| 1-year, 30 days | 111.7 | 91.1 | 93.0 | 91.9 | 91.1 | 90.8 | 90.1 | 89.2 |
-| 1-year, 90 days | 98.6 | 82.3 | 80.5 | 80.9 | 80.4 | 86.8 | **75.5** | 75.5 |
+| 3-year, 30 days | 104.0 | 89.8 | 92.8 | 90.8 | 88.7 | 89.5 | 89.6 | 89.5 |
+| 3-year, 90 days | 90.5 | 80.9 | 82.7 | 83.2 | 80.6 | 80.4 | 79.7 | 79.2 |
+| 3-year, 180 days | 77.7 | 74.6 | 76.9 | 78.1 | 74.6 | 70.4 | 73.3 | 69.8 |
+| 3-year, 365 days | 60.5 | 65.2 | 72.1 | 72.8 | 65.2 | 57.7 | 65.3 | 57.2 |
+| 1-year, 30 days | 112.3 | 91.4 | 93.0 | 92.0 | 90.9 | 90.6 | 90.3 | 89.6 |
+| 1-year, 90 days | 99.3 | 82.2 | 80.5 | 81.0 | 80.5 | 86.8 | **76.0** | 75.4 |
 
 What it shows:
 
 - **The split is the test period, not the link.** On the landmark Cox model, waiting costs more than the life rule at
-  every link in the 3-year test (panel a): +1.0 to +2.0 points at 30 days, +0.5 to +2.3 at 90, +0.8 to +5.4 at 180,
-  +1.0 to +7.9 at 365. At the same 90-day link in the 1-year test it saves up to 1.8. At 30 days, waiting at 2:1 and
+  every link in the 3-year test (panel a): +1.6 to +3.1 points at 30 days, +0.2 to +2.3 at 90, +0.5 to +5.4 at 180,
+  +1.1 to +7.4 at 365. At the same 90-day link in the 1-year test it saves up to 1.8. At 30 days, waiting at 2:1 and
   3:1 means never swapping, because the chain's own month risk never reaches the rule's threshold.
 - **The life rule holds across links.** In the 3-year test it is within 1.1 points of the best threshold in hindsight
-  at 17 of 20 (link, cost ratio) pairs. The exceptions are 1.7 and 2.9 points at 30 days (3:1, 5:1) and 2.7 at
+  at 17 of 20 (link, cost ratio) pairs. The exceptions are 1.6 and 2.8 points at 30 days (3:1, 5:1) and 3.3 at
   365 days (20:1).
 - **Memory doesn't fix the overshoot.** It lowers the threshold for a fresh rise and raises it for a drive that has
   been high. That is the direction the earlier check found: a fresh rise means more. At 10:1 with the 365-day link,
-  the fresh-rise threshold is 0.28, against 0.37 without memory and 0.11 for the life rule. It is still far above the
-  best threshold, and the simulated cost is the same or slightly worse than waiting without memory: −0.4 to +2.2
-  points across the 3-year test's links (+0.5 to +2.2 at 365 days), and 0.0 to +1.0 in the 1-year test.
-- **On the recalibrated risk, waiting is the best trigger in the 1-year test** (panel d): 98.1, 93.4, 84.8, 75.5 and
-  70.1% from 2:1 to 20:1. Its best thresholds in hindsight are 97.1, 93.1, 84.7, 75.5 and 70.2%, and its own life
-  rule costs 99.7, 94.4, 89.5, 86.8 and 80.9%. In the 3-year test, waiting on it costs more than its life rule at
-  365 days (+0.4 to +7.1) and is a wash at 30 to 180 days (−2.7 to +2.5).
+  the fresh-rise threshold is 0.29, against 0.37 without memory and 0.11 for the life rule. It is still far above the
+  best threshold, and the simulated cost is about the same or worse than waiting without memory, except at the 30-day
+  link, where memory saves up to 2.0 points: −2.0 to +2.0 points across the 3-year test's links (+0.5 to +2.0 at 365
+  days), and −0.2 to +1.1 in the 1-year test at 90 days.
+- **On the recalibrated risk, waiting is the cheapest of these triggers in the 1-year test** (panel d):
+  97.4, 93.5, 85.0, 76.0 and 70.4% from 2:1 to 20:1. Its best thresholds in hindsight are 97.2, 93.0, 85.0, 75.4 and 70.2%,
+  and its own life rule costs 99.7, 94.8, 89.3, 86.8 and 81.2%. In the 3-year test, waiting on it costs more than its life rule at
+  365 days (+0.5 to +7.7) and is a wash at 30 to 180 days (−3.0 to +2.9).
 - **Calibration explains part of it** (panel c, `wait_memory_calibration.csv`, `--calibration`). On the 1-year test
   window, drives above 10% risk fail about half as often as predicted. The landmark Cox model's observed ÷ expected is
-  0.67 at 10–30% and 0.47 above; the recalibrated risk's is 0.56 and 0.49. A higher threshold suits an over-predicting
+  0.67 at 10–30% and 0.48 above; the recalibrated risk's is 0.58 and 0.49. A higher threshold suits an over-predicting
   model. On the 3-year window at the 365-day link, drives at 10–30% risk fail 1.6 times as often as predicted
-  (landmark Cox) and 1.9 times (recalibrated). That makes a lower threshold pay, and waiting raises it.
-- **But not all of it.** At the 90-day link the 3-year window also over-predicts at the top (0.79 and 0.57), and
-  waiting still costs 0.5 to 2.3 points there. A change in how risk moves between the training years and the test
+  (landmark Cox) and 2.0 times (recalibrated). That makes a lower threshold pay, and waiting raises it.
+- **But not all of it.** At the 90-day link the 3-year window also over-predicts at the top (0.80 and 0.57), and
+  waiting still costs 0.2 to 2.3 points there. A change in how risk moves between the training years and the test
   isn't the cause either (`wait_memory_drift.csv`, `--drift`). A chain built on the 3-year test window's own landmarks,
-  in hindsight, puts the 10:1 threshold even higher: 0.36 against 0.20 at 90 days, and 0.40 against 0.37 at 365 days.
+  in hindsight, puts the 10:1 threshold even higher: 0.35 against 0.20 at 90 days, and 0.39 against 0.37 at 365 days.
   In that window, the monthly stopping problem and the simulation's crediting of alarms disagree, and this study
   doesn't say why.
 
@@ -286,8 +291,8 @@ the same seed. So a difference between two triggers is paired, and what they sha
   this is the fair test of whether a result would hold on another fleet.
 
 The thresholds stay as the studies chose them, so the intervals cover measurement and simulation, not refitting
-the models. Resampling drives, a policy's cost has a standard deviation of about half a point (0.25 to 1.6).
-Resampling drive models, it is about 4 points (half of them between 3.2 and 6.0), so most one- and two-point
+the models. Resampling drives, a policy's cost has a standard deviation of about half a point (0.29 to 1.8).
+Resampling drive models, it is about 4 points (half of them between 3.1 and 6.0), so most one- and two-point
 differences are then not clear.
 
 **Paired differences, points of running-to-failure cost, with 95% intervals from resampling drive models**
@@ -295,16 +300,16 @@ differences are then not clear.
 
 | Comparison | Test | 2:1 | 5:1 | 10:1 | 20:1 |
 |---|---|---|---|---|---|
-| Landmark: wait − life rule | 3-year, 365 days | +2.5 (−0.5, +7.8) | +1.2 (−3.9, +4.3) | **+7.1 (+1.3, +11.7)** | +7.9 (−12.3, +21.9) |
-| | 1-year, 90 days | −1.5 (−4.7, +1.1) | +0.1 (−3.6, +2.2) | −1.8 (−5.6, +0.8) | −1.4 (−8.2, +5.9) |
-| Landmark: memory − no memory | 3-year | **+0.6 (+0.2, +1.1)** | **+0.7 (+0.3, +1.2)** | **+0.6 (+0.2, +0.9)** | +0.5 (−0.0, +1.0) |
-| Landmark: life rule − best in hindsight | 3-year | +0.3 (−1.9, +3.4) | +0.2 (−1.3, +2.0) | +0.0 (−0.2, +0.3) | +2.8 (−6.4, +18.3) |
-| | 1-year | +1.5 (−2.2, +5.8) | +0.8 (−0.8, +3.5) | +1.9 (−0.1, +4.4) | +1.8 (−5.2, +8.4) |
-| Recalibrated: wait − life rule | 3-year | +0.9 (−5.8, +9.0) | +2.1 (−5.1, +9.4) | +7.1 (−3.2, +18.5) | +2.3 (−19.2, +19.1) |
-| | 1-year | **−1.6 (−4.2, −0.1)** | −4.6 (−11.9, +0.1) | **−11.3 (−19.7, −5.1)** | **−10.9 (−17.4, −5.6)** |
-| Recalibrated wait − landmark life rule | 1-year | −1.2 (−2.9, +0.3) | **−3.9 (−7.0, −1.5)** | **−6.9 (−11.7, −2.4)** | **−7.2 (−12.5, −2.3)** |
-| Life rule: recalibrated − landmark | 3-year | +6.6 (−3.2, +25.5) | −4.1 (−14.4, +4.4) | −7.1 (−17.8, +1.8) | −4.1 (−10.6, +0.7) |
-| Landmark life rule − SMART rule | 3-year | **−55.2 (−91.5, −29.9)** | −5.4 (−21.5, +9.0) | +4.9 (−4.6, +15.9) | **+11.7 (+1.3, +27.1)** |
+| Landmark: wait − life rule | 3-year, 365 days | +2.6 (−0.6, +8.2) | +1.2 (−4.3, +4.2) | **+6.9 (+1.0, +11.2)** | +7.4 (−12.8, +21.6) |
+| | 1-year, 90 days | −1.4 (−4.7, +0.8) | −0.3 (−3.4, +1.7) | −1.8 (−5.5, +0.9) | −1.7 (−8.1, +5.4) |
+| Landmark: memory − no memory | 3-year | +0.7 (−0.0, +1.2) | **+0.7 (+0.3, +1.2)** | **+0.6 (+0.1, +1.0)** | +0.5 (−0.0, +1.0) |
+| Landmark: life rule − best in hindsight | 3-year | +0.3 (−1.8, +3.2) | +0.1 (−2.1, +3.3) | +0.0 (+0.0, +0.0) | +3.3 (−11.5, +18.8) |
+| | 1-year | +1.5 (−1.2, +5.6) | +0.9 (−0.8, +3.2) | +1.8 (−0.6, +4.9) | +2.0 (−5.0, +8.4) |
+| Recalibrated: wait − life rule | 3-year | +1.2 (−5.0, +9.1) | +2.3 (−4.7, +9.2) | +7.7 (−2.8, +18.5) | +2.8 (−19.9, +20.1) |
+| | 1-year | **−2.4 (−6.1, −0.0)** | −4.3 (−11.1, +0.1) | **−10.8 (−19.8, −5.0)** | **−10.8 (−16.9, −5.4)** |
+| Recalibrated wait − landmark life rule | 1-year | −1.9 (−4.5, +0.0) | **−3.8 (−6.8, −1.1)** | **−6.5 (−11.4, −2.8)** | **−7.1 (−13.0, −3.0)** |
+| Life rule: recalibrated − landmark | 3-year | +7.1 (−3.1, +27.1) | −4.3 (−14.1, +4.5) | −7.6 (−18.0, +1.2) | −4.3 (−10.3, +1.3) |
+| Landmark life rule − SMART rule | 3-year | **−57.7 (−95.7, −31.8)** | −6.0 (−22.5, +8.0) | +4.8 (−5.6, +15.6) | **+12.0 (+1.4, +27.1)** |
 
 Bold: the interval excludes zero. What survives:
 
@@ -312,12 +317,12 @@ Bold: the interval excludes zero. What survives:
   at every ratio. The SMART rule wins at 20:1 in the 3-year test.
 - **Waiting on the recalibrated risk in the 1-year test**, against its own life rule (10:1, 20:1) and against both
   landmark Cox triggers (5, 10 and 20:1). Against its best threshold in hindsight it is a tie at every ratio
-  (−0.2 to +1.0).
-- **Waiting on the landmark Cox model at 10:1 in the 3-year test** costs more. So does adding memory, by 0.6 to 2.2
-  points, at four of five ratios.
+  (0.0 to +0.6).
+- **Waiting on the landmark Cox model at 10:1 in the 3-year test** costs more. So does adding memory, by 0.6 to 2.0
+  points, at three of five ratios.
 
-What doesn't: the landmark Cox model's 1.2 to 1.8-point saving from waiting in the 1-year test; the recalibrated
-life rule's 4 to 7-point lead over the landmark Cox life rule in the 3-year test; the SMART rule's lead at 10:1 in the
+What doesn't: the landmark Cox model's 0.3 to 1.8-point saving from waiting in the 1-year test; the recalibrated
+life rule's 4 to 8-point lead over the landmark Cox life rule in the 3-year test; the SMART rule's lead at 10:1 in the
 3-year test; and every gap between the life rule and the best threshold in hindsight. Resampling drives alone would
 have called almost all of these real.
 
@@ -355,29 +360,30 @@ simulated cost and every link):
 
 | Test window, link | SMART rule | Landmark: life rule | wait | full renewal | best on the paths | Recalibrated: life rule | wait | best on the paths |
 |---|---|---|---|---|---|---|---|---|
-| 3-year, 365 days | **49.3** | 65.2 | 72.2 | 88.3 | 63.4 | 54.4 | 63.9 | 52.4 |
-| 1-year, 90 days | 84.2 | 63.0 | 65.8 | 71.5 | 62.5 | 61.9 | 61.4 | 57.4 |
+| 3-year, 365 days | **49.7** | 64.3 | 72.3 | 88.9 | 63.7 | 54.2 | 64.5 | 52.1 |
+| 1-year, 90 days | 84.1 | 63.2 | 65.7 | 71.3 | 62.5 | 61.4 | 62.3 | 57.2 |
 
 What it shows:
 
-- **The simulation's gains from waiting don't appear on the drives** (panel a). Waiting on the recalibrated risk in
-  the 1-year test saved 11.3 points at 10:1 in the simulation. On the drives it saves 0.6 (−7.2, +4.5), and at 5:1 it
-  costs 2.8 more. On the landmark Cox model waiting costs more on the drives at every cost ratio from 3:1 in that test,
-  clearly so at 5:1 (+4.3) and 20:1 (+9.5). At 85 of the 92 (test window, link, risk, cost ratio) points, waiting
+- **The simulation's gains from waiting mostly don't appear on the drives** (panel a). Waiting on the recalibrated risk
+  in the 1-year test saved 10.8 points at 10:1 in the simulation. On the drives it costs 0.9 more (−5.4, +6.5), and at
+  5:1 it costs 3.5 more. Only at 2:1 is it clearly cheaper, by 2.0 points (−4.4, −0.3).
+  On the landmark Cox model waiting costs more on the drives at every cost ratio from 3:1 in that test,
+  clearly so at 5:1 (+3.4) and 20:1 (+9.3). At 87 of the 93 (test window, link, risk, cost ratio) points, waiting
   does worse against the life rule on the drives than in the simulation.
-- **Full renewal is worse than the life rule**, by 8 to 37 points in the 1-year test, clear at 2, 3, 5 and 20:1.
-- **The life rule is close to the best threshold on the drives.** On the landmark Cox model it is within 0.7 points of
-  it at every ratio in the 1-year test and within 1.8 in the 3-year test from 2:1 to 10:1, none of it clear. On the
-  recalibrated risk it is within 2 points in the 3-year test from 2:1 to 10:1, and 1.5 to 4.6 points above it in the
-  1-year test, clear at four ratios.
-- **The SMART rule is stronger on the drives in the 3-year test.** At 10:1 it costs 49.3% against 65.2% for the
-  landmark Cox life rule (+15.9, from +2.2 to +28.0) and 54.4% for the recalibrated one (+5.1, crossing zero). The
-  simulation had it at 59.8% against 64.7% and 57.6%. One likely reason, not tested here: the simulation credits a
+- **Full renewal is worse than the life rule**, by 8 to 38 points in the 1-year test, clear at 2, 3, 5 and 20:1.
+- **The life rule is close to the best threshold on the drives.** On the landmark Cox model it is within 0.9 points of
+  it at every ratio in the 1-year test and within 0.9 in the 3-year test from 2:1 to 10:1, none of it clear. On the
+  recalibrated risk it is within 2.1 points in the 3-year test from 2:1 to 10:1, and 1.0 to 4.2 points above it in the
+  1-year test except at 3:1, clear at two ratios (2:1 and 10:1).
+- **The SMART rule is stronger on the drives in the 3-year test.** At 10:1 it costs 49.7% against 64.3% for the
+  landmark Cox life rule (+14.6, from +2.2 to +26.0) and 54.2% for the recalibrated one (+4.5, crossing zero). The
+  simulation had it at 60.5% against 65.2% and 57.7%. One likely reason, not tested here: the simulation credits a
   swap only for a failure within the link, and the drives' histories credit it for any later failure in the window,
   which helps a rule that alarms early. In the 1-year test the SMART rule still loses at every ratio up to 10:1.
 - **Shorter horizons rank better** (panel d). On the 3-year window at 10:1, the landmark Cox model's best threshold on
-  the drives costs 50.6% on the 30-day risk, 51.3% on the 90-day, 57.6% on the 180-day and 63.4% on the 365-day. The
-  recalibrated risk is flat at 50.7 to 52.4%.
+  the drives costs 51.1% on the 30-day risk, 51.7% on the 90-day, 57.6% on the 180-day and 63.7% on the 365-day. The
+  recalibrated risk is flat at 50.6 to 52.1%.
 
 ### One test year at a time
 
@@ -394,31 +400,34 @@ landmark Cox model, recalibration and chains fitted on the monthly landmarks of 
 | Test year | SMART rule | Landmark: life rule | wait | Recalibrated: life rule | wait | recent recalibration | best |
 |---|---|---|---|---|---|---|---|
 | Simulation | | | | | | | |
-| 2022-23 | 82.7 | 75.8 | 79.5 | 73.2 | 74.2 | 73.7 | 72.4 |
-| 2023-24 | 85.3 | 78.7 | 80.7 | 77.6 | 77.8 | 77.9 | 75.6 |
-| 2024-25 | 83.9 | 75.4 | 76.8 | 77.9 | **71.3** | 75.9 | 69.8 |
-| 2025-26 | 98.6 | 82.3 | 80.5 | 86.8 | **75.5** | 83.1 | 74.9 |
+| 2022-23 | 83.5 | 76.0 | 79.5 | 73.3 | 74.4 | 74.1 | 72.9 |
+| 2023-24 | 86.5 | 78.9 | 81.3 | 77.9 | 78.4 | 78.2 | 76.0 |
+| 2024-25 | 84.7 | 75.9 | 77.1 | 78.2 | **71.9** | 76.3 | 70.5 |
+| 2025-26 | 99.3 | 82.2 | 80.5 | 86.8 | **76.0** | 83.0 | 75.4 |
 | Drives' histories | | | | | | | |
-| 2022-23 | 60.8 | 68.7 | 74.9 | 58.4 | 67.1 | 58.3 | 56.6 |
-| 2023-24 | 60.6 | 69.7 | 76.0 | 56.5 | 68.9 | 56.1 | 55.3 |
-| 2024-25 | 69.3 | 61.4 | 67.8 | 56.4 | 59.8 | 55.4 | 53.4 |
-| 2025-26 | 84.2 | 63.0 | 65.8 | 61.9 | 61.4 | 58.3 | 57.4 |
+| 2022-23 | 61.2 | 68.8 | 74.6 | 58.4 | 66.8 | 58.2 | 56.8 |
+| 2023-24 | 61.2 | 69.9 | 77.1 | 57.0 | 70.0 | 56.5 | 55.8 |
+| 2024-25 | 69.5 | 62.0 | 68.1 | 56.6 | 60.7 | 55.6 | 53.9 |
+| 2025-26 | 84.1 | 63.2 | 65.7 | 61.4 | 62.3 | 58.1 | 57.2 |
 
 "Best" is the recalibrated risk's best threshold in hindsight, on the simulation or on the drives.
 
-- **In the simulation, waiting on the recalibrated risk wins in two years of four.** It saves 6.6 points at 10:1 in
-  2024-25 and 11.3 in 2025-26, ties in 2023-24 (+0.2) and costs 1.0 more in 2022-23. At 2:1 in 2022-23 its chain
+- **In the simulation, waiting on the recalibrated risk wins in two years of four.** It saves 6.2 points at 10:1 in
+  2024-25 and 10.8 in 2025-26, and costs 0.5 more in 2023-24 and 1.1 more in 2022-23. At 2:1 in 2022-23 its chain
   never swaps.
-- **On the drives, waiting never wins.** On the recalibrated risk it costs more than its life rule at 10:1 and 20:1 in
-  three years of four, clearly in 2022-23 and 2023-24 (+8.7 to +21.7) and at 20:1 in 2024-25, and is never clearly
-  cheaper at any ratio. On the landmark Cox model it is clearly worse in 14 of the 16 (year, ratio) cases from 3:1 up.
+- **On the drives, waiting wins in one case.** On the recalibrated risk it costs more than its life rule at 10:1 and
+  20:1 in all four years, clearly in 2022-23 and 2023-24 (+8.4 to +21.7) and at 20:1 in 2024-25. It is clearly cheaper
+  only at 2:1 in 2025-26 (−2.0, from −4.5 to −0.2). On the landmark Cox model it is clearly worse in 14 of the 16
+  (year, ratio) cases from 3:1 up.
 - **The recalibrated life rule is the cheapest trigger on the drives without hindsight at 10:1 in every year**, with or
-  without the recent recalibration below, and within 1.2 to 4.6 points of its best threshold there. It clearly beats
+  without the recent recalibration below, and within 1.2 to 4.2 points of its best threshold there. It clearly beats
   the landmark Cox life rule at every ratio in 2023-24 and at 10 and 20:1 in 2022-23. It clearly beats the SMART rule
   at 2 to 5:1 every year and at 10 and 20:1 in 2024-25 and 2025-26, and ties it at 10 and 20:1 in the first two years.
 
-So on the drives the four years agree: waiting doesn't pay, and no trigger set without hindsight clearly beats the recalibrated life rule, there or in the
-3-year window, except the same rule recalibrated on the latest twelve months (below). In
+So on the drives the four years agree from 3:1 up: waiting doesn't pay. Without hindsight, only three triggers clearly
+beat the recalibrated life rule, there or in the 3-year window with its 365-day link: waiting at 2:1 in 2025-26, the
+SMART rule at 20:1 in the 3-year window (by 17.7 points, but the interval, 0.0 to 57.1, all but touches zero), and
+the same rule recalibrated on the latest twelve months (below). In
 the simulation the years split two and two. Neither test window was the odd one; the simulation's crediting of the
 waiting rule is what disagrees with the drives.
 
@@ -433,22 +442,23 @@ failed less than 0.8 times as often as predicted, and the life rule otherwise.
 
 | Test year | Landmark Cox: the 12 months before | the year itself | Recalibrated: the 12 months before | the year itself |
 |---|---|---|---|---|
-| 2022-23 | 0.98 | 1.13 | 1.04 | 0.76 |
-| 2023-24 | 1.02 | 0.77 | 1.02 | 0.75 |
-| 2024-25 | 0.96 | 0.67 | 0.89 | 0.55 |
-| 2025-26 | 0.82 | 0.56 | 0.81 | 0.52 |
+| 2022-23 | 0.98 | 1.13 | 1.05 | 0.76 |
+| 2023-24 | 1.03 | 0.78 | 1.04 | 0.76 |
+| 2024-25 | 0.96 | 0.68 | 0.90 | 0.57 |
+| 2025-26 | 0.82 | 0.56 | 0.82 | 0.53 |
 
-- **The switch never fires.** The check stays above 0.8 every year, just above it (0.81 and 0.82) before 2025-26. The
+- **The switch never fires.** The check stays above 0.8 every year, just above it (0.82 on both) before 2025-26. The
   fleet's failure rate fell year after year, and a check on the year before lags it: the recalibrated risk
-  over-predicted the top in every test year (0.52 to 0.76) and the check said so only in the last two.
+  over-predicted the top in every test year (0.53 to 0.76) and the check said so only in the last two.
 - **Calibration doesn't pick the years.** In the simulation, waiting on the recalibrated risk wins in 2024-25 and
-  2025-26 (top 0.55 and 0.52), but not in 2023-24 at 0.75 or 2022-23 at 0.76. On the drives it never wins. A switch on
-  the recalibrated risk set at 0.9 would have fired before 2024-25 (0.89) and 2025-26 (0.81): years where waiting wins
-  in the simulation, and on the drives costs 3.3 points at 10:1 and saves 0.6.
-- **Recent recalibration is a small, safe gain on the drives.** Against its own life rule it is never clearly worse at
-  any year or ratio. On the landmark Cox model it is clearly cheaper at every ratio in 2022-23 (1.4 to 2.6 points) and
-  at 3, 10 and 20:1 in 2023-24 (1.6 to 3.3). On the recalibrated risk it is clearly cheaper at 2, 5 and 10:1 in
-  2025-26 (up to 3.6) and at 2 and 10:1 in 2024-25 (0.9 and 1.0). In the simulation it moves the cost by −3.7 to +1.2
+  2025-26 (top 0.57 and 0.53), but not in 2023-24 at 0.76 or 2022-23 at 0.76. On the drives it wins only at 2:1 in
+  2025-26. A switch on the recalibrated risk set at 0.9 would have fired before 2024-25 (0.897) and 2025-26 (0.82): years
+  where waiting wins in the simulation, and on the drives costs 4.1 and 0.9 points more at 10:1.
+- **Recent recalibration is a small gain on the drives.** Against its own life rule it is clearly worse in
+  only 1 of 40 cases, on the landmark Cox model at 2:1 in 2025-26, by 0.1 points. On that model it is clearly
+  cheaper at every ratio in 2022-23 (1.3 to 2.6 points) and at 3, 10 and 20:1 in 2023-24 (1.7 to 3.5).
+  On the recalibrated risk it is clearly cheaper at 2 and 10:1 in 2025-26 (1.0 and 3.3) and in 2024-25
+  (0.6 and 1.0), and at 5:1 in 2022-23 (0.7). In the simulation it moves the cost by −3.7 to +1.1
   points at 10:1; its largest saving, 3.7 in 2025-26, is a third of what waiting saved there.
 
 ### Refitting the thresholds inside the bootstrap
@@ -467,28 +477,31 @@ ratio and pair):
 
 | Comparison | Test | Simulation, fixed | refitted | Drives' histories, fixed | refitted |
 |---|---|---|---|---|---|
-| Landmark: wait − life rule | 3-year | **+7.1 (+0.1, +12.0)** | **+6.7 (+0.6, +12.0)** | +7.1 (−5.5, +14.8) | +6.7 (−7.9, +14.9) |
-| | 1-year | −2.3 (−5.6, +0.9) | −2.2 (−5.8, +1.3) | +2.6 (−0.0, +5.1) | **+3.0 (+0.2, +10.2)** |
-| Recalibrated: wait − life rule | 3-year | +6.7 (−4.2, +18.5) | +3.9 (−13.6, +15.3) | +10.1 (−7.0, +28.3) | +6.7 (−26.5, +25.9) |
-| | 1-year | **−12.5 (−19.8, −5.7)** | **−11.4 (−17.9, −3.4)** | −1.6 (−9.8, +4.0) | −1.0 (−9.7, +10.4) |
-| Life rule: recalibrated − landmark | 3-year | −7.0 (−16.3, +1.6) | −4.9 (−15.8, +13.4) | **−11.2 (−22.3, −0.6)** | −8.7 (−25.6, +23.6) |
-| | 1-year | +5.3 (−0.8, +11.5) | +5.0 (−0.8, +10.0) | −0.2 (−9.9, +8.9) | −0.6 (−9.7, +7.6) |
+| Landmark: wait − life rule | 3-year | **+7.0 (+0.3, +12.2)** | **+6.5 (+0.7, +11.5)** | **+8.6 (+0.1, +14.7)** | +8.0 (−2.7, +14.4) |
+| | 1-year | −2.3 (−5.4, +0.7) | −2.2 (−5.6, +1.5) | +2.6 (−0.1, +5.0) | +2.8 (−0.3, +8.3) |
+| Recalibrated: wait − life rule | 3-year | +7.3 (−3.4, +18.8) | +4.1 (−15.8, +15.4) | +10.7 (−5.5, +28.1) | +7.5 (−26.3, +25.9) |
+| | 1-year | **−11.3 (−17.9, −4.4)** | **−10.8 (−17.0, −3.6)** | +1.2 (−6.6, +7.4) | −0.1 (−8.6, +11.5) |
+| Life rule: recalibrated − landmark | 3-year | −7.2 (−16.3, +0.9) | −4.8 (−16.0, +14.0) | −10.0 (−21.8, +1.2) | −7.5 (−23.5, +26.2) |
+| | 1-year | +4.8 (−0.2, +10.4) | **+4.6 (+0.1, +9.2)** | −1.0 (−10.5, +6.9) | −1.3 (−10.5, +6.2) |
 
 - **Refitting barely widens the intervals.** Across the 100 comparisons that involve a refitted threshold (both tests,
-  five ratios, simulation and drives, best in hindsight aside), the median interval is 4% wider. Nine in ten are at
-  most 1.7 times as wide, and the means move by a median of 0.4 points. The same 27 are clear either way, with one
-  swap each way at 10:1. Landmark Cox waiting on the 1-year drives becomes clear (+3.0). The recalibrated life rule's
-  lead over the landmark one on the 3-year drives stops being clear (−8.7, up to +23.6).
+  five ratios, simulation and drives, best in hindsight aside), the median interval is 3% wider. Nine in ten are at
+  most 1.8 times as wide, and the means move by a median of 0.4 points. With the thresholds fixed 26 are clear and with
+  them refitted 27, 24 of them the same. Three become clear, all in the 1-year simulation: waiting on the
+  recalibrated risk against the landmark life rule at 3:1 (−2.2) and against its own life rule at 5:1 (−4.8), and the recalibrated
+  life rule's extra cost over the landmark one at 10:1 (+4.6). Two on the drives stop being clear: waiting on the
+  recalibrated risk at 2:1 in the 1-year test (−1.7, its interval just reaching zero), and landmark Cox waiting
+  at 10:1 in the 3-year test (+8.0, down to −2.7).
 - **The simulation's verdicts on waiting survive the refit.** Waiting on the recalibrated risk in the 1-year test
-  still saves 11 points at 10:1, and landmark Cox waiting in the 3-year test still costs 7. So their gap from the
+  still saves 11 points at 10:1, and landmark Cox waiting in the 3-year test still costs 6. So their gap from the
   drives' histories isn't noise in the thresholds either.
 - **The life rule's thresholds hardly move.** On the landmark Cox model they don't depend on the data. On the
-  recalibrated risk the 95% range at 10:1 is 0.100 to 0.113 in the 1-year test and 0.126 to 0.318 in the 3-year test.
+  recalibrated risk the 95% range at 10:1 is 0.100 to 0.119 in the 1-year test and 0.126 to 0.318 in the 3-year test.
   The best threshold in hindsight moves far more: 0.009 to 0.238 on the landmark Cox model in the 3-year test at 10:1.
-  Re-picked on each replicate, it beats the life rule there by 4.1 points (0 to 13.7) in the simulation, and by 1.3
-  to 3.0 at every ratio in the 1-year test; by construction it never loses in the simulation. On the drives the same
-  re-picked thresholds do worse than the life rule on average: −11.5 points (−92.9, +20.4) at 10:1 in the 3-year test
-  and −2.4 (−6.9, +5.6) in the 1-year test, life rule minus best.
+  Re-picked on each replicate, it beats the life rule there by 4.0 points (0 to 13.5) in the simulation, and by 1.3
+  to 3.1 at every ratio in the 1-year test; by construction it never loses in the simulation. On the drives the same
+  re-picked thresholds do worse than the life rule on average: −10.5 points (−90.1, +19.8) at 10:1 in the 3-year test
+  and −2.3 (−6.1, +3.8) in the 1-year test, life rule minus best.
 
 ## Caveats
 
@@ -499,15 +512,15 @@ ratio and pair):
   from the false-alarm rate, as in the study. Figure 50's panel d shows only thresholds where under 1% of drives
   do. The simulated costs use every threshold.
 - The rule ignores the option to wait and swap later. The sections above price it: in the simulation it pays in the
-  1-year test and costs in the 3-year test at every link, with or without memory; on the drives' histories it never
-  pays.
+  1-year test and costs in the 3-year test at every link, with or without memory; on the drives' histories it is
+  clearly cheaper only at 2:1 in the 1-year test.
 - The refit bootstrap refits every threshold-setting step but holds the two risk models fixed; refitting them could
   widen the intervals further. Four single test years are still four draws of the fleet's year-to-year swings, all
   in a period when the failure rate fell.
 - Scoring on the drives' histories sees only failures within the test window, so a swap's benefit after the window
   is lost, and a year is short for the 365-day risk. It credits a swap for any later failure in the window, where the
-  simulation credits only those within the link. Neither is the truth: they bracket how much a swap is worth, and the
-  option to wait does well only under the simulation's crediting.
+  simulation credits only those within the link. Neither is the truth: they bracket how much a swap is worth, and apart
+  from 2:1, the option to wait does well only under the simulation's crediting.
 - The option-to-wait chain is Markov on 34 bins of one model's risk, fitted on the training landmarks. Drives that
   leave without failing are dropped, and the chain's own risk over the link runs 4 to 7% above the model's.
 

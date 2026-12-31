@@ -3,55 +3,55 @@ design,link_d,cost_ratio,policy,column
 "3-year test, 365-day link",30,2,SMART rule,rule_first
 "3-year test, 365-day link",30,2,landmark: life rule,lmk_first_53
 "3-year test, 365-day link",30,2,"landmark: option to wait, memory",mem_first_landmark_2
-"3-year test, 365-day link",30,2,landmark: best in hindsight,lmk_first_48
+"3-year test, 365-day link",30,2,landmark: best in hindsight,lmk_first_50
 "3-year test, 365-day link",30,2,recal: life rule,risk_first_56
 "3-year test, 365-day link",30,2,"recal: option to wait, memory",mem_first_recal_2
-"3-year test, 365-day link",30,2,recal: best in hindsight,risk_first_58
+"3-year test, 365-day link",30,2,recal: best in hindsight,risk_first_59
 "3-year test, 365-day link",30,3,run to failure,rule_first
 "3-year test, 365-day link",30,3,SMART rule,rule_first
 "3-year test, 365-day link",30,3,landmark: life rule,lmk_first_47
 "3-year test, 365-day link",30,3,"landmark: option to wait, memory",mem_first_landmark_3
-"3-year test, 365-day link",30,3,landmark: best in hindsight,lmk_first_31
-"3-year test, 365-day link",30,3,recal: life rule,risk_first_52
+"3-year test, 365-day link",30,3,landmark: best in hindsight,lmk_first_36
+"3-year test, 365-day link",30,3,recal: life rule,risk_first_51
 "3-year test, 365-day link",30,3,"recal: option to wait, memory",mem_first_recal_3
-"3-year test, 365-day link",30,3,recal: best in hindsight,risk_first_58
+"3-year test, 365-day link",30,3,recal: best in hindsight,risk_first_57
 "3-year test, 365-day link",30,5,run to failure,rule_first
 "3-year test, 365-day link",30,5,SMART rule,rule_first
 "3-year test, 365-day link",30,5,landmark: life rule,lmk_first_41
 "3-year test, 365-day link",30,5,landmark: option to wait,lmk_first_48
 "3-year test, 365-day link",30,5,"landmark: option to wait, memory",mem_first_landmark_5
-"3-year test, 365-day link",30,5,landmark: best in hindsight,lmk_first_28
+"3-year test, 365-day link",30,5,landmark: best in hindsight,lmk_first_29
 "3-year test, 365-day link",30,5,recal: life rule,risk_first_44
-"3-year test, 365-day link",30,5,recal: option to wait,risk_first_50
+"3-year test, 365-day link",30,5,recal: option to wait,risk_first_49
 "3-year test, 365-day link",30,5,"recal: option to wait, memory",mem_first_recal_5
-"3-year test, 365-day link",30,5,recal: best in hindsight,risk_first_50
+"3-year test, 365-day link",30,5,recal: best in hindsight,risk_first_55
 "3-year test, 365-day link",30,10,run to failure,rule_first
 "3-year test, 365-day link",30,10,SMART rule,rule_first
 "3-year test, 365-day link",30,10,landmark: life rule,lmk_first_30
-"3-year test, 365-day link",30,10,landmark: option to wait,lmk_first_35
+"3-year test, 365-day link",30,10,landmark: option to wait,lmk_first_39
 "3-year test, 365-day link",30,10,"landmark: option to wait, memory",mem_first_landmark_10
-"3-year test, 365-day link",30,10,landmark: best in hindsight,lmk_first_22
-"3-year test, 365-day link",30,10,recal: life rule,risk_first_36
+"3-year test, 365-day link",30,10,landmark: best in hindsight,lmk_first_24
+"3-year test, 365-day link",30,10,recal: life rule,risk_first_35
 "3-year test, 365-day link",30,10,recal: option to wait,risk_first_38
 "3-year test, 365-day link",30,10,"recal: option to wait, memory",mem_first_recal_10
-"3-year test, 365-day link",30,10,recal: best in hindsight,risk_first_38
+"3-year test, 365-day link",30,10,recal: best in hindsight,risk_first_35
 "3-year test, 365-day link",30,20,run to failure,rule_first
 "3-year test, 365-day link",30,20,SMART rule,rule_first
 "3-year test, 365-day link",30,20,landmark: life rule,lmk_first_23
-"3-year test, 365-day link",30,20,landmark: option to wait,lmk_first_32
+"3-year test, 365-day link",30,20,landmark: option to wait,lmk_first_33
 "3-year test, 365-day link",30,20,"landmark: option to wait, memory",mem_first_landmark_20
-"3-year test, 365-day link",30,20,landmark: best in hindsight,lmk_first_17
+"3-year test, 365-day link",30,20,landmark: best in hindsight,lmk_first_18
 "3-year test, 365-day link",30,20,recal: life rule,risk_first_26
-"3-year test, 365-day link",30,20,recal: option to wait,risk_first_33
+"3-year test, 365-day link",30,20,recal: option to wait,risk_first_32
 "3-year test, 365-day link",30,20,"recal: option to wait, memory",mem_first_recal_20
-"3-year test, 365-day link",30,20,recal: best in hindsight,risk_first_33
+"3-year test, 365-day link",30,20,recal: best in hindsight,risk_first_31
 "3-year test, 365-day link",90,2,run to failure,rule_first
 "3-year test, 365-day link",90,2,SMART rule,rule_first
 "3-year test, 365-day link",90,2,landmark: life rule,lmk_first_54
-"3-year test, 365-day link",90,2,landmark: option to wait,lmk_first_59
+"3-year test, 365-day link",90,2,landmark: option to wait,lmk_first_60
 "3-year test, 365-day link",90,2,"landmark: option to wait, memory",mem_first_landmark_2
-"3-year test, 365-day link",90,2,landmark: best in hindsight,lmk_first_50
-"3-year test, 365-day link",90,2,recal: life rule,risk_first_60
+"3-year test, 365-day link",90,2,landmark: best in hindsight,lmk_first_51
+"3-year test, 365-day link",90,2,recal: life rule,risk_first_59
 "3-year test, 365-day link",90,2,"recal: option to wait, memory",mem_first_recal_2
 "3-year test, 365-day link",90,2,recal: best in hindsight,risk_first_62
 "3-year test, 365-day link",90,3,run to failure,rule_first
@@ -59,37 +59,37 @@ design,link_d,cost_ratio,policy,column
 "3-year test, 365-day link",90,3,landmark: life rule,lmk_first_48
 "3-year test, 365-day link",90,3,landmark: option to wait,lmk_first_52
 "3-year test, 365-day link",90,3,"landmark: option to wait, memory",mem_first_landmark_3
-"3-year test, 365-day link",90,3,landmark: best in hindsight,lmk_first_38
+"3-year test, 365-day link",90,3,landmark: best in hindsight,lmk_first_37
 "3-year test, 365-day link",90,3,recal: life rule,risk_first_53
 "3-year test, 365-day link",90,3,recal: option to wait,risk_first_57
 "3-year test, 365-day link",90,3,"recal: option to wait, memory",mem_first_recal_3
-"3-year test, 365-day link",90,3,recal: best in hindsight,risk_first_61
+"3-year test, 365-day link",90,3,recal: best in hindsight,risk_first_62
 "3-year test, 365-day link",90,5,run to failure,rule_first
 "3-year test, 365-day link",90,5,SMART rule,rule_first
 "3-year test, 365-day link",90,5,landmark: life rule,lmk_first_39
 "3-year test, 365-day link",90,5,landmark: option to wait,lmk_first_41
 "3-year test, 365-day link",90,5,"landmark: option to wait, memory",mem_first_landmark_5
-"3-year test, 365-day link",90,5,landmark: best in hindsight,lmk_first_30
-"3-year test, 365-day link",90,5,recal: life rule,risk_first_45
+"3-year test, 365-day link",90,5,landmark: best in hindsight,lmk_first_37
+"3-year test, 365-day link",90,5,recal: life rule,risk_first_46
 "3-year test, 365-day link",90,5,recal: option to wait,risk_first_50
 "3-year test, 365-day link",90,5,"recal: option to wait, memory",mem_first_recal_5
-"3-year test, 365-day link",90,5,recal: best in hindsight,risk_first_45
+"3-year test, 365-day link",90,5,recal: best in hindsight,risk_first_48
 "3-year test, 365-day link",90,10,run to failure,rule_first
 "3-year test, 365-day link",90,10,SMART rule,rule_first
 "3-year test, 365-day link",90,10,landmark: life rule,lmk_first_30
 "3-year test, 365-day link",90,10,landmark: option to wait,lmk_first_38
 "3-year test, 365-day link",90,10,"landmark: option to wait, memory",mem_first_landmark_10
-"3-year test, 365-day link",90,10,landmark: best in hindsight,lmk_first_29
+"3-year test, 365-day link",90,10,landmark: best in hindsight,lmk_first_28
 "3-year test, 365-day link",90,10,recal: life rule,risk_first_34
-"3-year test, 365-day link",90,10,recal: option to wait,risk_first_46
+"3-year test, 365-day link",90,10,recal: option to wait,risk_first_45
 "3-year test, 365-day link",90,10,"recal: option to wait, memory",mem_first_recal_10
-"3-year test, 365-day link",90,10,recal: best in hindsight,risk_first_40
+"3-year test, 365-day link",90,10,recal: best in hindsight,risk_first_37
 "3-year test, 365-day link",90,20,run to failure,rule_first
 "3-year test, 365-day link",90,20,SMART rule,rule_first
 "3-year test, 365-day link",90,20,landmark: life rule,lmk_first_23
 "3-year test, 365-day link",90,20,landmark: option to wait,lmk_first_35
 "3-year test, 365-day link",90,20,"landmark: option to wait, memory",mem_first_landmark_20
-"3-year test, 365-day link",90,20,landmark: best in hindsight,lmk_first_24
+"3-year test, 365-day link",90,20,landmark: best in hindsight,lmk_first_25
 "3-year test, 365-day link",90,20,recal: life rule,risk_first_26
 "3-year test, 365-day link",90,20,recal: option to wait,risk_first_43
 "3-year test, 365-day link",90,20,"recal: option to wait, memory",mem_first_recal_20
@@ -99,7 +99,7 @@ design,link_d,cost_ratio,policy,column
 "3-year test, 365-day link",180,2,landmark: life rule,lmk_first_52
 "3-year test, 365-day link",180,2,landmark: option to wait,lmk_first_57
 "3-year test, 365-day link",180,2,"landmark: option to wait, memory",mem_first_landmark_2
-"3-year test, 365-day link",180,2,landmark: best in hindsight,lmk_first_49
+"3-year test, 365-day link",180,2,landmark: best in hindsight,lmk_first_47
 "3-year test, 365-day link",180,2,recal: life rule,risk_first_60
 "3-year test, 365-day link",180,2,recal: option to wait,risk_first_63
 "3-year test, 365-day link",180,2,"recal: option to wait, memory",mem_first_recal_2
@@ -109,11 +109,11 @@ design,link_d,cost_ratio,policy,column
 "3-year test, 365-day link",180,3,landmark: life rule,lmk_first_45
 "3-year test, 365-day link",180,3,landmark: option to wait,lmk_first_48
 "3-year test, 365-day link",180,3,"landmark: option to wait, memory",mem_first_landmark_3
-"3-year test, 365-day link",180,3,landmark: best in hindsight,lmk_first_43
+"3-year test, 365-day link",180,3,landmark: best in hindsight,lmk_first_42
 "3-year test, 365-day link",180,3,recal: life rule,risk_first_55
 "3-year test, 365-day link",180,3,recal: option to wait,risk_first_59
 "3-year test, 365-day link",180,3,"recal: option to wait, memory",mem_first_recal_3
-"3-year test, 365-day link",180,3,recal: best in hindsight,risk_first_55
+"3-year test, 365-day link",180,3,recal: best in hindsight,risk_first_58
 "3-year test, 365-day link",180,5,run to failure,rule_first
 "3-year test, 365-day link",180,5,SMART rule,rule_first
 "3-year test, 365-day link",180,5,landmark: life rule,lmk_first_37
@@ -123,13 +123,13 @@ design,link_d,cost_ratio,policy,column
 "3-year test, 365-day link",180,5,recal: life rule,risk_first_46
 "3-year test, 365-day link",180,5,recal: option to wait,risk_first_54
 "3-year test, 365-day link",180,5,"recal: option to wait, memory",mem_first_recal_5
-"3-year test, 365-day link",180,5,recal: best in hindsight,risk_first_48
+"3-year test, 365-day link",180,5,recal: best in hindsight,risk_first_47
 "3-year test, 365-day link",180,10,run to failure,rule_first
 "3-year test, 365-day link",180,10,SMART rule,rule_first
 "3-year test, 365-day link",180,10,landmark: life rule,lmk_first_30
 "3-year test, 365-day link",180,10,landmark: option to wait,lmk_first_40
 "3-year test, 365-day link",180,10,"landmark: option to wait, memory",mem_first_landmark_10
-"3-year test, 365-day link",180,10,landmark: best in hindsight,lmk_first_27
+"3-year test, 365-day link",180,10,landmark: best in hindsight,lmk_first_25
 "3-year test, 365-day link",180,10,recal: life rule,risk_first_35
 "3-year test, 365-day link",180,10,recal: option to wait,risk_first_51
 "3-year test, 365-day link",180,10,"recal: option to wait, memory",mem_first_recal_10
@@ -139,11 +139,11 @@ design,link_d,cost_ratio,policy,column
 "3-year test, 365-day link",180,20,landmark: life rule,lmk_first_24
 "3-year test, 365-day link",180,20,landmark: option to wait,lmk_first_38
 "3-year test, 365-day link",180,20,"landmark: option to wait, memory",mem_first_landmark_20
-"3-year test, 365-day link",180,20,landmark: best in hindsight,lmk_first_20
+"3-year test, 365-day link",180,20,landmark: best in hindsight,lmk_first_21
 "3-year test, 365-day link",180,20,recal: life rule,risk_first_27
 "3-year test, 365-day link",180,20,recal: option to wait,risk_first_49
 "3-year test, 365-day link",180,20,"recal: option to wait, memory",mem_first_recal_20
-"3-year test, 365-day link",180,20,recal: best in hindsight,risk_first_35
+"3-year test, 365-day link",180,20,recal: best in hindsight,risk_first_36
 "3-year test, 365-day link",365,2,run to failure,rule_first
 "3-year test, 365-day link",365,2,SMART rule,rule_first
 "3-year test, 365-day link",365,2,landmark: life rule,lmk_first_50
@@ -156,11 +156,11 @@ design,link_d,cost_ratio,policy,column
 "3-year test, 365-day link",365,2,recal: best in hindsight,risk_first_62
 "3-year test, 365-day link",365,3,run to failure,rule_first
 "3-year test, 365-day link",365,3,SMART rule,rule_first
-"3-year test, 365-day link",365,3,landmark: life rule,lmk_first_42
+"3-year test, 365-day link",365,3,landmark: life rule,lmk_first_43
 "3-year test, 365-day link",365,3,landmark: option to wait,lmk_first_49
 "3-year test, 365-day link",365,3,"landmark: option to wait, memory",mem_first_landmark_3
-"3-year test, 365-day link",365,3,landmark: best in hindsight,lmk_first_42
-"3-year test, 365-day link",365,3,recal: life rule,risk_first_57
+"3-year test, 365-day link",365,3,landmark: best in hindsight,lmk_first_43
+"3-year test, 365-day link",365,3,recal: life rule,risk_first_58
 "3-year test, 365-day link",365,3,recal: option to wait,risk_first_60
 "3-year test, 365-day link",365,3,"recal: option to wait, memory",mem_first_recal_3
 "3-year test, 365-day link",365,3,recal: best in hindsight,risk_first_58
@@ -169,87 +169,88 @@ design,link_d,cost_ratio,policy,column
 "3-year test, 365-day link",365,5,landmark: life rule,lmk_first_36
 "3-year test, 365-day link",365,5,landmark: option to wait,lmk_first_46
 "3-year test, 365-day link",365,5,"landmark: option to wait, memory",mem_first_landmark_5
-"3-year test, 365-day link",365,5,landmark: best in hindsight,lmk_first_39
+"3-year test, 365-day link",365,5,landmark: best in hindsight,lmk_first_40
 "3-year test, 365-day link",365,5,recal: life rule,risk_first_48
-"3-year test, 365-day link",365,5,recal: option to wait,risk_first_58
+"3-year test, 365-day link",365,5,recal: option to wait,risk_first_57
 "3-year test, 365-day link",365,5,"recal: option to wait, memory",mem_first_recal_5
-"3-year test, 365-day link",365,5,recal: best in hindsight,risk_first_51
+"3-year test, 365-day link",365,5,recal: best in hindsight,risk_first_48
 "3-year test, 365-day link",365,10,run to failure,rule_first
 "3-year test, 365-day link",365,10,SMART rule,rule_first
 "3-year test, 365-day link",365,10,landmark: life rule,lmk_first_31
 "3-year test, 365-day link",365,10,landmark: option to wait,lmk_first_44
 "3-year test, 365-day link",365,10,"landmark: option to wait, memory",mem_first_landmark_10
-"3-year test, 365-day link",365,10,landmark: best in hindsight,lmk_first_30
+"3-year test, 365-day link",365,10,landmark: best in hindsight,lmk_first_31
 "3-year test, 365-day link",365,10,recal: life rule,risk_first_37
-"3-year test, 365-day link",365,10,recal: option to wait,risk_first_55
+"3-year test, 365-day link",365,10,recal: option to wait,risk_first_54
 "3-year test, 365-day link",365,10,"recal: option to wait, memory",mem_first_recal_10
 "3-year test, 365-day link",365,10,recal: best in hindsight,risk_first_40
 "3-year test, 365-day link",365,20,run to failure,rule_first
 "3-year test, 365-day link",365,20,SMART rule,rule_first
 "3-year test, 365-day link",365,20,landmark: life rule,lmk_first_24
-"3-year test, 365-day link",365,20,landmark: option to wait,lmk_first_43
+"3-year test, 365-day link",365,20,landmark: option to wait,lmk_first_42
 "3-year test, 365-day link",365,20,"landmark: option to wait, memory",mem_first_landmark_20
-"3-year test, 365-day link",365,20,landmark: best in hindsight,lmk_first_28
+"3-year test, 365-day link",365,20,landmark: best in hindsight,lmk_first_11
 "3-year test, 365-day link",365,20,recal: life rule,risk_first_28
 "3-year test, 365-day link",365,20,recal: option to wait,risk_first_53
 "3-year test, 365-day link",365,20,"recal: option to wait, memory",mem_first_recal_20
-"3-year test, 365-day link",365,20,recal: best in hindsight,risk_first_36
+"3-year test, 365-day link",365,20,recal: best in hindsight,risk_first_37
 "1-year test, 90-day link",30,2,run to failure,rule_first
 "1-year test, 90-day link",30,2,SMART rule,rule_first
 "1-year test, 90-day link",30,2,landmark: life rule,lmk_first_53
 "1-year test, 90-day link",30,2,"landmark: option to wait, memory",mem_first_landmark_2
-"1-year test, 90-day link",30,2,landmark: best in hindsight,lmk_first_61
+"1-year test, 90-day link",30,2,landmark: best in hindsight,lmk_first_62
 "1-year test, 90-day link",30,2,recal: life rule,risk_first_55
+"1-year test, 90-day link",30,2,recal: option to wait,risk_first_60
 "1-year test, 90-day link",30,2,"recal: option to wait, memory",mem_first_recal_2
-"1-year test, 90-day link",30,2,recal: best in hindsight,risk_first_61
+"1-year test, 90-day link",30,2,recal: best in hindsight,risk_first_62
 "1-year test, 90-day link",30,3,run to failure,rule_first
 "1-year test, 90-day link",30,3,SMART rule,rule_first
-"1-year test, 90-day link",30,3,landmark: life rule,lmk_first_49
+"1-year test, 90-day link",30,3,landmark: life rule,lmk_first_47
 "1-year test, 90-day link",30,3,landmark: option to wait,lmk_first_58
 "1-year test, 90-day link",30,3,"landmark: option to wait, memory",mem_first_landmark_3
-"1-year test, 90-day link",30,3,landmark: best in hindsight,lmk_first_59
-"1-year test, 90-day link",30,3,recal: life rule,risk_first_50
+"1-year test, 90-day link",30,3,landmark: best in hindsight,lmk_first_53
+"1-year test, 90-day link",30,3,recal: life rule,risk_first_48
 "1-year test, 90-day link",30,3,recal: option to wait,risk_first_57
 "1-year test, 90-day link",30,3,"recal: option to wait, memory",mem_first_recal_3
-"1-year test, 90-day link",30,3,recal: best in hindsight,risk_first_58
+"1-year test, 90-day link",30,3,recal: best in hindsight,risk_first_53
 "1-year test, 90-day link",30,5,run to failure,rule_first
 "1-year test, 90-day link",30,5,SMART rule,rule_first
 "1-year test, 90-day link",30,5,landmark: life rule,lmk_first_40
-"1-year test, 90-day link",30,5,landmark: option to wait,lmk_first_47
+"1-year test, 90-day link",30,5,landmark: option to wait,lmk_first_52
 "1-year test, 90-day link",30,5,"landmark: option to wait, memory",mem_first_landmark_5
-"1-year test, 90-day link",30,5,landmark: best in hindsight,lmk_first_45
+"1-year test, 90-day link",30,5,landmark: best in hindsight,lmk_first_43
 "1-year test, 90-day link",30,5,recal: life rule,risk_first_42
-"1-year test, 90-day link",30,5,recal: option to wait,risk_first_46
+"1-year test, 90-day link",30,5,recal: option to wait,risk_first_50
 "1-year test, 90-day link",30,5,"recal: option to wait, memory",mem_first_recal_5
-"1-year test, 90-day link",30,5,recal: best in hindsight,risk_first_43
+"1-year test, 90-day link",30,5,recal: best in hindsight,risk_first_46
 "1-year test, 90-day link",30,10,run to failure,rule_first
 "1-year test, 90-day link",30,10,SMART rule,rule_first
 "1-year test, 90-day link",30,10,landmark: life rule,lmk_first_30
 "1-year test, 90-day link",30,10,landmark: option to wait,lmk_first_43
 "1-year test, 90-day link",30,10,"landmark: option to wait, memory",mem_first_landmark_10
-"1-year test, 90-day link",30,10,landmark: best in hindsight,lmk_first_29
+"1-year test, 90-day link",30,10,landmark: best in hindsight,lmk_first_27
 "1-year test, 90-day link",30,10,recal: life rule,risk_first_32
 "1-year test, 90-day link",30,10,recal: option to wait,risk_first_38
 "1-year test, 90-day link",30,10,"recal: option to wait, memory",mem_first_recal_10
-"1-year test, 90-day link",30,10,recal: best in hindsight,risk_first_37
+"1-year test, 90-day link",30,10,recal: best in hindsight,risk_first_35
 "1-year test, 90-day link",30,20,run to failure,rule_first
 "1-year test, 90-day link",30,20,SMART rule,rule_first
 "1-year test, 90-day link",30,20,landmark: life rule,lmk_first_23
 "1-year test, 90-day link",30,20,landmark: option to wait,lmk_first_34
 "1-year test, 90-day link",30,20,"landmark: option to wait, memory",mem_first_landmark_20
-"1-year test, 90-day link",30,20,landmark: best in hindsight,lmk_first_23
+"1-year test, 90-day link",30,20,landmark: best in hindsight,lmk_first_27
 "1-year test, 90-day link",30,20,recal: life rule,risk_first_24
 "1-year test, 90-day link",30,20,recal: option to wait,risk_first_33
 "1-year test, 90-day link",30,20,"recal: option to wait, memory",mem_first_recal_20
 "1-year test, 90-day link",30,20,recal: best in hindsight,risk_first_35
 "1-year test, 90-day link",90,2,run to failure,rule_first
 "1-year test, 90-day link",90,2,SMART rule,rule_first
-"1-year test, 90-day link",90,2,landmark: life rule,lmk_first_54
+"1-year test, 90-day link",90,2,landmark: life rule,lmk_first_55
 "1-year test, 90-day link",90,2,landmark: option to wait,lmk_first_60
 "1-year test, 90-day link",90,2,"landmark: option to wait, memory",mem_first_landmark_2
-"1-year test, 90-day link",90,2,landmark: best in hindsight,lmk_first_63
+"1-year test, 90-day link",90,2,landmark: best in hindsight,lmk_first_62
 "1-year test, 90-day link",90,2,recal: life rule,risk_first_58
-"1-year test, 90-day link",90,2,recal: option to wait,risk_first_61
+"1-year test, 90-day link",90,2,recal: option to wait,risk_first_62
 "1-year test, 90-day link",90,2,"recal: option to wait, memory",mem_first_recal_2
 "1-year test, 90-day link",90,2,recal: best in hindsight,risk_first_63
 "1-year test, 90-day link",90,3,run to failure,rule_first
@@ -259,9 +260,9 @@ design,link_d,cost_ratio,policy,column
 "1-year test, 90-day link",90,3,"landmark: option to wait, memory",mem_first_landmark_3
 "1-year test, 90-day link",90,3,landmark: best in hindsight,lmk_first_56
 "1-year test, 90-day link",90,3,recal: life rule,risk_first_50
-"1-year test, 90-day link",90,3,recal: option to wait,risk_first_55
+"1-year test, 90-day link",90,3,recal: option to wait,risk_first_54
 "1-year test, 90-day link",90,3,"recal: option to wait, memory",mem_first_recal_3
-"1-year test, 90-day link",90,3,recal: best in hindsight,risk_first_58
+"1-year test, 90-day link",90,3,recal: best in hindsight,risk_first_59
 "1-year test, 90-day link",90,5,run to failure,rule_first
 "1-year test, 90-day link",90,5,SMART rule,rule_first
 "1-year test, 90-day link",90,5,landmark: life rule,lmk_first_39
@@ -271,13 +272,13 @@ design,link_d,cost_ratio,policy,column
 "1-year test, 90-day link",90,5,recal: life rule,risk_first_41
 "1-year test, 90-day link",90,5,recal: option to wait,risk_first_51
 "1-year test, 90-day link",90,5,"recal: option to wait, memory",mem_first_recal_5
-"1-year test, 90-day link",90,5,recal: best in hindsight,risk_first_50
+"1-year test, 90-day link",90,5,recal: best in hindsight,risk_first_51
 "1-year test, 90-day link",90,10,run to failure,rule_first
 "1-year test, 90-day link",90,10,SMART rule,rule_first
 "1-year test, 90-day link",90,10,landmark: life rule,lmk_first_30
 "1-year test, 90-day link",90,10,landmark: option to wait,lmk_first_37
 "1-year test, 90-day link",90,10,"landmark: option to wait, memory",mem_first_landmark_10
-"1-year test, 90-day link",90,10,landmark: best in hindsight,lmk_first_34
+"1-year test, 90-day link",90,10,landmark: best in hindsight,lmk_first_36
 "1-year test, 90-day link",90,10,recal: life rule,risk_first_32
 "1-year test, 90-day link",90,10,recal: option to wait,risk_first_46
 "1-year test, 90-day link",90,10,"recal: option to wait, memory",mem_first_recal_10
@@ -291,4 +292,4 @@ design,link_d,cost_ratio,policy,column
 "1-year test, 90-day link",90,20,recal: life rule,risk_first_23
 "1-year test, 90-day link",90,20,recal: option to wait,risk_first_43
 "1-year test, 90-day link",90,20,"recal: option to wait, memory",mem_first_recal_20
-"1-year test, 90-day link",90,20,recal: best in hindsight,risk_first_42
+"1-year test, 90-day link",90,20,recal: best in hindsight,risk_first_44

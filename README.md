@@ -62,13 +62,13 @@ honest uncertainty interval and a method chosen for how the data were actually c
 | **Batches** | Batches differ in **how many** fail: after age, install cohorts differ in 16 of 18 models and serial-prefix groups in 9 of 10, a spread of about ±40 % (τ² ≈ 0.16). But they don't fail **together in time** beyond what shared age explains (1.03×, p = 0.02; 0.99×, p = 0.89). |
 | **Redundancy** | 17+3 erasure coding at the fleet's AFR and a 7-day rebuild: **~5 × 10⁻⁹ data-loss probability per group-year**. Building a group from one batch multiplies it by 2.3, an April-style cluster on top by 5.4; correlation costs more as parity rises (×15 for 16+4). Unreadable sectors during a fully degraded rebuild are ~700× likelier than whole-group loss for 8+2. |
 | **What matters most for data loss** | Importance measures put the redundancy levers on one scale: for 17+3 the loss risk's elasticity is **4.0 to AFR, 3.0 to rebuild time**, 0.7 to batch correlation and 0.6 to cluster weeks. One alarmed drive multiplies its group's risk **4.6×**; Birnbaum importance ranks it lowest of the 20 drives and criticality highest, which is why swaps should go by criticality. One drive down makes every other drive ~720× more important. Filling each group from one drive model would give the fleet **11× the expected data losses** of mixing models across groups (24× with one batch per group), with half that risk in two models. |
-| **Latent sector errors** | Measured from the pending-sector counter instead of taken from the datasheet: **1.26 % of drive-days carry an unreadable sector** over 2015–26, 8× better than the datasheet limit allows, rising every year to 2.1 % in 2025–26. Every model is below its limit; the worst, HUH721212ALN604, runs at 5.7 %. A rebuild with no parity left would meet one **19 % of the time in 17+3** (93 % at the datasheet limit). Pending sectors linger, with 43 % still pending 90 days after they appear, so the lever is a repair deadline: **within 63 days** meets the FMEA's 95 % target for 17+3, and within a week cuts the exposure to 0.8 %. On the fault tree checked against the tomes, 30 days. New pending sectors have been level since 2023–24 (3.5 per 100 drive-years in 2025–26) while they stay pending longer, so the 2025–26 rate needs 45 days for the FMEA and 30 for the tree. If onsets follow model and age, as a regression that ran 32 % high one year ahead projects, 2026–27 would need 29 and 19. The longer stays aren't the mix: in every large model drives with a pending sector are now neither cleared nor pulled (odds 2.6× those of 2022–23). A 30-day deadline means ~7,300 actions a year, and a drive still pending then fails within a year 31 % of the time, so the action is to replace it. |
+| **Latent sector errors** | Measured from the pending-sector counter instead of taken from the datasheet: **1.26 % of drive-days carry an unreadable sector** over 2015–26, 8× better than the datasheet limit allows, rising every year to 2.1 % in 2025–26. Every model is below its limit; the worst, HUH721212ALN604, runs at 5.7 %. A rebuild with no parity left would meet one **19 % of the time in 17+3** (93 % at the datasheet limit). Pending sectors linger, with 43 % still pending 90 days after they appear, so the lever is a repair deadline: **within 63 days** meets the FMEA's 95 % target for 17+3, and within a week cuts the exposure to 0.8 %. On the fault tree checked against the tomes, 30 days. New pending sectors have been level since 2023–24 (3.5 per 100 drive-years in 2025–26) while they stay pending longer, so the 2025–26 rate needs 45 days for the FMEA and 31 for the tree. If onsets follow model and age, as a regression that ran 34 % high one year ahead projects, 2026–27 would need 29 and 19. The longer stays aren't the mix: in every large model drives with a pending sector are now neither cleared nor pulled (odds 2.7× those of 2022–23). A 30-day deadline means ~7,300 actions a year, and a drive still pending then fails within a year 31 % of the time, so the action is to replace it. |
 | **Datasheet vs field** | **18 of 19 models fail more often than their datasheet rating**: median 3.0×, fleet 1.31 % against 0.35 %. Only WUH722222ALE6L4 meets its rating. |
 | **Warranty** | Under the 5-year enterprise warranty, **46 % of this year's failures were already past warranty**, from 28 % of the exposure; within the same model, drives fail **1.54× as often after expiry** (CI 1.47–1.61). Of next year's ~6,040 forecast failures, **~3,250 fall past warranty** (54 %; 58 % if drives shipped 6 months before install), plus ~540 in 8–12 TB models launched in 2016–17. Over its warranty the fleet makes **4.8 claims per 100 drives**, 2.7× what the datasheet AFR implies. Workload stays far inside the 550 TB/yr rating and doesn't predict failure (0.95× per doubling). |
 | **Scheduled + monitored replacement** | A 5-year simulation of the 366,065 drives in service, with each drive's life model and the measured alarm behaviour, compares four policies. At Cf/Cp = 10, replacing on age alone cuts unplanned failures 56 % and cost 34 %; replacing on the SMART alarm cuts failures 78 % and cost 53 %. **Adding a schedule to monitoring only pays if the schedule is re-optimized for it**: the replacement ages for running to failure make the combination dearer than monitoring alone, while ages set for a monitored fleet (later, e.g. 6.3 → 11.5 y for ST12000NM0008) give the cheapest policy, 45 % of run-to-failure cost with 85 % fewer failures. Counting the alarmed drives that would have failed after the study, monitoring is the cheapest policy from Cf/Cp = 3; at Cf/Cp = 2 nothing beats running to failure. |
 | **Prediction** | 7-day failure prediction from SMART on a held-out quarter ranks failing drives **about 180–200× better than chance** (PR-AUC 0.034 for gradient boosting, 0.039 for logistic regression; ROC-AUC 0.90) and flags **58 % of failures at least a day early** while flagging 0.5 % of healthy drive-days. The two models are statistically tied. |
 | **FMEA** | An AIAG-VDA FMEA for monitoring and system response, with frequency and monitoring rated from the data. Every drive-level cause is **High on frequency alone**, whatever SMART does; erasure coding is what makes that acceptable. Of the data-loss chains, 17+3 whole-group loss is Medium, 17+3 stripe loss from an unreadable sector High, and both 8+2 chains High. A 1-day rebuild plus scrubbing to about 2 × 10⁻¹⁷ unreadable reads per bit brings both 17+3 chains to Low; 8+2 stripe loss stays High. Rescored on the fault tree's measured inputs (a 4-day window, tome correlation, and pending sectors on a failure's tome-mates), 17+3 stripe loss is still High; the action plan's 30-day deadline and a 1-day rebuild bring it to Medium, and reaching Low takes a 21-day deadline. The RPN would rank the ST24000NM002H drive row above every data-loss chain. |
-| **Fault tree** | Top event "data lost in a 17+3 group": 5,985 minimal cut sets, all of order four. With the measured repair window (3.0 days to a new drive, plus a day to fill it), tome dependence, a tome frailty fitted to the tomes seen with two drives down and the pending-sector chance measured on tome-mates, **4.6 × 10⁻⁶ per group-year** (2.5–7.9), about one event in 12 years across the fleet's 17,461 tomes (49 years before the check against the tomes), and 98 % of it through the stripe-loss branch (three drives down and a pending sector). Repairing every pending sector within **30 days** takes it to about 1 in a million (one event in 60 years). The measured correlation is equivalent to a common-cause beta factor of **5.1 × 10⁻⁶**; a generic handbook value of 1–5 % would predict several whole-group losses a year. Priced per tome with each drive at its own model's rates, today's segregated vaults (94 % of a tome one model) come to **8.0 × 10⁻⁶**, half of it in HUH721212ALN604's 440 tomes; mixing pods across vaults would cut that to a third, and replacing that one model to a half. With the 30-day deadline it is **2.0 × 10⁻⁶**, not 1, with 61 % in that model's tomes. Action 1's alarm already pulls pending drives within a week on most models, which takes the plan to **0.67 × 10⁻⁶**, if swaps copy the drive first rather than taking the slot out (0.07 to 2.7 between the two); replacing the model, one pod from each of its nine vaults in turn, halves that. |
+| **Fault tree** | Top event "data lost in a 17+3 group": 5,985 minimal cut sets, all of order four. With the measured repair window (3.0 days to a new drive, plus a day to fill it), tome dependence, a tome frailty fitted to the tomes seen with two drives down and the pending-sector chance measured on tome-mates, **4.6 × 10⁻⁶ per group-year** (2.5–7.9), about one event in 12 years across the fleet's 17,461 tomes (50 years before the check against the tomes), and 98 % of it through the stripe-loss branch (three drives down and a pending sector). Repairing every pending sector within **30 days** takes it to about 1 in a million (one event in 60 years). The measured correlation is equivalent to a common-cause beta factor of **5.1 × 10⁻⁶**; a generic handbook value of 1–5 % would predict several whole-group losses a year. Priced per tome with each drive at its own model's rates, today's segregated vaults (94 % of a tome one model) come to **8.0 × 10⁻⁶**, half of it in HUH721212ALN604's 440 tomes; mixing pods across vaults would cut that to a third, and replacing that one model to a half. With the 30-day deadline it is **2.0 × 10⁻⁶**, not 1, with 61 % in that model's tomes. Action 1's alarm already pulls pending drives within a week on most models, which takes the plan to **0.67 × 10⁻⁶**, if swaps copy the drive first rather than taking the slot out (0.07 to 2.8 between the two); replacing the model, one pod from each of its nine vaults in turn, halves that. |
 | **Qualifying a model** | A sequential demonstration test (accept at 1 % a year, reject at 2 %, 10 % risks). With this fleet's clustered failures the textbook test **accepts a bad model 25 % of the time**; corrected for dispersion it holds its risks and still needs about 1,200 drive-years against 2,080 for a fixed test. Replayed on the year, it rejects ST24000NM002H in 18 days and accepts WUH722222ALE6L4 in 5, but accepts ST8000NM0055 on a third of start dates because its failures came in the April sweep. |
 | **Burn-in** | The early-life excess lasts two weeks (2.8 % a year against 0.99 % afterwards). The best burn-in, 14 days, costs **39 idle drive-years per failure caught**: a failure in service would have to cost about 8 new drives for it to pay. It would catch 0.9 % of the year's failures and none of ST24000NM002H's. Mixing new drives into existing groups is the cheaper control. |
 | **Failure or retirement** | With retirement treated as a competing risk, **13.0 % of drives fail in service by age 8** and 6.8 % are retired; treating retirement as censoring says 13.6 %, so the life models stand. Past 8 years most drives are retired, which caps lifetime in-service failure near 13 %. |
@@ -233,15 +233,15 @@ cost-optimal stock: Drive Stats has no prices.
 * **Location** ([`docs/location.md`](docs/location.md), figures 66 to 73, 76 and 77). Since mid-2023 Drive Stats gives each
   drive's vault, pod and slot, and the tome (one slot across a vault's 20 pods) is the 17+3 group; a vault is
   (datacenter, vault id), since ids repeat across datacenters. Beyond batch frailty and fleet-wide clusters, a tome
-  drive's failure raises its neighbours' short-term rate by κ = 1.11 (0.95–1.30), which multiplies the loss rate by
+  drive's failure raises its neighbours' short-term rate by κ = 1.12 (0.95–1.30), which multiplies the loss rate by
   about 1.4 (0.86–2.2). Same-pod same-day failures run 11× the background, but their drives were SMART-warned as
   often as single failures: removals batched into one visit. A failed drive's slot gets a new drive after a median
   of 1 day and a mean of **3.0 days**; with a day's fill, a whole tome (four down, independent rates with κ) is lost
-  once in about 35,000 years across the fleet. A new drive put into a failed drive's slot fails **3.7×** (2.6–5.2) as often as a new-pod install, 12× in
-  its first month; 43 slots had 3+ failures in 39 months against 17 expected. After a drive pulled on a SMART warning
-  it is 2.6×, after any other failure 5.8×. Repricing the replacement policies with those ratios flips no clear
+  once in about 36,000 years across the fleet. A new drive put into a failed drive's slot fails **4.0×** (2.9–5.6) as often as a new-pod install, 13× in
+  its first month; 42 slots had 3+ failures in 39 months against 17 expected. After a drive pulled on a SMART warning
+  it is 2.9×, after any other failure 6.3×. Repricing the replacement policies with those ratios flips no clear
   comparison between triggers. Checked against the tomes, the fault tree was low: two drives down at once **118**
-  times against 85 expected, three down twice against 0.33, which fits a tome frailty of variance 1.07 against an
+  times against 85 expected, three down twice against 0.32, which fits a tome frailty of variance 1.09 against an
   install batch's 0.49; and a rebuild's 17 survivors meet a pending sector 35 % of the time, not the 19 % the tree
   took from the 2015–26 prevalence.
 
@@ -316,7 +316,7 @@ The stripe-loss results above, and the FMEA's worst monitoring rating below, tak
 from the datasheet: at most 1 per 10¹⁵ bits read. That is a limit, not a measurement. Drive Stats has a direct
 proxy. SMART 197 counts **pending sectors**: sectors the drive failed to read, waiting to be rewritten or to read
 back on a retry. While a sector is pending, reading it fails, so for a group with no parity left the question is
-whether a surviving drive carries one on the day it is read ([`lse.py`](src/bbrel/lse.py)). 426,265 drives report
+whether a surviving drive carries one on the day it is read ([`lse.py`](src/bbrel/lse.py)). 426,266 drives report
 the counter (98 % of drive-days), and 28,254 of them showed a pending sector at some point.
 
 * **1.26 % of drive-days carry a pending sector** over 2015–26 (95 % CI 1.23–1.28 %, with the drive as the sampling
@@ -326,7 +326,7 @@ the counter (98 % of drive-days), and 28,254 of them showed a pending sector at 
 * **It is a model and age effect.** From 0.19 % (WUH722222ALE6L4) to **5.7 % (HUH721212ALN604)**; all 23 models
   with enough drive-days are below their datasheet bound (HUH721212ALN604's is 9.2 %). HGST drives run at 3.9 %;
   Seagate, Toshiba and WDC at 0.8–1.0 %. By age: 0.36 % in the first year, 0.67 % at 1–3 years, 1.9 % at 3–5,
-  3.2 % at 5–7 and 4.0 % past 7. New episodes start at 2.7 per 100 drive-years (1.4–1.9 before 3 years, 4.1–4.9
+  3.2 % at 5–7 and 4.0 % past 7. New episodes start at 2.7 per 100 drive-years (1.5–1.9 before 3 years, 4.1–4.9
   after).
 * **Pending sectors stay pending.** Of 39,468 new episodes with 90 days of follow-up, 78 % were still pending after
   a week and **43 % after 90 days**; 39 % had cleared, and in 17 % the drive had failed. Prevalence is high because
@@ -363,12 +363,12 @@ the counter (98 % of drive-days), and 28,254 of them showed a pending sector at 
   then 3.5. What kept rising is how long they last: of the episodes that began in 2022–23, 33 % were still pending
   90 days later; of those that began in 2025–26, 52 %. Since a deadline caps the time pending, the onset rate is
   what sets it. At 2025–26's rate the FMEA's 17+3 target needs **45 days**, not the 63 that the 2015–26 average
-  gives, and the fault tree still needs 30.
-  A regression on model and age, with each model's own slope, puts the fleet's onset rate at 5.0 in 2026–27 and 6.7
-  in 2027–28 if exits and installs go on as in 2025–26; that would need 29 and 21 days for the FMEA, 19 and 14 for
-  the tree. Retiring every drive at 7 years lowers it to 4.8 and 5.6 (31 and 26 days). Projecting the share of
-  drive-days pending, the regression is close (within 5 % on the drive mix actually seen, 18 % high ex ante), but
-  it has run high on onsets: **32 % high ex ante** for 2025–26, where holding the previous year's rate ran 11 %
+  gives, and the fault tree needs 31.
+  A regression on model and age, with each model's own slope, puts the fleet's onset rate at 5.1 in 2026–27 and 6.8
+  in 2027–28 if exits and installs go on as in 2025–26; that would need 29 and 21 days for the FMEA, 19 and 13 for
+  the tree. Retiring every drive at 7 years lowers it to 4.9 and 5.7 (30 and 25 days). Projecting the share of
+  drive-days pending, the regression is close (within 6 % on the drive mix actually seen, 17 % high ex ante), but
+  it has run high on onsets: **34 % high ex ante** for 2025–26, where holding the previous year's rate ran 11 %
   low. The drives that develop pending sectors leave first, so the age curve across models is steeper than any
   cohort's. The rate held and the regression bracket what is coming. The action plan's 30 days holds at the
   current rate; if onsets climb as the regression says, it would leave the tree at 1.3–1.4 in a million in 2026–27.
@@ -377,7 +377,7 @@ the counter (98 % of drive-days), and 28,254 of them showed a pending sector at 
 
 * **Why they stay pending** (figure 74, [`pending_episodes.py`](scripts/pending_episodes.py)). The mix of episodes
   didn't change it. A logistic regression of "still pending 90 days on" on onset year, model, age and the first
-  day's count gives an odds ratio of **2.6** (2.4–3.0) for 2025–26 against 2022–23. Holding 2022–23's mix, the share
+  day's count gives an odds ratio of **2.7** (2.4–3.0) for 2025–26 against 2022–23. Holding 2022–23's mix, the share
   pending at 90 days rises from 33 % to 56 %, more than the raw 52 %. It rose in all 11 large models with 100 or more
   episodes in both years, and in every datacenter Drive Stats names. What moved is where an episode ends: by 90
   days, 46 % had cleared in 2022–23 and 35 % in 2025–26, and in 20 % the drive had already been removed as failed,
@@ -510,7 +510,7 @@ pulls from deaths, and the catch rates are best read as upper bounds.
 **Is the catch drifting?** (figure 75, [`alarm_drift.py`](scripts/alarm_drift.py)). The FMEA's monitoring ratings
 pool 2015–26, which could hide a decline. It hasn't declined; it has improved. Failures alarmed at least 7 days
 ahead went from 57 % in 2019–20 to 76 % in 2025–26. Within the same model the odds rise by a factor of 1.50 a year
-(1.47–1.53), and 1.41 with the failure mode held too. Of the 19-point rise, about half is fewer failures with no
+(1.47–1.54), and 1.41 with the failure mode held too. Of the 19-point rise, about half is fewer failures with no
 precursor (35 % of failures, then 23 %) and half a better catch of those with one: **97 %** in 2025–26, which would
 rate D1 M3 instead of the pooled M4. Failures with no precursor stay near 6 % (M10). The exception is
 ST24000NM002H: 22 % in 2024–25, its first year with enough failures, and 15 % in 2025–26 (M9). The caveat above
@@ -680,7 +680,7 @@ The drive-level rows overlap: one failure can be early-life, a weak model's and 
 * **Rescored on the fault tree's measured inputs** (the second block of figure 32). The worksheet's group chains
   take an assumed 7-day rebuild, an install batch's frailty, independent failures and the datasheet's unreadable-
   sector rate. The fault tree replaced each with a measurement: 3.0 days to a new drive in the slot plus a day to
-  fill it, a tome frailty of variance 1.07, the tome dependence κ = 1.11, and a 35 % chance that a 17-drive read of
+  fill it, a tome frailty of variance 1.09, the tome dependence κ = 1.12, and a 35 % chance that a 17-drive read of
   a failure's surviving tome-mates meets a pending sector. Rescored on the same model as the tree, which it
   reproduces exactly for 17+3:
 
@@ -718,42 +718,42 @@ error, the loss of a site.
   pending-sector event. No single, double or triple failure loses data, which is the design's defence in depth
   stated as a number.
 * **Top event: 4.6 × 10⁻⁶ per group-year** (2.5–7.9), about one event in 12 years across the fleet's 17,461
-  tomes, with the measured correlation included: a tome frailty of variance 1.07, 2.6 cluster weeks a year and the
-  tome dependence κ = 1.11, from [`docs/location.md`](docs/location.md). A drive is down for the measured 3.0 days
+  tomes, with the measured correlation included: a tome frailty of variance 1.09, 2.6 cluster weeks a year and the
+  tome dependence κ = 1.12, from [`docs/location.md`](docs/location.md). A drive is down for the measured 3.0 days
   until a new drive reports in its slot, plus a day to fill it. The cut-set arithmetic reproduces the Markov model
   to within 0.3 % for whole-group loss and 0.6 % for stripe loss.
 * **Checked against the tomes** (figure 71). Losses are too rare to count, but the tree's lower rungs aren't. In
-  49,571 tome-years a failure found another tome drive still down 118 times, against 85 from the tree's earlier
-  inputs (1.39×, 1.00–1.78 resampling vaults), and three down twice, against 0.33. Each model's own failure rate
-  each year doesn't explain it (79 expected). Fitted to the count of two down, a tome's drives share a frailty of
-  variance 1.07 (0.71–1.49), more than twice an install batch's 0.49. The stripe branch's other input moved too: a
+  49,578 tome-years a failure found another tome drive still down 118 times, against 85 from the tree's earlier
+  inputs (1.39×, 1.01–1.79 resampling vaults), and three down twice, against 0.32. Each model's own failure rate
+  each year doesn't explain it (78 expected). Fitted to the count of two down, a tome's drives share a frailty of
+  variance 1.09 (0.72–1.51), more than twice an install batch's 0.49. The stripe branch's other input moved too: a
   rebuild reading 17 surviving tome-mates meets a pending sector 35 % of the time (30–39 %), against the 19 % the
   tree took from the 2015–26 prevalence. Most of that is pending sectors growing more common since; the rest, 1.13×
   the same model's rate that day, is shared with pod-mates that hold none of the tome's data. Before the check the
-  tree gave 1.2 × 10⁻⁶ and 49 years; at the assumed 7-day rebuild, the fleet's drives ÷ 20 as groups and no κ,
+  tree gave 1.2 × 10⁻⁶ and 50 years; at the assumed 7-day rebuild, the fleet's drives ÷ 20 as groups and no κ,
   2.9 × 10⁻⁶ and 16 years.
 ![The fault tree checked against the tomes](reports/figures/71_tome_overlap.png)
 
 * **98 % of it is the stripe branch.** A stripe loss is far smaller than a group loss, but it is where the frequency
-  is: the pending-sector event has a Fussell–Vesely importance of 0.997, against 0.15 for any one drive. The
+  is: the pending-sector event has a Fussell–Vesely importance of 0.998, against 0.15 for any one drive. The
   repair deadline for pending sectors is the highest-leverage action on the tree.
 * **A 30-day repair deadline** (figure 72). Since July 2023, 63 % of pending-sector episodes were still pending after
   30 days and 24 % after a year. If every pending sector were repaired within D days, a 17-drive rebuild after a
   tome failure would meet one 7 % of the time at 30 days instead of 35 %, and the top event would be
   **0.96 × 10⁻⁶** (0.5–1.8), one event in about 60 years. 31 days is the longest deadline that keeps it at 1 in a
   million; the 63 days the FMEA's rebuild target asks for leaves 1.6 × 10⁻⁶, and a week 0.35 × 10⁻⁶. Whole-group
-  loss sets a floor, 7.2 × 10⁻⁸, that no deadline moves. The deadline scales the pending rate against the 1.66 % of
+  loss sets a floor, 7.3 × 10⁻⁸, that no deadline moves. The deadline scales the pending rate against the 1.66 % of
   drive-days observed in the window; against the steady-state formula's 2.4 % it would buy more (49 days for 1 in a
   million). Details in [`docs/location.md`](docs/location.md).
 * **If pending sectors keep getting commoner** (figure 73). The tree's chance of meeting a pending sector comes from
-  July 2023 to September 2026, when episodes began at 3.45 per 100 drive-years; 2025–26's 3.54 keeps the 30-day
-  deadline. At the 5.0 a model-and-age regression projects for 2026–27 (it ran 32 % high a year ahead), 30 days
-  would leave 1.35 × 10⁻⁶, one event in 42 years, and 19 days would be needed for 1 in a million; at 2027–28's 6.7,
-  14 days ([above](#latent-sector-errors-measuring-what-the-datasheet-only-bounds)).
+  July 2023 to September 2026, when episodes began at 3.45 per 100 drive-years; 2025–26's 3.51 keeps the 30-day
+  deadline. At the 5.1 a model-and-age regression projects for 2026–27 (it ran 34 % high a year ahead), 30 days
+  would leave 1.36 × 10⁻⁶, one event in 42 years, and 19 days would be needed for 1 in a million; at 2027–28's 6.8,
+  13 days ([above](#latent-sector-errors-measuring-what-the-datasheet-only-bounds)).
 
 ![A repair deadline for pending sectors](reports/figures/72_pending_deadline.png)
 
-* **Common cause.** Correlation multiplies whole-group loss by 52 and stripe loss by 9.2. Expressed as the beta
+* **Common cause.** Correlation multiplies whole-group loss by 53 and stripe loss by 9.3. Expressed as the beta
   factor of the textbook common-cause model, in which a fraction β of each drive's failures takes the whole group
   down at once, that is **β = 5.1 × 10⁻⁶**. A generic β of 1–5 %, a range commonly assumed for redundant
   equipment sharing an environment, would predict 2 to 12 whole-group losses a year in a fleet this size. The
@@ -767,7 +767,7 @@ error, the loss of a site.
   shows. Priced per tome, with each drive at its model's failure rate and pending-sector share since July 2023
   (the cut-set sums are exact for unequal drives, and equal drives give the tree's numbers exactly):
   * **Recalibrated with the models in.** Model rates alone explain 76 % of the tomes seen with two drives down; the
-    shared frailty left over has variance 0.31, against the tree's 1.07, and the base chance of meeting a pending
+    shared frailty left over has variance 0.32, against the tree's 1.09, and the base chance of meeting a pending
     sector is set so that its failure-weighted mean is the measured 35 %. The tomes as they stand reproduce the
     observed two-down count and expect 0.82 three-down events (2 seen; the tree said 0.72).
   * **The tree was low.** As they stand, the 15,402 full tomes come to **8.0 × 10⁻⁶** per tome-year, about one
@@ -793,10 +793,10 @@ error, the loss of a site.
     policy a pending drive is pulled at the next weekly poll, 1 to 8 days after onset. Only the two watch-only
     models at 10:1 (MG11ACA24TE, ST10000NM0086) and ST24000NM002H keep the 30 days. Together the fleet comes to
     **0.67 × 10⁻⁶** per tome-year, one event in 97 years, against 2.0 for the 30 days alone; pulls within 15 days
-    leave 0.88. Most of action 4's 7,300 replacements a year are action 1's.
-  * **How a swap is done matters more than when.** Action 1 more than doubles removals (6,170 to 14,130 a year in
-    the policy simulation, 2,960 of them unplanned). If a planned swap takes the slot out for a rebuild, drives go
-    down 2.3 times as often and the plan comes to **2.7 × 10⁻⁶**, worse than the 30 days alone. If the swap copies
+    leave 0.89. Most of action 4's 7,300 replacements a year are action 1's.
+  * **How a swap is done matters more than when.** Action 1 more than doubles removals (6,010 to 13,950 a year in
+    the policy simulation, 2,890 of them unplanned). If a planned swap takes the slot out for a rebuild, drives go
+    down 2.3 times as often and the plan comes to **2.8 × 10⁻⁶**, worse than the 30 days alone. If the swap copies
     the drive before pulling it, only the unplanned failures take a slot out and it is **0.07 × 10⁻⁶**. The two
     bound the plan; the tree's rates are today's removals, which already include Backblaze's current pulls.
   * **HUH721212ALN604, under the plan,** is still 47 % of the risk; replacing it takes 0.67 to 0.35.
@@ -806,8 +806,8 @@ error, the loss of a site.
     are worth the most. A greedy search pod by pod does barely better (4,010). Over a one-year programme the order
     changes the expected events by under 0.001, so it is worth following because it costs nothing.
   * **It pays on failures alone.** The drives are one cohort, 7.1 to 7.9 years old (median 7.45), and the monitored
-    replacement age at 10:1 is 7.5 years: 4,064 are past it now and 8,816 within six months. Replacing all of them
-    now costs about 155 planned swaps more over five years than waiting for each to reach it (1.3 %), so age order
+    replacement age at 10:1 is 7.6 years: 3,010 are past it now and 8,816 within six months. Replacing all of them
+    now costs about 193 planned swaps more over five years than waiting for each to reach it (1.7 %), so age order
     buys nothing and the order can follow the data-loss risk.
 
 ![The action plan priced per tome](reports/figures/77_plan_pricing.png)

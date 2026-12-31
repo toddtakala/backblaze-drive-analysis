@@ -27,8 +27,8 @@ forecast built for data drives doesn't carry over.
   188 of 189 flagged failures were swaps (the pod kept its data drives and got a new boot drive within 30 days), and
   3 of 628 unflagged exits were. Counting swaps, boot hard drives failed at 13.8% in 2025 and 13.5% in 2026, and
   SSDs at 1.2% and 3.2%.
-- **Wear.** Through 2024 the pooled SSD Weibull shape is 0.85 (0.67 to 1.05). To August 2026 it is 1.16 (0.99 to
-  1.34), and the Crucial MX500 wears out (1.97, 1.52 to 2.48). At the same age, an MX500 past 150% of its rated
+- **Wear.** Through 2024 the pooled SSD Weibull shape is 0.85 (0.67 to 1.05). To August 2026 it is 1.17 (1.00 to
+  1.35), and the Crucial MX500 wears out (1.97, 1.52 to 2.48). At the same age, an MX500 past 150% of its rated
   endurance fails 10 times as often as one under 50% (2.0 to 49), and 68 times in the flagged years before any swap
   is counted (12 to 380). The Seagate BarraCuda 120 runs past its rated endurance with no rise (p = 0.78).
 - **The MX500 cluster is a drive variant, not a place.** 37 MX500s failed from December 2025 to August 2026, 20 in
@@ -83,7 +83,7 @@ still flagged (about 4,300 that year), so the window ends with 2024.
 
 **Ages.** Ages come from power-on hours, used only for models whose counter advances at the calendar's rate (a median
 of 0.9 to 1.1 hours per hour, `ssd_power_on_check.csv`). Three models fail this check and are left out of anything by age:
-the 2.5-inch WD Blue SA510 (0.03) and the Seagate ST500LM012 and ST1000LM024 (0.81 and 0.83). 4,706 drives have
+the 2.5-inch WD Blue SA510 (0.03) and the Seagate ST500LM012 and ST1000LM024 (0.81 and 0.83). 4,707 drives have
 usable ages.
 
 **Analyses.**
@@ -208,10 +208,10 @@ last day and builds the drive table to 31 August 2026, and `ssd_study.py --exten
 failures (1.41% a year, 1.23 to 1.61) and 2,045 boot hard drives with 975 (10.9%, 10.2 to 11.6).
 
 What changes is the SSDs past four years. The rate by age is 2.0% at four to five years (1.4 to 2.8) and 3.8% at six
-to eight (2.1 to 6.4), on 1,850 and 368 drive-years, where the first run had 658 and under one. Two models now wear out:
-the older Seagate BarraCuda ZA250CM10002 (shape 2.01, 1.54 to 2.57) and the Crucial MX500 (1.97, 1.52 to 2.48). The
+to eight (2.1 to 6.4), on 1,851 and 368 drive-years, where the first run had 659 and under one. Two models now wear out:
+the older Seagate BarraCuda ZA250CM10002 (shape 2.04, 1.57 to 2.60) and the Crucial MX500 (1.97, 1.52 to 2.48). The
 alarms still catch 2% of SSD failures, and the constant rate per model still forecasts better than the shared age
-curve (observed over expected for 2023 to August 2026, fitted to 2022: 1.17 against 0.67 for SSDs, 1.01 against
+curve (observed over expected for 2023 to August 2026, fitted to 2022: 1.18 against 0.68 for SSDs, 1.01 against
 1.69 for boot hard drives).
 
 The SSD rise in 2026 is mostly one cluster. MX500 failures run at about one every three months until November 2025,

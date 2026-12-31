@@ -17,6 +17,8 @@ Data-quality rules (documented in the README):
     matching Backblaze's own quarterly reports.
   * Drive age comes from SMART 9 (power-on hours), anchored at the first valid
     reading and advanced by calendar time (validated: median POH/calendar ratio ~1.00).
+    A new drive often has no reading on its first day, which puts its entry age a few hours
+    below zero. It counts as new (age 0); more than a day below zero is not trusted.
   * Drives whose POH counter drops by >48 h day-over-day had a counter reset; models
     where this is widespread are flagged age-unreliable as a whole. A rollover is not a reset:
     four Seagate models (ST8000DM002, ST8000NM0055, ST10000NM0086, ST8000DM005) wrap their counter
@@ -42,15 +44,17 @@ from . import DUCKDB_MEMORY, DUCKDB_THREADS
 MIN_DATA_HDD_BYTES = 4_000_000_000_000
 # share of a model's drives with a POH reset above which the whole model's ages are distrusted
 MODEL_RESET_SHARE = 0.01
+# how far below zero (days) a back-counted entry age may fall: a new drive often has no reading on its first day
+AGE_TOLERANCE_D = 1
 # a POH counter rollover: from at least WRAP_FROM_H hours to under WRAP_TO_H the next reading
 WRAP_FROM_H, WRAP_TO_H = 70_000, 1_000
 
 MANUFACTURER_SQL = """
 CASE
   WHEN model LIKE 'ST%' OR model LIKE 'Seagate%' THEN 'Seagate'
-  WHEN model LIKE 'HGST%' OR model LIKE 'HUH%' OR model LIKE 'HMS%' OR model LIKE 'Hitachi%' OR model LIKE 'HDS%' THEN 'HGST'
+  WHEN model LIKE 'HGST%' OR model LIKE 'HUH%' OR model LIKE 'HUS%' OR model LIKE 'HMS%' OR model LIKE 'Hitachi%' OR model LIKE 'HDS%' THEN 'HGST'
   WHEN model LIKE 'WDC%' OR model LIKE 'WD%' OR model LIKE 'WUH%' OR model LIKE 'WUS%' THEN 'WDC'
-  WHEN model LIKE 'TOSHIBA%' OR model LIKE 'MG%' THEN 'Toshiba'
+  WHEN model LIKE 'TOSHIBA%' OR model LIKE 'MG%' OR model LIKE 'HDW%' THEN 'Toshiba'
   ELSE 'Other'
 END
 """
@@ -69,8 +73,10 @@ def connect() -> duckdb.DuckDBPyConnection:
     return con
 
 
-def build(daily: Path, out_dir: Path, scope: str = f"capacity_bytes >= {MIN_DATA_HDD_BYTES}") -> None:
-    """scope: the SQL filter on drive-days (default: data HDDs; bbrel.ssd passes its boot-drive scope)."""
+def build(daily: Path, out_dir: Path, scope: str = f"capacity_bytes >= {MIN_DATA_HDD_BYTES}",
+          age_tolerance_d: float = AGE_TOLERANCE_D) -> None:
+    """scope: the SQL filter on drive-days (default: data HDDs; bbrel.ssd passes its boot-drive scope).
+    age_tolerance_d: 0 gives the rule used before December 2026, which forecasts frozen under it are scored with."""
     con = connect()
     out_dir.mkdir(parents=True, exist_ok=True)
     con.execute(f"""
@@ -141,7 +147,7 @@ def build(daily: Path, out_dir: Path, scope: str = f"capacity_bytes >= {MIN_DATA
         SELECT d.* EXCLUDE (poh_first, poh_first_date),
                greatest(entry_age_d, 0) AS entry_age_d_clip,
                greatest(entry_age_d, 0) + (last_date - first_date + 1) AS exit_age_d,
-               coalesce(poh_first IS NOT NULL AND entry_age_d >= 0
+               coalesce(poh_first IS NOT NULL AND entry_age_d >= -{age_tolerance_d}
                         AND NOT had_reset AND NOT f.model_age_unreliable, false) AS age_ok
         FROM drives d JOIN model_flags f USING (model)
       ) TO '{out_dir / "drives.parquet"}' (FORMAT parquet)
@@ -176,8 +182,10 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--daily", type=Path, default=Path("data/processed/drive_days.parquet"))
     p.add_argument("--out", type=Path, default=Path("data/processed"))
+    p.add_argument("--age-tolerance", type=float, default=AGE_TOLERANCE_D, metavar="DAYS",
+                   help="how far below zero an entry age may fall (0 to score forecasts frozen before December 2026)")
     a = p.parse_args()
-    build(a.daily, a.out)
+    build(a.daily, a.out, age_tolerance_d=a.age_tolerance)
 
 
 if __name__ == "__main__":

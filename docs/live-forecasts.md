@@ -49,7 +49,7 @@ Then, in the conda env `bbrel`, with `PYTHONPATH=src BBREL_DUCKDB_MEMORY=64GB BB
 bash scripts/download_history.sh 2026                     # fetches the new archive, skips the ones it has
 python -m bbrel.history                                   # loads only new or changed archives into data/history
 python -m bbrel.history --combine data/processed_live/drive_days.parquet --models-from data_Q3_2026
-python -m bbrel.prep --daily data/processed_live/drive_days.parquet --out data/processed_live
+python -m bbrel.prep --daily data/processed_live/drive_days.parquet --out data/processed_live --age-tolerance 0
 python scripts/score_predictions.py --frozen predictions/frozen_2026-09-30_full_history.json \
     --data data/processed_live --through 2026-12-31
 python scripts/score_predictions.py --frozen predictions/frozen_2026-09-30.json \
@@ -62,6 +62,9 @@ Read the `history` load's quality report before scoring: a new quarter can bring
 full-history study, and the baselines' freeze check, stay on data ending 2026-09-30. `--models-from
 data_Q3_2026` keeps the same drive models; the forecast covers only drives in service on the freeze date, so a
 model new in Q4 doesn't enter the score.
+
+`--age-tolerance 0` keeps the age rule these forecasts were frozen under. The study has since changed it to count a new
+drive whose first day has no reading, and the watch list is scored with ages, so the new rule would move its yardstick.
 
 Commit the score files and the scoreboard as they come out, whatever they say.
 

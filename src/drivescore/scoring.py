@@ -34,8 +34,8 @@ SMART_COLUMNS = {
 ATTRIBUTE = {v: k for k, v in SMART_COLUMNS.items()}
 WINDOW_DAYS = 7
 _VENDOR_PREFIX = re.compile(r"^(WDC|HGST|TOSHIBA|Hitachi) +")
-_MAKERS = (("Seagate", ("ST", "Seagate")), ("HGST", ("HGST", "HUH", "HMS", "Hitachi", "HDS")),
-           ("WDC", ("WDC", "WD", "WUH", "WUS")), ("Toshiba", ("TOSHIBA", "MG")))
+_MAKERS = (("Seagate", ("ST", "Seagate")), ("HGST", ("HGST", "HUH", "HUS", "HMS", "Hitachi", "HDS")),
+           ("WDC", ("WDC", "WD", "WUH", "WUS")), ("Toshiba", ("TOSHIBA", "MG", "HDW")))
 
 
 def canonical_model(name: str) -> str:
