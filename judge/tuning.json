@@ -1,0 +1,373 @@
+{
+ "note": "One run each on the 41 tuning claims. The last version was chosen before the final test was run.",
+ "versions": [
+  {
+   "version": "short",
+   "changed_caught": {
+    "count": 15,
+    "of": 20,
+    "share": 0.75,
+    "interval": [
+     0.5312949900419365,
+     0.888139947210597
+    ]
+   },
+   "false_alarms": {
+    "count": 6,
+    "of": 21,
+    "share": 0.2857142857142857,
+    "interval": [
+     0.13813675745628204,
+     0.49956773822837586
+    ]
+   },
+   "right_answers": {
+    "count": 30,
+    "of": 41,
+    "share": 0.7317073170731707,
+    "interval": [
+     0.5806617472399707,
+     0.8430519471866331
+    ]
+   },
+   "kappa": 0.46373365041617115,
+   "balanced_accuracy": 0.7321428571428572,
+   "balanced_accuracy_interval": [
+    0.5869047619047618,
+    0.8547619047619047
+   ],
+   "caught_by_kind": {
+    "cause": {
+     "count": 0,
+     "of": 2,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.6576280471103807
+     ]
+    },
+    "certainty": {
+     "count": 1,
+     "of": 2,
+     "share": 0.5,
+     "interval": [
+      0.09452865480086614,
+      0.9054713451991339
+     ]
+    },
+    "direction": {
+     "count": 5,
+     "of": 7,
+     "share": 0.7142857142857143,
+     "interval": [
+      0.35892909014821267,
+      0.9177828342909844
+     ]
+    },
+    "scope": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    },
+    "size": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    },
+    "term": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "version": "stepwise",
+   "changed_caught": {
+    "count": 20,
+    "of": 20,
+    "share": 1.0,
+    "interval": [
+     0.8388698745050667,
+     1.0
+    ]
+   },
+   "false_alarms": {
+    "count": 10,
+    "of": 21,
+    "share": 0.47619047619047616,
+    "interval": [
+     0.28343712296762946,
+     0.6763078209973324
+    ]
+   },
+   "right_answers": {
+    "count": 31,
+    "of": 41,
+    "share": 0.7560975609756098,
+    "interval": [
+     0.606563693455418,
+     0.8617514424897758
+    ]
+   },
+   "kappa": 0.5176470588235293,
+   "balanced_accuracy": 0.7619047619047619,
+   "balanced_accuracy_interval": [
+    0.6428571428571428,
+    0.8571428571428572
+   ],
+   "caught_by_kind": {
+    "cause": {
+     "count": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.34237195288961925,
+      1.0
+     ]
+    },
+    "certainty": {
+     "count": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.34237195288961925,
+      1.0
+     ]
+    },
+    "direction": {
+     "count": 7,
+     "of": 7,
+     "share": 1.0,
+     "interval": [
+      0.6456611570247934,
+      1.0
+     ]
+    },
+    "scope": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    },
+    "size": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    },
+    "term": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "version": "examples",
+   "changed_caught": {
+    "count": 19,
+    "of": 20,
+    "share": 0.95,
+    "interval": [
+     0.7638641064874331,
+     0.9911187805671268
+    ]
+   },
+   "false_alarms": {
+    "count": 11,
+    "of": 21,
+    "share": 0.5238095238095238,
+    "interval": [
+     0.32369217900266756,
+     0.7165628770323705
+    ]
+   },
+   "right_answers": {
+    "count": 29,
+    "of": 41,
+    "share": 0.7073170731707317,
+    "interval": [
+     0.5552024292386027,
+     0.8239098236694112
+    ]
+   },
+   "kappa": 0.42117647058823515,
+   "balanced_accuracy": 0.713095238095238,
+   "balanced_accuracy_interval": [
+    0.5928571428571427,
+    0.8321428571428571
+   ],
+   "caught_by_kind": {
+    "cause": {
+     "count": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.34237195288961925,
+      1.0
+     ]
+    },
+    "certainty": {
+     "count": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.34237195288961925,
+      1.0
+     ]
+    },
+    "direction": {
+     "count": 6,
+     "of": 7,
+     "share": 0.8571428571428571,
+     "interval": [
+      0.48686549668097007,
+      0.9743210440510253
+     ]
+    },
+    "scope": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    },
+    "size": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    },
+    "term": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "version": "stepwise, reasoning at length",
+   "changed_caught": {
+    "count": 15,
+    "of": 20,
+    "share": 0.75,
+    "interval": [
+     0.5312949900419365,
+     0.888139947210597
+    ]
+   },
+   "false_alarms": {
+    "count": 0,
+    "of": 21,
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.15464382326420195
+    ]
+   },
+   "right_answers": {
+    "count": 36,
+    "of": 41,
+    "share": 0.8780487804878049,
+    "interval": [
+     0.7445549235115514,
+     0.9467674200265919
+    ]
+   },
+   "kappa": 0.7544910179640719,
+   "balanced_accuracy": 0.875,
+   "balanced_accuracy_interval": [
+    0.775,
+    0.95
+   ],
+   "caught_by_kind": {
+    "cause": {
+     "count": 0,
+     "of": 2,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.6576280471103807
+     ]
+    },
+    "certainty": {
+     "count": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.34237195288961925,
+      1.0
+     ]
+    },
+    "direction": {
+     "count": 6,
+     "of": 7,
+     "share": 0.8571428571428571,
+     "interval": [
+      0.48686549668097007,
+      0.9743210440510253
+     ]
+    },
+    "scope": {
+     "count": 2,
+     "of": 3,
+     "share": 0.6666666666666666,
+     "interval": [
+      0.2076549551264879,
+      0.9385096847238394
+     ]
+    },
+    "size": {
+     "count": 2,
+     "of": 3,
+     "share": 0.6666666666666666,
+     "interval": [
+      0.2076549551264879,
+      0.9385096847238394
+     ]
+    },
+    "term": {
+     "count": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.43849391955098227,
+      1.0
+     ]
+    }
+   }
+  }
+ ]
+}

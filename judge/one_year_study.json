@@ -1,0 +1,225 @@
+{
+ "fleet": {
+  "drives": 378409,
+  "drive_days": 125394506,
+  "failures": 4670,
+  "afr_pct": 1.359349826698149,
+  "afr_lo": 1.3206391574786793,
+  "afr_hi": 1.3989071399056003,
+  "models": 51,
+  "age_ok_drives": 353094,
+  "age_ok_failures": 4066,
+  "dates": [
+   "2025-10-01",
+   "2026-09-30"
+  ]
+ },
+ "glm_manufacturer_irr": {
+  "HGST": {
+   "irr": 1.6465441101360359,
+   "irr_lo": 0.675945239864784,
+   "irr_hi": 4.010838965544013,
+   "p_value": 0.2722933908621903
+  },
+  "Seagate": {
+   "irr": 1.3613721902656422,
+   "irr_lo": 0.743410232967135,
+   "irr_hi": 2.4930168542764792,
+   "p_value": 0.3176025110376687
+  },
+  "WDC": {
+   "irr": 0.8384207215932147,
+   "irr_lo": 0.44606038299982165,
+   "irr_hi": 1.575906162455965,
+   "p_value": 0.5841372834878727
+  }
+ },
+ "weibull_regimes": {
+  "random / constant hazard": 8,
+  "wear-out (increasing hazard)": 8,
+  "infant mortality (decreasing hazard)": 3,
+  "shape not identifiable (narrow age window)": 1
+ },
+ "afr_by_age_band_fleet": [
+  {
+   "band_lo": 0.0,
+   "afr_pct": 1.052,
+   "afr_lo": 0.92,
+   "afr_hi": 1.198,
+   "drive_years": 21577.465,
+   "failures": 227
+  },
+  {
+   "band_lo": 0.5,
+   "afr_pct": 1.035,
+   "afr_lo": 0.905,
+   "afr_hi": 1.178,
+   "drive_years": 22033.497,
+   "failures": 228
+  },
+  {
+   "band_lo": 1.0,
+   "afr_pct": 1.035,
+   "afr_lo": 0.911,
+   "afr_hi": 1.172,
+   "drive_years": 24143.581,
+   "failures": 250
+  },
+  {
+   "band_lo": 1.5,
+   "afr_pct": 0.63,
+   "afr_lo": 0.538,
+   "afr_hi": 0.735,
+   "drive_years": 26011.242,
+   "failures": 164
+  },
+  {
+   "band_lo": 2.0,
+   "afr_pct": 0.469,
+   "afr_lo": 0.392,
+   "afr_hi": 0.556,
+   "drive_years": 27936.378,
+   "failures": 131
+  },
+  {
+   "band_lo": 2.5,
+   "afr_pct": 0.582,
+   "afr_lo": 0.487,
+   "afr_hi": 0.69,
+   "drive_years": 22853.43,
+   "failures": 133
+  },
+  {
+   "band_lo": 3.0,
+   "afr_pct": 1.047,
+   "afr_lo": 0.907,
+   "afr_hi": 1.202,
+   "drive_years": 19109.459,
+   "failures": 200
+  },
+  {
+   "band_lo": 3.5,
+   "afr_pct": 1.286,
+   "afr_lo": 1.127,
+   "afr_hi": 1.461,
+   "drive_years": 18278.111,
+   "failures": 235
+  },
+  {
+   "band_lo": 4.0,
+   "afr_pct": 1.026,
+   "afr_lo": 0.892,
+   "afr_hi": 1.174,
+   "drive_years": 20561.369,
+   "failures": 211
+  },
+  {
+   "band_lo": 4.5,
+   "afr_pct": 1.392,
+   "afr_lo": 1.262,
+   "afr_hi": 1.532,
+   "drive_years": 30097.679,
+   "failures": 419
+  },
+  {
+   "band_lo": 5.0,
+   "afr_pct": 1.355,
+   "afr_lo": 1.233,
+   "afr_hi": 1.486,
+   "drive_years": 33436.264,
+   "failures": 453
+  },
+  {
+   "band_lo": 5.5,
+   "afr_pct": 1.526,
+   "afr_lo": 1.38,
+   "afr_hi": 1.682,
+   "drive_years": 26286.315,
+   "failures": 401
+  },
+  {
+   "band_lo": 6.0,
+   "afr_pct": 2.482,
+   "afr_lo": 2.234,
+   "afr_hi": 2.75,
+   "drive_years": 14747.323,
+   "failures": 366
+  },
+  {
+   "band_lo": 6.5,
+   "afr_pct": 4.48,
+   "afr_lo": 4.034,
+   "afr_hi": 4.962,
+   "drive_years": 8214.008,
+   "failures": 368
+  },
+  {
+   "band_lo": 7.0,
+   "afr_pct": 4.393,
+   "afr_lo": 3.816,
+   "afr_hi": 5.032,
+   "drive_years": 4734.636,
+   "failures": 208
+  },
+  {
+   "band_lo": 7.5,
+   "afr_pct": 4.282,
+   "afr_lo": 3.312,
+   "afr_hi": 5.448,
+   "drive_years": 1541.206,
+   "failures": 66
+  },
+  {
+   "band_lo": 8.0,
+   "afr_pct": 1.176,
+   "afr_lo": 0.32,
+   "afr_hi": 3.011,
+   "drive_years": 340.086,
+   "failures": 4
+  },
+  {
+   "band_lo": 8.5,
+   "afr_pct": 1.081,
+   "afr_lo": 0.027,
+   "afr_hi": 6.025,
+   "drive_years": 92.476,
+   "failures": 1
+  },
+  {
+   "band_lo": 9.0,
+   "afr_pct": 3.066,
+   "afr_lo": 0.078,
+   "afr_hi": 17.082,
+   "drive_years": 32.616,
+   "failures": 1
+  },
+  {
+   "band_lo": 9.5,
+   "afr_pct": 0.0,
+   "afr_lo": 0.0,
+   "afr_hi": 20.218,
+   "drive_years": 18.245,
+   "failures": 0
+  }
+ ],
+ "batches": {
+  "install cohort": {
+   "models": 18,
+   "significant": 16,
+   "tau2_pooled": 0.15951431506998565
+  }
+ },
+ "temperature_arrhenius": {
+  "ea_ev": -0.015310120858034092,
+  "ea_lo": -0.28742468262856075,
+  "ea_hi": 0.2568044409124926,
+  "quad_p": 0.8393228968717722
+ },
+ "policy_sim": {
+  "monitoring": {
+   "catch": 0.7595289079229122,
+   "lead_median_d": 86.0,
+   "false_alarm_rate_per_drive_year": 0.04491107582803868
+  }
+ }
+}

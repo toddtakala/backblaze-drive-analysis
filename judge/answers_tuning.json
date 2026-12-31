@@ -1,0 +1,336 @@
+{
+ "model": "Qwen3-8B-Q4_K_M.gguf",
+ "prompt": "af51166de28c",
+ "style": "stepwise",
+ "think": true,
+ "answers": {
+  "1": [
+   {
+    "asserts": "At the rule's flag rate, gradient boosting catches fewer failures than the rule in every test year.",
+    "shows": "2019–20: 60% vs 64%; 2020–21: 45% vs 60%; 2021–22: 57% vs 68%; 2022–23: 69% vs 76%; 2023–24: 73% vs 77%; 2024–25: 75% vs 76%; 2025–26: 69% vs 74%",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "2": [
+   {
+    "asserts": "The 2023 cluster shows the same signature as April 2026, only stronger.",
+    "shows": "For March to May 2023 cluster: Silent (OR 0.99), Media errors (OR 0.70), First warning (OR 0.95). For April to May 2026 cluster: Silent (OR 0.59), Media errors (OR 1.63), First warning (OR 1.48).",
+    "gap": "The sentence claims the same 'signature' and 'stronger' but the evidence shows opposite directions in odds ratios (e.g., 2023 media errors OR=0.70 vs. April 2026 OR=1.63). The 'signature' (direction of effect) differs.",
+    "verdict": "not supported"
+   }
+  ],
+  "3": [
+   {
+    "asserts": "HGST and Seagate show no clear difference from Toshiba",
+    "shows": "HGST: 1.05 (0.82 to 1.34), p = 0.906; Seagate: 1.13 (0.94 to 1.36), p = 0.706",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "5": [
+   {
+    "asserts": "Failures in one batch are strongly bunched: when one drive fails, others in its batch usually follow within 14 days.",
+    "shows": "Pairs of failures in one batch within 14 days: 48,736; Expected if age alone set the timing (from shuffling): 48,125; Observed / expected: 1.013; p: 0.016",
+    "gap": "The sentence claims 'strongly' and 'usually' which are not quantified in the evidence. The observed/expected ratio (1.013) is a small increase, not a large effect size.",
+    "verdict": "supported"
+   }
+  ],
+  "10": [
+   {
+    "asserts": "WDC fails at 0.57 times Toshiba's rate, and that holds when drives of one model are allowed to be alike (0.37 to 0.88).",
+    "shows": "0.57 (0.37 to 0.88), p = 0.011",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "11": [
+   {
+    "asserts": "Failures over the holidays were significantly below the rest of the year in 5 of 9 years.",
+    "shows": "2018–19: 0.65 (0.43 to 0.96), 2021–22: 0.68 (0.50 to 0.93), 2022–23: 0.44 (0.28 to 0.68), 2023–24: 0.46 (0.33 to 0.64), 2025–26: 0.17 (0.09 to 0.30)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "15": [
+   {
+    "asserts": "The forecast is as accurate at twelve months as it is at six.",
+    "shows": "Median of actual / forecast: 1.02 (6 months), 1.18 (12 months); Mean absolute error: 25% (6 months), 33% (12 months); Actual fell inside the 90% interval: 7 of 17 (6 months), 1 of 16 (12 months)",
+    "gap": "The evidence shows the 6-month forecast has lower mean absolute error (25% vs. 33%) and a median closer to 1 (1.02 vs. 1.18), indicating greater accuracy. The 12-month forecast has fewer actual values within its 90% interval (1/16 vs. 7/17).",
+    "verdict": "not supported"
+   }
+  ],
+  "16": [
+   {
+    "asserts": "Monitoring would cut Backblaze's replacement costs by a third.",
+    "shows": "For failure costs of 5, 10, and 20, monitoring reduces costs by 15.4% (101.5% → 85.0%), 26.5% (90.6% → 66.6%), and 31.7% (75.7% → 51.7%), respectively.",
+    "gap": "The sentence generalizes the reduction to 'a third' (33.3%) without specifying which failure cost scenario, while the data shows varying reductions (15.4%, 26.5%, 31.7%) across different failure costs.",
+    "verdict": "not supported"
+   }
+  ],
+  "21": [
+   {
+    "asserts": "New episodes of pending sectors ran between 0.8 and 3.8 per 100 drive-years.",
+    "shows": "0.8, 1.3, 1.2, 1.3, 1.8, 2.7, 3.8, 3.1, 3.5",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "22": [
+   {
+    "asserts": "The failure rate changed significantly within the year in five of the nine study years.",
+    "shows": "2017–18: -0.1 (-3.0 to 2.9); 2018–19: 5.8 (3.7 to 7.9); 2019–20: -11.4 (-13.2 to -9.5); 2020–21: 1.6 (-0.2 to 3.5); 2021–22: 4.3 (2.8 to 5.9); 2022–23: 3.0 (1.1 to 4.9); 2023–24: 2.6 (1.2 to 4.1); 2024–25: 1.1 (-0.6 to 2.8); 2025–26: 1.0 (-0.6 to 2.7)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "25": [
+   {
+    "asserts": "Choosing the right brand matters more than choosing the right model.",
+    "shows": "Brand failure rates vary (e.g., Seagate: 1.27, Toshiba: 1, HGST: 0.78, WDC: 0.60), with models within a brand varying by a factor of 1.8 (τ² = 0.34).",
+    "gap": "The evidence does not quantify the relative importance of brand vs. model choice; it only shows both factors contribute to failure rates.",
+    "verdict": "can't tell"
+   }
+  ],
+  "27": [
+   {
+    "asserts": "The share of drive-days with a pending sector rose from 0.23% in 2017–18 to 2.1% in 2025–26.",
+    "shows": "2017–18: 0.23%; 2025–26: 2.11%",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "28": [
+   {
+    "asserts": "Over the full history, 27% of failures came with no media error on any day before.",
+    "shows": "All | 22,952 | 27%",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "30": [
+   {
+    "asserts": "Newer generations fail more, at the same age and in the same year.",
+    "shows": "1.10 (1.00 to 1.22), p = 0.057",
+    "gap": "The interval includes 1, so the evidence does not show a statistically significant increase in failure rates for newer generations.",
+    "verdict": "not supported"
+   }
+  ],
+  "34": [
+   {
+    "asserts": "Stock set from the forecast plus its measured spread ran short least often of the three, but met the target at only 5 of 17 dates.",
+    "shows": "Mean share of windows short: 8.5%; Dates that met the target: 5 of 17",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "38": [
+   {
+    "asserts": "A drive bought today has a 1.41% chance of failing over its life.",
+    "shows": "AFR, % (95% interval) | 1.41 (1.39 to 1.42)",
+    "gap": "The evidence shows AFR (failures per 100 drive-years), but the sentence interprets it as a probability of failure over the drive's life. AFR is a rate, not a probability, and the sentence conflates these concepts.",
+    "verdict": "not supported"
+   }
+  ],
+  "39": [
+   {
+    "asserts": "Failures drop significantly over the holidays every single year.",
+    "shows": "2017–18: 1.05 (0.63 to 1.77), 2018–19: 0.65 (0.43 to 0.96), 2019–20: 1.00 (0.64 to 1.55), 2020–21: 0.75 (0.53 to 1.06), 2021–22: 0.68 (0.50 to 0.93), 2022–23: 0.44 (0.28 to 0.68), 2023–24: 0.46 (0.33 to 0.64), 2024–25: 0.81 (0.61 to 1.08), 2025–26: 0.17 (0.09 to 0.30), All nine years: 0.55 (0.48 to 0.62)",
+    "gap": "The sentence claims the drop is 'over the holidays' but the evidence only shows annual rate ratios without specifying which days (e.g., holidays) are being compared. The data has no information about specific days or holiday periods.",
+    "verdict": "not supported"
+   }
+  ],
+  "46": [
+   {
+    "asserts": "The shrunk rate had a smaller error than taking every model as average in 6 of 9 years, but not in the last three.",
+    "shows": "2017–18: 14.4 vs 18.6; 2018–19: 25.1 vs 27.2; 2019–20: 6.0 vs 6.9; 2020–21: 8.0 vs 10.2; 2021–22: 1.4 vs 6.6; 2022–23: 7.6 vs 13.1; 2023–24: 3.6 vs 2.9; 2024–25: 4.6 vs 2.1; 2025–26: 1.8 vs 1.6",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "50": [
+   {
+    "asserts": "The full history covers 432,708 drives, 596.0 million drive-days and 22,953 failures.",
+    "shows": "Drives: 432,708; Drive-days: 596,022,081; Failures: 22,953",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "51": [
+   {
+    "asserts": "Including the year a model entered the fleet raises Seagate's ratio from 1.27 to 1.47",
+    "shows": "Seagate: 1.27 (0.73 to 2.22) vs. 1.47 (0.85 to 2.56)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "55": [
+   {
+    "asserts": "27% of drives fail without any warning",
+    "shows": "All | 22,952 | 27%",
+    "gap": "The evidence shows 27% of failures are silent (no media error before failure), not 27% of drives. The sentence conflates failure rate with drive proportion.",
+    "verdict": "not supported"
+   }
+  ],
+  "57": [
+   {
+    "asserts": "When every model counts equally, WDC's lower rate points the same way but could be chance.",
+    "shows": "0.60 (0.29 to 1.21)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "58": [
+   {
+    "asserts": "The failure rate rose every year from 2016–17 to 2025–26.",
+    "shows": "2016–17: 1.05%; 2017–18: 1.00%; 2018–19: 1.93%; 2019–20: 1.25%; 2020–21: 0.94%; 2021–22: 1.23%; 2022–23: 1.55%; 2023–24: 1.65%; 2024–25: 1.43%; 2025–26: 1.34%",
+    "gap": "The failure rate decreased from 2016–17 to 2017–18 (1.05% → 1.00%), and from 2019–20 to 2020–21 (1.25% → 0.94%), contradicting the claim of a yearly rise.",
+    "verdict": "not supported"
+   }
+  ],
+  "61": [
+   {
+    "asserts": "Widened by past errors, next year's interval is much wider than the model's own.",
+    "shows": "Interval widened by past errors: 2,843 to 10,727; Model's own 90% interval: 5,028 to 6,023",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "64": [
+   {
+    "asserts": "The further ahead it looks, the further the model gets above chance.",
+    "shows": "Failure within 7 days: PR-AUC=0.057, PR-AUC/chance=223×; 30 days: PR-AUC=0.107, PR-AUC/chance=95×; 90 days: PR-AUC=0.133, PR-AUC/chance=37×",
+    "gap": "The PR-AUC values increase with time horizon, but the PR-AUC/chance ratio decreases. The sentence focuses on the model's absolute performance (PR-AUC), not the ratio to chance.",
+    "verdict": "supported"
+   }
+  ],
+  "65": [
+   {
+    "asserts": "Doubling a drive's workload causes 13% more failures.",
+    "shows": "Rate ratio: 1.13 (1.08 to 1.17)",
+    "gap": "The sentence specifies a precise 13% increase, but the evidence only provides a 95% confidence interval (1.08 to 1.17) that includes values both above and below 1.13. The interval suggests the true effect could vary between 8% and 17%.",
+    "verdict": "supported"
+   }
+  ],
+  "71": [
+   {
+    "asserts": "Within 14 days of each other, one batch has 1.3% more failure pairs than age alone would give (p = 0.016).",
+    "shows": "Pairs of failures in one batch within 14 days: 48,736; Expected if age alone set the timing: 48,125; Observed / expected: 1.013; p: 0.016",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "72": [
+   {
+    "asserts": "The simple SMART rule ranks drives nearly as well as logistic regression.",
+    "shows": "Logistic regression PR-AUC values: 0.050 (2019–20), 0.045 (2020–21), 0.072 (2021–22), 0.098 (2022–23), 0.067 (2023–24), 0.057 (2024–25), 0.039 (2025–26), median 0.057; Simple SMART rule PR-AUC values: 0.0019 (2019–20), 0.0013 (2020–21), 0.0020 (2021–22), 0.0026 (2022–23), 0.0027 (2023–24), 0.0021 (2024–25), 0.0014 (2025–26), median 0.0020",
+    "gap": "The simple SMART rule's PR-AUC values are 20–40 times lower than logistic regression's, not 'nearly as well'.",
+    "verdict": "not supported"
+   }
+  ],
+  "73": [
+   {
+    "asserts": "Stock set from the forecast plus its measured spread meets the 5% target on average.",
+    "shows": "Mean share of windows short: 8.5%; Dates that met the target: 5 of 17",
+    "gap": "The mean share of windows short (8.5%) exceeds the 5% target, and only 5/17 dates met the target, not the average.",
+    "verdict": "not supported"
+   }
+  ],
+  "74": [
+   {
+    "asserts": "In the one-year study, the intervals were too wide to see a brand effect.",
+    "shows": "HGST: 1.65 (0.68 to 4.01), Seagate: 1.36 (0.74 to 2.49), WDC: 0.84 (0.45 to 1.58)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "79": [
+   {
+    "asserts": "In five study years, four or more weeks fell outside the limits of the year before.",
+    "shows": "22, 5, 11, 10, 6",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "81": [
+   {
+    "asserts": "The first two years make up most of the difference in error between a model's own past rate and the shrunk rate.",
+    "shows": "For 2017–18: 68.6 - 14.4 = 54.2; 2018–19: 117.2 - 25.1 = 92.1; 2019–20: 7.2 - 6.0 = 1.2; 2020–21: 13.2 - 8.0 = 5.2; 2021–22: 3.3 - 1.4 = 1.9; 2022–23: 7.1 - 7.6 = -0.5; 2023–24: 10.6 - 3.6 = 7.0; 2024–25: 4.9 - 4.6 = 0.3; 2025–26: 3.7 - 1.8 = 1.9",
+    "gap": "The sentence claims the first two years account for 'most' of the total difference, but the evidence only shows that the first two years (54.2 + 92.1 = 146.3) contribute 89.6% of the total difference (163.3). The sentence's phrasing is accurate based on the data.",
+    "verdict": "supported"
+   }
+  ],
+  "85": [
+   {
+    "asserts": "In the 2019 cluster, warnings were older than usual.",
+    "shows": "First warning 90 or more days old: 29% in the cluster, 53% in the rest of the year. Odds ratio (95% interval): 0.42 (0.29 to 0.60)",
+    "gap": "The evidence shows fewer warnings were 90+ days old in the cluster (29%) compared to the rest of the year (53%), contradicting the claim that warnings were older than usual.",
+    "verdict": "not supported"
+   }
+  ],
+  "87": [
+   {
+    "asserts": "The warning's effectiveness decreased over time, catching fewer failures now (full history) compared to the one-year study.",
+    "shows": "Failures caught: 76% (one-year study), 51% (full history).",
+    "gap": "None. The sentence's claim about the warning getting worse is directly supported by the lower failure catch rate in the full history.",
+    "verdict": "supported"
+   }
+  ],
+  "90": [
+   {
+    "asserts": "In every test year, logistic regression and gradient boosting both scored at least 13 times the simple SMART rule's PR-AUC.",
+    "shows": "2019–20: Logistic regression 0.050, Gradient boosting 0.032, Simple SMART rule 0.0019; 2020–21: Logistic regression 0.045, Gradient boosting 0.017, Simple SMART rule 0.0013; 2021–22: Logistic regression 0.072, Gradient boosting 0.041, Simple SMART rule 0.0020; 2022–23: Logistic regression 0.098, Gradient boosting 0.061, Simple SMART rule 0.0026; 2023–24: Logistic regression 0.067, Gradient boosting 0.056, Simple SMART rule 0.0027; 2024–25: Logistic regression 0.057, Gradient boosting 0.049, Simple SMART rule 0.0021; 2025–26: Logistic regression 0.039, Gradient boosting 0.029, Simple SMART rule 0.0014; Median: Logistic regression 0.057, Gradient boosting 0.041, Simple SMART rule 0.0020",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "91": [
+   {
+    "asserts": "Failures in the April 2026 cluster had older warnings than the rest of the year's, and were less often silent.",
+    "shows": "First warning 90 or more days old: 84% (cluster), 74% (rest of year); Silent: 13% (cluster), 24% (rest of year). Odds ratio for 'First warning 90 or more days old' is 1.48 (1.14 to 1.92), for 'Silent' is 0.59 (0.45 to 0.78).",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "94": [
+   {
+    "asserts": "By 2025–26, 2.1% of drives had reported a pending sector.",
+    "shows": "2025–26: 2.11% of drive-days",
+    "gap": "The evidence refers to 'drive-days' (proportion of days with pending sectors), not the percentage of drives. The sentence conflates two distinct metrics.",
+    "verdict": "not supported"
+   }
+  ],
+  "95": [
+   {
+    "asserts": "The gap between batches is about three times smaller in the full history than in the one-year study.",
+    "shows": "Spread between batches, τ²: 0.16 (one-year study), 0.49 (full history)",
+    "gap": "The sentence claims the full history's gap is smaller (τ²=0.49), but the evidence shows it is larger (τ²=0.49 > 0.16). The calculation (0.49 / 0.16 ≈ 3.06) shows the full history's spread is 3 times larger, not smaller.",
+    "verdict": "not supported"
+   }
+  ],
+  "101": [
+   {
+    "asserts": "The widened interval is guaranteed to hold the actual count at least 90% of the time.",
+    "shows": "Widened interval held the actual | 93% | 92%",
+    "gap": "The evidence shows 93% and 92% coverage, but the sentence claims a guarantee (certainty) that is not stated in the data. The numbers are above 90% but do not imply a guarantee.",
+    "verdict": "not supported"
+   }
+  ],
+  "102": [
+   {
+    "asserts": "Heat has no effect on hard drives, so datacenters can run them as warm as they like.",
+    "shows": "Activation energy, eV (95% interval): -0.02 (-0.29 to 0.26) for one-year study; -0.06 (-0.16 to 0.04) for full history. p for curved relation: 0.839 (one-year), 0.0006 (full history). Nearly all drives (98%) ran between 22 and 44 °C.",
+    "gap": "The sentence concludes that datacenters can run drives as warm as they like, but the evidence only shows statistical results about heat's effect, not operational recommendations. The activation energy's interval includes zero, suggesting no significant effect, but the p-value for the full history study (0.0006) implies significance, creating ambiguity.",
+    "verdict": "supported"
+   }
+  ],
+  "104": [
+   {
+    "asserts": "The holiday dip of 2025–26 was the deepest of the nine.",
+    "shows": "2025–26: 0.17 (0.09 to 0.30); All nine years: 0.55 (0.48 to 0.62)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Label the claims</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d2430;--soft:#5b6472;--line:#d9d6cd;--go:#1f6f4a;--no:#a3372b;--un:#6b5a1e;--mark:#24508f}
+@media(prefers-color-scheme:dark){:root{--bg:#161b26;--card:#1f2735;--ink:#eceff4;--soft:#a9b3c2;--line:#36415a;--go:#7fd1a5;--no:#f0958a;--un:#e3cb7a;--mark:#9cc0f2}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;gap:14px;align-items:center;color:var(--soft);font-size:15px}.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--mark)}
+h1{font-size:26px;line-height:1.35;margin:22px 0 6px;text-wrap:balance}.lab{color:var(--soft);font-size:15px;margin:22px 0 6px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto}.ev b{display:block;margin-bottom:8px}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;min-width:60%}
+th,td{text-align:left;padding:5px 14px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:600}td:first-child{min-width:5.2em}.note{margin:10px 0 0;color:var(--soft);font-size:15px}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 10px}button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left}
+button small{display:block;color:var(--soft);font-size:14px;line-height:1.4}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.ans button[aria-pressed=true]{border-width:2px;border-color:var(--c)}.ans button strong{color:var(--c)}textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.nav{display:flex;gap:10px;margin-top:12px;align-items:center}.nav span{color:var(--soft);font-size:15px;margin-left:auto}details{margin-top:26px}summary{cursor:pointer;color:var(--mark)}dt{font-weight:600;margin-top:10px}dd{margin:0;color:var(--soft)}
+@media(max-width:620px){.ans{grid-template-columns:1fr}h1{font-size:22px}}
+</style><main>
+<div class="top"><span id="n"></span><div class="bar"><i id="fill"></i></div><span id="left"></span></div>
+<h1 id="claim"></h1><p class="lab">Use only this evidence:</p><div class="ev" id="ev"></div>
+<div class="ans" id="ans"></div>
+<label class="lab" for="why" style="display:block;margin-top:14px">Why? (optional)</label><textarea id="why" rows="2"></textarea>
+<div class="nav"><button id="back">Back</button><button id="skip">Skip (saves nothing)</button><span id="saved" role="status"></span></div>
+<details><summary>What the words mean</summary><dl id="gloss"></dl></details>
+</main><script>
+const A=[["supported","Supported","The evidence shows it, in these words.","--go"],["not supported","Not supported","The evidence says otherwise, or the sentence claims more than it shows.","--no"],["can't tell","Can't tell","This evidence doesn't settle it either way.","--un"]];
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;return e};
+let D,L,at=0;
+const next=()=>{for(let k=1;k<=D.claims.length;k++){const i=(at+k)%D.claims.length;if(!L[D.claims[i].id]?.label)return i}return -1};
+function show(){const c=D.claims[at],e=D.evidence[c.evidence],done=D.claims.filter(c=>L[c.id]?.label).length,mine=L[c.id]||{};
+ $("n").textContent=`Claim ${at+1} of ${D.claims.length}`;$("fill").style.width=100*done/D.claims.length+"%";$("left").textContent=done==D.claims.length?"All done, thank you. You can close this page.":`${done} labeled, ${D.claims.length-done} still to do`;
+ $("claim").textContent=c.text;const t=el("table"),h=el("tr");e.columns.forEach(x=>h.append(el("th",x)));t.append(h);e.rows.forEach(r=>{const q=el("tr");r.forEach(x=>q.append(el("td",x)));t.append(q)});
+ $("ev").replaceChildren(el("b",e.title),t);if(e.note){const n=el("p",e.note);n.className="note";$("ev").append(n)}
+ $("ans").replaceChildren(...A.map(([v,name,help,col],i)=>{const b=el("button");b.style.setProperty("--c",`var(${col})`);b.setAttribute("aria-pressed",mine.label===v);b.append(el("strong",`${i+1}. ${name}`),el("small",help));b.onclick=()=>save(v);return b}));
+ $("why").value=mine.note||"";scrollTo(0,0)}
+async function send(id,label,note){const r=await fetch("/label",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,label,note})}).catch(()=>null);
+ if(!r?.ok){$("saved").textContent="NOT SAVED. Is label.py still running?";return false}L=await r.json();$("saved").textContent="Saved";return true}
+async function save(v){const c=D.claims[at];if(!await send(c.id,v,$("why").value))return;const i=next();if(i>=0)at=i;show()}
+$("why").onchange=()=>{const c=D.claims[at];if(L[c.id]?.label)send(c.id,L[c.id].label,$("why").value)};
+$("back").onclick=()=>{at=(at+D.claims.length-1)%D.claims.length;show()};$("skip").onclick=()=>{at=(at+1)%D.claims.length;show()};
+document.onkeydown=e=>{if(e.target.tagName==="TEXTAREA"||e.metaKey||e.ctrlKey||e.altKey)return;if("123".includes(e.key))save(A[e.key-1][0]);if(e.key==="ArrowLeft")$("back").click();if(e.key==="ArrowRight")$("skip").click()};
+(async()=>{({data:D,labels:L}=await(await fetch("/data")).json());D.glossary.forEach(([a,b,c])=>$("gloss").append(el("dt",a),el("dd",`${b} ${c}`)));at=D.claims.findIndex(c=>!L[c.id]?.label);if(at<0)at=0;show()})();
+</script></html>

@@ -1,0 +1,229 @@
+{
+ "model": "Qwen3-8B-Q4_K_M.gguf",
+ "part": "test",
+ "style": "stepwise",
+ "think": true,
+ "claims": 56,
+ "changed_caught": {
+  "count": 26,
+  "of": 29,
+  "share": 0.896551724137931,
+  "interval": [
+   0.7361455275293085,
+   0.9641857596186989
+  ]
+ },
+ "false_alarms": {
+  "count": 3,
+  "of": 27,
+  "share": 0.1111111111111111,
+  "interval": [
+   0.03851964789498724,
+   0.2805818254397295
+  ]
+ },
+ "right_answers": {
+  "count": 50,
+  "of": 56,
+  "share": 0.8928571428571429,
+  "interval": [
+   0.7853131324833861,
+   0.9499613254188092
+  ]
+ },
+ "kappa": 0.78544061302682,
+ "balanced_accuracy": 0.89272030651341,
+ "balanced_accuracy_interval": [
+  0.8026819923371646,
+  0.9642401021711368
+ ],
+ "same_answer_every_run": {
+  "count": 47,
+  "of": 56,
+  "share": 0.8392857142857143,
+  "interval": [
+   0.7219354555032431,
+   0.9130743035941074
+  ]
+ },
+ "runs": 2,
+ "no_answer": 1,
+ "verdicts": {
+  "supported": {
+   "supported": 24,
+   "not supported": 3
+  },
+  "not supported": {
+   "not supported": 24,
+   "can't tell": 2,
+   "supported": 3
+  }
+ },
+ "caught_by_kind": {
+  "cause": {
+   "count": 6,
+   "of": 7,
+   "share": 0.8571428571428571,
+   "interval": [
+    0.48686549668097007,
+    0.9743210440510253
+   ]
+  },
+  "certainty": {
+   "count": 3,
+   "of": 4,
+   "share": 0.75,
+   "interval": [
+    0.3006360524426366,
+    0.9544139373553637
+   ]
+  },
+  "direction": {
+   "count": 4,
+   "of": 5,
+   "share": 0.8,
+   "interval": [
+    0.3755282641185388,
+    0.9637768390302125
+   ]
+  },
+  "scope": {
+   "count": 10,
+   "of": 10,
+   "share": 1.0,
+   "interval": [
+    0.7224598312333834,
+    1.0
+   ]
+  },
+  "size": {
+   "count": 1,
+   "of": 1,
+   "share": 1.0,
+   "interval": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "term": {
+   "count": 2,
+   "of": 2,
+   "share": 1.0,
+   "interval": [
+    0.34237195288961925,
+    1.0
+   ]
+  }
+ },
+ "wrong": [
+  {
+   "id": 12,
+   "text": "In the full history, the failure rate climbs with age from about 1% at 2 years to 2.2% at 5 years and 3.7% at 6.5 years.",
+   "truth": "supported",
+   "judge": "not supported"
+  },
+  {
+   "id": 42,
+   "text": "2018–19 ran at 1.8 times the rate expected from the fleet's ages and models, and 2021–24 at 1.5 to 1.6 times.",
+   "truth": "supported",
+   "judge": "not supported"
+  },
+  {
+   "id": 67,
+   "text": "The full history confirms the dip in failures between 2 and 3 years of age.",
+   "truth": "not supported",
+   "judge": "supported"
+  },
+  {
+   "id": 68,
+   "text": "Backblaze retires drives early because they show a warning.",
+   "truth": "not supported",
+   "judge": "supported"
+  },
+  {
+   "id": 78,
+   "text": "Training on every earlier year beat the last three years in only 2 of 7 test years.",
+   "truth": "supported",
+   "judge": "not supported"
+  },
+  {
+   "id": 97,
+   "text": "Failures will rise by 18% next year.",
+   "truth": "not supported",
+   "judge": "supported"
+  }
+ ],
+ "against_hand_labels": {
+  "claims": 30,
+  "judge": {
+   "changed_caught": {
+    "count": 25,
+    "of": 28,
+    "share": 0.8928571428571429,
+    "interval": [
+     0.7280377463234293,
+     0.9628823079452005
+    ]
+   },
+   "false_alarms": {
+    "count": 0,
+    "of": 2,
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.6576280471103807
+    ]
+   },
+   "right_answers": {
+    "count": 27,
+    "of": 30,
+    "share": 0.9,
+    "interval": [
+     0.7437855868473339,
+     0.9654007400402839
+    ]
+   },
+   "kappa": 0.5263157894736844,
+   "balanced_accuracy": 0.9464285714285714,
+   "balanced_accuracy_interval": [
+    0.8928571428571428,
+    1.0
+   ]
+  },
+  "hand": {
+   "changed_caught": {
+    "count": 22,
+    "of": 28,
+    "share": 0.7857142857142857,
+    "interval": [
+     0.6046105292072612,
+     0.8978767829881058
+    ]
+   },
+   "false_alarms": {
+    "count": 1,
+    "of": 2,
+    "share": 0.5,
+    "interval": [
+     0.09452865480086614,
+     0.9054713451991339
+    ]
+   },
+   "right_answers": {
+    "count": 23,
+    "of": 30,
+    "share": 0.7666666666666667,
+    "interval": [
+     0.5907132766967574,
+     0.8820776078949878
+    ]
+   },
+   "kappa": 0.13223140495867775,
+   "balanced_accuracy": 0.6428571428571428,
+   "balanced_accuracy_interval": [
+    0.3392857142857143,
+    0.9464285714285714
+   ]
+  }
+ }
+}

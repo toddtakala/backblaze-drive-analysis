@@ -964,6 +964,12 @@ Each new version of the 7-day failure model meets the one in service on a quarte
 least 5 % higher. [`compare_models.py`](scripts/compare_models.py) applies that rule and [`track_models.py`](scripts/track_models.py) records the
 versions, scores and decisions in MLflow. [How it works, and the rehearsal on 28 past quarters](docs/monitoring-rehearsal.md).
 
+## Checking the wording with a language model
+
+Code checks every number in this report, but not whether the words around it are fair. [`judge/`](judge/README.md) tests whether a free language
+model on one's own computer can do that. On 56 sentences kept for one final test, it caught 26 of the 29 changed on purpose to say more than the
+evidence does, and wrongly flagged 3 of the report's own 27. It is a second reader, not a gate: when asked twice, it gave the same verdict on 47 of the 56.
+
 ## What makes this analysis rigorous
 
 Each of these issues was found by inspecting the data, and each would have produced a confident wrong answer if ignored:

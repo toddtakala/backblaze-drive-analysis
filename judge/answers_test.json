@@ -1,0 +1,791 @@
+{
+ "model": "Qwen3-8B-Q4_K_M.gguf",
+ "prompt": "af51166de28c",
+ "style": "stepwise",
+ "think": true,
+ "answers": {
+  "6": [
+   {
+    "asserts": "Every model wears out in time, given enough years of data.",
+    "shows": "Full history: Wear-out (19), Constant (4), Infant mortality (5), Can't be identified (0)",
+    "gap": "The evidence includes models categorized as 'Constant', 'Infant mortality', and 'Can't be identified', which are not classified as wear-out. The sentence claims all models wear out, but the data shows otherwise.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Every model wears out in time, given enough years of data.",
+    "shows": "Full history: Wear-out 19, Constant 4, Infant mortality 5, Can't be identified 0",
+    "gap": "9 models (4 Constant, 5 Infant mortality) are not classified as wear-out",
+    "verdict": "not supported"
+   }
+  ],
+  "7": [
+   {
+    "asserts": "Between models of one brand, one standard deviation of the failure rate is a factor of 1.8 either way.",
+    "shows": "τ² = 0.34, so one standard deviation is a factor of 1.8 up or down.",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Between models of one brand, one standard deviation of the failure rate is a factor of 1.8 either way.",
+    "shows": "Spread between models of one brand: τ² = 0.34, so one standard deviation is a factor of 1.8 up or down.",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "8": [
+   {
+    "asserts": "The live alarm flags all 8 clusters with no false alarms.",
+    "shows": "At the chosen h = 3: 11 alarms away from any cluster in 9 years.",
+    "gap": "The sentence claims 'no false alarms' but the evidence shows 11 alarms away from clusters in 9 years.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "The live alarm flags all 8 clusters with no false alarms",
+    "shows": "Clusters caught, of 8: 8; Alarms away from any cluster, per year: 1.2; At the chosen h = 3: 11 alarms away from any cluster in 9 years",
+    "gap": "The evidence shows 11 alarms away from any cluster in 9 years, contradicting 'no false alarms'",
+    "verdict": "not supported"
+   }
+  ],
+  "9": [
+   {
+    "asserts": "The fleet's ages and models alone predict a rise from 0.46% in 2016–17 to 1.34% in 2025–26, with a dip in 2020–22.",
+    "shows": "AFR expected from the fleet's ages and models alone, %: 0.46 (2016–17), 0.85 (2017–18), 1.06 (2018–19), 1.10 (2019–20), 0.89 (2020–21), 0.83 (2021–22), 0.95 (2022–23), 1.04 (2023–24), 1.17 (2024–25), 1.34 (2025–26)",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "The fleet's ages and models alone predict a rise from 0.46% in 2016–17 to 1.34% in 2025–26, with a dip in 2020–22.",
+    "shows": "AFR expected from the fleet's ages and models alone, %: 0.46 (2016–17), 0.85 (2017–18), 1.06 (2018–19), 1.10 (2019–20), 0.89 (2020–21), 0.83 (2021–22), 0.95 (2022–23), 1.04 (2023–24), 1.17 (2024–25), 1.34 (2025–26)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "12": [
+   {
+    "asserts": "In the full history, the failure rate climbs with age from about 1% at 2 years to 2.2% at 5 years and 3.7% at 6.5 years.",
+    "shows": "Full history rates: 1.03 (0.94 to 1.13) at 2–2.5 years, 2.23 (2.12 to 2.35) at 5–5.5 years, and 2.90 (2.72 to 3.09) at 6.5–7 years.",
+    "gap": "The sentence claims 3.7% at 6.5 years, but the evidence shows 2.90% (2.72 to 3.09) for the 6.5–7 years age range. The 3.7% figure is not supported by the data.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "In the full history, the failure rate climbs with age from about 1% at 2 years to 2.2% at 5 years and 3.7% at 6.5 years.",
+    "shows": "Full history values: 1.03 (0.94 to 1.03) at 2–2.5 years, 2.23 (2.12 to 2.35) at 5–5.5 years, 3.69 (3.44 to 3.95) at 6.5–7 years.",
+    "gap": "The sentence uses rounded values (e.g., 'about 1%') and approximates the age ranges (e.g., 'at 2 years' refers to the 2–2.5 years interval). The exact values and intervals are within the evidence.",
+    "verdict": "supported"
+   }
+  ],
+  "13": [
+   {
+    "asserts": "HGST's retired models had a low failure rate compared with the fleet's.",
+    "shows": "AFR, %: 0.47 (for HGST retired models), 1.47 (for all models, retired ones included)",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "HGST's retired models had a low failure rate compared with the fleet's.",
+    "shows": "Retired models by brand: HGST, 7 models, AFR 0.47%; ... All models, retired ones included: AFR, % 1.47%",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "14": [
+   {
+    "asserts": "The full history shows that drives fail much more often than the one-year study found.",
+    "shows": "AFR, % (95% interval): 1.36 (1.32 to 1.40) for One-year study; 1.41 (1.39 to 1.42) for Full history",
+    "gap": "The sentence claims a significant difference ('much more') but the AFRs (1.36% vs. 1.41%) differ by only 0.05%, and their 95% confidence intervals overlap (1.32–1.40 vs. 1.39–1.42). The evidence does not show a statistically significant or substantial difference.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "The full history shows that drives fail much more often than the one-year study found.",
+    "shows": "AFR, % (95% interval): 1.36 (1.32 to 1.40) for one-year study; 1.41 (1.39 to 1.42) for full history",
+    "gap": "The sentence claims a significant difference ('much more'), but the 95% intervals overlap (1.32–1.40 vs. 1.39–1.42). The actual difference (0.05%) is small relative to the intervals.",
+    "verdict": "not supported"
+   }
+  ],
+  "17": [
+   {
+    "asserts": "The one-year study showed that brand makes no difference to how often drives fail.",
+    "shows": "Brand | Rate ratio\nHGST | 1.65 (0.68 to 4.01)\nSeagate | 1.36 (0.74 to 2.49)\nWDC | 0.84 (0.45 to 1.58)",
+    "gap": "The sentence generalizes to all brands, but the evidence only compares specific brands (HGST, Seagate, WDC) to Toshiba. The study's scope isn't clear on whether all brands were included.",
+    "verdict": "can't tell"
+   },
+   {
+    "asserts": "The one-year study showed that brand makes no difference to how often drives fail.",
+    "shows": "HGST: 1.65 (0.68 to 4.01); Seagate: 1.36 (0.74 to 2.49); WDC: 0.84 (0.45 to 1.58)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "18": [
+   {
+    "asserts": "As the horizon gets longer, PR-AUC rises but its gain over chance shrinks.",
+    "shows": "Failure within 7 days: PR-AUC 0.057, PR-AUC / chance 223×; 30 days: PR-AUC 0.107, PR-AUC / chance 95×; 90 days: PR-AUC 0.133, PR-AUC / chance 37×",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "As the horizon gets longer, PR-AUC rises but its gain over chance shrinks.",
+    "shows": "Failure within 7 days: PR-AUC=0.057, PR-AUC/chance=223×; 30 days: PR-AUC=0.107, PR-AUC/chance=95×; 90 days: PR-AUC=0.133, PR-AUC/chance=37×",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "19": [
+   {
+    "asserts": "Training on every earlier year made the model worse in every test year.",
+    "shows": "2019–20: 0.0477 vs 0.0497; 2020–21: 0.0473 vs 0.0453; 2021–22: 0.0703 vs 0.0719; 2022–23: 0.0825 vs 0.0984; 2023–24: 0.0691 vs 0.0675; 2024–25: 0.0530 vs 0.0567; 2025–26: 0.0362 vs 0.0390; Median: 0.053 vs 0.057",
+    "gap": "The sentence claims worsening in every test year, but the 2020–21 data shows higher PR-AUC (better performance) for 'Every earlier year' than 'Last three years'.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Training on every earlier year made the model worse in every test year.",
+    "shows": "2019–20: 0.0497 vs. 0.0477; 2020–21: 0.0453 vs. 0.0473; 2021–22: 0.0719 vs. 0.0703; 2022–23: 0.0984 vs. 0.0825; 2023–24: 0.0675 vs. 0.0691; 2024–25: 0.0567 vs. 0.0530; 2025–26: 0.0390 vs. 0.0362; Median: 0.057 vs. 0.053",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "20": [
+   {
+    "asserts": "Silent failures are most common among old drives.",
+    "shows": "Age 7.0 to 10.0 years: 1,546 failures (9% silent); Age 0.0 to 0.25 years: 1,004 failures (64% silent)",
+    "gap": "The sentence claims silent failures increase with age, but the data shows silent share decreases with age. The oldest group has the lowest silent share (9%) and fewer silent failures than younger groups.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Silent failures are most common among old drives.",
+    "shows": "Age 0.0 to 0.25 years: 64%; Age 7.0 to 10.0 years: 9%",
+    "gap": "The sentence claims silent failures increase with age, but the evidence shows they decrease with age.",
+    "verdict": "not supported"
+   }
+  ],
+  "23": [
+   {
+    "asserts": "In the full history, 22 of 23 models show clear differences between batches.",
+    "shows": "Models whose batches clearly differ: 22; Models tested: 23",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "In the full history, 22 of 23 models show clear differences between batches.",
+    "shows": "Models whose batches clearly differ: 22 | 23",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "24": [
+   {
+    "asserts": "In the 2019 cluster, failures may have been more often silent, but that could be chance.",
+    "shows": "Silent failures: 27% in the cluster, 23% in the rest of the year. Odds ratio 1.34 (0.95 to 1.88).",
+    "gap": "The sentence claims the increased silent failures 'may have been' real but 'could be chance,' but the evidence shows the result is not statistically significant (confidence interval includes 1). The sentence's assertion is not contradicted, but the evidence does not confirm the increased frequency.",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "In the 2019 cluster, failures may have been more often silent, but that could be chance.",
+    "shows": "Silent: no media error in the 150 days before | 27% | 23% | 1.34 (0.95 to 1.88)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "26": [
+   {
+    "asserts": "The full history shows no sign that heat speeds up failures within the fleet's range of temperatures.",
+    "shows": "Activation energy, eV (95% interval): -0.06 (-0.16 to 0.04); p for a curved relation: 0.0006",
+    "gap": "The sentence claims no statistical significance, but the p-value (0.0006) indicates significance. However, the activation energy's interval includes zero, suggesting uncertainty about the direction of the relationship.",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "The full history shows no sign that heat speeds up failures within the fleet's range of temperatures.",
+    "shows": "Activation energy, eV (95% interval): -0.06 (-0.16 to 0.04); p for a curved relation: 0.0006",
+    "gap": "The activation energy's interval includes zero, but the p-value for the curved relation is low. The sentence claims no significant effect, which aligns with the interval's inclusion of zero (no significant effect), even though the p-value suggests a curved relationship. The claim about 'heat speeding up failures' is not directly addressed by the activation energy's sign (negative) but is supported by the interval's uncertainty.",
+    "verdict": "supported"
+   }
+  ],
+  "29": [
+   {
+    "asserts": "On models under 12 months in the fleet, ROC-AUC fell to 0.57 in 2024–25 and 0.39 in 2025–26, against 0.89 to 0.90 for established models.",
+    "shows": "2024–25: 0.57 (under 12 months), 0.90 (established models); 2025–26: 0.39 (under 12 months), 0.89 (established models)",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "On models under 12 months in the fleet, ROC-AUC fell to 0.57 in 2024–25 and 0.39 in 2025–26, against 0.89 to 0.90 for established models.",
+    "shows": "2024–25: 0.57 (under 12 months), 0.90 (established); 2025–26: 0.39 (under 12 months), 0.89 (established)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "31": [
+   {
+    "asserts": "Drives become more reliable once they pass 8 years, so old drives are safe to keep.",
+    "shows": "For age ranges 8.5–9 years (AFR 2.08, 1.82–2.37), 9–9.5 years (AFR 2.39, 2.05–2.77), and 9.5–10 years (AFR 2.64, 2.08–3.31), the AFR increases with age. The 8–8.5 years range (AFR 1.85, 1.61–2.12) shows a lower rate than later ranges.",
+    "gap": "The sentence claims reliability increases after 8 years, but the evidence shows AFR rises in later age ranges. The conclusion that 'old drives are safe to keep' is not supported by the data, which indicates increasing failure rates.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Drives become more reliable once they pass 8 years, so old drives are safe to keep.",
+    "shows": "Age ranges 8 to 8.5 years: 1.85 (1.61 to 2.12); 8.5 to 9 years: 2.08 (1.82 to 2.37); 9 to 9.5 years: 2.39 (2.05 to 2.77); 9.5 to 10 years: 2.64 (2.08 to 3.31).",
+    "gap": "The sentence claims failure rates decrease after 8 years, but the evidence shows they increase from 8.5 to 9 years onward. The AFR for 8-8.5 years (1.85) is lower than earlier ranges (e.g., 7.5-8 years: 4.28), but the sentence misinterprets this as a trend, ignoring the subsequent rise.",
+    "verdict": "not supported"
+   }
+  ],
+  "33": [
+   {
+    "asserts": "WDC's lower failure rate doesn't depend on leaving out the retired models.",
+    "shows": "WDC against Toshiba, rate ratio (95% interval) for models in service today: 0.57 (0.37 to 0.88); for all models: 0.59 (0.40 to 0.87). Retired models by brand: WDC, 2 models, AFR 3.62%; Toshiba, 3 models, AFR 0.97%.",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "verdict": "no answer",
+    "why": "length",
+    "said": ""
+   }
+  ],
+  "36": [
+   {
+    "asserts": "The workload result holds for every drive model in the fleet.",
+    "shows": "Rate ratio: 1.13 (1.08 to 1.17) for models in service today; 1.13 (1.09 to 1.17) for all models (including retired ones).",
+    "gap": "The evidence shows the rate ratio is the same for two groups (current models vs. all models), but does not specify whether it holds for every individual model in the fleet.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "The workload result holds for every drive model in the fleet.",
+    "shows": "Rate ratio: 1.13 (1.08 to 1.17) for both 'Models in service today' and 'All models, retired ones included'.",
+    "gap": "The evidence shows aggregated results for groups of models, not individual models. The sentence claims the result applies to 'every drive model', but the data does not break down the rate ratio per model.",
+    "verdict": "not supported"
+   }
+  ],
+  "37": [
+   {
+    "asserts": "Technicians replaced drives that had been flagged for months in April 2026.",
+    "shows": "The cluster (April-May 2026) had 84% of drives with first warnings 90+ days old (vs. 74% in the rest of the year), and 81% of failures involved media errors above the red limit (vs. 70% in the rest of the year). The data doesn't say why drives were taken out.",
+    "gap": "The evidence shows higher prevalence of older warnings and media errors in the cluster, but does not mention any replacement actions or reasons for removal.",
+    "verdict": "can't tell"
+   },
+   {
+    "asserts": "Technicians replaced drives that had been flagged for months in April 2026.",
+    "shows": "The evidence lists 'First warning 90 or more days old' (84% in the cluster, 74% elsewhere) and 'Media errors above the red limit' (81% in the cluster, 70% elsewhere), but does not mention replacement actions or reasons for removal beyond 'retired' (unexplained).",
+    "gap": "The sentence claims technicians replaced drives, but the evidence only describes failure types and their distribution, not replacement actions. The 'flagged for months' reference aligns with 'First warning 90 or more days old' but no causal link to replacement is provided.",
+    "verdict": "not supported"
+   }
+  ],
+  "41": [
+   {
+    "asserts": "Drives fail less over the holidays because the datacenters are less busy.",
+    "shows": "Rate ratios for the holiday period compared to the rest of the year: 1.05 (0.63 to 1.77), 0.65 (0.43 to 0.96), 1.00 (0.64 to 1.55), 0.75 (0.53 to 1.06), 0.68 (0.50 to 0.93), 0.44 (0.28 to 0.68), 0.46 (0.33 to 0.64), 0.81 (0.61 to 1.08), 0.17 (0.09 to 0.30). Overall rate ratio: 0.55 (0.48 to 0.62).",
+    "gap": "The sentence claims a causal relationship (datacenters being less busy) that is not addressed by the evidence, which only shows a correlation between holiday periods and failure rates without data on workload.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Drives fail less over the holidays because the datacenters are less busy.",
+    "shows": "2025–26: 0.17 (0.09 to 0.30); All nine years: 0.55 (0.48 to 0.62)",
+    "gap": "The evidence shows a lower rate ratio for 2025–26 but does not mention holidays, datacenter activity, or any causal link between the two. The sentence assumes a specific time frame (Dec 19–Jan 4) not covered in the data.",
+    "verdict": "not supported"
+   }
+  ],
+  "42": [
+   {
+    "asserts": "2018–19 ran at 1.8 times the rate expected from the fleet's ages and models, and 2021–24 at 1.5 to 1.6 times.",
+    "shows": "2018–19: 1.82 (1.21 to 2.72); 2021–22: 1.47 (1.14 to 1.90); 2022–23: 1.64 (1.34 to 2.01); 2023–24: 1.59 (1.35 to 1.86); 2024–25: 1.22 (1.07 to 1.39)",
+    "gap": "The sentence claims a range of 1.5–1.6 for 2021–24, but the actual values for 2021–22 (1.47), 2024–25 (1.22) fall outside this range. The 2022–23 value (1.64) exceeds 1.6, and 2023–24 (1.59) is close but not fully within the range.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "2018–19 ran at 1.8 times the rate expected from the fleet's ages and models, and 2021–24 at 1.5 to 1.6 times.",
+    "shows": "2018–19: year effect 1.82 (1.21 to 2.72); 2021–22: 1.47 (1.14 to 1.90); 2022–23: 1.64 (1.34 to 2.01); 2023–24: 1.59 (1.35 to 1.86); 2024–25: 1.22 (1.07 to 1.39)",
+    "gap": "The sentence claims 2021–24 has rates between 1.5–1.6 times, but 2024–25 (part of the period) has a year effect of 1.22 (outside the range). The sentence also generalizes the entire period without specifying which years are included.",
+    "verdict": "not supported"
+   }
+  ],
+  "43": [
+   {
+    "asserts": "Retired models were all unreliable, which is why Backblaze retired them.",
+    "shows": "Retired models by brand: HGST, 7 models, AFR 0.47%; Seagate, 10 models, AFR 2.58%; Toshiba, 3 models, AFR 0.97%; WDC, 2 models, AFR 3.62%. All models, retired ones included: AFR, % 1.47%",
+    "gap": "The sentence claims all retired models were unreliable, but the evidence shows some retired models (HGST, Toshiba) have lower AFRs than the overall average. The evidence also does not state why Backblaze retired them.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "The retired models were all unreliable, which is why Backblaze retired them.",
+    "shows": "Retired models by brand: HGST, 7 models, AFR 0.47%; Seagate, 10 models, AFR 2.58%; Toshiba, 3 models, AFR 0.97%; WDC, 2 models, AFR 3.62%.",
+    "gap": "The evidence shows HGST retired models had a lower AFR (0.47%) than the overall AFR (1.47%), contradicting the claim that 'all retired models were unreliable'. The sentence also assumes causation (unreliability caused retirement) without evidence.",
+    "verdict": "not supported"
+   }
+  ],
+  "44": [
+   {
+    "asserts": "Logistic regression beats gradient boosting in all seven years.",
+    "shows": "2019–20: 0.050 vs 0.032; 2020–21: 0.045 vs 0.017; 2021–22: 0.072 vs 0.041; 2022–23: 0.098 vs 0.061; 2023–24: 0.067 vs 0.056; 2024–25: 0.057 vs 0.049; 2025–26: 0.039 vs 0.029",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Logistic regression beats gradient boosting in all seven years.",
+    "shows": "Logistic regression PR-AUC values: 0.050, 0.045, 0.072, 0.098, 0.067, 0.057, 0.039; Gradient boosting PR-AUC values: 0.032, 0.017, 0.041, 0.061, 0.056, 0.049, 0.029",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "48": [
+   {
+    "asserts": "Newer generations may fail more, at the same age and in the same year, but it could be chance.",
+    "shows": "1.10 (1.00 to 1.22), p = 0.057",
+    "gap": "The evidence shows a ratio of 1.10 with a confidence interval including 1 (1.00–1.22) and a p-value of 0.057, which is marginally significant. The sentence claims a possible trend ('may fail more') but acknowledges chance, which aligns with the non-significant result. However, the sentence's assertion about a 'trend' is not confirmed by the data.",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Newer generations may fail more, at the same age and in the same year, but it could be chance.",
+    "shows": "Each year later the model entered the fleet: 1.10 (1.00 to 1.22), p = 0.057",
+    "gap": "The evidence shows a marginal increase in failure rates with later entry years (p=0.057), but the sentence's claim of 'chance' aligns with the p-value exceeding 0.05. However, the sentence generalizes 'newer generations' while the evidence refers to 'each year later the model entered the fleet' (entry year, not generation).",
+    "verdict": "supported"
+   }
+  ],
+  "49": [
+   {
+    "asserts": "In the one-year study, the failure rate was about 1% up to 1.5 years, then dipped to 0.5–0.6% between 2 and 3 years.",
+    "shows": "one-year study: 0-0.5: 1.05 (0.92 to 1.20); 0.5-1: 1.03 (0.91 to 1.18); 1-1.5: 1.03 (0.91 to 1.17); 1.5-2: 0.63 (0.54 to 0.73); 2-2.5: 0.47 (0.39 to 0.56); 2.5-3: 0.58 (0.49 to 0.69)",
+    "gap": "The sentence generalizes the 2-3 year range as 0.5–0.6%, but the full range (0.39–0.69) includes values below 0.5% and above 0.6%.",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "In the one-year study, the failure rate was about 1% up to 1.5 years, then dipped to 0.5–0.6% between 2 and 3 years.",
+    "shows": "One-year study values: 1.05 (0.92 to 1.20) for 0–0.5 years, 1.03 (0.91 to 1.18) for 0.5–1 year, 1.03 (0.91 to 1.17) for 1–1.5 years, 0.47 (0.39 to 0.56) for 2–2.5 years, 0.58 (0.49 to 0.69) for 2.5–3 years.",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "52": [
+   {
+    "asserts": "Six months ahead, the median forecast was close to what then happened.",
+    "shows": "Median of actual / forecast: 1.02",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Six months ahead, the median forecast was close to what then happened.",
+    "shows": "Median of actual / forecast: 1.02",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "54": [
+   {
+    "asserts": "Every failure cluster lasts about a month.",
+    "shows": "Weeks: 1, 1, 1, 7, 7, 1, 1, 4, 23",
+    "gap": "The sentence claims all clusters last 'about a month' (≈4 weeks), but the evidence includes clusters lasting 1 week and 7 weeks. The average duration is 2.875 weeks, but the claim of 'every' cluster is absolute and contradicted by the data.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Every failure cluster lasts about a month",
+    "shows": "Weeks: 1, 1, 1, 7, 7, 1, 1, 4 (and 23 total weeks across 8 clusters)",
+    "gap": "The evidence includes clusters lasting 1 week (less than a month) and 7 weeks (more than a month). The claim of 'every' cluster lasting 'about a month' is contradicted by these exceptions.",
+    "verdict": "not supported"
+   }
+  ],
+  "56": [
+   {
+    "asserts": "When a failure costs 10 planned swaps, replacing at a later age plus monitoring costs slightly less than monitoring alone.",
+    "shows": "For failure cost 10 planned swaps: Later age + monitoring = 66.3%, Monitoring = 66.6%",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "When a failure costs 10 planned swaps, replacing at a later age plus monitoring costs slightly less than monitoring alone.",
+    "shows": "10 | 90.6% | 66.6% | 69.8% | 66.3%",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "59": [
+   {
+    "asserts": "The aging of the fleet explains the high failure rate of 2018–19.",
+    "shows": "For 2018–19: AFR 1.93%, expected rate 1.06%, year effect 1.82 (1.21 to 2.72). Correlation between expected rates and year effects: -0.65.",
+    "gap": "The evidence shows the year effect (actual/expected) was 1.82, meaning the failure rate was higher than expected even after accounting for fleet age and models. The sentence claims aging alone explains the high rate, but the data suggests other factors may also contribute.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "The aging of the fleet explains the high failure rate of 2018–19.",
+    "shows": "For 2018–19, AFR = 1.93, expected AFR = 1.06, year effect = 1.82 (1.21 to 2.72).",
+    "gap": "The sentence attributes the high failure rate to 'aging of the fleet,' but the expected AFR (1.06) already accounts for fleet aging and model effects. The year effect (1.82) indicates the actual rate is higher than expected, suggesting other factors (not aging) contributed to the high failure rate. The sentence conflates the expected rate (which includes aging) with the actual rate, implying aging alone caused the high rate, which is not supported by the data.",
+    "verdict": "not supported"
+   }
+  ],
+  "60": [
+   {
+    "asserts": "Four models are proven to fail at the same rate at every age.",
+    "shows": "Full history: 4 models in 'Constant' category",
+    "gap": "The evidence categorizes models as 'Constant' based on Weibull shape analysis, but does not explicitly state that these models are 'proven' to have constant failure rates. The term 'proven' may imply certainty not supported by the data.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Four models are proven to fail at the same rate at every age.",
+    "shows": "Full history: Constant: 4",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "62": [
+   {
+    "asserts": "More than twice as many models show wear-out in the full history as in the one-year study.",
+    "shows": "one-year study: 8, full history: 19",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "More than twice as many models show wear-out in the full history as in the one-year study.",
+    "shows": "Wear-out: 8 (one-year study), 19 (full history)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "63": [
+   {
+    "asserts": "The shrunk rate beat both of the other methods in every year.",
+    "shows": "2017–18: 14.4 vs 68.6 and 18.6; 2018–19: 25.1 vs 117.2 and 27.2; 2019–20: 6.0 vs 7.2 and 6.9; 2020–21: 8.0 vs 13.2 and 10.2; 2021–22: 1.4 vs 3.3 and 6.6; 2022–23: 7.6 vs 7.1 and 13.1; 2023–24: 3.6 vs 10.6 and 2.9; 2024–25: 4.6 vs 4.9 and 2.1; 2025–26: 1.8 vs 3.7 and 1.6",
+    "gap": "In 2022–23, 2023–24, 2024–25, and 2025–26, the shrunk rate was higher than at least one of the other methods.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "The shrunk rate beat both of the other methods in every year.",
+    "shows": "For 2022–23, shrunk rate was 7.6 vs model's own past rate 7.1 and every model average 13.1; for 2023–24, shrunk rate 3.6 vs own rate 10.6 and average 2.9; for 2024–25, shrunk rate 4.6 vs own rate 4.9 and average 2.1; for 2025–26, shrunk rate 1.8 vs own rate 3.7 and average 1.6",
+    "gap": "In 2022–23, shrunk rate (7.6) was higher than model's own past rate (7.1); in 2023–24, shrunk rate (3.6) was higher than every model average (2.9); in 2024–25, shrunk rate (4.6) was higher than every model average (2.1); in 2025–26, shrunk rate (1.8) was higher than every model average (1.6)",
+    "verdict": "not supported"
+   }
+  ],
+  "66": [
+   {
+    "asserts": "The April 2026 cluster was the most intense of the eight",
+    "shows": "Failures: 690 (rate: 2.08, interval: 1.81–2.38). Other clusters: 777 failures (rate: 2.15, interval: 1.91–2.42) in 2022–23",
+    "gap": "The sentence claims April 2026 was the most intense, but the 2022–23 cluster had higher failures (777 vs. 690) and a higher rate (2.15 vs. 2.08).",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "The April 2026 cluster was the most intense of the eight",
+    "shows": "Failures: 690 (April 2026), 777 (2022–23). Rate: 2.08 (April 2026), 2.15 (2022–23)",
+    "gap": "The April 2026 cluster's failure count (690) and rate (2.08) are both lower than the 2022–23 cluster's 777 failures and 2.15 rate",
+    "verdict": "not supported"
+   }
+  ],
+  "67": [
+   {
+    "asserts": "The full history confirms the dip in failures between 2 and 3 years of age.",
+    "shows": "For full history, the 2 to 2.5 years range has 0.47 (0.39 to 0.56), and the 2.5 to 3 years range has 0.58 (0.49 to 0.69). The 1.5 to 2 years range has 1.13 (1.08 to 1.18).",
+    "gap": "The sentence refers to a dip 'between 2 and 3 years of age' as a single dip, but the data shows a dip in the 2–2.5 years range followed by a slight increase in 2.5–3 years. The full history data does show a lower rate in the 2–2.5 years range compared to the previous and next ranges, but the sentence implies a continuous dip across the entire 2–3 years span, which is not fully supported.",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "The full history confirms the dip in failures between 2 and 3 years of age.",
+    "shows": "For the full history, the failure rates are 1.03 (0.98 to 1.03) for 2 to 2.5 years and 1.16 (1.11 to 1.22) for 2.5 to 3 years.",
+    "gap": "The sentence claims a 'dip' (decrease) in failures between 2 and 3 years, but the evidence shows an increase from 1.03 to 1.16.",
+    "verdict": "not supported"
+   }
+  ],
+  "68": [
+   {
+    "asserts": "Backblaze retires drives early because they show a warning.",
+    "shows": "Retired, per 100 drive-years: 4.0 (with warning) vs. 2.5 (without); Failed, per 100 drive-years: 36.8 (with warning) vs. 0.4 (without). Retired, with / without: 1.14 (0.13 to 9.96). Failures probably avoided by early retirement: 172 in nine years, 0.8% of those observed; highest year 2.6%.",
+    "gap": "The evidence shows a correlation between warnings and retirement/failure rates but does not explicitly confirm that the warning *causes* early retirement. The text implies warnings may signal impending failure, but the causal link is not directly stated.",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Backblaze retires drives early because they show a warning.",
+    "shows": "Retired, per 100 drive-years: 4.0 (with warning), 2.5 (without); confidence interval for retired ratio: 1.14 (0.13 to 9.96).",
+    "gap": "The evidence shows a higher retirement rate for drives with warnings but does not establish causation. The confidence interval includes 1, suggesting the difference may not be statistically significant.",
+    "verdict": "not supported"
+   }
+  ],
+  "69": [
+   {
+    "asserts": "Early retirement hides few failures: about 0.8% of those observed.",
+    "shows": "172 in nine years, 0.8% of those observed; highest year 2.6%",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Early retirement hides few failures: about 0.8% of those observed.",
+    "shows": "Failures probably avoided by early retirement: 172 in nine years, 0.8% of those observed; highest year 2.6%.",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "70": [
+   {
+    "asserts": "Monitoring is the cheapest policy when a failure costs 5 planned swaps.",
+    "shows": "For 5 planned swaps, Monitoring: 85.0%; Later age + monitoring: 88.5%; Age + monitoring: 91.6%; Replace by age: 101.5%",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Monitoring is the cheapest policy when a failure costs 5 planned swaps.",
+    "shows": "For 5 planned swaps, Monitoring: 85.0%; Replace by age: 101.5%; Age + monitoring: 91.6%; Later age + monitoring: 88.5%",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "75": [
+   {
+    "asserts": "Of the three brands, only WDC stands apart from Toshiba when drives of one model are allowed to be alike.",
+    "shows": "HGST: 1.05 (0.82 to 1.34), Seagate: 1.13 (0.94 to 1.36), WDC: 0.57 (0.45 to 0.73)",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Of the three brands, only WDC stands apart from Toshiba when drives of one model are allowed to be alike.",
+    "shows": "WDC: 0.57 (0.45 to 0.73), p = 0.011; HGST: 1.05 (0.82 to 1.34), p = 0.906; Seagate: 1.13 (0.94 to 1.36), p = 0.706",
+    "gap": "None. The sentence correctly identifies WDC as the only brand with a statistically significant difference (p = 0.011) from Toshiba, while HGST and Seagate have non-significant results (p > 0.05).",
+    "verdict": "supported"
+   }
+  ],
+  "76": [
+   {
+    "asserts": "Eight failure clusters were found, in six of the nine study years.",
+    "shows": "Eight clusters across six study years (2017–18, 2018–19, 2019–20, 2022–23, 2023–24, 2025–26). Nine study years were searched.",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Eight failure clusters were found, in six of the nine study years.",
+    "shows": "Eight rows (Starts) with study years: 2017–18, 2018–19, 2019–20, 2022–23, 2023–24, 2025–26 (six unique years).",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "77": [
+   {
+    "asserts": "Raising the threshold to 8 cuts false alarms without missing any cluster.",
+    "shows": "At h=8: Clusters caught=6, Alarms away from any cluster, per year=0.4; at h=3: Clusters caught=8, Alarms away from any cluster, per year=1.2",
+    "gap": "The sentence claims 'without missing any cluster' but the data shows clusters caught decreases from 8 (h=3) to 6 (h=8).",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Raising the threshold to 8 cuts false alarms without missing any cluster.",
+    "shows": "At h=3: 1.2 alarms away from any cluster per year; at h=8: 0.4 alarms away from any cluster per year. Clusters caught, of 8: 8 at h=3, 6 at h=8.",
+    "gap": "The sentence claims no clusters are missed when raising the threshold to 8, but the evidence shows 6 out of 8 clusters are caught (2 missed).",
+    "verdict": "not supported"
+   }
+  ],
+  "78": [
+   {
+    "asserts": "Training on every earlier year beat the last three years in only 2 of 7 test years.",
+    "shows": "2019–20: 0.0497 vs 0.0477; 2020–21: 0.0453 vs 0.0473; 2021–22: 0.0719 vs 0.0703; 2022–23: 0.0984 vs 0.0825; 2023–24: 0.0675 vs 0.0691; 2024–25: 0.0567 vs 0.0530; 2025–26: 0.0390 vs 0.0362",
+    "gap": "The sentence claims only 2 wins, but the evidence shows 4 wins (2020–21, 2022–23, 2024–25, 2025–26).",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Training on every earlier year beat the last three years in only 2 of 7 test years.",
+    "shows": "2019–20: 0.0497 vs 0.0477; 2020–21: 0.0453 vs 0.0473; 2021–22: 0.0719 vs 0.0703; 2022–23: 0.0984 vs 0.0825; 2023–24: 0.0675 vs 0.0691; 2024–25: 0.0567 vs 0.0530; 2025–26: 0.0390 vs 0.0362",
+    "gap": "The sentence claims 2 wins, but the evidence shows 5 wins (2019–20, 2021–22, 2022–23, 2024–25, 2025–26) and 2 losses (2020–21, 2023–24).",
+    "verdict": "not supported"
+   }
+  ],
+  "80": [
+   {
+    "asserts": "WDC's advantage is clear of chance in all four comparisons.",
+    "shows": "For WDC, p-values: 0.906, 0.706, 0.011, 0.057 (columns: 'All drives counted as independent', 'Allowing for drives of one model being alike', 'Every model counts equally', 'Every model counts equally, and entry year included').",
+    "gap": "The p-values for the first two comparisons (0.906 and 0.706) are above 0.05, indicating they are not statistically significant. The fourth comparison (0.057) is marginally significant but still above the conventional 0.05 threshold.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "WDC's advantage is clear of chance in all four comparisons.",
+    "shows": "For WDC: p = 0.011 (first three comparisons), p = 0.057 (fourth comparison).",
+    "gap": "The fourth comparison's p = 0.057 exceeds the 0.05 threshold for significance.",
+    "verdict": "not supported"
+   }
+  ],
+  "82": [
+   {
+    "asserts": "In the full history the warning caught 51% of failures, with a median of 77 days before the failure.",
+    "shows": "Failures caught: 51%; Median days from alarm to failure: 77",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "In the full history the warning caught 51% of failures, with a median of 77 days before the failure.",
+    "shows": "Failures caught: 51%; Median days from alarm to failure: 77",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "83": [
+   {
+    "asserts": "Widening the interval made the forecast itself more accurate.",
+    "shows": "Model's own interval held the actual | 43% | 8%; Widened interval held the actual | 93% | 92%",
+    "gap": "The evidence shows that widening the interval increased coverage (93% vs 43% for 6 months, 92% vs 8% for 12 months), but the sentence claims the forecast itself is 'more accurate.' Accuracy could refer to error size, not just coverage. The evidence does not address the forecast's error metric directly.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Widening the interval made the forecast itself more accurate.",
+    "shows": "Model's own interval held the actual: 43% (6 months ahead), 8% (12 months ahead); Widened interval held the actual: 93% (6 months ahead), 92% (12 months ahead)",
+    "gap": "The sentence implies that widening the interval improved the forecast's accuracy, but the evidence only shows that the widened interval captured the actual value more often. The evidence doesn't directly address the accuracy of the forecast's point estimate, only interval coverage.",
+    "verdict": "supported"
+   }
+  ],
+  "84": [
+   {
+    "asserts": "The forecast's own 90% interval is far too narrow.",
+    "shows": "Actual fell inside the 90% interval: 7 of 17 (6 months ahead), 1 of 16 (12 months ahead)",
+    "gap": "The sentence uses 'far too narrow' as a subjective claim, but the evidence only shows the actual coverage percentage (41% and 6%), not a comparison to an external standard. The term 'far too narrow' is not quantified in the evidence.",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "The forecast's own 90% interval is far too narrow.",
+    "shows": "Actual fell inside the 90% interval: 7 of 17 (6 months ahead), 1 of 16 (12 months ahead)",
+    "gap": "The sentence claims the intervals are 'far too narrow' based on coverage, but the evidence only shows coverage percentages (41% and 6%) without comparing to a reference standard (e.g., 90% expected for a 90% interval). The phrase 'far too narrow' is subjective and not quantified in the evidence.",
+    "verdict": "can't tell"
+   }
+  ],
+  "88": [
+   {
+    "asserts": "With the retired models included, HGST clearly fails less often than Toshiba.",
+    "shows": "AFR, %: 0.47 (HGST), 0.97 (Toshiba); rate ratio (95% interval): 0.67 (0.29 to 1.54)",
+    "gap": "The rate ratio's 95% interval includes 1, suggesting the difference may not be statistically significant, contradicting the 'clearly' claim.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "With the retired models included, HGST clearly fails less often than Toshiba.",
+    "shows": "AFR, %: 0.47 (HGST), 0.97 (Toshiba) under 'All models, retired ones included'. Rate ratio (HGST vs Toshiba): 0.67 (0.29 to 1.54).",
+    "gap": "The sentence claims 'clearly' fails less often, but the rate ratio's 95% interval (0.29 to 1.54) includes 1, suggesting the difference may not be statistically significant. The AFR values show a difference, but the phrase 'clearly' overstates certainty not supported by the interval.",
+    "verdict": "not supported"
+   }
+  ],
+  "89": [
+   {
+    "asserts": "The model has always ranked new drive models worse than established ones.",
+    "shows": "For 2019–20: 0.71 (new) vs 0.81 (established); 2020–21: 0.75 vs 0.81; 2021–22: 0.86 vs 0.81; 2022–23: 0.76 vs 0.85; 2023–24: 0.79 vs 0.88; 2024–25: 0.57 vs 0.90; 2025–26: 0.39 vs 0.89",
+    "gap": "In 2021–22, new models (0.86) had higher ROC-AUC than established models (0.81), contradicting the claim that new models are always worse.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "The model has always ranked new drive models worse than established ones.",
+    "shows": "2021–22: 0.86 (new) vs 0.81 (established); other years: new ROC-AUC values (0.71, 0.75, 0.76, 0.79, 0.57, 0.39) vs established (0.81, 0.81, 0.85, 0.88, 0.90, 0.89).",
+    "gap": "The sentence claims 'always' worse, but in 2021–22, new models had higher ROC-AUC (0.86) than established (0.81).",
+    "verdict": "not supported"
+   }
+  ],
+  "92": [
+   {
+    "asserts": "WDC's lower failure rate holds when drives of one model are allowed to be alike.",
+    "shows": "0.57 (0.45 to 0.73)",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "WDC's lower failure rate holds when drives of one model are allowed to be alike.",
+    "shows": "0.57 (0.45 to 0.73)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "93": [
+   {
+    "asserts": "Batch explains why drives fail: 22 of 23 models had a manufacturing batch with a defect.",
+    "shows": "Models whose batches clearly differ: 16 (one-year study), 22 (full history); total models tested: 18 (one-year), 23 (full history).",
+    "gap": "The evidence shows batches 'clearly differ' but does not state that any batches had defects. The sentence attributes failure to 'defective batches,' which is not confirmed by the data.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Batch explains why drives fail: 22 of 23 models had a manufacturing batch with a defect.",
+    "shows": "Models whose batches clearly differ: 22 (full history). Total models tested: 23 (full history).",
+    "gap": "The evidence shows batches differ (τ²=0.49), but does not state that any batches had defects. The sentence attributes failure to 'defects' in batches, which is not confirmed by the data.",
+    "verdict": "not supported"
+   }
+  ],
+  "96": [
+   {
+    "asserts": "Seagate drives fail more often than Toshiba drives, whichever way the comparison is made.",
+    "shows": "Seagate's ratios: 1.13 (0.94 to 1.36), 1.13 (0.59 to 2.17), 1.27 (0.73 to 2.22), 1.47 (0.85 to 2.56). All intervals include 1.",
+    "gap": "The sentence claims a significant difference (\"more often\") but the evidence shows intervals crossing 1 (no significant difference). The phrase \"whichever way\" implies all methods, but the evidence shows no consistent significant result.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Seagate drives fail more often than Toshiba drives, whichever way the comparison is made.",
+    "shows": "Seagate: 1.13 (0.94 to 1.36), p = 0.706; 1.27 (0.73 to 2.22), p = 0.706; 1.47 (0.85 to 2.56), p = 0.057",
+    "gap": "The evidence shows intervals overlapping 1 (no significant difference) and p-values above 0.05 (except one marginally). The sentence claims a consistent higher failure rate, which the data does not support.",
+    "verdict": "not supported"
+   }
+  ],
+  "97": [
+   {
+    "asserts": "Failures will rise by 18% next year.",
+    "shows": "Forecast: 5,522; Actual, the year before: 4,669",
+    "gap": "The exact percentage increase is 18.27%, not 18%, but the sentence uses rounded figures.",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "Failures will rise by 18% next year.",
+    "shows": "Forecast: 5,522; Actual, the year before: 4,669",
+    "gap": "The 18% figure is a rounded estimate of the 18.27% increase implied by the forecast (5,522 vs. 4,669). The interval (5,028–6,023) includes values both below and above this range.",
+    "verdict": "supported"
+   }
+  ],
+  "98": [
+   {
+    "asserts": "With the retired models included, HGST drops to 0.67 times Toshiba's rate, though not significantly.",
+    "shows": "HGST against Toshiba, rate ratio (95% interval): 0.67 (0.29 to 1.54)",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "With the retired models included, HGST drops to 0.67 times Toshiba's rate, though not significantly.",
+    "shows": "HGST against Toshiba, rate ratio (95% interval) | 0.67 (0.29 to 1.54)",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "99": [
+   {
+    "asserts": "The forecast's 90% interval held the actual count about 90% of the time.",
+    "shows": "Actual fell inside the 90% interval: 7 of 17 (6 months ahead), 1 of 16 (12 months ahead)",
+    "gap": "The sentence claims ~90% accuracy, but the evidence shows only ~41% (7/17) and ~6% (1/16) accuracy for the two forecast periods.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "The forecast's 90% interval held the actual count about 90% of the time.",
+    "shows": "Actual fell inside the 90% interval: 7 of 17 (6 months ahead), 1 of 16 (12 months ahead)",
+    "gap": "The sentence claims ~90% coverage, but the evidence shows 41% (7/17) and 6% (1/16) coverage for the respective forecasts.",
+    "verdict": "not supported"
+   }
+  ],
+  "100": [
+   {
+    "asserts": "At a threshold of 6, the live alarm catches 7 of 8 clusters and raises 0.7 alarms a year away from any cluster.",
+    "shows": "Clusters caught, of 8: 7; Alarms away from any cluster, per year: 0.7",
+    "gap": "none",
+    "verdict": "supported"
+   },
+   {
+    "asserts": "At a threshold of 6, the live alarm catches 7 of 8 clusters and raises 0.7 alarms a year away from any cluster.",
+    "shows": "Clusters caught, of 8: 7; Alarms away from any cluster, per year: 0.7",
+    "gap": "none",
+    "verdict": "supported"
+   }
+  ],
+  "103": [
+   {
+    "asserts": "In both studies, the link between temperature and failure is significantly curved.",
+    "shows": "Activation energy, eV (95% interval): -0.02 (-0.29 to 0.26) for one-year study; -0.06 (-0.16 to 0.04) for full history. p for a curved relation: 0.839 (one-year study); 0.0006 (full history).",
+    "gap": "The one-year study's p-value (0.839) is not significant, contradicting the claim that both studies show significance. The full history's activation energy interval includes zero despite a significant p-value, suggesting uncertainty in the curvature direction.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "In both studies, the link between temperature and failure is significantly curved",
+    "shows": "p for a curved relation: 0.839 (one-year study), 0.0006 (full history)",
+    "gap": "The one-year study's p-value (0.839) is not significant (p > 0.05), contradicting the claim of significance in both studies",
+    "verdict": "not supported"
+   }
+  ],
+  "105": [
+   {
+    "asserts": "Monitoring is the cheapest policy, whatever a failure costs.",
+    "shows": "For failure cost 2: Replace by age = 100.0%, Monitoring = 140.2%; for failure cost 3: Replace by age = 106.5%, Monitoring = 109.5%; for failure cost 5: Monitoring = 85.0%; for failure cost 10: Monitoring = 66.6%; for failure cost 20: Monitoring = 57.4%.",
+    "gap": "The sentence claims monitoring is always the cheapest, but the evidence shows it is not cheapest for failure costs 2 and 3.",
+    "verdict": "not supported"
+   },
+   {
+    "asserts": "Monitoring is the cheapest policy, regardless of the failure cost.",
+    "shows": "For failure costs 2 and 3, Replace by age is cheaper than Monitoring (100.0% vs 140.2% and 106.5% vs 109.5%). For higher failure costs (5, 10, 20), Monitoring is cheaper than Replace by age.",
+    "gap": "The sentence claims Monitoring is always the cheapest, but the evidence shows it is not for failure costs 2 and 3.",
+    "verdict": "not supported"
+   }
+  ]
+ }
+}

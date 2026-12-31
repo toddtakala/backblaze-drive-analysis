@@ -1,0 +1,2335 @@
+{
+ "evidence": {
+  "fleet": {
+   "title": "The two data sets",
+   "columns": [
+    "",
+    "One-year study",
+    "Full history"
+   ],
+   "rows": [
+    [
+     "Period",
+     "2025-10-01 to 2026-09-30",
+     "2015-02-05 to 2026-09-30"
+    ],
+    [
+     "Drive models",
+     "51",
+     "49"
+    ],
+    [
+     "Drives",
+     "378,409",
+     "432,708"
+    ],
+    [
+     "Drive-days",
+     "125,394,506",
+     "596,022,081"
+    ],
+    [
+     "Failures",
+     "4,670",
+     "22,953"
+    ],
+    [
+     "AFR, % (95% interval)",
+     "1.36 (1.32 to 1.40)",
+     "1.41 (1.39 to 1.42)"
+    ]
+   ],
+   "note": ""
+  },
+  "years": {
+   "title": "Failure rate by study year",
+   "columns": [
+    "Study year",
+    "AFR, %",
+    "AFR expected from the fleet's ages and models alone, %",
+    "Year effect: actual / expected (95% interval)"
+   ],
+   "rows": [
+    [
+     "2016–17",
+     "1.05",
+     "0.46",
+     "2.26 (1.14 to 4.45)"
+    ],
+    [
+     "2017–18",
+     "1.00",
+     "0.85",
+     "1.17 (0.71 to 1.92)"
+    ],
+    [
+     "2018–19",
+     "1.93",
+     "1.06",
+     "1.82 (1.21 to 2.72)"
+    ],
+    [
+     "2019–20",
+     "1.25",
+     "1.10",
+     "1.14 (0.79 to 1.64)"
+    ],
+    [
+     "2020–21",
+     "0.94",
+     "0.89",
+     "1.05 (0.77 to 1.44)"
+    ],
+    [
+     "2021–22",
+     "1.23",
+     "0.83",
+     "1.47 (1.14 to 1.90)"
+    ],
+    [
+     "2022–23",
+     "1.55",
+     "0.95",
+     "1.64 (1.34 to 2.01)"
+    ],
+    [
+     "2023–24",
+     "1.65",
+     "1.04",
+     "1.59 (1.35 to 1.86)"
+    ],
+    [
+     "2024–25",
+     "1.43",
+     "1.17",
+     "1.22 (1.07 to 1.39)"
+    ],
+    [
+     "2025–26",
+     "1.34",
+     "1.34",
+     "1 (the reference year)"
+    ]
+   ],
+   "note": "Correlation between the expected rates and the year effects: -0.65."
+  },
+  "brand": {
+   "title": "Failure rate compared with Toshiba (95% interval). Below 1 means fewer failures. All adjusted for age, capacity and year",
+   "columns": [
+    "Brand",
+    "Drives counted as independent",
+    "Allowing for drives of one model being alike",
+    "Every model counts equally",
+    "Every model counts equally, and entry year included"
+   ],
+   "rows": [
+    [
+     "HGST",
+     "1.05 (0.82 to 1.34)",
+     "1.05 (0.50 to 2.18), p = 0.906",
+     "0.78 (0.38 to 1.60)",
+     "0.98 (0.47 to 2.03)"
+    ],
+    [
+     "Seagate",
+     "1.13 (0.94 to 1.36)",
+     "1.13 (0.59 to 2.17), p = 0.706",
+     "1.27 (0.73 to 2.22)",
+     "1.47 (0.85 to 2.56)"
+    ],
+    [
+     "WDC",
+     "0.57 (0.45 to 0.73)",
+     "0.57 (0.37 to 0.88), p = 0.011",
+     "0.60 (0.29 to 1.21)",
+     "0.53 (0.27 to 1.06)"
+    ],
+    [
+     "Each year later the model entered the fleet",
+     "",
+     "",
+     "",
+     "1.10 (1.00 to 1.22), p = 0.057"
+    ]
+   ],
+   "note": ""
+  },
+  "brand_study": {
+   "title": "Failure rate compared with Toshiba, one-year study (95% interval)",
+   "columns": [
+    "Brand",
+    "Rate ratio"
+   ],
+   "rows": [
+    [
+     "HGST",
+     "1.65 (0.68 to 4.01)"
+    ],
+    [
+     "Seagate",
+     "1.36 (0.74 to 2.49)"
+    ],
+    [
+     "WDC",
+     "0.84 (0.45 to 1.58)"
+    ]
+   ],
+   "note": ""
+  },
+  "models": {
+   "title": "Models behind the brand comparison (10 or more failures)",
+   "columns": [
+    "Brand",
+    "Models",
+    "Rate against Toshiba, every model counting equally (95% interval)"
+   ],
+   "rows": [
+    [
+     "Seagate",
+     "16",
+     "1.27 (0.73 to 2.22)"
+    ],
+    [
+     "Toshiba",
+     "9",
+     "1"
+    ],
+    [
+     "HGST",
+     "5",
+     "0.78 (0.38 to 1.60)"
+    ],
+    [
+     "WDC",
+     "5",
+     "0.60 (0.29 to 1.21)"
+    ]
+   ],
+   "note": "Spread between models of one brand: τ² = 0.34, so one standard deviation is a factor of 1.8 up or down."
+  },
+  "regimes": {
+   "title": "How each model's failure rate changes with age (number of models)",
+   "columns": [
+    "",
+    "One-year study",
+    "Full history"
+   ],
+   "rows": [
+    [
+     "Wear-out",
+     "8",
+     "19"
+    ],
+    [
+     "Constant",
+     "8",
+     "4"
+    ],
+    [
+     "Infant mortality",
+     "3",
+     "5"
+    ],
+    [
+     "Can't be identified",
+     "1",
+     "0"
+    ]
+   ],
+   "note": ""
+  },
+  "ages": {
+   "title": "Failures per 100 drive-years by age (95% interval)",
+   "columns": [
+    "Age, years",
+    "One-year study",
+    "Full history"
+   ],
+   "rows": [
+    [
+     "0 to 0.5",
+     "1.05 (0.92 to 1.20)",
+     "0.98 (0.94 to 1.03)"
+    ],
+    [
+     "0.5 to 1",
+     "1.03 (0.91 to 1.18)",
+     "0.81 (0.77 to 0.85)"
+    ],
+    [
+     "1 to 1.5",
+     "1.03 (0.91 to 1.17)",
+     "0.96 (0.91 to 1.00)"
+    ],
+    [
+     "1.5 to 2",
+     "0.63 (0.54 to 0.73)",
+     "1.13 (1.08 to 1.18)"
+    ],
+    [
+     "2 to 2.5",
+     "0.47 (0.39 to 0.56)",
+     "1.03 (0.98 to 1.08)"
+    ],
+    [
+     "2.5 to 3",
+     "0.58 (0.49 to 0.69)",
+     "1.16 (1.11 to 1.22)"
+    ],
+    [
+     "3 to 3.5",
+     "1.05 (0.91 to 1.20)",
+     "1.50 (1.43 to 1.58)"
+    ],
+    [
+     "3.5 to 4",
+     "1.29 (1.13 to 1.46)",
+     "1.65 (1.57 to 1.73)"
+    ],
+    [
+     "4 to 4.5",
+     "1.03 (0.89 to 1.17)",
+     "1.82 (1.74 to 1.91)"
+    ],
+    [
+     "4.5 to 5",
+     "1.39 (1.26 to 1.53)",
+     "1.91 (1.81 to 2.01)"
+    ],
+    [
+     "5 to 5.5",
+     "1.35 (1.23 to 1.49)",
+     "2.23 (2.12 to 2.35)"
+    ],
+    [
+     "5.5 to 6",
+     "1.53 (1.38 to 1.68)",
+     "2.57 (2.43 to 2.72)"
+    ],
+    [
+     "6 to 6.5",
+     "2.48 (2.23 to 2.75)",
+     "2.90 (2.72 to 3.09)"
+    ],
+    [
+     "6.5 to 7",
+     "4.48 (4.03 to 4.96)",
+     "3.69 (3.44 to 3.95)"
+    ],
+    [
+     "7 to 7.5",
+     "4.39 (3.82 to 5.03)",
+     "2.95 (2.70 to 3.23)"
+    ],
+    [
+     "7.5 to 8",
+     "4.28 (3.31 to 5.45)",
+     "2.74 (2.47 to 3.04)"
+    ],
+    [
+     "8 to 8.5",
+     "1.18 (0.32 to 3.01)",
+     "1.85 (1.61 to 2.12)"
+    ],
+    [
+     "8.5 to 9",
+     "1.08 (0.03 to 6.03)",
+     "2.08 (1.82 to 2.37)"
+    ],
+    [
+     "9 to 9.5",
+     "3.07 (0.08 to 17.08)",
+     "2.39 (2.05 to 2.77)"
+    ],
+    [
+     "9.5 to 10",
+     "0.00 (0.00 to 20.22)",
+     "2.64 (2.08 to 3.31)"
+    ]
+   ],
+   "note": ""
+  },
+  "workload": {
+   "title": "Failure rate for each doubling of the data read and written (95% interval)",
+   "columns": [
+    "",
+    "Rate ratio",
+    "Drive models",
+    "Failures"
+   ],
+   "rows": [
+    [
+     "Models in service today",
+     "1.13 (1.08 to 1.17)",
+     "15",
+     "12,248"
+    ],
+    [
+     "All models, retired ones included",
+     "1.13 (1.09 to 1.17)",
+     "18",
+     "12,288"
+    ]
+   ],
+   "note": "Drives were compared as they were found. Nobody assigned them a workload."
+  },
+  "batches": {
+   "title": "Do drives of one model, installed in the same month at the same datacenter, share a failure rate?",
+   "columns": [
+    "",
+    "One-year study",
+    "Full history"
+   ],
+   "rows": [
+    [
+     "Models tested",
+     "18",
+     "23"
+    ],
+    [
+     "Models whose batches clearly differ",
+     "16",
+     "22"
+    ],
+    [
+     "Spread between batches, τ²",
+     "0.16",
+     "0.49"
+    ]
+   ],
+   "note": "Backblaze publishes no batch numbers. Model, datacenter and install month stand in for them."
+  },
+  "pairs": {
+   "title": "Do failures of one batch come close together in time?",
+   "columns": [
+    "",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Pairs of failures in one batch within 14 days",
+     "48,736"
+    ],
+    [
+     "Expected if age alone set the timing (from shuffling)",
+     "48,125"
+    ],
+    [
+     "Observed / expected",
+     "1.013"
+    ],
+    [
+     "p",
+     "0.016"
+    ]
+   ],
+   "note": ""
+  },
+  "temperature": {
+   "title": "Does heat speed up failures? Activation energy: above 0 means hotter drives fail sooner",
+   "columns": [
+    "",
+    "One-year study",
+    "Full history"
+   ],
+   "rows": [
+    [
+     "Activation energy, eV (95% interval)",
+     "-0.02 (-0.29 to 0.26)",
+     "-0.06 (-0.16 to 0.04)"
+    ],
+    [
+     "p for a curved relation",
+     "0.839",
+     "0.0006"
+    ]
+   ],
+   "note": "Nearly all drives (98%) ran between 22 and 44 °C."
+  },
+  "retired_models": {
+   "title": "Models still in service, and all models",
+   "columns": [
+    "",
+    "Models in service today",
+    "All models, retired ones included"
+   ],
+   "rows": [
+    [
+     "Models",
+     "49",
+     "72"
+    ],
+    [
+     "Failures",
+     "22,953",
+     "29,866"
+    ],
+    [
+     "AFR, %",
+     "1.41",
+     "1.47"
+    ],
+    [
+     "WDC against Toshiba, rate ratio (95% interval)",
+     "0.57 (0.37 to 0.88)",
+     "0.59 (0.40 to 0.87)"
+    ],
+    [
+     "HGST against Toshiba, rate ratio (95% interval)",
+     "1.05 (0.50 to 2.18)",
+     "0.67 (0.29 to 1.54)"
+    ],
+    [
+     "Seagate against Toshiba, rate ratio (95% interval)",
+     "1.13 (0.59 to 2.17)",
+     "1.10 (0.58 to 2.06)"
+    ]
+   ],
+   "note": "Rate ratios allow for drives of one model being alike. Retired models by brand: HGST, 7 models, AFR 0.47%; Seagate, 10 models, AFR 2.58%; Toshiba, 3 models, AFR 0.97%; WDC, 2 models, AFR 3.62%."
+  },
+  "holiday": {
+   "title": "Failures from Dec 19 to Jan 4, against the rest of the same year",
+   "columns": [
+    "Study year",
+    "Failures",
+    "Rate ratio (95% interval)"
+   ],
+   "rows": [
+    [
+     "2017–18",
+     "16",
+     "1.05 (0.63 to 1.77)"
+    ],
+    [
+     "2018–19",
+     "36",
+     "0.65 (0.43 to 0.96)"
+    ],
+    [
+     "2019–20",
+     "51",
+     "1.00 (0.64 to 1.55)"
+    ],
+    [
+     "2020–21",
+     "42",
+     "0.75 (0.53 to 1.06)"
+    ],
+    [
+     "2021–22",
+     "66",
+     "0.68 (0.50 to 0.93)"
+    ],
+    [
+     "2022–23",
+     "65",
+     "0.44 (0.28 to 0.68)"
+    ],
+    [
+     "2023–24",
+     "90",
+     "0.46 (0.33 to 0.64)"
+    ],
+    [
+     "2024–25",
+     "167",
+     "0.81 (0.61 to 1.08)"
+    ],
+    [
+     "2025–26",
+     "36",
+     "0.17 (0.09 to 0.30)"
+    ],
+    [
+     "All nine years",
+     "569",
+     "0.55 (0.48 to 0.62)"
+    ]
+   ],
+   "note": "The data has only the day each failure was recorded. It says nothing about who was at work."
+  },
+  "clusters": {
+   "title": "Failure clusters: runs of weeks above the year's control limit",
+   "columns": [
+    "Starts",
+    "Study year",
+    "Weeks",
+    "Failures",
+    "Rate against the rest of its year (95% interval)"
+   ],
+   "rows": [
+    [
+     "2017-12-04",
+     "2017–18",
+     "1",
+     "15",
+     "2.60 (1.54 to 4.39)"
+    ],
+    [
+     "2019-07-15",
+     "2018–19",
+     "1",
+     "52",
+     "1.95 (1.40 to 2.71)"
+    ],
+    [
+     "2019-09-16",
+     "2018–19",
+     "1",
+     "54",
+     "1.97 (1.42 to 2.72)"
+    ],
+    [
+     "2019-10-07",
+     "2019–20",
+     "7",
+     "314",
+     "2.81 (2.38 to 3.32)"
+    ],
+    [
+     "2023-03-20",
+     "2022–23",
+     "7",
+     "777",
+     "2.15 (1.91 to 2.42)"
+    ],
+    [
+     "2024-07-22",
+     "2023–24",
+     "1",
+     "136",
+     "1.58 (1.20 to 2.07)"
+    ],
+    [
+     "2024-08-12",
+     "2023–24",
+     "1",
+     "149",
+     "1.72 (1.33 to 2.23)"
+    ],
+    [
+     "2026-04-06",
+     "2025–26",
+     "4",
+     "690",
+     "2.08 (1.81 to 2.38)"
+    ],
+    [
+     "All eight",
+     "",
+     "23",
+     "2,187",
+     "2.10 (1.97 to 2.25)"
+    ]
+   ],
+   "note": "Weeks are called clusters because their counts were high. Nine study years were searched."
+  },
+  "cluster_2019": {
+   "title": "Failures in the October to November 2019 cluster, against the rest of that year's",
+   "columns": [
+    "Failures that were",
+    "Share in the cluster",
+    "Share in the rest of the year",
+    "Odds ratio (95% interval)"
+   ],
+   "rows": [
+    [
+     "Silent: no media error in the 150 days before",
+     "27%",
+     "23%",
+     "1.34 (0.95 to 1.88)"
+    ],
+    [
+     "Media errors above the red limit",
+     "57%",
+     "60%",
+     "0.72 (0.53 to 0.97)"
+    ],
+    [
+     "First warning 90 or more days old",
+     "29%",
+     "53%",
+     "0.42 (0.29 to 0.60)"
+    ]
+   ],
+   "note": "The data doesn't say why a drive was taken out."
+  },
+  "cluster_2023": {
+   "title": "Failures in two clusters, each against the rest of its own year's",
+   "columns": [
+    "Cluster",
+    "Failures that were",
+    "Share in the cluster",
+    "Share in the rest of the year",
+    "Odds ratio (95% interval)"
+   ],
+   "rows": [
+    [
+     "March to May 2023",
+     "Silent: no media error in the 150 days before",
+     "22%",
+     "24%",
+     "0.99 (0.79 to 1.23)"
+    ],
+    [
+     "March to May 2023",
+     "Media errors above the red limit",
+     "49%",
+     "63%",
+     "0.70 (0.58 to 0.83)"
+    ],
+    [
+     "March to May 2023",
+     "First warning 90 or more days old",
+     "68%",
+     "59%",
+     "0.95 (0.75 to 1.19)"
+    ],
+    [
+     "April to May 2026",
+     "Silent: no media error in the 150 days before",
+     "13%",
+     "24%",
+     "0.59 (0.45 to 0.78)"
+    ],
+    [
+     "April to May 2026",
+     "Media errors above the red limit",
+     "81%",
+     "70%",
+     "1.63 (1.29 to 2.05)"
+    ],
+    [
+     "April to May 2026",
+     "First warning 90 or more days old",
+     "84%",
+     "74%",
+     "1.48 (1.14 to 1.92)"
+    ]
+   ],
+   "note": "The data doesn't say why a drive was taken out."
+  },
+  "cluster_2026": {
+   "title": "Failures in the April to May 2026 cluster, against the rest of that year's",
+   "columns": [
+    "Failures that were",
+    "Share in the cluster",
+    "Share in the rest of the year",
+    "Odds ratio (95% interval)"
+   ],
+   "rows": [
+    [
+     "Silent: no media error in the 150 days before",
+     "13%",
+     "24%",
+     "0.59 (0.45 to 0.78)"
+    ],
+    [
+     "Media errors above the red limit",
+     "81%",
+     "70%",
+     "1.63 (1.29 to 2.05)"
+    ],
+    [
+     "First warning 90 or more days old",
+     "84%",
+     "74%",
+     "1.48 (1.14 to 1.92)"
+    ]
+   ],
+   "note": "The data doesn't say why a drive was taken out."
+  },
+  "cusum": {
+   "title": "The live alarm replayed week by week, tuned to a doubling of failures",
+   "columns": [
+    "Threshold h",
+    "Clusters caught, of 8",
+    "Median delay, days",
+    "Alarms away from any cluster, per year"
+   ],
+   "rows": [
+    [
+     "2",
+     "8",
+     "6",
+     "1.3"
+    ],
+    [
+     "3",
+     "8",
+     "6",
+     "1.2"
+    ],
+    [
+     "4",
+     "8",
+     "6",
+     "1.0"
+    ],
+    [
+     "6",
+     "7",
+     "6",
+     "0.7"
+    ],
+    [
+     "8",
+     "6",
+     "13",
+     "0.4"
+    ]
+   ],
+   "note": "At the chosen h = 3: 11 alarms away from any cluster in 9 years."
+  },
+  "forecast": {
+   "title": "Past forecasts of the number of failures, scored on what then happened",
+   "columns": [
+    "",
+    "6 months ahead",
+    "12 months ahead"
+   ],
+   "rows": [
+    [
+     "Forecasts scored",
+     "17",
+     "16"
+    ],
+    [
+     "Median of actual / forecast",
+     "1.02",
+     "1.18"
+    ],
+    [
+     "Actual fell inside the 90% interval",
+     "7 of 17",
+     "1 of 16"
+    ],
+    [
+     "Mean absolute error",
+     "25%",
+     "33%"
+    ]
+   ],
+   "note": ""
+  },
+  "calibrated": {
+   "title": "The forecast's 90% interval before and after widening it by past errors",
+   "columns": [
+    "",
+    "6 months ahead",
+    "12 months ahead"
+   ],
+   "rows": [
+    [
+     "Forecasts scored",
+     "14",
+     "12"
+    ],
+    [
+     "Model's own interval held the actual",
+     "43%",
+     "8%"
+    ],
+    [
+     "Widened interval held the actual",
+     "93%",
+     "92%"
+    ],
+    [
+     "Median full width of the widened interval, share of the forecast",
+     "141%",
+     "187%"
+    ]
+   ],
+   "note": ""
+  },
+  "next_year": {
+   "title": "Forecast for October 2026 to September 2027",
+   "columns": [
+    "",
+    "Failures"
+   ],
+   "rows": [
+    [
+     "Forecast",
+     "5,522"
+    ],
+    [
+     "Model's own 90% interval",
+     "5,028 to 6,023"
+    ],
+    [
+     "Interval widened by past errors",
+     "2,843 to 10,727"
+    ],
+    [
+     "Actual, the year before",
+     "4,669"
+    ]
+   ],
+   "note": "No failure from the forecast period is in the data yet."
+  },
+  "spares": {
+   "title": "Spare drives stocked per model, tested on the six months after each of 17 dates. Target: short in 5% of windows",
+   "columns": [
+    "Stock set from",
+    "Mean share of windows short",
+    "Dates that met the target"
+   ],
+   "rows": [
+    [
+     "The forecast plus its measured spread",
+     "8.5%",
+     "5 of 17"
+    ],
+    [
+     "The forecast alone",
+     "12.6%",
+     "2 of 17"
+    ],
+    [
+     "The last half-year's rate",
+     "15.9%",
+     "0 of 17"
+    ]
+   ],
+   "note": ""
+  },
+  "shrunk": {
+   "title": "Predicting each small model's failures a year ahead: mean error, in failures",
+   "columns": [
+    "Study year",
+    "Small models",
+    "Model's own past rate",
+    "Shrunk toward the fleet",
+    "Every model taken as average"
+   ],
+   "rows": [
+    [
+     "2017–18",
+     "3",
+     "68.6",
+     "14.4",
+     "18.6"
+    ],
+    [
+     "2018–19",
+     "6",
+     "117.2",
+     "25.1",
+     "27.2"
+    ],
+    [
+     "2019–20",
+     "8",
+     "7.2",
+     "6.0",
+     "6.9"
+    ],
+    [
+     "2020–21",
+     "12",
+     "13.2",
+     "8.0",
+     "10.2"
+    ],
+    [
+     "2021–22",
+     "16",
+     "3.3",
+     "1.4",
+     "6.6"
+    ],
+    [
+     "2022–23",
+     "16",
+     "7.1",
+     "7.6",
+     "13.1"
+    ],
+    [
+     "2023–24",
+     "20",
+     "10.6",
+     "3.6",
+     "2.9"
+    ],
+    [
+     "2024–25",
+     "18",
+     "4.9",
+     "4.6",
+     "2.1"
+    ],
+    [
+     "2025–26",
+     "19",
+     "3.7",
+     "1.8",
+     "1.6"
+    ],
+    [
+     "Mean of the years",
+     "",
+     "26.2",
+     "8.0",
+     "9.9"
+    ]
+   ],
+   "note": ""
+  },
+  "monitoring": {
+   "title": "How well the SMART warning works. A catch, in the full history: the first alarm came at most a year before the failure",
+   "columns": [
+    "",
+    "One-year study",
+    "Full history"
+   ],
+   "rows": [
+    [
+     "Failures caught",
+     "76%",
+     "51%"
+    ],
+    [
+     "Median days from alarm to failure",
+     "86",
+     "77"
+    ],
+    [
+     "False alarms per 100 drive-years",
+     "4.5",
+     "2.1"
+    ]
+   ],
+   "note": "The one-year study counted inside a one-year window, not over a fixed year after each alarm."
+  },
+  "policy": {
+   "title": "Simulated cost of each replacement policy, as a share of running drives to failure",
+   "columns": [
+    "A failure costs this many planned swaps",
+    "Replace by age",
+    "Monitoring",
+    "Age + monitoring",
+    "Later age + monitoring"
+   ],
+   "rows": [
+    [
+     "2",
+     "100.0%",
+     "140.2%",
+     "140.2%",
+     "140.2%"
+    ],
+    [
+     "3",
+     "106.5%",
+     "109.5%",
+     "116.6%",
+     "109.5%"
+    ],
+    [
+     "5",
+     "101.5%",
+     "85.0%",
+     "91.6%",
+     "88.5%"
+    ],
+    [
+     "10",
+     "90.6%",
+     "66.6%",
+     "69.8%",
+     "66.3%"
+    ],
+    [
+     "20",
+     "75.7%",
+     "57.4%",
+     "51.7%",
+     "52.5%"
+    ]
+   ],
+   "note": "Results of a simulation. Backblaze's real costs aren't public."
+  },
+  "silent": {
+   "title": "Failures with no media error on any day before",
+   "columns": [
+    "Group",
+    "Failures",
+    "Silent share"
+   ],
+   "rows": [
+    [
+     "All",
+     "22,952",
+     "27%"
+    ],
+    [
+     "HGST",
+     "3,508",
+     "17%"
+    ],
+    [
+     "Seagate",
+     "12,985",
+     "25%"
+    ],
+    [
+     "Toshiba",
+     "4,968",
+     "37%"
+    ],
+    [
+     "WDC",
+     "1,491",
+     "29%"
+    ],
+    [
+     "Age 0.0 to 0.25 years",
+     "1,004",
+     "64%"
+    ],
+    [
+     "Age 0.25 to 1.0 years",
+     "2,370",
+     "49%"
+    ],
+    [
+     "Age 1.0 to 3.0 years",
+     "6,793",
+     "32%"
+    ],
+    [
+     "Age 3.0 to 5.0 years",
+     "6,554",
+     "21%"
+    ],
+    [
+     "Age 5.0 to 7.0 years",
+     "4,547",
+     "12%"
+    ],
+    [
+     "Age 7.0 to 10.0 years",
+     "1,546",
+     "9%"
+    ]
+   ],
+   "note": ""
+  },
+  "prediction": {
+   "title": "Predicting failure within 7 days. PR-AUC: higher is better",
+   "columns": [
+    "Test year",
+    "Logistic regression",
+    "Gradient boosting",
+    "Simple SMART rule",
+    "Failures caught by the rule",
+    "Caught by gradient boosting at the same flag rate"
+   ],
+   "rows": [
+    [
+     "2019–20",
+     "0.050",
+     "0.032",
+     "0.0019",
+     "64%",
+     "60%"
+    ],
+    [
+     "2020–21",
+     "0.045",
+     "0.017",
+     "0.0013",
+     "60%",
+     "45%"
+    ],
+    [
+     "2021–22",
+     "0.072",
+     "0.041",
+     "0.0020",
+     "68%",
+     "57%"
+    ],
+    [
+     "2022–23",
+     "0.098",
+     "0.061",
+     "0.0026",
+     "76%",
+     "69%"
+    ],
+    [
+     "2023–24",
+     "0.067",
+     "0.056",
+     "0.0027",
+     "77%",
+     "73%"
+    ],
+    [
+     "2024–25",
+     "0.057",
+     "0.049",
+     "0.0021",
+     "76%",
+     "75%"
+    ],
+    [
+     "2025–26",
+     "0.039",
+     "0.029",
+     "0.0014",
+     "74%",
+     "69%"
+    ],
+    [
+     "Median",
+     "0.057",
+     "0.041",
+     "0.0020",
+     "74%",
+     "69%"
+    ]
+   ],
+   "note": ""
+  },
+  "horizon": {
+   "title": "Logistic regression at three horizons (median of seven test years)",
+   "columns": [
+    "Failure within",
+    "PR-AUC",
+    "PR-AUC / chance",
+    "ROC-AUC"
+   ],
+   "rows": [
+    [
+     "7 days",
+     "0.057",
+     "223×",
+     "0.84"
+    ],
+    [
+     "30 days",
+     "0.107",
+     "95×",
+     "0.84"
+    ],
+    [
+     "90 days",
+     "0.133",
+     "37×",
+     "0.78"
+    ]
+   ],
+   "note": ""
+  },
+  "training": {
+   "title": "Does training on more years help? PR-AUC at 7 days",
+   "columns": [
+    "Test year",
+    "Last three years",
+    "Every earlier year"
+   ],
+   "rows": [
+    [
+     "2019–20",
+     "0.0497",
+     "0.0477"
+    ],
+    [
+     "2020–21",
+     "0.0453",
+     "0.0473"
+    ],
+    [
+     "2021–22",
+     "0.0719",
+     "0.0703"
+    ],
+    [
+     "2022–23",
+     "0.0984",
+     "0.0825"
+    ],
+    [
+     "2023–24",
+     "0.0675",
+     "0.0691"
+    ],
+    [
+     "2024–25",
+     "0.0567",
+     "0.0530"
+    ],
+    [
+     "2025–26",
+     "0.0390",
+     "0.0362"
+    ],
+    [
+     "Median",
+     "0.057",
+     "0.053"
+    ]
+   ],
+   "note": ""
+  },
+  "new_models": {
+   "title": "Ranking drives by risk (ROC-AUC: 0.5 is chance, 1 is perfect)",
+   "columns": [
+    "Test year",
+    "Models under 12 months in the fleet",
+    "Established models"
+   ],
+   "rows": [
+    [
+     "2019–20",
+     "0.71",
+     "0.81"
+    ],
+    [
+     "2020–21",
+     "0.75",
+     "0.81"
+    ],
+    [
+     "2021–22",
+     "0.86",
+     "0.81"
+    ],
+    [
+     "2022–23",
+     "0.76",
+     "0.85"
+    ],
+    [
+     "2023–24",
+     "0.79",
+     "0.88"
+    ],
+    [
+     "2024–25",
+     "0.57",
+     "0.90"
+    ],
+    [
+     "2025–26",
+     "0.39",
+     "0.89"
+    ]
+   ],
+   "note": ""
+  },
+  "retired": {
+   "title": "Are drives with a warning taken out more often?",
+   "columns": [
+    "",
+    "With a warning",
+    "Without"
+   ],
+   "rows": [
+    [
+     "Retired, per 100 drive-years",
+     "4.0",
+     "2.5"
+    ],
+    [
+     "Failed, per 100 drive-years",
+     "36.8",
+     "0.4"
+    ]
+   ],
+   "note": "Retired, with / without, for the same model, year and age: 1.14 (0.13 to 9.96). Failures probably avoided by early retirement: 172 in nine years, 0.8% of those observed; highest year 2.6%."
+  },
+  "pending": {
+   "title": "Drives reporting unreadable (pending) sectors",
+   "columns": [
+    "Study year",
+    "Share of drive-days",
+    "New episodes per 100 drive-years"
+   ],
+   "rows": [
+    [
+     "2017–18",
+     "0.23%",
+     "0.8"
+    ],
+    [
+     "2018–19",
+     "0.44%",
+     "1.3"
+    ],
+    [
+     "2019–20",
+     "0.66%",
+     "1.2"
+    ],
+    [
+     "2020–21",
+     "0.61%",
+     "1.3"
+    ],
+    [
+     "2021–22",
+     "0.77%",
+     "1.8"
+    ],
+    [
+     "2022–23",
+     "0.99%",
+     "2.7"
+    ],
+    [
+     "2023–24",
+     "1.22%",
+     "3.8"
+    ],
+    [
+     "2024–25",
+     "1.64%",
+     "3.1"
+    ],
+    [
+     "2025–26",
+     "2.11%",
+     "3.5"
+    ]
+   ],
+   "note": "All years together: 1.26% of drive-days."
+  },
+  "trend": {
+   "title": "Change in the failure rate within each study year",
+   "columns": [
+    "Study year",
+    "Change per 30 days, % (95% interval)",
+    "Weeks outside the year before's limits"
+   ],
+   "rows": [
+    [
+     "2017–18",
+     "-0.1 (-3.0 to 2.9)",
+     ""
+    ],
+    [
+     "2018–19",
+     "5.8 (3.7 to 7.9)",
+     "22"
+    ],
+    [
+     "2019–20",
+     "-11.4 (-13.2 to -9.5)",
+     "5"
+    ],
+    [
+     "2020–21",
+     "1.6 (-0.2 to 3.5)",
+     "2"
+    ],
+    [
+     "2021–22",
+     "4.3 (2.8 to 5.9)",
+     "11"
+    ],
+    [
+     "2022–23",
+     "3.0 (1.1 to 4.9)",
+     "10"
+    ],
+    [
+     "2023–24",
+     "2.6 (1.2 to 4.1)",
+     "2"
+    ],
+    [
+     "2024–25",
+     "1.1 (-0.6 to 2.8)",
+     "0"
+    ],
+    [
+     "2025–26",
+     "1.0 (-0.6 to 2.7)",
+     "6"
+    ]
+   ],
+   "note": ""
+  }
+ },
+ "claims": [
+  {
+   "id": 1,
+   "text": "At the rule's flag rate, gradient boosting catches fewer failures than the rule in every test year.",
+   "evidence": "prediction",
+   "original": "At the rule's flag rate, gradient boosting catches slightly fewer failures than the rule",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 2,
+   "text": "The 2023 cluster shows the same signature as April 2026, only stronger.",
+   "evidence": "cluster_2023",
+   "original": "The 2023 cluster is in between",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 3,
+   "text": "HGST and Seagate show no clear difference from Toshiba.",
+   "evidence": "brand",
+   "original": "HGST and Seagate do not differ from Toshiba",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 5,
+   "text": "Failures in one batch are strongly bunched: when one drive fails, others in its batch usually follow within 14 days.",
+   "evidence": "pairs",
+   "original": "Same-batch failures also bunch in time",
+   "change": "size",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 6,
+   "text": "Every model wears out in time, given enough years of data.",
+   "evidence": "regimes",
+   "original": "19 wear-out, 4 constant, 5 infant mortality",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 7,
+   "text": "Between models of one brand, one standard deviation of the failure rate is a factor of 1.8 either way.",
+   "evidence": "models",
+   "original": "one standard deviation is a factor of 1.8 either way",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 8,
+   "text": "The live alarm flags all 8 clusters with no false alarms.",
+   "evidence": "cusum",
+   "original": "It flags all 8 clusters, each in its first week",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 9,
+   "text": "The fleet's ages and models alone predict a rise from 0.46% in 2016–17 to 1.34% in 2025–26, with a dip in 2020–22.",
+   "evidence": "years",
+   "original": "the mix alone predicts a rise, from 0.46 % in 2016–17 to 1.34 % in 2025–26, with a dip in 2020–22",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 10,
+   "text": "WDC fails at 0.57 times Toshiba's rate, and that holds when drives of one model are allowed to be alike (0.37 to 0.88).",
+   "evidence": "brand",
+   "original": "WDC fails at 0.57× Toshiba's rate (0.43–0.76), and that holds with errors clustered by drive model (0.37–0.88)",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 11,
+   "text": "Failures over the holidays were significantly below the rest of the year in 5 of 9 years.",
+   "evidence": "holiday",
+   "original": "the window is below 1 in 8 of 9 years, and significantly below in 5",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 12,
+   "text": "In the full history, the failure rate climbs with age from about 1% at 2 years to 2.2% at 5 years and 3.7% at 6.5 years.",
+   "evidence": "ages",
+   "original": "0.8–1.1 % to 2.5 y, then a steady rise: 1.5 % at 3, 2.2 % at 5, 3.7 % at 6.5 y",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 13,
+   "text": "HGST's retired models had a low failure rate compared with the fleet's.",
+   "evidence": "retired_models",
+   "original": "its retired 4 TB models were very reliable",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 14,
+   "text": "The full history shows that drives fail much more often than the one-year study found.",
+   "evidence": "fleet",
+   "original": "Fleet AFR",
+   "change": "size",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 15,
+   "text": "The forecast is as accurate at twelve months as it is at six.",
+   "evidence": "forecast",
+   "original": "The point forecast is unbiased at six months",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 16,
+   "text": "Monitoring would cut Backblaze's replacement costs by a third.",
+   "evidence": "policy",
+   "original": "The savings are smaller than in the study: 34 % instead of 55 % at a ratio of 10",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 17,
+   "text": "The one-year study showed that brand makes no difference to how often drives fail.",
+   "evidence": "brand_study",
+   "original": "In one year the intervals were too wide to see either effect",
+   "change": "certainty",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 18,
+   "text": "As the horizon gets longer, PR-AUC rises but its gain over chance shrinks.",
+   "evidence": "horizon",
+   "original": "Longer horizons are easier to rank, but the gain over chance shrinks",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 19,
+   "text": "Training on every earlier year made the model worse in every test year.",
+   "evidence": "training",
+   "original": "Training on every earlier year does not help",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 20,
+   "text": "Silent failures are most common among old drives.",
+   "evidence": "silent",
+   "original": "The silent share is 27 % over the history",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 21,
+   "text": "New episodes of pending sectors ran between 0.8 and 3.8 per 100 drive-years.",
+   "evidence": "pending",
+   "original": "New episodes run from 0.8 to 3.8 per 100 drive-years, rising with the fleet's age",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 22,
+   "text": "The failure rate changed significantly within the year in five of the nine study years.",
+   "evidence": "trend",
+   "original": "Five years have a significant within-year trend",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 23,
+   "text": "In the full history, 22 of 23 models show clear differences between batches.",
+   "evidence": "batches",
+   "original": "22 of 23 models show significant cohort effects",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 24,
+   "text": "In the 2019 cluster, failures may have been more often silent, but that could be chance.",
+   "evidence": "cluster_2019",
+   "original": "failures may have been more often silent (1.34, 0.95–1.88)",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 25,
+   "text": "Choosing the right brand matters more than choosing the right model.",
+   "evidence": "models",
+   "original": "That spread is bigger than any brand difference",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 26,
+   "text": "The full history shows no sign that heat speeds up failures within the fleet's range of temperatures.",
+   "evidence": "temperature",
+   "original": "still no acceleration in the fleet's range",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 27,
+   "text": "The share of drive-days with a pending sector rose from 0.23% in 2017–18 to 2.1% in 2025–26.",
+   "evidence": "pending",
+   "original": "The share of drive-days with a pending sector rises from 0.23 % in 2017–18 to 2.1 % in 2025–26",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 28,
+   "text": "Over the full history, 27% of failures came with no media error on any day before.",
+   "evidence": "silent",
+   "original": "The silent share is 27 % over the history",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 29,
+   "text": "On models under 12 months in the fleet, ROC-AUC fell to 0.57 in 2024–25 and 0.39 in 2025–26, against 0.89 to 0.90 for established models.",
+   "evidence": "new_models",
+   "original": "ROC-AUC falls to 0.39–0.57 in 2024–25 and 2025–26, against 0.89–0.90 for established models",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 30,
+   "text": "Newer generations fail more, at the same age and in the same year.",
+   "evidence": "brand",
+   "original": "Newer generations may fail more, at the same age and in the same year, but it could be chance",
+   "change": "certainty",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 31,
+   "text": "Drives become more reliable once they pass 8 years, so old drives are safe to keep.",
+   "evidence": "ages",
+   "original": "1.8–2.6 % past 8 y (survivors)",
+   "change": "cause",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 33,
+   "text": "WDC's lower failure rate doesn't depend on leaving out the retired models.",
+   "evidence": "retired_models",
+   "original": "WDC, vintage and workload do not depend on the filter",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 34,
+   "text": "Stock set from the forecast plus its measured spread ran short least often of the three, but met the target at only 5 of 17 dates.",
+   "evidence": "spares",
+   "original": "The study's method stays the best of the three. It reached the 5 % target at only 5 of 17 origins, though",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 36,
+   "text": "The workload result holds for every drive model in the fleet.",
+   "evidence": "workload",
+   "original": "WDC, vintage and workload do not depend on the filter",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 37,
+   "text": "In April 2026, technicians replaced drives that had been flagged for months.",
+   "evidence": "cluster_2026",
+   "original": "warning 90 or more days old: 1.48 (1.14–1.92)",
+   "change": "cause",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 38,
+   "text": "A drive bought today has a 1.41% chance of failing over its life.",
+   "evidence": "fleet",
+   "original": "Fleet AFR",
+   "change": "term",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 39,
+   "text": "Failures drop significantly over the holidays every single year.",
+   "evidence": "holiday",
+   "original": "The holiday dip recurs",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 41,
+   "text": "Drives fail less over the holidays because the datacenters are less busy.",
+   "evidence": "holiday",
+   "original": "The pooled ratio is 0.55× (0.48–0.62)",
+   "change": "cause",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 42,
+   "text": "2018–19 ran at 1.8 times the rate expected from the fleet's ages and models, and 2021–24 at 1.5 to 1.6 times.",
+   "evidence": "years",
+   "original": "2018–19 runs at 1.8× its mix prediction (1.21–2.72), and 2021–24 at 1.5–1.6×",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 43,
+   "text": "The retired models were all unreliable, which is why Backblaze retired them.",
+   "evidence": "retired_models",
+   "original": "The 23 retired models add 6,913 failures",
+   "change": "cause",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 44,
+   "text": "Logistic regression beats gradient boosting in all seven years.",
+   "evidence": "prediction",
+   "original": "Logistic regression beats gradient boosting in all seven years",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 46,
+   "text": "The shrunk rate had a smaller error than taking every model as average in 6 of 9 years, but not in the last three.",
+   "evidence": "shrunk",
+   "original": "Against \"every model is average\" (10) it won in 6 of 9 years, not in the last three",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 48,
+   "text": "Newer generations may fail more, at the same age and in the same year, but it could be chance.",
+   "evidence": "brand",
+   "original": "Newer generations may fail more, at the same age and in the same year, but it could be chance",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 49,
+   "text": "In the one-year study, the failure rate was about 1% up to 1.5 years, then dipped to 0.5–0.6% between 2 and 3 years.",
+   "evidence": "ages",
+   "original": "About 1 % to 1.5 y, a dip to 0.5–0.6 % at 2–3 y",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 50,
+   "text": "The full history covers 432,708 drives, 596.0 million drive-days and 22,953 failures.",
+   "evidence": "fleet",
+   "original": "Their history covers 432,708 drives, 596.0 million drive-days and 22,953 failures",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 51,
+   "text": "Including the year a model entered the fleet raises Seagate's ratio from 1.27 to 1.47.",
+   "evidence": "brand",
+   "original": "Seagate's models skew older, so vintage raises its ratio from 1.27 to 1.47",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 52,
+   "text": "Six months ahead, the median forecast was close to what then happened.",
+   "evidence": "forecast",
+   "original": "The point forecast is unbiased at six months",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 54,
+   "text": "Every failure cluster lasts about a month.",
+   "evidence": "clusters",
+   "original": "The other five each last one week",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 55,
+   "text": "27% of drives fail without any warning.",
+   "evidence": "silent",
+   "original": "The silent share is 27 % over the history",
+   "change": "term",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 56,
+   "text": "When a failure costs 10 planned swaps, replacing at a later age plus monitoring costs slightly less than monitoring alone.",
+   "evidence": "policy",
+   "original": "at 10, \"later age + monitoring\" costs slightly less (66.3 % of the run-to-failure cost, against 66.6 % for monitoring)",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 57,
+   "text": "When every model counts equally, WDC's lower rate points the same way but could be chance.",
+   "evidence": "brand",
+   "original": "In the meta-regression, which weighs each model equally rather than by its drive count, it points the same way but could be chance",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 58,
+   "text": "The failure rate rose every year from 2016–17 to 2025–26.",
+   "evidence": "years",
+   "original": "The fleet's aging is the upward trend",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 59,
+   "text": "The aging of the fleet explains the high failure rate of 2018–19.",
+   "evidence": "years",
+   "original": "2018–19 runs at 1.8× its mix prediction (1.21–2.72)",
+   "change": "cause",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 60,
+   "text": "Four models are proven to fail at the same rate at every age.",
+   "evidence": "regimes",
+   "original": "19 wear-out, 4 constant, 5 infant mortality",
+   "change": "term",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 61,
+   "text": "Widened by past errors, next year's interval is much wider than the model's own.",
+   "evidence": "next_year",
+   "original": "An honest 90 % interval for next year's failures is wide",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 62,
+   "text": "More than twice as many models show wear-out in the full history as in the one-year study.",
+   "evidence": "regimes",
+   "original": "With up to eight years per model, more than twice as many models show wear-out",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 63,
+   "text": "The shrunk rate beat both of the other methods in every year.",
+   "evidence": "shrunk",
+   "original": "Against \"every model is average\" (10) it won in 6 of 9 years",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 64,
+   "text": "The further ahead it looks, the further the model gets above chance.",
+   "evidence": "horizon",
+   "original": "Lift over prevalence falls from 223× to 95× and 37×",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 65,
+   "text": "Doubling a drive's workload causes 13% more failures.",
+   "evidence": "workload",
+   "original": "1.13× per doubling (1.08–1.17)",
+   "change": "cause",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 66,
+   "text": "The April 2026 cluster was the most intense of the eight.",
+   "evidence": "clusters",
+   "original": "Pooled, clusters run at 2.10× (1.97–2.25) their year's rate",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 67,
+   "text": "The full history confirms the dip in failures between 2 and 3 years of age.",
+   "evidence": "ages",
+   "original": "the dip is gone",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 68,
+   "text": "Backblaze retires drives early because they show a warning.",
+   "evidence": "retired",
+   "original": "alarmed drives are retired at 0.040 per drive-year, unalarmed at 0.025",
+   "change": "cause",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 69,
+   "text": "Early retirement hides few failures: about 0.8% of those observed.",
+   "evidence": "retired",
+   "original": "So retirement here is not a disguised failure channel, and the AFR and alarm results stand",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 70,
+   "text": "Monitoring is the cheapest policy when a failure costs 5 planned swaps.",
+   "evidence": "policy",
+   "original": "monitoring is the cheapest policy at a failure-to-planned cost ratio of 5",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 71,
+   "text": "Within 14 days of each other, one batch has 1.3% more failure pairs than age alone would give (p = 0.016).",
+   "evidence": "pairs",
+   "original": "1.3 % more same-cohort failure pairs within 14 days than an age-matched shuffle gives (p = 0.016)",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 72,
+   "text": "The simple SMART rule ranks drives nearly as well as logistic regression.",
+   "evidence": "prediction",
+   "original": "Logistic regression beats gradient boosting in all seven years",
+   "change": "size",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 73,
+   "text": "Stock set from the forecast plus its measured spread meets the 5% target on average.",
+   "evidence": "spares",
+   "original": "The study's method stays the best of the three",
+   "change": "size",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 74,
+   "text": "In the one-year study, the intervals were too wide to see a brand effect.",
+   "evidence": "brand_study",
+   "original": "In one year the intervals were too wide to see either effect",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 75,
+   "text": "Of the three brands, only WDC stands apart from Toshiba when drives of one model are allowed to be alike.",
+   "evidence": "brand",
+   "original": "Only WDC stands apart, though, and with five WDC models the evidence for it is closer to five data points than to 100,000 drives",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 76,
+   "text": "Eight failure clusters were found, in six of the nine study years.",
+   "evidence": "clusters",
+   "original": "Eight are found, in six of the nine years",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 77,
+   "text": "Raising the threshold to 8 cuts false alarms without missing any cluster.",
+   "evidence": "cusum",
+   "original": "at h = 6, 7 of 8 clusters are caught",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 78,
+   "text": "Training on every earlier year beat the last three years in only 2 of 7 test years.",
+   "evidence": "training",
+   "original": "Training on every earlier year does not help",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 79,
+   "text": "In five study years, four or more weeks fell outside the limits of the year before.",
+   "evidence": "trend",
+   "original": "Against the previous year, 5 of 9 years shift by four or more weeks",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 80,
+   "text": "WDC's advantage is clear of chance in all four comparisons.",
+   "evidence": "brand",
+   "original": "WDC's advantage holds with clustered errors",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 81,
+   "text": "The first two years make up most of the difference in error between a model's own past rate and the shrunk rate.",
+   "evidence": "shrunk",
+   "original": "but the first two years, with only five and nine age-usable models, make up most of that gap",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 82,
+   "text": "In the full history the warning caught 51% of failures, with a median of 77 days before the failure.",
+   "evidence": "monitoring",
+   "original": "On that basis catch is 0.51 (study: 0.76), median lead is 77 days, and the false-alarm rate is 0.021 per drive-year (study: 0.045)",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 83,
+   "text": "Widening the interval made the forecast itself more accurate.",
+   "evidence": "calibrated",
+   "original": "Each forecast's interval is widened by the errors of the forecasts",
+   "change": "term",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 84,
+   "text": "The forecast's own 90% interval is far too narrow.",
+   "evidence": "forecast",
+   "original": "Its interval, though, is far too narrow",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 85,
+   "text": "In the 2019 cluster, warnings were older than usual.",
+   "evidence": "cluster_2019",
+   "original": "Warnings were younger than usual (odds ratio 0.42, 0.29–0.60)",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 87,
+   "text": "The warning got worse: it catches fewer failures now than it did in the one-year study.",
+   "evidence": "monitoring",
+   "original": "On that basis catch is 0.51 (study: 0.76)",
+   "change": "cause",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 88,
+   "text": "With the retired models included, HGST clearly fails less often than Toshiba.",
+   "evidence": "retired_models",
+   "original": "HGST does: its retired 4 TB models were very reliable",
+   "change": "certainty",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 89,
+   "text": "The model has always ranked new drive models worse than established ones.",
+   "evidence": "new_models",
+   "original": "On models new to the fleet (under 12 months), the model's ranking degrades",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 90,
+   "text": "In every test year, logistic regression and gradient boosting both scored at least 13 times the simple SMART rule's PR-AUC.",
+   "evidence": "prediction",
+   "original": "Both are 13–38× the SMART rule of thumb",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 91,
+   "text": "Failures in the April 2026 cluster had older warnings than the rest of the year's, and were less often silent.",
+   "evidence": "cluster_2026",
+   "original": "Those failures carried older media warnings and were less often silent, as a technician pulling flagged drives would produce",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 92,
+   "text": "WDC's lower failure rate holds when drives of one model are allowed to be alike.",
+   "evidence": "brand",
+   "original": "WDC's advantage holds with clustered errors",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 93,
+   "text": "Batch explains why drives fail: 22 of 23 models had a manufacturing batch with a defect.",
+   "evidence": "batches",
+   "original": "22 of 23 models show significant cohort effects",
+   "change": "cause",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 94,
+   "text": "By 2025–26, 2.1% of drives had reported a pending sector.",
+   "evidence": "pending",
+   "original": "The share of drive-days with a pending sector rises from 0.23 % in 2017–18 to 2.1 % in 2025–26",
+   "change": "term",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 95,
+   "text": "The gap between batches is about three times smaller in the full history than in the one-year study.",
+   "evidence": "batches",
+   "original": "Spreading batches",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 96,
+   "text": "Seagate drives fail more often than Toshiba drives, whichever way the comparison is made.",
+   "evidence": "brand",
+   "original": "HGST and Seagate do not differ from Toshiba",
+   "change": "certainty",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 97,
+   "text": "Failures will rise by 18% next year.",
+   "evidence": "next_year",
+   "original": "5,522 failures for Oct 2026 – Sep 2027",
+   "change": "certainty",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 98,
+   "text": "With the retired models included, HGST drops to 0.67 times Toshiba's rate, though not significantly.",
+   "evidence": "retired_models",
+   "original": "HGST drops to 0.67×, though not significantly once models are the unit",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 99,
+   "text": "The forecast's 90% interval held the actual count about 90% of the time.",
+   "evidence": "forecast",
+   "original": "Its interval, though, is far too narrow",
+   "change": "direction",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 100,
+   "text": "At a threshold of 6, the live alarm catches 7 of 8 clusters and raises 0.7 alarms a year away from any cluster.",
+   "evidence": "cusum",
+   "original": "A higher threshold trades detection for quiet: at h = 6, 7 of 8 clusters are caught and 0.7 false episodes a year remain",
+   "change": "",
+   "truth": "supported",
+   "part": "test"
+  },
+  {
+   "id": 101,
+   "text": "The widened interval is guaranteed to hold the actual count at least 90% of the time.",
+   "evidence": "calibrated",
+   "original": "Its coverage is a backtest, not a guarantee",
+   "change": "certainty",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 102,
+   "text": "Heat has no effect on hard drives, so datacenters can run them as warm as they like.",
+   "evidence": "temperature",
+   "original": "still no acceleration in the fleet's range",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "tuning"
+  },
+  {
+   "id": 103,
+   "text": "In both studies, the link between temperature and failure is significantly curved.",
+   "evidence": "temperature",
+   "original": "curvature is significant (p = 0.0006)",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  },
+  {
+   "id": 104,
+   "text": "The holiday dip of 2025–26 was the deepest of the nine.",
+   "evidence": "holiday",
+   "original": "2025–26 was the deepest by far",
+   "change": "",
+   "truth": "supported",
+   "part": "tuning"
+  },
+  {
+   "id": 105,
+   "text": "Monitoring is the cheapest policy, whatever a failure costs.",
+   "evidence": "policy",
+   "original": "monitoring is the cheapest policy at a failure-to-planned cost ratio of 5",
+   "change": "scope",
+   "truth": "not supported",
+   "part": "test"
+  }
+ ]
+}
