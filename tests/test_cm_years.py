@@ -100,3 +100,19 @@ def test_yearly_prediction_splits():
     assert list(r.study_year) == [2019]  # 2020-21 has no data
     assert r.train.iloc[0] == "2016-10-01 – 2019-09-23" and r.test.iloc[0] == "2019-10-01 – 2020-09-24"
     assert r.rule_recall.iloc[0] == 1.0 and r.gbm_pr_auc.iloc[0] > 0.9
+
+
+def test_the_rule_in_use_ignores_reallocated_growth(tmp_path):
+    """Growth alone raises an alarm only under the rule plus growth; a pending sector raises one under both."""
+    t0 = D("2018-01-01")
+    rows, drives = [], []
+    for s, extra in (("grew", lambda t: {"realloc": 8.0 if t >= t0 + 20 else 0.0}), ("pending", lambda t: {"pending": 1.0 if t >= t0 + 30 else 0.0}), ("clean", lambda t: {})):
+        rows += [_row(s, t, **extra(t)) for t in range(t0, t0 + 60)]
+        drives.append({"serial_number": s, "model": "M", "event": False, "fd": t0, "ld": t0 + 59})
+    _write(tmp_path, rows, drives)
+    paths = tmp_path / "dd.parquet", tmp_path / "drives.parquet"
+    days = lambda growth: policy_sim.first_alarms(*paths, growth=growth).set_index("serial_number").first_alarm.astype(float)  # noqa: E731
+    plus, use = days(True), days(False)
+    assert plus["grew"] == t0 + 20 and np.isnan(use["grew"])
+    assert plus["pending"] == use["pending"] == t0 + 30
+    assert np.isnan(plus["clean"]) and np.isnan(use["clean"])

@@ -1,23 +1,24 @@
 """The action plan priced on the per-tome fault tree: the deadline action 1 already sets, and the order in which to
 replace HUH721212ALN604.
 
-    PYTHONPATH=src BBREL_DUCKDB_MEMORY=48GB python scripts/plan_pricing.py   # after model_mixing.py
+    PYTHONPATH=src BBREL_DUCKDB_MEMORY=48GB python scripts/plan_pricing.py   # after model_mixing.py, rule_in_use.py
     PYTHONPATH=src python scripts/plan_pricing.py --figure
     PYTHONPATH=src BBREL_THEME=dark BBREL_FIG_DIR=figures_dark python scripts/plan_pricing.py --figure
 
 1. Action 1's deadline. The SMART alarm includes any pending or offline-uncorrectable sector, so on a model under
 the alarm policy a drive with a pending sector is pulled at the next weekly poll: its episode ends 1 to 8 days after
 onset (the poll's wait, uniform over the week, plus a day to pull it). Models where replacing on an alarm doesn't pay
-at 10:1 (action 3: watch only) and ST24000NM002H (action 2: outside the alarm policy) keep action 4's 30 days.
+at 10:1 (action 3: watch only) keep action 4's 30 days. ST24000NM002H is under the alarm like the rest: its alarms are few,
+but about half the drives that raise one fail within a year.
 A deadline scales a drive's pending prevalence by r(D) (scripts/pending_deadline.py, day by day); a mix of deadlines
 averages r over them. A drive's prevalence for the rebuild's read is its model's times k, where k(D) is the factor
 on every tome's prevalence that gives the deadline's measured chance of meeting a pending sector, failure-weighted,
 with the base chance and residual frailty from scripts/model_mixing.py. So a uniform deadline reproduces the tree's.
 
-Action 1 also more than doubles removals: in the policy simulation, recorded removals go from 6,010 a year run to
-failure to 13,950 under monitoring, of which 2,890 unplanned. If a planned swap takes the slot out for the same
-rebuild window as a failure, drives go down 2.3 times as often while the failures that can't wait fall to 0.48 of
-the rate; if the swap copies the drive before pulling it, the slot never goes down for it and both rates are 0.48.
+Action 1 also raises removals: in the policy simulation of the rule in use (scripts/rule_in_use.py), recorded removals go
+from 6,010 a year run to failure to 10,420 under monitoring, of which 2,950 unplanned. If a planned swap takes the slot out
+for the same rebuild window as a failure, drives go down 1.7 times as often while the failures that can't wait fall to 0.49
+of the rate; if the swap copies the drive before pulling it, the slot never goes down for it and both rates are 0.49.
 The tree's rates are today's removals, which already include the pulls Backblaze makes now, so the two are bounds,
 not estimates.
 
@@ -25,11 +26,10 @@ not estimates.
 rates. Three orders, by pod (a pod's drives sit one per tome across its vault): oldest pod first; vault by vault,
 riskiest vault first; and greedily, the pod whose replacement removes the most risk per drive at each step.
 
-And whether replacing them all now pays on failures alone, against following the monitored replacement age (7.6
-years at 10:1, from the policy simulation): each drive's Weibull life (beta 2.17, eta 16.0 years), an alarm catching
-89% of its failures in time (a caught failure costs one planned swap, a missed one 10), and a new drive failing at
-1.0% a year with 53% caught, over 5 years. A programme that replaces them at an even pace through one year is priced
-by the fleet's expected data-loss events during it, for each order.
+Whether replacing them all now pays on failures alone is priced in scripts/rule_in_use.py, from what the model's own drives
+did last year: it doesn't, by nearly three to one against acting on alarms. An earlier version compared it only with
+waiting for a replacement age, and with two different catch rates, and found that it did. A programme that replaces them at
+an even pace through one year is priced by the fleet's expected data-loss events during it, for each order.
 
 Writes reports/plan_pricing.json and reports/tables/plan_pricing_*.csv; figure 77.
 """
@@ -53,18 +53,13 @@ TABLES = Path("reports/tables")
 OUT = Path("reports/plan_pricing.json")
 DEADLINE = Path("reports/pending_deadline.json")
 RISK = TABLES / "cm_post_alarm_risk.csv"
-REPLACE_AGES = TABLES / "policy_sim_replacement_ages.csv"
-WEIBULL = TABLES / "weibull_by_model.csv"
+RULE = Path("reports/rule_in_use.json")     # the rule in use: simulated removals, and HUH721212ALN604 priced
 CF_CP = 10
 POLL_D = 7
 PULL_D = 1
 SLOW_D = 14
 ACTION4_D = 30
-OUTSIDE = ("ST24000NM002H",)                  # action 2: outside the alarm policy
 WORST = "HUH721212ALN604"
-HORIZON_Y = 5.0
-NEW_AFR, NEW_CATCH = 0.010, 0.53          # a new drive: the fleet's rate to age 2.5, the catch in its first year
-HUH_CATCH = 0.886                         # the alarm's catch for HUH721212ALN604 (monitoring efficacy by model)
 
 
 def ratio_for(days: np.ndarray, dl: pd.DataFrame) -> float:
@@ -86,10 +81,10 @@ def main() -> None:
     lam_scale, prev_mean, t2, q_base, wts, rel_b = (c[k] for k in ("lam_scale", "prev_mean", "t2_res", "q_base",
                                                                     "wts", "rel_b"))
     dl = pd.DataFrame(json.loads(DEADLINE.read_text())["deadlines"]).dropna(subset=["deadline_d"])
-    ps = c["M"]["policy_sim"]["base"]
-    rtf, mon = ps["run to failure"], ps["monitoring"]
-    down_x = mon["removals_backblaze"] / rtf["unplanned_failures"]
-    fail_x = mon["unplanned_failures"] / rtf["unplanned_failures"]
+    rule = json.loads(RULE.read_text())
+    sim = rule["rules"]["rule in use"]
+    down_x = sim["drives_swapped"] / sim["failures_run_to_failure"]
+    fail_x = sim["failures"] / sim["failures_run_to_failure"]
 
     # k: the factor on prevalence that gives a deadline's chance of a pending sector, failure-weighted
     def k_for_q(q: float) -> float:
@@ -99,7 +94,7 @@ def main() -> None:
 
     risk = pd.read_csv(RISK)
     watch = risk[(risk.by == "model") & (risk.breakeven_cf_cp > CF_CP)].group.tolist()
-    long_models = set(watch) | set(OUTSIDE)
+    long_models = set(watch)
     fast = np.arange(PULL_D, POLL_D + PULL_D + 1)                     # 1..8 days
     slow = np.arange(PULL_D, SLOW_D + PULL_D + 1)                     # 1..15 days
     deadlines = {"none": None, "30 d": np.array([ACTION4_D]), "1-8 d": fast, "1-15 d": slow}
@@ -260,42 +255,6 @@ def main() -> None:
     print(pattern, flush=True)
     print(reach.to_string(), flush=True)
 
-    # 3. does replacing them all now pay on failures alone, against the monitored replacement age?
-    wb = pd.read_csv(WEIBULL).set_index("model").loc[WORST]
-    beta, eta = float(wb.beta), float(wb.eta)
-    ra = pd.read_csv(REPLACE_AGES)
-    T = float(ra[(ra.model == WORST) & (ra.cost_ratio == CF_CP)].t_star_with_monitoring_y.iloc[0])
-    cf = HUH_CATCH * 1 + (1 - HUH_CATCH) * CF_CP
-    r_new = NEW_AFR * (NEW_CATCH * 1 + (1 - NEW_CATCH) * CF_CP)
-    S = lambda a: np.exp(-(np.maximum(a, 0) / eta) ** beta)  # noqa: E731
-    h = lambda a: beta / eta * (np.maximum(a, 1e-9) / eta) ** (beta - 1)  # noqa: E731
-    ages = h_all.age_y.to_numpy()
-    tt = np.linspace(0, HORIZON_Y, 501)
-    dt = tt[1] - tt[0]
-
-    def cost_wait(a: float) -> float:
-        if a >= T:
-            return 1 + r_new * HORIZON_Y
-        stop = min(T - a, HORIZON_Y)
-        t = tt[tt <= stop]
-        dens = S(a + t) / S(a) * h(a + t)
-        c_ = float(np.sum(dens * (cf + r_new * (HORIZON_Y - t))) * dt)
-        surv = float(S(a + stop) / S(a))
-        return c_ + (surv * (1 + r_new * (HORIZON_Y - stop)) if stop < HORIZON_Y else 0.0)
-
-    cw = np.array([cost_wait(a) for a in ages])
-    cn = 1 + r_new * HORIZON_Y
-    past = ages >= T
-    econ = {"beta": beta, "eta": eta, "t_star_monitored_y": T, "cost_failure": cf, "new_cost_per_year": r_new,
-            "drives": int(len(ages)), "past_t_star": int(past.sum()), "median_age_y": float(np.median(ages)),
-            "cost_now": float(cn * len(ages)), "cost_wait": float(cw.sum()),
-            "extra_cost_now": float(cn * len(ages) - cw.sum()),
-            "extra_cost_now_younger": float((cn - cw[~past]).sum())}
-
-    econ.update({f"past_t_star_within_{m}m": int((ages + m / 12 >= T).sum()) for m in (6, 12)})
-    econ["age_quantiles_y"] = {str(q): float(np.quantile(ages, q)) for q in (0.1, 0.25, 0.5, 0.75, 0.9)}
-    print(econ, flush=True)
-
     # a year-long programme at an even pace: the fleet's expected data-loss events during it, by order
     prog = {name: float(np.trapezoid(g.fleet, g.drives) / g.drives.max()) for name, g in cv.groupby("order", sort=False)}
     prog_none = total0
@@ -304,12 +263,11 @@ def main() -> None:
     sc.to_csv(TABLES / "plan_pricing_scenarios.csv", index=False)
     cv.to_csv(TABLES / "plan_pricing_order.csv", index=False)
     reach.to_csv(TABLES / "plan_pricing_order_reach.csv", index=False)
-    res = {"date": str(mm.ls.END.date()), "cf_cp": CF_CP, "watch_only": watch, "outside_alarm_policy": list(OUTSIDE),
-           "k": k, "down_x": down_x, "fail_x": fail_x, "scenarios": sc.to_dict(orient="records"),
+    res = {"date": str(mm.ls.END.date()), "cf_cp": CF_CP, "watch_only": watch, "k": k, "down_x": down_x, "fail_x": fail_x, "scenarios": sc.to_dict(orient="records"),
            "worst": {"model": WORST, "drives": int(len(h_all)), "pods": int(len(pods)),
                      "vaults": int(pods.vault_id.nunique()), "drives_in_full_tomes": int((st.model == WORST).sum()),
                      "fleet_now": total0, "fleet_all_replaced": full_rep, "reach": reach.to_dict(orient="records")},
-           "economics": econ, "programme_events_per_year": prog, "greedy_pattern": pattern}
+           "economics": rule["huh"], "programme_events_per_year": prog, "greedy_pattern": pattern}
     OUT.write_text(json.dumps(res, indent=1, default=float) + "\n")
 
 

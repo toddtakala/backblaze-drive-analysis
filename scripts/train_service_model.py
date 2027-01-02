@@ -108,8 +108,9 @@ def main() -> None:
         "task": f"probability that a drive fails within {predict.HORIZON} days, from one day's SMART readings "
                 f"and their change over the previous 7 days",
         "model": "L2 logistic regression on signed-log1p, standardized features; Backblaze's SMART rule alongside",
-        "why_this_model": "beats gradient boosting on PR-AUC in all 7 yearly test sets of the full history "
-                          "(reports/tables/prediction_by_year.csv)",
+        "why_this_model": "beat gradient boosting on PR-AUC in all 7 yearly test sets of the full history "
+                          "(reports/tables/prediction_by_year.csv), when both were trained with the sampling weights; trained without them, "
+                          "boosting leads in 5 of 7 (reports/tables/training_weights.csv) and is the first challenger",
         "training": {"as_of": str(as_of), "window": span(tr), "rows": int(len(tr)),
                      "positive_rows": int(tr.label.sum()),
                      "failed_drives": int(tr.loc[tr.label, "serial_number"].nunique()),

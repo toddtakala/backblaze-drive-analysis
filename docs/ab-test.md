@@ -21,8 +21,10 @@ Code: `src/bbrel/abtest.py` (the arithmetic), `scripts/ab_test.py` (the rehearsa
   random splits of each of nine past years in which both halves got the same rule (A/A tests).
 - **Two common shortcuts break it.** Looking every week and stopping at the first significant result finds a
   difference that is not there 32 % of the time. Counting each drive-day as its own drive finds one 89 % of the time.
-- **The test is large enough.** With 175,000 drives in each arm it has an 88 % chance of showing the expected
-  difference at the first look, and near certainty by the second.
+- **The test is large enough, if the recent past repeats.** With 175,000 drives in each arm it has an 88 % chance of
+  showing the average difference of the last three years at the first look, and near certainty by the second. The
+  difference was smaller in earlier years: averaged over all nine, the chance is 48 % at the first look and 94 % at
+  the fourth.
 - **It has to run for a year.** After one quarter even the rule in use costs slightly more than doing nothing (14.7
   against 14.4 per 1,000 drives). After a year it costs a third less (61.8 against 92.3).
 - **Expected result:** rule B costs more. The [designed experiment](alarm-doe.md) found it does, by about 12 planned
@@ -96,7 +98,9 @@ three most recent years, with the frozen arm sizes:
 | 4 | 2027-09-30 | 2.024 | 2.05 | +12.23 | 5.87 | 100 % |
 
 The expected difference is the one both rules show when scored on every drive of those years. If rule B really costs
-about 5 more per 1,000 drives in the first quarter, the test has an 88 % chance of showing it at the first look.
+about 5 more per 1,000 drives in the first quarter, the test has an 88 % chance of showing it at the first look. That
+5 is the average of the last three years. Year by year, with today's arm sizes (from `ab_test_years.csv`), the chance at
+the first look runs from almost none in 2018–20 to 98 % in 2025–26.
 
 ## Why the test runs for a year
 
@@ -153,6 +157,10 @@ PYTHONPATH=src python scripts/ab_test.py score --through 2026-12-31 \
 It checks the checksums, scores each listed drive by its arm's rule, and writes
 `reports/ab_test_score_2026-12-31.json` with the difference, its z, the look's boundary and the decision. It also
 reports both rules on every drive, as the benchmark. Commit the result whatever it says.
+
+**How to read the looks** (note added 1 January 2027; the frozen design is unchanged). The fourth look, after a full year,
+answers the question that matters: which rule costs less over a year. An earlier stop says only which rule was ahead by
+then, and a swap's saving can arrive months after its cost.
 
 ## Limitations
 

@@ -305,7 +305,7 @@ components:
           type: number
           minimum: 0
           maximum: 1
-          description: Probability of failure within 7 days, at Backblaze's fleet prevalence
+          description: Score for failure within 7 days, scaled to Backblaze's fleet prevalence. Use it to rank drives. In 2025-26 it ran 2.2 times too high overall and 5 times at the top
         alarm: {type: boolean, description: probability at or above the model's alarm threshold}
         threshold: {type: number, description: The alarm threshold (see the model card)}
         smart_rule: {$ref: "#/components/schemas/SmartRule"}

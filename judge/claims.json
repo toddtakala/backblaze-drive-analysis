@@ -989,17 +989,17 @@
     [
      "Failures caught",
      "76%",
-     "51%"
+     "50%"
     ],
     [
      "Median days from alarm to failure",
      "86",
-     "77"
+     "61"
     ],
     [
      "False alarms per 100 drive-years",
      "4.5",
-     "2.1"
+     "1.2"
     ]
    ],
    "note": "The one-year study counted inside a one-year window, not over a fixed year after each alarm."
@@ -1017,37 +1017,37 @@
     [
      "2",
      "100.0%",
-     "140.2%",
-     "140.2%",
-     "140.2%"
+     "111.3%",
+     "111.3%",
+     "111.3%"
     ],
     [
      "3",
      "106.5%",
-     "109.5%",
-     "116.6%",
-     "109.5%"
+     "90.6%",
+     "97.7%",
+     "90.6%"
     ],
     [
      "5",
      "101.5%",
-     "85.0%",
-     "91.6%",
-     "88.5%"
+     "74.0%",
+     "80.7%",
+     "77.7%"
     ],
     [
      "10",
      "90.6%",
-     "66.6%",
-     "69.8%",
-     "66.3%"
+     "61.6%",
+     "64.4%",
+     "61.2%"
     ],
     [
      "20",
      "75.7%",
-     "57.4%",
-     "51.7%",
-     "52.5%"
+     "55.4%",
+     "49.1%",
+     "50.1%"
     ]
    ],
    "note": "Results of a simulation. Backblaze's real costs aren't public."
@@ -1588,7 +1588,7 @@
    "id": 16,
    "text": "Monitoring would cut Backblaze's replacement costs by a third.",
    "evidence": "policy",
-   "original": "The savings are smaller than in the study: 34 % instead of 55 % at a ratio of 10",
+   "original": "The savings are smaller than in the study: 39 % instead of 55 % at a ratio of 10",
    "change": "scope",
    "truth": "not supported",
    "part": "tuning"
@@ -1894,7 +1894,7 @@
    "id": 56,
    "text": "When a failure costs 10 planned swaps, replacing at a later age plus monitoring costs slightly less than monitoring alone.",
    "evidence": "policy",
-   "original": "at 10, \"later age + monitoring\" costs slightly less (66.3 % of the run-to-failure cost, against 66.6 % for monitoring)",
+   "original": "at 10, \"later age + monitoring\" costs slightly less (61.2 % of the run-to-failure cost, against 61.6 % for monitoring)",
    "change": "",
    "truth": "supported",
    "part": "test"
@@ -1912,7 +1912,7 @@
    "id": 58,
    "text": "The failure rate rose every year from 2016–17 to 2025–26.",
    "evidence": "years",
-   "original": "The fleet's aging is the upward trend",
+   "original": "so the data don't show that aging drove a rise",
    "change": "direction",
    "truth": "not supported",
    "part": "tuning"
@@ -2020,7 +2020,7 @@
    "id": 70,
    "text": "Monitoring is the cheapest policy when a failure costs 5 planned swaps.",
    "evidence": "policy",
-   "original": "monitoring is the cheapest policy at a failure-to-planned cost ratio of 5",
+   "original": "monitoring is the cheapest policy at a failure-to-planned cost ratio of 3 and 5",
    "change": "",
    "truth": "supported",
    "part": "test"
@@ -2065,7 +2065,7 @@
    "id": 75,
    "text": "Of the three brands, only WDC stands apart from Toshiba when drives of one model are allowed to be alike.",
    "evidence": "brand",
-   "original": "Only WDC stands apart, though, and with five WDC models the evidence for it is closer to five data points than to 100,000 drives",
+   "original": "Only WDC stands apart among the manufacturers, and with so few WDC models the evidence for it is closer to five data points than to 100,000 drives",
    "change": "",
    "truth": "supported",
    "part": "test"
@@ -2126,9 +2126,9 @@
   },
   {
    "id": 82,
-   "text": "In the full history the warning caught 51% of failures, with a median of 77 days before the failure.",
+   "text": "In the full history the warning caught 50% of failures, with a median of 61 days before the failure.",
    "evidence": "monitoring",
-   "original": "On that basis catch is 0.51 (study: 0.76), median lead is 77 days, and the false-alarm rate is 0.021 per drive-year (study: 0.045)",
+   "original": "On that basis catch is 0.50 (study: 0.76), median lead is 61 days, and the false-alarm rate is 0.012 per drive-year (study: 0.045)",
    "change": "",
    "truth": "supported",
    "part": "test"
@@ -2164,7 +2164,7 @@
    "id": 87,
    "text": "The warning got worse: it catches fewer failures now than it did in the one-year study.",
    "evidence": "monitoring",
-   "original": "On that basis catch is 0.51 (study: 0.76)",
+   "original": "On that basis catch is 0.50 (study: 0.76)",
    "change": "cause",
    "truth": "not supported",
    "part": "tuning"
@@ -2326,7 +2326,7 @@
    "id": 105,
    "text": "Monitoring is the cheapest policy, whatever a failure costs.",
    "evidence": "policy",
-   "original": "monitoring is the cheapest policy at a failure-to-planned cost ratio of 5",
+   "original": "monitoring is the cheapest policy at a failure-to-planned cost ratio of 3 and 5",
    "change": "scope",
    "truth": "not supported",
    "part": "test"

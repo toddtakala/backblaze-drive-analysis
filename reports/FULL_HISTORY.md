@@ -20,18 +20,18 @@ failure together. `scripts/check_against_study.py` runs these checks against the
 
 | Question | One-year study | Full history |
 |---|---|---|
-| Fleet AFR | 1.36 % (1.32–1.40) | 1.41 % (1.39–1.42); by year from 0.94 % (2020–21) to 1.93 % (2018–19) |
-| Does manufacturer matter, adjusted for age, capacity and year? | No: every rate ratio's interval includes 1 | WDC fails at 0.57× Toshiba's rate (0.43–0.76), and that holds with errors clustered by drive model (0.37–0.88). HGST and Seagate do not differ from Toshiba. See "Brand, model and vintage" below |
-| Weibull regime by model | 8 wear-out, 8 constant, 3 infant mortality, 1 not identifiable | 19 wear-out, 4 constant, 5 infant mortality |
+| Fleet AFR | 1.36 % (1.32–1.40) | 1.41 % (1.39–1.42); by year from 0.96 % (2020–21) to 1.95 % (2018–19) |
+| Does manufacturer matter, adjusted for age, capacity and year? | No: every rate ratio's interval includes 1 | WDC fails at 0.57× Toshiba's rate (0.43–0.76), and that holds with errors clustered by drive model (0.37–0.88), but not when each model is left out in turn (0.27–1.20). HGST and Seagate do not differ from Toshiba. See "Brand, model and vintage" below |
+| Weibull regime by model | 8 wear-out, 8 constant, 3 infant mortality, 1 not identifiable | 19 wear-out, 4 constant, 5 infant mortality. Of the 19, 14 still wear out with the quarter as the unit of evidence and 12 with the install quarter |
 | Hazard by age | About 1 % to 1.5 y, a dip to 0.5–0.6 % at 2–3 y, 1.0–1.5 % at 3–6 y, 4.5 % at 6.5–7.5 y | 0.8–1.1 % to 2.5 y, then a steady rise: 1.5 % at 3, 2.2 % at 5, 3.7 % at 6.5 y; 1.8–2.6 % past 8 y (survivors); the dip is gone |
 | Does heavier workload raise failure rate? | 0.95× per doubling of workload, no effect | 1.13× per doubling (1.08–1.17), 9 stacked yearly landmarks, 15 models, 12,248 failures |
 | Batch heterogeneity (install cohorts, τ²) | 0.16 | 0.49: 22 of 23 models show significant cohort effects |
 | Temperature (activation energy) | −0.02 eV (−0.29 to 0.26) | −0.06 eV (−0.16 to 0.04): still no acceleration in the fleet's range; curvature is significant (p = 0.0006) |
 
 The manufacturer and workload findings are the two conclusions that changed. In one year the intervals were
-too wide to see either effect. Over twelve years both are clearly away from 1, and they survive the year term
-and, for manufacturer, the datacenter term. Only WDC stands apart, though, and with five WDC models the
-evidence for it is closer to five data points than to 100,000 drives (next section).
+too wide to see either effect. Over twelve years workload is clearly away from 1. Only WDC stands apart among the
+manufacturers, and with so few WDC models the evidence for it is closer to five data points than to 100,000 drives.
+It could be chance (next section).
 
 The regime shift in the Weibull table is a consequence of age coverage. The one-year study saw each drive for
 at most a year of its life, so a model's shape was identified from a narrow age window. With up to eight years
@@ -55,7 +55,8 @@ many independent units as the brand has models: 16 Seagate, 9 Toshiba, 5 HGST an
 
 - **The spread between models of one brand is large.** τ² between models is 0.34: one standard deviation is
   a factor of 1.8 either way. That spread is bigger than any brand difference.
-- **WDC's advantage holds with clustered errors** (p = 0.011). In the meta-regression, which weighs each model
+- **WDC's advantage holds with clustered errors** (p = 0.011), which are known to be too narrow with this few models. Leaving
+  out one model at a time (a jackknife) gives 0.27–1.20, p = 0.14. In the meta-regression, which weighs each model
   equally rather than by its drive count, it points the same way but could be chance, both
   without vintage (0.60, 0.29–1.21) and with it (0.53, 0.27–1.06).
 - **Newer generations may fail more, at the same age and in the same year, but it could be chance.** A model that
@@ -63,14 +64,14 @@ many independent units as the brand has models: 16 Seagate, 9 Toshiba, 5 HGST an
   confounded: Seagate's models skew older, so vintage raises its ratio from 1.27 to 1.47.
 
 The one-year advice "buy by model, not by brand" still stands, now with a reason. Model-to-model differences
-are larger than brand differences, and WDC's lower rate is the one brand effect that holds with errors
-clustered by model, though it is not clear of chance when every model counts equally.
+are larger than brand differences. WDC's lower rate is the one brand effect that shows up at all, and it is not
+clear of chance once the number of models is taken seriously.
 
 **Where the year-to-year swings come from.** A GLM with one rate per model, plus age band and study year,
 splits each year's AFR into two parts: what the fleet's age and model mix predicts, and a calendar-year effect
 on top. In `afr_year_decomposition.csv` (years from 2016–17 on, with at least 10,000 drive-years):
-- the mix alone predicts a rise, from 0.46 % in 2016–17 to 1.34 % in 2025–26, with a dip in 2020–22. **The
-  fleet's aging is the upward trend;**
+- the mix alone predicts a rise, from 0.46 % in 2016–17 to 1.34 % in 2025–26, with a dip in 2020–22. The
+  observed rate has no clear trend of its own (+1.6 % a year, p = 0.53), so the data don't show that aging drove a rise;
 - the observed swings are calendar years. 2018–19 runs at 1.8× its mix prediction (1.21–2.72), and 2021–24 at
   1.5–1.6×. Both rise above the mix line and fall back, and the mix and year effects are negatively correlated
   (−0.65);
@@ -244,14 +245,19 @@ are now tied to a fixed one-year follow-up:
 - a catch is a failure whose first alarm came at most a year before it;
 - a false alarm is a first alarm with no failure in the following year.
 
-On that basis catch is 0.51 (study: 0.76), median lead is 77 days, and the false-alarm rate is 0.021 per
-drive-year (study: 0.045). In the policy simulation with these inputs:
-- monitoring is the cheapest policy at a failure-to-planned cost ratio of 5;
-- at 10, "later age + monitoring" costs slightly less (66.3 % of the run-to-failure cost, against 66.6 % for monitoring);
+On that basis catch is 0.50 (study: 0.76), median lead is 61 days, and the false-alarm rate is 0.012 per
+drive-year (study: 0.045). These are for the rule in use, without growth in reallocated sectors; the study's rule
+included it. In the policy simulation with these inputs:
+- monitoring is the cheapest policy at a failure-to-planned cost ratio of 3 and 5, and breaks even at about 2.4;
+- at 10, "later age + monitoring" costs slightly less (61.2 % of the run-to-failure cost, against 61.6 % for monitoring);
 - age replacement plus monitoring is cheapest at 20. In the study, "later age + monitoring" was cheapest from
   10 on.
 
-The savings are smaller than in the study: 34 % instead of 55 % at a ratio of 10.
+The savings are smaller than in the study: 39 % instead of 55 % at a ratio of 10. With growth added to the rule, catch is
+0.51, false alarms nearly double to 0.021 per drive-year, and the cost at 10 rises to 67 % (`scripts/rule_in_use.py`,
+figure 96).
+
+![The policy simulation with and without growth in the alarm rule](figures/96_rule_in_use.png)
 
 Across all failures, catch by study year rises from 0.36 (2016–17) to about 0.78–0.80 from 2022–23. The silent
 share is 27 % over the history.
@@ -259,8 +265,15 @@ share is 27 % over the history.
 **7-day failure prediction.** The model was trained on the three years before each test year and tested on that
 year, for seven test years (2019–20 to 2025–26):
 - **Logistic regression beats gradient boosting in all seven years.** Median PR-AUC is 0.057 against 0.041, and
-  prevalence is 0.0002. The study saw the same order in its single split (0.039 vs 0.034); it is not an accident
-  of one quarter.
+  prevalence is 0.0002. The study saw the same order in its single split (0.039 vs 0.034).
+- **That order comes from the training weights, not from the models** (`scripts/training_weights.py`, figure 97). Training
+  keeps 1 % of healthy days and counted each 100 times. Under those weights boosting's search for the number of trees
+  settled on one or two in three of the seven years. Trained without them, and scored with them as before, boosting leads
+  in 5 of 7 years (median 0.072). Against logistic regression also trained without them it leads in 5, clearly in 3, and
+  trails clearly in 2021–22. At the same number of flags it catches more failing drives in all 7.
+- **The scores are a ranking, not probabilities.** The published logistic model expected 2.2× the failure days that came in
+  2025–26, and 5.3× among its top 0.05 % of scores. Dropping the weights doesn't cure that: logistic regression without them
+  expected 5.5×, and boosting without them 1.9×.
 - **Both are 13–38× the SMART rule of thumb** on PR-AUC.
 - **At the rule's flag rate, gradient boosting catches slightly fewer failures than the rule.** Median recall is
   0.69 against 0.74. The rule's strength is recall at a high flag rate (8.8 % of drive-days), not ranking.
@@ -275,6 +288,8 @@ year, for seven test years (2019–20 to 2025–26):
   Retrain or fall back to the SMART rule for a model's first year.
 
 ![Prediction by year](figures/40_prediction_by_year.png)
+
+![The same contest without training weights](figures/97_training_weights.png)
 
 **Are drives retired because they look sick?** If operators pull drives with media warnings, the failures
 those drives would have had never appear, and AFR and alarm recall are biased low. A drive is counted as
@@ -334,7 +349,8 @@ shuffle gives (p = 0.016).
 ## Limitations
 
 - **Survivorship.** The main results use only models still reporting in Q3 2026. The all-models rerun leaves
-  WDC, vintage, wear-out and workload unchanged and moves HGST. It cannot test the largest retired model,
+  WDC, vintage and workload unchanged and moves HGST. Wear-out models go from 19 of 28 to 20 of 35, and early-failure
+  models from 5 to 11. It cannot test the largest retired model,
   ST4000DM000, because its ages are unusable.
 - **The calibrated forecast interval** rests on 12–16 earlier errors, all from one fleet's history. Its
   coverage is a backtest, not a guarantee.

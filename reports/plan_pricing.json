@@ -5,73 +5,70 @@
   "MG11ACA24TE",
   "ST10000NM0086"
  ],
- "outside_alarm_policy": [
-  "ST24000NM002H"
- ],
  "k": {
   "none": 1.0,
-  "30 d": 0.12485699599754348,
-  "1-8 d": 0.022841872129125328,
-  "1-15 d": 0.038296810629229495
+  "30 d": 0.12486541294081575,
+  "1-8 d": 0.022843652746984834,
+  "1-15 d": 0.03829973387488249
  },
- "down_x": 2.32200341748773,
- "fail_x": 0.4815620634931487,
+ "down_x": 1.7342872366405435,
+ "fail_x": 0.49151921497235973,
  "scenarios": [
   {
    "scenario": "no deadline",
-   "top": 7.99758791253631e-06,
-   "fleet_events_per_year": 0.12317884902888425,
-   "fleet_years_between_events": 8.118276862332994,
-   "worst_share": 0.4937048311254128,
+   "top": 7.99540835299583e-06,
+   "fleet_events_per_year": 0.12314527945284179,
+   "fleet_years_between_events": 8.120489916001594,
+   "worst_share": 0.4937813837044575,
    "vs_no_deadline": 1.0
   },
   {
    "scenario": "action 4 alone: 30 days",
-   "top": 1.9883444400399786e-06,
-   "fleet_events_per_year": 0.03062448106549575,
-   "fleet_years_between_events": 32.65361453346188,
-   "worst_share": 0.6055020444088376,
-   "vs_no_deadline": 0.24861801605496905
+   "top": 1.987699222273789e-06,
+   "fleet_events_per_year": 0.0306145434214609,
+   "fleet_years_between_events": 32.66421407085224,
+   "worst_share": 0.6055508524130147,
+   "vs_no_deadline": 0.24860509113696616
   },
   {
    "scenario": "the plan: alarm pull at the poll (1-8 d), others 30 d",
-   "top": 6.71205781653203e-07,
-   "fleet_events_per_year": 0.010337911449022633,
-   "fleet_years_between_events": 96.73133736259096,
-   "worst_share": 0.47424332477509346,
-   "vs_no_deadline": 0.0839260273214478
+   "top": 6.409412570787028e-07,
+   "fleet_events_per_year": 0.009871777241526181,
+   "fleet_years_between_events": 101.29888221073752,
+   "worst_share": 0.496512045798765,
+   "vs_no_deadline": 0.08016366754282739
   },
   {
    "scenario": "the plan, alarm pull within 1-15 d",
-   "top": 8.875696823312815e-07,
-   "fleet_events_per_year": 0.013670348247266397,
-   "fleet_years_between_events": 73.15102599525699,
-   "worst_share": 0.5264132869326652,
-   "vs_no_deadline": 0.1109796718758172
+   "top": 8.618166883155969e-07,
+   "fleet_events_per_year": 0.013273700633436823,
+   "fleet_years_between_events": 75.33694088903678,
+   "worst_share": 0.5420066917076349,
+   "vs_no_deadline": 0.1077889521418477
   },
   {
    "scenario": "the plan, swaps copy the drive first",
-   "top": 6.926774264166091e-08,
-   "fleet_events_per_year": 0.0010668617721668614,
-   "fleet_years_between_events": 937.3285519162796,
-   "worst_share": 0.48418180002228633,
-   "vs_no_deadline": 0.008661079240289806
+   "top": 7.017450383799815e-08,
+   "fleet_events_per_year": 0.0010808277081128476,
+   "fleet_years_between_events": 925.2168430674535,
+   "worst_share": 0.5086567064805967,
+   "vs_no_deadline": 0.008776850504665493
   },
   {
    "scenario": "the plan, swaps take the slot out",
-   "top": 2.8246316396135844e-06,
-   "fleet_events_per_year": 0.04350497651332843,
-   "fleet_years_between_events": 22.98587610301627,
-   "worst_share": 0.5041794627055074,
-   "vs_no_deadline": 0.35318544422449455
+   "top": 1.3362319940472859e-06,
+   "fleet_events_per_year": 0.020580645172316298,
+   "fleet_years_between_events": 48.58934166675848,
+   "worst_share": 0.5157065976265932,
+   "vs_no_deadline": 0.16712492158660136
   },
   {
    "scenario": "the plan, HUH721212ALN604 replaced",
-   "top": 3.518494838066623e-07,
-   "fleet_events_per_year": 0.005419185749590213,
-   "fleet_years_between_events": 184.52956702501254,
+   "top": 3.216637079202751e-07,
+   "fleet_events_per_year": 0.004954264429388077,
+   "fleet_years_between_events": 201.84631124413244,
    "worst_share": 0.0,
-   "vs_no_deadline": 0.04399445028358291
+   "vs_no_deadline": 0.04023105434005127
   }
  ],
  "worst": {
@@ -80,8 +77,8 @@
   "pods": 312,
   "vaults": 36,
   "drives_in_full_tomes": 7676,
-  "fleet_now": 0.010337911449022633,
-  "fleet_all_replaced": 0.005419185749590213,
+  "fleet_now": 0.009871777241526181,
+  "fleet_all_replaced": 0.004954264429388077,
   "reach": [
    {
     "order": "oldest pod first",
@@ -110,33 +107,25 @@
   ]
  },
  "economics": {
-  "beta": 2.165393188204425,
-  "eta": 15.950158394902873,
-  "t_star_monitored_y": 7.604218059219348,
-  "cost_failure": 2.026,
-  "new_cost_per_year": 0.0523,
-  "drives": 9328,
-  "past_t_star": 3010,
-  "median_age_y": 7.450376454483231,
-  "cost_now": 11767.272,
-  "cost_wait": 11574.2019855478,
-  "extra_cost_now": 193.07001445220158,
-  "extra_cost_now_younger": 193.07001445220217,
-  "past_t_star_within_6m": 8816,
-  "past_t_star_within_12m": 8832,
-  "age_quantiles_y": {
-   "0.1": 7.140999315537303,
-   "0.25": 7.340748345881816,
-   "0.5": 7.450376454483231,
-   "0.75": 7.606433949349761,
-   "0.9": 7.8858088067533645
-  }
+  "drives": 9324,
+  "ever_alarmed": 1333,
+  "never_alarmed_drive_years": 8170.90212183436,
+  "first_alarm_rate": 0.04369162605020336,
+  "silent_failure_rate": 0.0025700956500119623,
+  "failures_last_year": 451,
+  "failures_last_year_alarmed_before": 0.9534368070953437,
+  "failures_last_year_alarmed_within_1y": 0.15299334811529933,
+  "new_cost_per_year": 0.06396799039089744,
+  "replace_now": 12306.187712023639,
+  "alarms_only": 4508.686301851395,
+  "alarms_only_rates_doubled": 6708.405211316302,
+  "rates_times_to_break_even": 6.500000000000005
  },
  "programme_events_per_year": {
-  "oldest pod first": 0.007629188922739373,
-  "riskiest vault first": 0.0074937021242231176,
-  "one pod per vault in turn": 0.006754463603148499,
-  "greedy by pod": 0.006668623227254662
+  "oldest pod first": 0.007163711326756567,
+  "riskiest vault first": 0.007028255910653847,
+  "one pod per vault in turn": 0.006289086235483116,
+  "greedy by pod": 0.006203272144488965
  },
  "greedy_pattern": {
   "pods_for_80pct": 99,

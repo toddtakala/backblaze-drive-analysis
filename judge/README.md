@@ -67,3 +67,7 @@ python judge/judge.py score --part test         # the final test's saved answers
 
 Model: Qwen3-8B, Q4_K_M (5.03 GB, Apache 2.0), run by llama.cpp build b13844 on the processor, without a paid service. Nothing is sent to an
 outside service.
+
+The recorded answers were made with the glossary as it stood on 30 December 2026, 14 terms. Eleven more were added on 1 January 2027. The
+sentences kept their numbers, but one now quotes new figures (50% and 61 days), and the policy and monitoring evidence was updated. Asking
+again would send the new versions.

@@ -539,33 +539,32 @@ residual frailty and base chance.
 **Action 1 is already a deadline.** Its SMART alarm includes any pending or offline-uncorrectable sector, so on a
 model under the alarm policy a pending drive is pulled at the next weekly poll: 1 to 8 days after onset, taken as
 even over the week plus a day to pull. Models where replacing on an alarm doesn't pay at 10:1 (MG11ACA24TE and
-ST10000NM0086, which action 3 watches) and ST24000NM002H (outside the alarm policy, action 2) keep action 4's 30
-days. A mix of deadlines averages the prevalence ratio of `pending_deadline.py` over its days; each drive's
+ST10000NM0086, which action 3 watches) keep action 4's 30 days. A mix of deadlines averages the prevalence ratio of `pending_deadline.py` over its days; each drive's
 prevalence for the rebuild's read is its model's times k, the factor on every tome that gives the deadline's
 measured chance of meeting a pending sector, failure-weighted. k is 0.125 at 30 days, 0.023 for 1 to 8 days and
 0.038 for 1 to 15.
 
-**And it changes how often slots go down.** In the policy simulation recorded removals rise from 6,010 a year run
-to failure to 13,950 under monitoring, of which 2,890 unplanned. If a planned swap takes the slot out for the
-rebuild window, drives go down 2.32 times as often while the failures that can't be deferred fall to 0.48 of the
-rate; if the swap copies the drive first, both are 0.48. The tree's rates are today's removals, which already
+**And it changes how often slots go down.** With the rule in use (`scripts/rule_in_use.py`), recorded removals rise from
+6,010 a year run to failure to 10,420 under monitoring, of which 2,950 unplanned. If a planned swap takes the slot out
+for the rebuild window, drives go down 1.73 times as often while the failures that can't be deferred fall to 0.49 of the
+rate; if the swap copies the drive first, both are 0.49. The tree's rates are today's removals, which already
 include the pulls Backblaze makes now, so these are bounds.
 
 | The plan, priced per tome | Per million tome-years | Fleet: one event in | HUH721212ALN604's share |
 |---|---|---|---|
 | no deadline | 8.0 | 8 years | 49% |
 | action 4 alone: 30 days | 2.0 | 33 years | 61% |
-| the plan: alarm pull at the poll (1–8 days), others 30 | 0.67 | 97 years | 47% |
-| the plan, alarm pull within 1–15 days | 0.89 | 73 years | 53% |
-| the plan, swaps copy the drive first | 0.07 | 937 years | 48% |
-| the plan, swaps take the slot out | 2.8 | 23 years | 50% |
-| the plan, HUH721212ALN604 replaced | 0.35 | 185 years | 0% |
+| the plan: alarm pull at the poll (1–8 days), others 30 | 0.64 | 101 years | 50% |
+| the plan, alarm pull within 1–15 days | 0.86 | 75 years | 54% |
+| the plan, swaps copy the drive first | 0.07 | 925 years | 51% |
+| the plan, swaps take the slot out | 1.34 | 49 years | 52% |
+| the plan, HUH721212ALN604 replaced | 0.32 | 202 years | 0% |
 
 - **The 30 days is a backstop.** Most pending drives are pulled by action 1 within a week, which takes the plan
   to a third of what the 30 days alone gives. The 7,300 replacements a year of a 30-day deadline are mostly
   action 1's own.
-- **Swap practice is the larger lever.** Taking a slot out for each planned swap would more than undo the deadline;
-  copying first would make the plan's figure ten times smaller. The plan has to say how a swap is done.
+- **Swap practice is the larger lever.** Taking a slot out for each planned swap would double the plan's figure;
+  copying first would make it nine times smaller. The plan has to say how a swap is done.
 - **Replacing HUH721212ALN604 in order.** It has 9,328 drives in 312 pods across 36 vaults, but 9,104 of them are
   in nine vaults built wholly of it. The cut from replacing it, by drives replaced:
 
@@ -580,12 +579,27 @@ include the pulls Backblaze makes now, so these are bounds.
   greedy search takes about nine of each vault's 20 pods before finishing any. Over a one-year programme at an even
   pace, oldest pod first against one pod from each vault in turn,
   the order moves the expected events from 0.0076 to 0.0068, small, but it costs nothing.
-- **It pays on failures alone.** The model is one cohort, 7.1 to 7.9 years old (median 7.45), and the monitored
-  replacement age at 10:1 is 7.6 years (Weibull β 2.17, η 16.0 years; an alarm catches 89% in time): 3,010 drives
-  are past it and 8,816 will be within six months. Replacing all now costs about 193 planned swaps more over five
-  years than waiting for each to reach it, 1.7%, so the order is free to follow the data-loss risk.
+- **It doesn't pay on failures.** An earlier version of this page said that it did, because it priced waiting as waiting
+  for an age limit, not for an alarm. Over the last year, drives of this model that had never alarmed raised a first
+  alarm at 4.37 % a year and failed without one at 0.26 % (8,171 drive-years). Over five years at 10:1, acting on alarms
+  costs about 4,500 planned swaps, or 6,700 if both rates double; replacing all of them now costs 12,300. The rates would
+  have to be 6.5 times as high to break even. So replacement is an option for data loss only, and copying first buys more.
 - **What it leaves out.** The weekly poll is taken as even over the week plus a day; a pulled drive's pending
   sector is counted gone on the day it is pulled; the swap bounds use the simulation's fleet-wide ratios.
+
+## The repair deadlines, side by side
+
+Five deadlines for pending sectors appear in this study. Each answers a different question.
+
+| Deadline | What it achieves | Rate of pending sectors used |
+|---|---|---|
+| 63 days | A 17+3 rebuild with no parity left gets through 95 % of the time (the FMEA's target) | 2015–26 average |
+| 45 days | The same target | 2025–26 |
+| 31 days | The fault tree's data-loss rate stays at 1 in a million per group-year | July 2023 on, measured on a failure's tome-mates |
+| **30 days** | The action plan's backstop, for models whose drives aren't pulled on the alarm | the same |
+| 21 days | With one-day rebuilds, the FMEA's stripe-loss row reaches Low | the same |
+
+If pending sectors become as common as the model-and-age regression projects for 2026–27, the 45 and 31 days become 29 and 19.
 
 ## What it means for the earlier studies
 

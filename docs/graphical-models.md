@@ -54,7 +54,7 @@ from the graph's update rule, and each matches the published ranking exactly.
 
 ![The network and what evidence does to it](../reports/figures/91_loss_network.png)
 
-The [fault tree](../README.md#a-fault-tree-for-data-loss) says a 17+3 group loses data when 4 of its 20 drives are
+The [fault tree](one-year-study.md#a-fault-tree-for-data-loss) says a 17+3 group loses data when 4 of its 20 drives are
 down at once, or when 3 are down and the rebuild meets a pending sector. A tree's basic events are independent. The
 drives are not: a group's drives share a frailty (some groups are simply worse), a fleet-wide cluster raises every
 drive's rate at once, and a drive is a little likelier to fail while its group already has one down. The tree handles

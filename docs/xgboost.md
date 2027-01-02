@@ -1,4 +1,4 @@
-# XGBoost: one contest it loses, and one job it does well
+# XGBoost: a week ahead and a year ahead
 
 XGBoost builds a prediction from hundreds of small decision trees, each one correcting the errors of those before it.
 This page uses it twice. First it enters the study's existing 7-day failure prediction contest, under the contest's
@@ -11,37 +11,42 @@ Code: `scripts/xgboost_study.py` (both parts, figure 95), `src/bbrel/ranking.py`
 
 ## Short answer
 
-- **In the 7-day contest, XGBoost beats the other boosting model and still loses to logistic regression.** It scores
-  higher than scikit-learn's gradient boosting in 6 of 7 test years, and higher than logistic regression in
-  none. Median PR-AUC: 0.057 for logistic regression, 0.050 for XGBoost, 0.041 for scikit-learn's.
+- **In the 7-day contest, how it is trained decides the result.** Under the contest's rules XGBoost loses to logistic
+  regression in every year (median PR-AUC 0.050 against 0.057) and beats scikit-learn's boosting in 6 of 7. Those rules
+  count each sampled healthy day 100 times in training. Without that, XGBoost scores 0.077 and beats the published logistic
+  regression in 5 of 7 years, and logistic regression trained the same way in 4.
 - **Telling it that more errors never mean less risk did not help.** That constraint won in 2 of 7 years.
 - **Over a year, with its survival mode, XGBoost is the best model here.** Ranking the 326,527 drives in service on
   October 1, 2025 by which fail first, it is right in 80 % of comparable pairs, against 77 % for a Cox
-  regression on the same inputs and 64 % from age and maker alone.
+  regression and 64 % from age and maker alone. XGBoost was told the drive model and the regression wasn't; without it,
+  XGBoost is right in 78 %.
 
 ## Part 1: the 7-day contest
 
 The [contest](../README.md) asks which drive-days are followed by a failure within 7 days. Each model is trained on
 the three years before a study year and tested on that year, seven times. The number of trees is chosen on the last
 four weeks of the training window and the model is then refitted. XGBoost entered under exactly those rules, on the
-published contest's own rows, so its scores sit beside the published ones:
+published contest's own rows, so its scores sit beside the published ones. The last column trains it without the weights:
 
-| Test year | Logistic regression | scikit-learn boosting | XGBoost | XGBoost, monotone | Trees | Trees, monotone |
-|---|---|---|---|---|---|---|
-| 2019–20 | 0.050 | 0.032 | 0.036 | 0.026 | 380 | 6 |
-| 2020–21 | 0.045 | 0.017 | 0.027 | 0.049 | 6 | 126 |
-| 2021–22 | 0.072 | 0.041 | 0.050 | 0.050 | 13 | 200 |
-| 2022–23 | 0.098 | 0.061 | 0.058 | 0.052 | 95 | 7 |
-| 2023–24 | 0.067 | 0.056 | 0.065 | 0.062 | 597 | 7 |
-| 2024–25 | 0.057 | 0.049 | 0.052 | 0.049 | 515 | 112 |
-| 2025–26 | 0.039 | 0.029 | 0.032 | 0.026 | 441 | 599 |
+| Test year | Logistic regression | scikit-learn boosting | XGBoost | XGBoost, monotone | Trees | Trees, monotone | XGBoost, no weights |
+|---|---|---|---|---|---|---|---|
+| 2019–20 | 0.050 | 0.032 | 0.036 | 0.026 | 380 | 6 | 0.046 |
+| 2020–21 | 0.045 | 0.017 | 0.027 | 0.049 | 6 | 126 | 0.047 |
+| 2021–22 | 0.072 | 0.041 | 0.050 | 0.050 | 13 | 200 | 0.080 |
+| 2022–23 | 0.098 | 0.061 | 0.058 | 0.052 | 95 | 7 | 0.085 |
+| 2023–24 | 0.067 | 0.056 | 0.065 | 0.062 | 597 | 7 | 0.084 |
+| 2024–25 | 0.057 | 0.049 | 0.052 | 0.049 | 515 | 112 | 0.077 |
+| 2025–26 | 0.039 | 0.029 | 0.032 | 0.026 | 441 | 599 | 0.047 |
 
 Scores are PR-AUC: higher is better, and a model that guessed at random would score about 0.0002.
 
 - **XGBoost improves on the study's boosting model** in 6 of 7 years. It differs in its regularization and in
   sampling rows and columns for each tree. I did not test which of those accounts for the gain.
-- **It does not catch logistic regression in any year.** A failure within 7 days is signalled by a few counters
-  moving, and a weighted sum of those counters is already most of the answer. Trees add little and overfit a little.
+- **Under those rules it does not catch logistic regression in any year.** An earlier version of this page explained that
+  by the problem being simple. The last column shows that most of it was the weights: a row counted 100 times can swing a
+  tree, and with rows that heavy the search for the number of trees is erratic. Trained without them, XGBoost is ahead of
+  the published logistic regression in every year but 2019–20 and 2022–23. The two boosting libraries still disagree by
+  year (scikit-learn's reaches 0.117 in 2022–23 and 0.060 in 2021–22), so neither ranks clearly first.
 - **The monotone version is no better.** It is told that a higher value of 5 error counters, or of 6 week-on-week changes in
   counters, can only raise the risk. That is true of the physics, and it wins in only 2 of 7 years.
 - **Choosing the number of trees is noisy.** In 5 of the 14 fits the four-week check picked fewer than 20 trees,
@@ -59,15 +64,17 @@ at least that long, and a drive still running on September 30 at least a year. X
 this: accelerated failure time, which predicts the time itself, and Cox, which predicts relative risk. A yes/no
 classifier has to call every such drive "did not fail".
 
-All five models were fitted on the drives in service on October 1 of 2022, 2023 and 2024 (703,836 rows,
+All seven models were fitted on the drives in service on October 1 of 2022, 2023 and 2024 (703,836 rows,
 11,096 failures) and judged on October 1, 2025 (326,527 drives, 4,340 failures within the year):
 
 | Model | Concordance | ROC-AUC at 90 days | PR-AUC over the year | Failures found in the riskiest 1 % |
 |---|---|---|---|---|
 | XGBoost, accelerated failure time | 0.801 | 0.837 | 0.232 | 28 % |
+| XGBoost, accelerated failure time, not told the drive model | 0.779 | 0.822 | 0.229 | 28 % |
 | XGBoost, Cox | 0.794 | 0.827 | 0.227 | 28 % |
 | XGBoost, yes/no within a year | 0.790 | 0.828 | 0.228 | 28 % |
 | Cox regression | 0.769 | 0.803 | 0.182 | 24 % |
+| Cox regression, told the drive model | 0.769 | 0.800 | 0.185 | 24 % |
 | Cox regression, age and maker only | 0.644 | 0.633 | 0.026 | 2 % |
 
 Concordance is the share of comparable pairs of drives in which the one that failed first had the higher risk score.
@@ -76,8 +83,9 @@ A coin flip gives 0.5.
 - **SMART readings are worth a great deal.** Age and maker alone order 64 % of pairs correctly. Adding the SMART
   readings takes a Cox regression to 77 %.
 - **XGBoost adds to that.** Its survival mode reaches 80 %, and the riskiest 1 % of drives by its score hold
-  28 % of the year's failures, against 24 % for the Cox regression. Over a year, how the readings combine with
-  age and drive model matters, and trees find those combinations without being told.
+  28 % of the year's failures, against 24 % for the Cox regression. About half of its lead comes from the drive model, which
+  it was given and the regression wasn't: without it XGBoost reaches 78 %. Giving the regression a rate for each model with
+  20 failures or more didn't help it (77 %). The rest is how the readings combine, which trees find without being told.
 - **The survival mode's edge over yes/no is small:** 0.801 against 0.790. Few drives left early in the fitted years
   (387 of 703,836), so there was little censoring to make use of. What the survival mode does use is
   when each drive failed, not only whether.
@@ -86,10 +94,10 @@ A coin flip gives 0.5.
 
 ## Why the two parts differ
 
-In the 7-day contest a linear model wins; over a year, trees win. I can't prove the reason from these runs. The
-likely one is that an imminent failure shows in a few counters at once, which a weighted sum captures, while a
-failure months away depends on combinations (a few pending sectors on an old drive of a wearing-out model) that a
-weighted sum can't express.
+They differ less than this page first said. With sound training, trees lead in most years a week ahead too. Over a year
+their lead is steadier, and part of it is knowing the drive model. A failure months away depends on combinations, such as a
+few pending sectors on an old drive of a wearing-out model, that a weighted sum can't express. I can't prove that is the
+reason from these runs.
 
 ## Limitations
 

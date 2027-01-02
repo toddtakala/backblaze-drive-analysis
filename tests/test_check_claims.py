@@ -23,9 +23,10 @@ def test_a_changed_number_a_changed_sentence_and_a_wrong_quote_are_all_caught():
 
 
 def test_the_report_and_the_readme_match_the_results_files():
-    from check_claims import CLAIMS, README_CLAIMS, ROOT, sources
+    from check_claims import CLAIMS, ONE_YEAR_CLAIMS, README_CLAIMS, ROOT, sources
 
     names = sources(ROOT / "reports")
-    for claims, path in ((CLAIMS, ROOT / "reports" / "FULL_HISTORY.md"), (README_CLAIMS, ROOT / "README.md")):
+    for claims, path in ((CLAIMS, ROOT / "reports" / "FULL_HISTORY.md"), (README_CLAIMS, ROOT / "README.md"),
+                         (ONE_YEAR_CLAIMS, ROOT / "docs" / "one-year-study.md")):
         bad = [(c["id"], c["problems"]) for c in check(claims, path.read_text(), names) if c["problems"]]
         assert not bad, f"{path.name}: {bad}"

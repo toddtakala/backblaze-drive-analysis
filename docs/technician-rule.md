@@ -90,6 +90,9 @@ the weeks around it (Nov 20 – Feb 3), all years pooled:
 The holiday curves sit a little lower in the first two weeks and overlap from a month on. Only 2–4 % of warned
 drives fail within a week, so there is no "pull on the first warning" rule to learn either.
 
+This shows that the warnings mark real damage. It doesn't show how many recorded failures were pulls: technicians come back
+in January, and some of the failures in the later columns may be their removals. The data can't separate the two.
+
 And drives the model flags that are not removed within the week, the ones a technician did not pull, keep failing:
 
 | Failure share in the days after a drive-day | Flagged | Not flagged | Ratio (range over years) |

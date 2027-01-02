@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CLAIMS = [
     ("scope", "Their history covers 432,708 drives, 596.0 million drive-days and 22,953 failures",
      [("432,708", "m.fleet.drives"), ("596.0", "m.fleet.drive_days / 1e6"), ("22,953", "m.fleet.failures")]),
-    ("afr", "1.41 % (1.39–1.42); by year from 0.94 % (2020–21) to 1.93 % (2018–19)",
-     [("1.41", "m.fleet.afr_pct"), ("1.39", "m.fleet.afr_lo"), ("1.42", "m.fleet.afr_hi"), ("0.94", "mix.afr_pct['2020–21']"), ("1.93", "mix.afr_pct['2018–19']")]),
+    ("afr", "1.41 % (1.39–1.42); by year from 0.96 % (2020–21) to 1.95 % (2018–19)",
+     [("1.41", "m.fleet.afr_pct"), ("1.39", "m.fleet.afr_lo"), ("1.42", "m.fleet.afr_hi"), ("0.96", "years.afr_pct['2020–21']"), ("1.95", "years.afr_pct['2018–19']")]),
     ("wdc", "WDC fails at 0.57× Toshiba's rate (0.43–0.76), and that holds with errors clustered by drive model (0.37–0.88)",
      [("0.57", "m.glm_manufacturer_irr.WDC.irr"), ("0.43", "m.glm_manufacturer_irr.WDC.irr_lo"), ("0.76", "m.glm_manufacturer_irr.WDC.irr_hi"),
       ("0.37", "m.model_level.clustered_by_model.WDC.irr_lo"), ("0.88", "m.model_level.clustered_by_model.WDC.irr_hi")]),
@@ -82,16 +82,19 @@ CLAIMS = [
     ("shrunk_small", "On small models it beat the raw ratio by a wide margin (mean absolute error 8 vs 26 failures), but the first two years, with only five and nine age-usable models, make up most of that gap. Against \"every model is average\" (10) it won in 6 of 9 years",
      [("8", "small.shrunk"), ("26", "small.raw"), ("10", "small.fleet_average"),
       ("6", "(t('shrinkage_year_ahead').mae_shrunk_small < t('shrinkage_year_ahead').mae_fleet_average_small).sum()"), ("9", "len(t('shrinkage_year_ahead'))")]),
-    ("catch", "On that basis catch is 0.51 (study: 0.76), median lead is 77 days, and the false-alarm rate is 0.021 per drive-year",
-     [("0.51", "m.policy_sim.monitoring.catch"), ("77", "m.policy_sim.monitoring.lead_median_d"), ("0.021", "m.policy_sim.monitoring.false_alarm_rate_per_drive_year")]),
-    ("policy_cheapest", "monitoring is the cheapest policy at a failure-to-planned cost ratio of 5; - at 10, \"later age + monitoring\" costs slightly less (66.3 % of the run-to-failure cost, against 66.6 % for monitoring)",
-     [("5", "5 if cheapest(5) == 'monitoring' else 0"), ("10", "10 if cheapest(10) == 'later age + monitoring' else 0"),
-      ("66.3", "100 * policy(10).set_index('policy').cost_vs_rtf['later age + monitoring']"), ("66.6", "100 * policy(10).set_index('policy').cost_vs_rtf['monitoring']")]),
+    ("catch", "On that basis catch is 0.50 (study: 0.76), median lead is 61 days, and the false-alarm rate is 0.012 per drive-year",
+     [("0.50", "m.policy_sim.monitoring.catch"), ("61", "m.policy_sim.monitoring.lead_median_d"), ("0.012", "m.policy_sim.monitoring.false_alarm_rate_per_drive_year")]),
+    ("policy_cheapest", "monitoring is the cheapest policy at a failure-to-planned cost ratio of 3 and 5, and breaks even at about 2.4; - at 10, \"later age + monitoring\" costs slightly less (61.2 % of the run-to-failure cost, against 61.6 % for monitoring)",
+     [("3", "3 if policy(3).set_index('policy').cost['monitoring'] == policy(3).cost.min() else 0"), ("5", "5 if cheapest(5) == 'monitoring' else 0"), ("2.4", "rule.rules['rule in use'].break_even_ratio"), ("10", "10 if cheapest(10) == 'later age + monitoring' else 0"),
+      ("61.2", "100 * policy(10).set_index('policy').cost_vs_rtf['later age + monitoring']"), ("61.6", "100 * policy(10).set_index('policy').cost_vs_rtf['monitoring']")]),
     ("policy_20", "age replacement plus monitoring is cheapest at 20", [("20", "20 if cheapest(20) == 'age + monitoring' else 0")]),
-    ("policy_saving", "34 % instead of 55 % at a ratio of 10", [("34", "100 * (1 - min(policy(10).cost_vs_rtf))")]),
+    ("policy_saving", "39 % instead of 55 % at a ratio of 10", [("39", "100 * (1 - min(policy(10).cost_vs_rtf))")]),
     ("silent", "The silent share is 27 % over the history", [("27", "100 * m.cm_efficacy.silent_share")]),
     ("prediction", "Median PR-AUC is 0.057 against 0.041, and prevalence is 0.0002",
      [("0.057", "pred.logistic_pr_auc.median()"), ("0.041", "pred.gbm_pr_auc.median()"), ("0.0002", "pred.prevalence.median()")]),
+    ("weights", "boosting leads in 5 of 7 years (median 0.072). Against logistic regression also trained without them it leads in 5, clearly in 3",
+     [("5", "weights.boosting_beats_published_logistic"), ("7", "weights.years"), ("5", "weights.boosting_beats_unweighted_logistic"), ("0.072", "weights.median_pr_auc.boosting_unweighted"), ("3", "weights.clear_wins")]),
+    ("weights_scores", "expected 2.2× the failure days that came", [("2.2", "weights.expected_over_observed.logistic_weighted[-1]")]),
     ("prediction_years", "Logistic regression beats gradient boosting in all seven years", [("seven", "(pred.logistic_pr_auc > pred.gbm_pr_auc).sum()")]),
     ("prediction_recall", "Median recall is 0.69 against 0.74", [("0.69", "pred.gbm_recall_at_rule_budget.median()"), ("0.74", "pred.rule_recall.median()")]),
     ("all_history", "It beat the three-year window in 2 of 7 years (median PR-AUC 0.053 against 0.057)",
@@ -110,13 +113,22 @@ CLAIMS = [
      [("1.3", "100 * (cohort.timing.excess_ratio - 1)"), ("14", "cohort.timing.window_days"), ("0.016", "cohort.timing.p_value")]),
 ]
 
+# Full-history numbers quoted on the one-year study's page.
+ONE_YEAR_CLAIMS = [
+    ("baseline_one_year", "(lower error at 1 of 16 twelve-month origins)", [("1", "base(12, 'last_year').wins"), ("16", "base(12, 'last_year').origins")]),
+]
+
 # The same, for the table that opens README.md. Its sources are the report's.
 README_CLAIMS = [
+    ("dependence", "drives that share a bad quarter leaves 14, and for drives installed together 12",
+     [("14", "dep.verdicts.p_by_quarter.wear_out"), ("12", "dep.verdicts.p_by_install_quarter.wear_out")]),
+    ("fleet_years", "widens the interval to 1.25–1.57 %", [("1.25", "dep.fleet_by_year.lo"), ("1.57", "dep.fleet_by_year.hi")]),
+    ("wdc_jackknife", "leaving out one model at a time gives 0.27–1.20", [("0.27", "dep.wdc_jackknife.lo"), ("1.20", "dep.wdc_jackknife.hi")]),
     ("fleet", "AFR **1.41 %** (1.39–1.42) over 432,708 drives, 596.0 million drive-days and 22,953 failures",
      [("1.41", "m.fleet.afr_pct"), ("1.39", "m.fleet.afr_lo"), ("1.42", "m.fleet.afr_hi"), ("432,708", "m.fleet.drives"), ("596.0", "m.fleet.drive_days / 1e6"), ("22,953", "m.fleet.failures")]),
     ("scope", "**432,708 hard drives, 49 models, 596.0 million drive-days, 22,953 failures.**",
      [("432,708", "m.fleet.drives"), ("49", "m.fleet.models"), ("596.0", "m.fleet.drive_days / 1e6"), ("22,953", "m.fleet.failures")]),
-    ("years", "from 0.94 % (2020–21) to 1.93 % (2018–19)", [("0.94", "mix.afr_pct['2020–21']"), ("1.93", "mix.afr_pct['2018–19']")]),
+    ("years", "from 0.96 % (2020–21) to 1.95 % (2018–19)", [("0.96", "years.afr_pct['2020–21']"), ("1.95", "years.afr_pct['2018–19']")]),
     ("mix", "a rise from 0.46 % in 2016–17 to 1.34 % in 2025–26", [("0.46", "mix.afr_from_age_and_model_mix_pct['2016–17']"), ("1.34", "mix.afr_from_age_and_model_mix_pct['2025–26']")]),
     ("regimes", "**19 of 28 fitted models wear out with age**; 4 have a constant hazard and 5 fail early",
      [("19", "regimes['wear-out (increasing hazard)']"), ("4", "regimes['random / constant hazard']"), ("5", "regimes['infant mortality (decreasing hazard)']"),
@@ -143,7 +155,6 @@ README_CLAIMS = [
     ("calibrated", "covers 93 % and 92 %", [("93", "100 * cal6.coverage_pi_cal"), ("92", "100 * cal12.coverage_pi_cal")]),
     ("baseline", "lower error at 4 of 17 six-month origins and 1 of 16 twelve-month ones",
      [("4", "base(6, 'last_year').wins"), ("17", "base(6, 'last_year').origins"), ("1", "base(12, 'last_year').wins"), ("16", "base(12, 'last_year').origins")]),
-    ("baseline_one_year", "(lower error at 1 of 16 twelve-month origins)", [("1", "base(12, 'last_year').wins"), ("16", "base(12, 'last_year').origins")]),
     ("baseline_frozen", "at 4 of 17 six-month origins and 1 of 16 twelve-month ones, so it is expected to lose",
      [("4", "base(6, 'last_year').wins"), ("17", "base(6, 'last_year').origins"), ("1", "base(12, 'last_year').wins"), ("16", "base(12, 'last_year').origins")]),
     ("next_year", "5,522 failures (calibrated interval 2,840–10,730), against 4,669 last year",
@@ -152,11 +163,11 @@ README_CLAIMS = [
     ("spares", "ran short in 8.5 % of windows, against 12.6 % for the forecast alone and 15.9 % for last half-year's rate",
      [("8.5", "100 * spares.mean_stockout_share['nb']"), ("12.6", "100 * spares.mean_stockout_share['poisson']"), ("15.9", "100 * spares.mean_stockout_share['rate']")]),
     ("spares_target", "met at only 5 of 17 origins", [("5", "(spares.origins - spares.origins_over_target)['nb']"), ("17", "spares.origins['nb']")]),
-    ("catch", "catches **51 %** of failures with a median warning of 77 days, at 0.021 false alarms per drive-year. 27 % of failures give no warning",
-     [("51", "100 * m.policy_sim.monitoring.catch"), ("77", "m.policy_sim.monitoring.lead_median_d"), ("0.021", "m.policy_sim.monitoring.false_alarm_rate_per_drive_year"),
+    ("catch", "catches **50 %** of failures with a median warning of 61 days, at 0.012 false alarms per drive-year. 27 % of failures give no warning",
+     [("50", "100 * m.policy_sim.monitoring.catch"), ("61", "m.policy_sim.monitoring.lead_median_d"), ("0.012", "m.policy_sim.monitoring.false_alarm_rate_per_drive_year"),
       ("27", "100 * m.cm_efficacy.silent_share")]),
-    ("policy", "costs 5 planned swaps or more, the cheapest policy includes the alarm, and at a ratio of 10 it saves 34 %",
-     [("5", "5 if 'monitoring' in cheapest(5) and 'monitoring' in cheapest(10) and 'monitoring' in cheapest(20) else 0"), ("10", "10 if 'monitoring' in cheapest(10) else 0"), ("34", "100 * (1 - min(policy(10).cost_vs_rtf))")]),
+    ("policy", "costs 3 planned swaps or more, the cheapest policy includes the alarm (it breaks even at about 2.4), and at a ratio of 10 it saves 39 %",
+     [("3", "3 if 'monitoring' in cheapest(3) and 'monitoring' in cheapest(5) and 'monitoring' in cheapest(10) and 'monitoring' in cheapest(20) else 0"), ("10", "10 if 'monitoring' in cheapest(10) else 0"), ("2.4", "rule.rules['rule in use'].break_even_ratio"), ("39", "100 * (1 - min(policy(10).cost_vs_rtf))")]),
     ("doe", "all 64 combinations of six alarm settings on nine past years", [("64", "doe.runs"), ("six", "len(doe.factors)"), ("nine", "doe.years")]),
     ("doe_pick", "the cheapest of the 64 on the six years used to pick and on the three later years",
      [("64", "64 if doe.in_use.screen_rank == 1 and doe.in_use.check_rank == 1 and doe.winner.run == doe.in_use.run else 0"), ("six", "len(doe.screen_years)"),
@@ -179,7 +190,9 @@ README_CLAIMS = [
      [("8,808", "rate.held_out.fleet.network"), ("4,669", "rate.held_out.fleet.actual"), ("4,924", "rate.held_out.fleet.last_years_rate")]),
     ("xgb_contest", "in 6 of 7 test years and logistic regression in none", [("6", "xgb.contest.years_xgboost_beats_sklearn"), ("7", "xgb.contest.years + xgb.contest.years_xgboost_beats_logistic")]),
     ("xgb_survival", "80 % of the time, against 77 % for a Cox regression and 64 % from age and maker alone",
-     [("80", "100 * xgb.survival.by_model[0].concordance"), ("77", "100 * xgb.survival.by_model[3].concordance"), ("64", "100 * xgb.survival.by_model[4].concordance")]),
+     [("80", "100 * xgb.survival.by_model[0].concordance"), ("77", "100 * xgb.survival.by_model[4].concordance"), ("64", "100 * xgb.survival.by_model[6].concordance")]),
+    ("xgb_fair", "beats the published logistic regression in 5 of 7", [("5", "xgb.contest.years_unweighted_xgboost_beats_logistic"), ("7", "xgb.contest.years")]),
+    ("xgb_blind", "it reaches 78 %", [("78", "100 * xgb.survival.by_model[1].concordance")]),
     ("prediction", "in all seven test years (median PR-AUC 0.057 against 0.041, at a prevalence of 0.0002)",
      [("seven", "(pred.logistic_pr_auc > pred.gbm_pr_auc).sum()"), ("seven", "len(pred)"), ("0.057", "pred.logistic_pr_auc.median()"), ("0.041", "pred.gbm_pr_auc.median()"), ("0.0002", "pred.prevalence.median()")]),
     ("pending", "rises from 0.23 % in 2017–18 to 2.1 % in 2025–26, so a rebuild meets more of them now than the history's average of 1.26 %",
@@ -210,7 +223,7 @@ def sources(reports: Path) -> dict:
         "m": m, "t": t, "policy": policy, "cheapest": lambda r: policy(r).sort_values("cost").policy.iloc[0],
         "meta": lambda vintage, term: meta[(meta.vintage == vintage) & (meta.term == term)].iloc[0],
         "drift": lambda h, train: drift[(drift.horizon_d == h) & (drift.train == train) & (drift.subset == "all")].set_index("study_year"),
-        "mix": t("afr_year_decomposition").set_index("label"),
+        "mix": t("afr_year_decomposition").set_index("label"), "years": t("afr_by_study_year").set_index("label"),
         "holiday": windows[windows.window == "holiday"], "cluster": windows[windows.window == "cluster"].set_index("start"),
         "regimes": m.weibull_regimes, "cohort": m.batches["install cohort"], "grid": t("cusum_grid"), "small": m.shrinkage.half_split.year_ahead.mean_mae_small,
         "six": m.forecast.rolling.summary["6"], "twelve": m.forecast.rolling.summary["12"], "cal6": m.forecast.calibrated.summary["6"], "cal12": m.forecast.calibrated.summary["12"],
@@ -221,7 +234,8 @@ def sources(reports: Path) -> dict:
         "abdesign": json.loads((ROOT / "predictions" / "ab_test_2026-09-30.json").read_text(), object_hook=Dot),
         "ages": pd.Series({band.band_lo: band.afr_pct for band in m.afr_by_age_band_fleet}),
         "base": lambda horizon, name: baseline(t("forecast_baselines_backtest"), horizon, name),
-        "hidden": t("retirement_hidden_failures"), "lse": t("lse_by_year").set_index("label"),
+        "rule": json.loads((reports / "rule_in_use.json").read_text(), object_hook=Dot), "dep": json.loads((reports / "dependence_checks.json").read_text(), object_hook=Dot),
+        "weights": json.loads((reports / "training_weights.json").read_text(), object_hook=Dot), "hidden": t("retirement_hidden_failures"), "lse": t("lse_by_year").set_index("label"),
     }
 
 
@@ -262,7 +276,8 @@ def main() -> None:
     ap.add_argument("--json", type=Path)
     a = ap.parse_args()
     names, failed = sources(a.reports), False
-    for name, claims, path in (("report", CLAIMS, ROOT / "reports" / "FULL_HISTORY.md"), ("README", README_CLAIMS, ROOT / "README.md")):
+    for name, claims, path in (("report", CLAIMS, ROOT / "reports" / "FULL_HISTORY.md"), ("README", README_CLAIMS, ROOT / "README.md"),
+                               ("one-year page", ONE_YEAR_CLAIMS, ROOT / "docs" / "one-year-study.md")):
         got = check(claims, path.read_text(), names)
         if a.json and name == "report":
             a.json.write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n")

@@ -1,0 +1,113 @@
+{
+ "freeze": "2026-09-30",
+ "link_d": 365,
+ "horizon_y": 5.0,
+ "cost_ratio": 10,
+ "rules": {
+  "rule in use": {
+   "catch": 0.5047706182198406,
+   "lead_median_d": 61.0,
+   "false_alarm_rate": 0.01166799039089744,
+   "failures_run_to_failure": 30028.666666666668,
+   "failures": 14759.666666666666,
+   "failures_avoided": 15269.000000000002,
+   "drives_swapped_run_to_failure": 30028.666666666668,
+   "drives_swapped": 52078.333333333336,
+   "break_even_ratio": 2.4440805990350816,
+   "year1_removals": 10630.333333333334,
+   "failures_by_year": [
+    2726.0,
+    2866.0,
+    2915.0,
+    3080.0,
+    3172.0
+   ],
+   "cost_vs_rtf": {
+    "2": 1.1129032258064515,
+    "3": 0.9057752221950875,
+    "5": 0.7400728193059964,
+    "10": 0.615796017139178,
+    "20": 0.5536576160557689
+   },
+   "pull_share_that_ends_the_saving": 0.8395466001072132
+  },
+  "plus reallocated growth": {
+   "catch": 0.5109136060645667,
+   "lead_median_d": 77.0,
+   "false_alarm_rate": 0.02137727899774581,
+   "failures_run_to_failure": 30028.666666666668,
+   "failures": 14460.666666666666,
+   "failures_avoided": 15568.000000000002,
+   "drives_swapped_run_to_failure": 30028.666666666668,
+   "drives_swapped": 69726.66666666667,
+   "break_even_ratio": 3.5499743062692697,
+   "year1_removals": 14318.666666666666,
+   "failures_by_year": [
+    2699.0,
+    2800.0,
+    2879.0,
+    3005.0,
+    3077.0
+   ],
+   "cost_vs_rtf": {
+    "2": 1.4017827409364383,
+    "3": 1.095042514930178,
+    "5": 0.8496503341251692,
+    "10": 0.6656061985214128,
+    "20": 0.5735841307195346
+   },
+   "pull_share_that_ends_the_saving": 0.7166695215256367
+  }
+ },
+ "backlog": {
+  "drives": 12923,
+  "by_model": {
+   "ST8000NM0055": 1972,
+   "WUH721816ALE6L4": 1281,
+   "HUH721212ALN604": 1198,
+   "MG08ACA16TA": 1102,
+   "HUH721212ALE604": 947,
+   "ST8000DM002": 919,
+   "ST12000NM0008": 877,
+   "ST16000NM001G": 858,
+   "MG07ACA14TA": 647,
+   "ST14000NM001G": 490
+  },
+  "standing_2025": 9796,
+  "failed_within_1y_2025": 0.17609228256431197,
+  "others_2025": 0.008275360485707059,
+  "break_even_2025": 5.958874633224433,
+  "by_year": {
+   "2018": 0.2956521739130435,
+   "2019": 0.19163292847503374,
+   "2020": 0.12032085561497326,
+   "2021": 0.1702127659574468,
+   "2022": 0.25495915985997664,
+   "2023": 0.23358104036955213,
+   "2024": 0.19898379566053281,
+   "2025": 0.17609228256431197
+  }
+ },
+ "huh": {
+  "drives": 9324,
+  "ever_alarmed": 1333,
+  "never_alarmed_drive_years": 8170.90212183436,
+  "first_alarm_rate": 0.04369162605020336,
+  "silent_failure_rate": 0.0025700956500119623,
+  "failures_last_year": 451,
+  "failures_last_year_alarmed_before": 0.9534368070953437,
+  "failures_last_year_alarmed_within_1y": 0.15299334811529933,
+  "new_cost_per_year": 0.06396799039089744,
+  "replace_now": 12306.187712023639,
+  "alarms_only": 4508.686301851395,
+  "alarms_only_rates_doubled": 6708.405211316302,
+  "rates_times_to_break_even": 6.500000000000005
+ },
+ "st24": {
+  "alarms": 72,
+  "failed_1y": 0.5,
+  "catch_1y": 0.1783132530120482
+ },
+ "first_alarm_failed_1y": 0.4171298440636097,
+ "caught_any_time_before": 0.6651418115279049
+}

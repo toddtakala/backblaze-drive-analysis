@@ -1,7 +1,8 @@
 """The 7-day failure model the prediction service runs, as a plain JSON file.
 
-On the full history the L2 logistic regression beats gradient boosting on PR-AUC in every one of the 7
-yearly test sets (reports/tables/prediction_by_year.csv), so the service runs the logistic model. A
+On the full history the L2 logistic regression beat gradient boosting on PR-AUC in every one of the 7
+yearly test sets (reports/tables/prediction_by_year.csv), so the service runs the logistic model. That holds only
+with the sampling weights in training: without them boosting leads in 5 of 7 (training_weights.csv). A
 logistic model is a list of numbers: it is stored as JSON, not a pickle, so a model file can be read,
 diffed and checked byte for byte, and scoring needs numpy and nothing else.
 

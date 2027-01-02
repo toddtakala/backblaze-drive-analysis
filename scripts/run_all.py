@@ -782,7 +782,8 @@ def main() -> None:
     # ------------------------------- combined policy: age replacement + condition monitoring, simulated together
     # over many years an alarm and a failure are linked only within a fixed follow-up (see monitoring_params)
     mon = policy_sim.monitoring_params(PROC / "drive_days.parquet", PROC / "drives.parquet",
-                                       follow_up_d=CM_FOLLOW_UP_D if len(YEARS) > 1 else None)
+                                       follow_up_d=CM_FOLLOW_UP_D if len(YEARS) > 1 else None,
+                                       growth=False)   # the rule in use: the designed experiment dropped the growth signal
     slots = policy_sim.build_slots(fd, FORWARD[0])
     curves = policy_sim.curves_from_life_models(life_fw)
     new_curve = policy_sim.cumhaz_piecewise(hz[hz.age_y < WARRANTY_FIG_MAX_AGE].afr.to_numpy() / 100)

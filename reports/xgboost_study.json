@@ -5,12 +5,17 @@
    "logistic": 0.056664996232305934,
    "gbm": 0.04134122081813146,
    "xgboost": 0.05026671208944399,
-   "xgboost_monotone": 0.04934129181767188
+   "xgboost_monotone": 0.04934129181767188,
+   "logistic_unweighted": 0.06029609440391356,
+   "boosting_unweighted": 0.0715528764896548,
+   "xgboost_unweighted": 0.07741890657191339
   },
   "years_xgboost_beats_logistic": 0,
   "years_xgboost_beats_sklearn": 6,
   "years_monotone_beats_plain": 2,
   "years_monotone_beats_logistic": 1,
+  "years_unweighted_xgboost_beats_logistic": 5,
+  "years_unweighted_xgboost_beats_unweighted_logistic": 4,
   "median_trees": {
    "xgboost": 380.0,
    "xgboost_monotone": 112.0
@@ -36,6 +41,9 @@
    "aft": {
     "trees": 180
    },
+   "aft_no_model": {
+    "trees": 212
+   },
    "cox": {
     "trees": 77
    },
@@ -53,6 +61,16 @@
     "pr_auc_year": 0.23191995160000567,
     "top_1pct_share_of_failures": 0.27741935483870966,
     "top_1pct_precision": 0.376720901126408,
+    "prevalence_year": 0.0135819816549363
+   },
+   {
+    "model": "XGBoost, accelerated failure time, not told the drive model",
+    "concordance": 0.7785538867559151,
+    "roc_auc_90d": 0.8217770275026802,
+    "roc_auc_364d": 0.7807399994651938,
+    "pr_auc_year": 0.22891725913754624,
+    "top_1pct_share_of_failures": 0.276036866359447,
+    "top_1pct_precision": 0.37484355444305384,
     "prevalence_year": 0.0135819816549363
    },
    {
@@ -83,6 +101,16 @@
     "pr_auc_year": 0.18239477257035597,
     "top_1pct_share_of_failures": 0.23663594470046084,
     "top_1pct_precision": 0.3213391739674593,
+    "prevalence_year": 0.0135819816549363
+   },
+   {
+    "model": "Cox regression, told the drive model",
+    "concordance": 0.7686357985268312,
+    "roc_auc_90d": 0.800045259364486,
+    "roc_auc_364d": 0.7710380485470927,
+    "pr_auc_year": 0.18467148899469663,
+    "top_1pct_share_of_failures": 0.2394009216589862,
+    "top_1pct_precision": 0.32509386733416773,
     "prevalence_year": 0.0135819816549363
    },
    {

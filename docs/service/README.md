@@ -34,10 +34,16 @@ decision record. Work stopped after M1: it runs locally and was never deployed. 
 ### Which model: logistic regression, not gradient boosting
 
 The plan was to serve gradient boosting, with logistic regression as its equal. On the full history they
-are not equal. Logistic regression has the higher PR-AUC in all 7 yearly test sets
-(`reports/tables/prediction_by_year.csv`), and on the latest split the bootstrap interval for gradient boosting
-minus logistic is −0.018 to −0.002. Gradient boosting's iteration search settles on a single tree in the three
-latest years. The service runs the logistic model; gradient boosting becomes the first challenger at the M4 gate.
+are not equal. Under the contest's rules logistic regression has the higher PR-AUC in all 7 yearly test sets
+(`reports/tables/prediction_by_year.csv`), so the service runs the logistic model.
+
+**That result doesn't hold up** (found in January 2027). The training rows are all the failures and 1 % of the healthy
+days, each of those counted 100 times. Those weights hold boosting back: its search for the number of trees settled on one
+or two in three of the seven years. Trained without them and scored the same way, boosting leads in 5 of 7 years, and in
+all 7 it catches more failing drives for the same number of flags: 61 % against 51 % in 2025–26
+(`reports/tables/training_weights.csv`). The logistic model also says too much: in 2025–26 it expected 2.2 times the
+failure days that came, and 5.3 times among its top 0.05 % of scores. So treat its probabilities as a ranking. Gradient
+boosting trained without the weights is the first challenger at the M4 gate.
 
 A logistic model is a list of numbers, so it is stored as JSON (`models/<version>/model.json`), not a pickle.
 Scoring it needs numpy and nothing else, and two fits can be compared byte for byte.

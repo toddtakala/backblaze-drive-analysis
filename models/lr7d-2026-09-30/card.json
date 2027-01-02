@@ -3,7 +3,7 @@
  "model_sha256": "ff49aebd6c38f8115bdb64121f8e16155271f01152e6e90c70eca0415a0538ca",
  "task": "probability that a drive fails within 7 days, from one day's SMART readings and their change over the previous 7 days",
  "model": "L2 logistic regression on signed-log1p, standardized features; Backblaze's SMART rule alongside",
- "why_this_model": "beats gradient boosting on PR-AUC in all 7 yearly test sets of the full history (reports/tables/prediction_by_year.csv)",
+ "why_this_model": "beat gradient boosting on PR-AUC in all 7 yearly test sets of the full history (reports/tables/prediction_by_year.csv), when both were trained with the sampling weights; trained without them, boosting leads in 5 of 7 (reports/tables/training_weights.csv) and is the first challenger",
  "training": {
   "as_of": "2026-09-30",
   "window": [

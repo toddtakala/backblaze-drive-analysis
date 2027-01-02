@@ -9,6 +9,13 @@ Code: `scripts/risk_policy_study.py` (study and figures 47 and 49), `survival.fi
 
 ![The life forecast as a replacement trigger](../reports/figures/47_risk_policy.png)
 
+> **Which SMART rule.** Here and in [the life-threshold page](life-threshold.md) "the SMART rule" means the alarm rule plus
+> growth: it also alarms on reallocated sectors that grew in the last week. The [designed experiment](alarm-doe.md) has since
+> dropped that signal, because it costs more than it saves. The rule now in use has not been scored in these three-year
+> tests. In the five-year simulation it costs 111 %, 91 %, 74 %, 62 % and 55 % of running to failure at 2, 3, 5, 10 and
+> 20:1 (`reports/rule_in_use.json`), less than the rule plus growth at every ratio, so the gains shown here at 2:1 to
+> 5:1 would shrink against it.
+
 ## Short answer
 
 Little beyond a good SMART rule, unless failures are cheap.

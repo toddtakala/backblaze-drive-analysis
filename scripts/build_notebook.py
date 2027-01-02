@@ -411,8 +411,8 @@ md("""**Findings.**
   interval, which would call for polling every 2–3 days; Section 17 measures what polling less often actually costs
   (little, because alarms persist).
 * **24 % of failures never warn** (no media error at any time before failure): 30 % for Toshiba, 28 % for Seagate,
-  22 % for WDC, 10 % for HGST. For those failure modes, condition monitoring is not an applicable RCM task; redundancy
-  and age replacement are the only levers.
+  22 % for WDC, 10 % for HGST. For those failure modes, condition monitoring is not an applicable RCM task. Over the
+  full history they don't become more common with age either, so redundancy is the defence.
 
 ### Scoring a recommended monitoring policy
 
@@ -863,8 +863,8 @@ code("""display(pd.read_csv("../reports/tables/fmea_scales.csv").pivot(index="ra
 fig("32_fmea_worksheet")
 fm = pd.read_csv("../reports/tables/fmea_worksheet.csv")
 fm[["id", "cause", "effect", "S", "F", "M", "AP", "AP_after", "RPN", "p_item", "expected_in_fleet", "monitored", "basis"]]"""),
-md("""* **Every drive-level cause is High on frequency alone.** At F5-F10 the table returns High for a severity-5 effect
-  whatever M is, so the team must act or document why the controls suffice; erasure coding is that control, holding a
+md("""* **Every drive-level cause is High.** At F8-F10 the table returns High for a severity-5 effect whatever M is; the
+  rarer causes are High because SMART misses most of them. So the team must act or document why the controls suffice; erasure coding is that control, holding a
   drive failure to S5. M shows where SMART carries the load (96 % of failures with a media-error precursor,
   HUH721212ALN604's wear-out) and where it can't (failures without a precursor 6 %, the first 3 months 32 %,
   ST24000NM002H 12 %).

@@ -1,0 +1,61 @@
+policy,year,slots,unplanned_failures,alarm_swaps_true,alarm_swaps_false,age_swaps,planned_swaps,removals_backblaze,rule,seed
+run to failure,0,365902,5521,0,0,0,0,5521,rule in use,0
+run to failure,1,365902,5758,0,0,0,0,5758,rule in use,0
+run to failure,2,365902,6019,0,0,0,0,6019,rule in use,0
+run to failure,3,365902,6313,0,0,0,0,6313,rule in use,0
+run to failure,4,365902,6302,0,0,0,0,6302,rule in use,0
+run to failure,0,365902,5477,0,0,0,0,5477,rule in use,1
+run to failure,1,365902,5784,0,0,0,0,5784,rule in use,1
+run to failure,2,365902,6068,0,0,0,0,6068,rule in use,1
+run to failure,3,365902,6275,0,0,0,0,6275,rule in use,1
+run to failure,4,365902,6538,0,0,0,0,6538,rule in use,1
+run to failure,0,365902,5554,0,0,0,0,5554,rule in use,2
+run to failure,1,365902,5838,0,0,0,0,5838,rule in use,2
+run to failure,2,365902,6004,0,0,0,0,6004,rule in use,2
+run to failure,3,365902,6279,0,0,0,0,6279,rule in use,2
+run to failure,4,365902,6356,0,0,0,0,6356,rule in use,2
+monitoring,0,365902,2743,3543,4265,0,7808,10551,rule in use,0
+monitoring,1,365902,2883,2936,4308,0,7244,10127,rule in use,0
+monitoring,2,365902,2900,3035,4234,0,7269,10169,rule in use,0
+monitoring,3,365902,3101,3100,4194,0,7294,10395,rule in use,0
+monitoring,4,365902,3130,3162,4239,0,7401,10531,rule in use,0
+monitoring,0,365902,2693,3564,4389,0,7953,10646,rule in use,1
+monitoring,1,365902,2837,2990,4284,0,7274,10111,rule in use,1
+monitoring,2,365902,2914,3094,4305,0,7399,10313,rule in use,1
+monitoring,3,365902,3099,3116,4382,0,7498,10597,rule in use,1
+monitoring,4,365902,3223,3206,4253,0,7459,10682,rule in use,1
+monitoring,0,365902,2741,3601,4352,0,7953,10694,rule in use,2
+monitoring,1,365902,2879,2914,4296,0,7210,10089,rule in use,2
+monitoring,2,365902,2932,3112,4345,0,7457,10389,rule in use,2
+monitoring,3,365902,3040,3164,4272,0,7436,10476,rule in use,2
+monitoring,4,365902,3164,3181,4120,0,7301,10465,rule in use,2
+run to failure,0,365902,5521,0,0,0,0,5521,plus reallocated growth,0
+run to failure,1,365902,5758,0,0,0,0,5758,plus reallocated growth,0
+run to failure,2,365902,6019,0,0,0,0,6019,plus reallocated growth,0
+run to failure,3,365902,6313,0,0,0,0,6313,plus reallocated growth,0
+run to failure,4,365902,6302,0,0,0,0,6302,plus reallocated growth,0
+run to failure,0,365902,5477,0,0,0,0,5477,plus reallocated growth,1
+run to failure,1,365902,5784,0,0,0,0,5784,plus reallocated growth,1
+run to failure,2,365902,6068,0,0,0,0,6068,plus reallocated growth,1
+run to failure,3,365902,6275,0,0,0,0,6275,plus reallocated growth,1
+run to failure,4,365902,6538,0,0,0,0,6538,plus reallocated growth,1
+run to failure,0,365902,5554,0,0,0,0,5554,plus reallocated growth,2
+run to failure,1,365902,5838,0,0,0,0,5838,plus reallocated growth,2
+run to failure,2,365902,6004,0,0,0,0,6004,plus reallocated growth,2
+run to failure,3,365902,6279,0,0,0,0,6279,plus reallocated growth,2
+run to failure,4,365902,6356,0,0,0,0,6356,plus reallocated growth,2
+monitoring,0,365902,2721,3644,7865,0,11509,14230,plus reallocated growth,0
+monitoring,1,365902,2814,2965,7694,0,10659,13473,plus reallocated growth,0
+monitoring,2,365902,2875,3061,7811,0,10872,13747,plus reallocated growth,0
+monitoring,3,365902,2990,3139,7781,0,10920,13910,plus reallocated growth,0
+monitoring,4,365902,3063,3171,7774,0,10945,14008,plus reallocated growth,0
+monitoring,0,365902,2664,3724,7921,0,11645,14309,plus reallocated growth,1
+monitoring,1,365902,2778,2982,7896,0,10878,13656,plus reallocated growth,1
+monitoring,2,365902,2886,3048,7908,0,10956,13842,plus reallocated growth,1
+monitoring,3,365902,3021,3108,7875,0,10983,14004,plus reallocated growth,1
+monitoring,4,365902,3115,3293,7773,0,11066,14181,plus reallocated growth,1
+monitoring,0,365902,2712,3744,7961,0,11705,14417,plus reallocated growth,2
+monitoring,1,365902,2808,2933,7892,0,10825,13633,plus reallocated growth,2
+monitoring,2,365902,2876,3085,7594,0,10679,13555,plus reallocated growth,2
+monitoring,3,365902,3005,3186,7785,0,10971,13976,plus reallocated growth,2
+monitoring,4,365902,3054,3219,7966,0,11185,14239,plus reallocated growth,2

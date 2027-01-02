@@ -15,6 +15,9 @@ bootstrap_refit}.json` and the matching `reports/tables/*.csv`.
 
 ![The life rule against the 30-day decision rule](../reports/figures/50_life_threshold.png)
 
+> "The SMART rule" on this page is the alarm rule plus growth, not the rule now in use. See [the note on the
+> risk-policy page](risk-policy.md).
+
 ## Short answer
 
 The rule sets the threshold right, but only on a calibrated model, and the calibrated model ranks drives less well.

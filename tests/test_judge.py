@@ -36,7 +36,7 @@ def test_labeling_page(tmp_path):
     url = f"http://127.0.0.1:{s.server_port}"
     try:
         got = call(url + "/data")
-        assert all(set(c) == {"id", "text", "evidence"} for c in got["data"]["claims"]) and len(got["data"]["glossary"]) == 14
+        assert all(set(c) == {"id", "text", "evidence"} for c in got["data"]["claims"]) and len(got["data"]["glossary"]) == 25
         call(url + "/label", {"id": 7, "label": "supported", "note": "ok"})
         call(url + "/label", {"id": 7, "label": "can't tell"})
         assert json.loads((tmp_path / "labels.json").read_text()) == {"7": {"label": "can't tell", "note": "", "text": next(c["text"] for c in DATA["claims"] if c["id"] == 7)}}

@@ -18,4 +18,16 @@ Each definition was read from the code (`prep.py`, `alarms.py`, `retire.py`, `co
 | **Install cohort (batch)** | Same model, same datacenter, same estimated month of installation. | A stand-in. Backblaze publishes no batch numbers. |
 | **Silent failure** | No media error (reallocated, pending or uncorrectable sectors) was reported on any day before the failure. | In the failure-cluster section it means none in the last 150 days. |
 | **Alarm** | A drive meets a stated SMART rule. | The rule differs by section, so the text must say which. |
+| **The alarm rule (rule in use)** | Alarm on a pending sector, an offline-uncorrectable sector or a reported uncorrectable error. | The action plan uses this one. |
+| **The alarm rule plus growth** | The same, or reallocated sectors that grew in the last week. | It was recommended first, and dropped after the designed experiment. Older sections and the trigger comparisons use it. |
+| **Pending sector** | A sector the drive failed to read and has not yet rewritten (SMART 197). | Reading it fails until it is rewritten. |
+| **Catch** | The share of failures with an alarm beforehand. | It depends on the rule and on how far back an alarm counts: a year, or any time before. |
+| **Planned swap** | A drive replaced on purpose while it still works. | It is the unit of cost: "62 % of the cost" means of the cost counted in planned swaps, not dollars. |
+| **Cost ratio** | What an unplanned failure costs, in planned swaps (Cf/Cp). | Assumed, usually 10. Nobody has measured it for this fleet. |
+| **Run to failure** | Replace a drive only when it fails. | The baseline that policies are compared with. |
+| **B10 life** | The age by which 10 % of drives have failed. | Beyond the oldest drive seen, it is a projection. |
+| **RED limit** | The 98th percentile of a model's own counter readings. | This study's limit, not the drive maker's threshold. |
+| **Tome** | A group of 20 drives, one from each pod of a vault, that hold one set of data. | The unit that loses data. |
+| **Pod, vault** | A pod is a chassis of drives; a vault is 20 pods. | |
+| **17+3** | Data spread over 17 drives with 3 more for parity, so any 3 can be lost. | A fourth loss, or an unreadable sector with 3 down, loses data. |
 | **Study year** | October to September, named for both years (2025–26). | Not a calendar year. |

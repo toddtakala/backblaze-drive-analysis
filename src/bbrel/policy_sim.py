@@ -57,9 +57,32 @@ class MonitoringParams:
     caught: int
 
 
-def monitoring_params(drive_days, drives, follow_up_d: int | None = None) -> MonitoringParams:
-    """The recommended policy's alarm, per drive: pending or offline-uncorrectable sectors > 0, Seagate's
-    reported-uncorrectable > 0, or reallocated sectors grown within 7 days (alarms.py, policy_high_medium_media).
+def first_alarms(drive_days, drives, growth: bool = True) -> pd.DataFrame:
+    """One row per drive with its first alarm day: pending or offline-uncorrectable sectors > 0, reported-uncorrectable > 0
+    and, with `growth`, reallocated sectors grown within 7 days (alarms.py, policy_high_medium_media). Without `growth`
+    it is the rule in use, which the designed experiment (docs/alarm-doe.md) found cheaper."""
+    con = duckdb.connect()
+    con.execute(f"SET memory_limit='{DUCKDB_MEMORY}'; SET threads={DUCKDB_THREADS};")
+    d = con.execute(f"""
+        WITH f AS (SELECT serial_number, model, event, last_date, (first_date - DATE '1970-01-01')::INT AS fd,
+                          (last_date - DATE '1970-01-01')::INT AS ld, drive_days FROM '{drives}'),
+        x AS (
+          SELECT d.serial_number, (d.date - DATE '1970-01-01')::INT AS day,
+                 (coalesce(d.pending_sectors, 0) + coalesce(d.offline_uncorrectable, 0) > 0)
+                 OR (coalesce(d.reported_uncorrectable, 0) > 0)
+                 OR ({str(growth).lower()} AND coalesce(d.reallocated_sectors, 0) > min(coalesce(d.reallocated_sectors, 0)) OVER w) AS alarm
+          FROM '{drive_days}' d JOIN f USING (serial_number)
+          WHERE d.date <= f.last_date
+          WINDOW w AS (PARTITION BY d.serial_number ORDER BY d.date
+                       RANGE BETWEEN INTERVAL 7 DAYS PRECEDING AND CURRENT ROW)),
+        a AS (SELECT serial_number, min(day) FILTER (WHERE alarm) AS first_alarm FROM x GROUP BY 1)
+        SELECT f.* EXCLUDE (last_date), a.first_alarm FROM f LEFT JOIN a USING (serial_number)""").df()
+    con.close()
+    return d
+
+
+def monitoring_params(drive_days, drives, follow_up_d: int | None = None, growth: bool = True) -> MonitoringParams:
+    """An alarm rule's catch, lead times and false-alarm rate (first_alarms defines the rule).
 
     Without follow_up_d (the one-year study): catch = failures with an alarm before their failure day; lead =
     failure day minus first alarm, for alarms first seen after the drive entered the data; false-alarm rate = first
@@ -70,23 +93,7 @@ def monitoring_params(drive_days, drives, follow_up_d: int | None = None) -> Mon
     failures whose first alarm came at most follow_up_d days before; a false alarm = a first alarm not followed by
     failure within follow_up_d days, counted only for alarms raised at least follow_up_d days before the end of the
     data (the outcome is known), per drive-year at risk before that date."""
-    con = duckdb.connect()
-    con.execute(f"SET memory_limit='{DUCKDB_MEMORY}'; SET threads={DUCKDB_THREADS};")
-    d = con.execute(f"""
-        WITH f AS (SELECT serial_number, event, last_date, (first_date - DATE '1970-01-01')::INT AS fd,
-                          (last_date - DATE '1970-01-01')::INT AS ld, drive_days FROM '{drives}'),
-        x AS (
-          SELECT d.serial_number, (d.date - DATE '1970-01-01')::INT AS day,
-                 (coalesce(d.pending_sectors, 0) + coalesce(d.offline_uncorrectable, 0) > 0)
-                 OR (coalesce(d.reported_uncorrectable, 0) > 0)
-                 OR (coalesce(d.reallocated_sectors, 0) > min(coalesce(d.reallocated_sectors, 0)) OVER w) AS alarm
-          FROM '{drive_days}' d JOIN f USING (serial_number)
-          WHERE d.date <= f.last_date
-          WINDOW w AS (PARTITION BY d.serial_number ORDER BY d.date
-                       RANGE BETWEEN INTERVAL 7 DAYS PRECEDING AND CURRENT ROW)),
-        a AS (SELECT serial_number, min(day) FILTER (WHERE alarm) AS first_alarm FROM x GROUP BY 1)
-        SELECT f.* EXCLUDE (last_date), a.first_alarm FROM f LEFT JOIN a USING (serial_number)""").df()
-    con.close()
+    d = first_alarms(drive_days, drives, growth)
     return params_from_alarms(d.event.astype(bool).to_numpy(), d.fd.to_numpy(), d.ld.to_numpy(),
                               d.drive_days.to_numpy(), d.first_alarm.to_numpy(dtype=float), follow_up_d)
 

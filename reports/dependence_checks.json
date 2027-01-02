@@ -1,0 +1,31 @@
+{
+ "models": 28,
+ "verdicts": {
+  "p_independent": {
+   "wear_out": 19,
+   "early_failure": 5
+  },
+  "p_by_quarter": {
+   "wear_out": 14,
+   "early_failure": 3
+  },
+  "p_by_install_quarter": {
+   "wear_out": 12,
+   "early_failure": 3
+  }
+ },
+ "wdc_jackknife": {
+  "irr": 0.569636182604905,
+  "lo": 0.26981870773732725,
+  "hi": 1.2026051983340618,
+  "p": 0.13652685103820206,
+  "models": 49,
+  "wdc_models": 6
+ },
+ "fleet_by_year": {
+  "afr_pct": 1.4093837185125153,
+  "lo": 1.2494778507519346,
+  "hi": 1.5692895862730958,
+  "years": 10
+ }
+}
