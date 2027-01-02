@@ -70,7 +70,7 @@ def merge() -> None:
     """Fold each slotless stint into the same drive's slotted stint at the same pod nearest in time."""
     c = con()
     c.execute(f"""COPY (
-    WITH raw AS (SELECT * FROM '{location.STINTS}'),
+    WITH raw AS (SELECT * FROM '{location.source('stints.parquet')}'),
     slotted AS (SELECT row_number() OVER () AS id, * FROM raw WHERE slot IS NOT NULL),
     nul AS (SELECT * FROM raw WHERE slot IS NULL),
     m AS (SELECT n.*, t.id, row_number() OVER (PARTITION BY n.serial_number, n.vault_id, n.pod_id, n.first_day
@@ -82,7 +82,7 @@ def merge() -> None:
            s."days" + coalesce(a.d, 0) AS ndays, coalesce(least(s.fail_day, a.fd), s.fail_day, a.fd) AS fail_day,
            CASE WHEN s.first_poh > 0 AND s.first_poh < 15 * 8766 THEN s.first_poh / 8766 END AS age0
     FROM slotted s LEFT JOIN agg a USING (id)) TO '{MERGED}' (FORMAT parquet, COMPRESSION zstd)""")
-    raw = c.execute(f"SELECT count(*) FILTER (WHERE fail_day IS NOT NULL) FROM '{location.STINTS}'").fetchone()[0]
+    raw = c.execute(f"SELECT count(*) FILTER (WHERE fail_day IS NOT NULL) FROM '{location.source('stints.parquet')}'").fetchone()[0]
     kept = c.execute(f"SELECT count(*) FILTER (WHERE fail_day IS NOT NULL) FROM '{MERGED}'").fetchone()[0]
     print(f"merged: {kept:,} of {raw:,} failures keep a slot", flush=True)
 
@@ -258,7 +258,7 @@ def pod_events(s: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
                                  weekend=("dow", lambda x: (x >= 5).mean())).reset_index()
     sizes = f.drop_duplicates(["vault_id", "pod_id", "fail_day"]).k_pod.value_counts().sort_index()
     # independence: pod-days x C(drives, 2) x daily failure probability squared
-    pd_ = con().sql(f"SELECT drives FROM '{location.POD_DAYS}'").df().drives.to_numpy(float)
+    pd_ = con().sql(f"SELECT drives FROM '{location.source('pod_days.parquet')}'").df().drives.to_numpy(float)
     p_day = len(f) / s.ndays.sum()
     exp_pairs = float((pd_ * (pd_ - 1) / 2).sum() * p_day ** 2)
     obs_pairs = int(sum(k * (k - 1) / 2 * v for k, v in sizes.items()))

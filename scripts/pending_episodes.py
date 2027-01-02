@@ -38,8 +38,8 @@ import statsmodels.api as sm
 
 from bbrel import alarms, lse, timeline
 from bbrel.cm_efficacy import km_cdf
+from bbrel.paths import DATA as PROC
 
-PROC = Path("data/processed")
 TABLES = Path("reports/tables")
 OUT = Path("reports/pending_episodes.json")
 METRICS = Path("reports/metrics.json")

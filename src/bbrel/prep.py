@@ -75,7 +75,7 @@ def connect() -> duckdb.DuckDBPyConnection:
 
 def build(daily: Path, out_dir: Path, scope: str = f"capacity_bytes >= {MIN_DATA_HDD_BYTES}",
           age_tolerance_d: float = AGE_TOLERANCE_D) -> None:
-    """scope: the SQL filter on drive-days (default: data HDDs; bbrel.ssd passes its boot-drive scope).
+    """scope: the SQL filter on drive-days (default: data HDDs).
     age_tolerance_d: 0 gives the rule used before December 2026, which forecasts frozen under it are scored with."""
     con = connect()
     out_dir.mkdir(parents=True, exist_ok=True)

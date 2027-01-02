@@ -28,8 +28,8 @@ from sklearn.metrics import average_precision_score
 from sklearn.preprocessing import StandardScaler
 
 from bbrel import predict as P
+from bbrel.paths import DATA as PROC
 
-PROC = Path(os.environ.get("BBREL_DATA", "data/processed"))
 TABLES, OUT = Path("reports/tables"), Path("reports/training_weights.json")
 PARTS = Path(os.environ.get("BBREL_PARTS", "reports/tables/_training_weights"))
 YEARS, NEG_WEIGHT, BUDGET, BOOT, TOP = range(2019, 2026), 100.0, 0.0065, 200, 0.0005

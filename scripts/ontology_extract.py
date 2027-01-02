@@ -16,7 +16,7 @@ import pandas as pd
 sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).resolve().parents[1] / "src")]
 from location_study import MERGED, rekey  # noqa: E402
 
-from bbrel.paths import TABLES  # noqa: E402
+from bbrel.paths import DATA, TABLES  # noqa: E402
 
 KEY = ["vault_id", "pod_id", "slot"]
 READINGS = ["reallocated_sectors", "reported_uncorrectable", "pending_sectors", "offline_uncorrectable"]
@@ -40,7 +40,7 @@ def main() -> None:
     stays = slot_stays(rekey(pd.read_parquet(MERGED)), bad)
     assert stays.fail_day.notna().sum() == bad.O.sum(), "the stays don't hold the failures the location study counted"
     stays.to_csv(TABLES / "ontology_slot_stays.csv", index=False, date_format="%Y-%m-%d")
-    readings_by_maker("data/processed/drive_days.parquet", "data/processed/drives.parquet").to_csv(
+    readings_by_maker(str(DATA / "drive_days.parquet"), str(DATA / "drives.parquet")).to_csv(
         TABLES / "smart_readings_by_maker.csv", index=False)
     print(f"{len(stays)} stays in {len(bad)} slots")
 

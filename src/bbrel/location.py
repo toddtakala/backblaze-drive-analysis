@@ -33,6 +33,12 @@ STINTS = OUT / "stints.parquet"
 POD_DAYS = OUT / "pod_days.parquet"
 
 
+def source(name: str) -> Path:
+    """stints.parquet or pod_days.parquet: the data engineering project's, or this module's own where the data predate the contract."""
+    from .paths import DATA
+    return DATA / name if (DATA / name).exists() else OUT / name
+
+
 def load_archive(zip_path: Path, out_dir: Path = OUT, memory: str = "16GB", threads: int = 6) -> dict:
     name = zip_path.stem
     t0 = time.time()

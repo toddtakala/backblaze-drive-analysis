@@ -30,8 +30,8 @@ import pandas as pd
 import statsmodels.api as sm
 
 from bbrel import alarms, cm_efficacy, fmea, timeline
+from bbrel.paths import DATA as PROC
 
-PROC = Path("data/processed")
 TABLES = Path("reports/tables")
 OUT = Path("reports/alarm_drift.json")
 LEAD = 7

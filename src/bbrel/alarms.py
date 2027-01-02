@@ -44,6 +44,12 @@ PCTS = (0.90, 0.98)
 LEAD_CAP = 365  # lead time = first alarm within this many days before the failure, so leads compare across years
 
 
+# The alarm rule in use: any unreadable sector or uncorrectable error. The data contract states the same rule, and bbrel.contract checks that both
+# projects get the same drives from it.
+RULE_IN_USE = ("(coalesce(pending_sectors, 0) + coalesce(offline_uncorrectable, 0) > 0 "
+               "OR coalesce(reported_uncorrectable, 0) > 0)")
+
+
 def connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
     con.execute(f"SET memory_limit='{DUCKDB_MEMORY}'; SET threads={DUCKDB_THREADS}; SET preserve_insertion_order=false")

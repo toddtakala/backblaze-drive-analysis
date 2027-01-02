@@ -1,0 +1,160 @@
+{
+ "version": 1,
+ "owner": "backblaze-data-engineering",
+ "reader": "backblaze-reliability",
+ "change": "Change this file here first, raise the version, then copy it to the reader as src/bbrel/data_contract.json. The reader refuses files made under any other copy.",
+ "rules": {
+  "data_drive": "capacity_bytes >= 4e12, by each model's usual capacity; boot drives and SSDs are never sent",
+  "models": "drive_days, drives, daily_counts and alarm_history: models that report in the latest quarter, with their whole history. stints and pod_days: every data drive model",
+  "drive": "serial_number is unique per drive; where two drives share a serial number, both are named serial|model",
+  "life": "drives: a drive's record ends at its first failure",
+  "alarm": "pending_sectors + offline_uncorrectable > 0 or reported_uncorrectable > 0",
+  "maker": [
+   "HGST",
+   "Seagate",
+   "Toshiba",
+   "WDC"
+  ],
+  "other_makers": "data drives of any maker not listed under maker are left out of every file, and export.json names them under left_out with their drives, drive days and failures"
+ },
+ "files": {
+  "drive_days": {
+   "key": [
+    "date",
+    "serial_number"
+   ],
+   "columns": {
+    "date": "date",
+    "serial_number": "string",
+    "model": "string",
+    "capacity_bytes": "bigint",
+    "failure": "boolean",
+    "datacenter": "string",
+    "reallocated_sectors": "double",
+    "power_on_hours": "double",
+    "power_cycle_count": "double",
+    "reported_uncorrectable": "double",
+    "command_timeout": "double",
+    "load_cycle_count": "double",
+    "temperature_c": "double",
+    "pending_sectors": "double",
+    "offline_uncorrectable": "double",
+    "udma_crc_errors": "double",
+    "lbas_written": "double",
+    "lbas_read": "double"
+   }
+  },
+  "drives": {
+   "key": [
+    "serial_number"
+   ],
+   "columns": {
+    "serial_number": "string",
+    "model": "string",
+    "manufacturer": "string",
+    "capacity_tb": "double",
+    "datacenter": "string",
+    "first_date": "date",
+    "last_date": "date",
+    "drive_days": "bigint",
+    "event": "boolean",
+    "mean_temp_c": "double",
+    "had_reset": "boolean",
+    "exit_age_d": "double",
+    "age_ok": "boolean",
+    "entry_age_d": "double"
+   }
+  },
+  "daily_counts": {
+   "key": [
+    "date",
+    "model"
+   ],
+   "columns": {
+    "date": "date",
+    "manufacturer": "string",
+    "model": "string",
+    "drives": "bigint",
+    "failures": "double"
+   }
+  },
+  "alarm_history": {
+   "key": [
+    "as_of",
+    "serial_number"
+   ],
+   "columns": {
+    "serial_number": "string",
+    "model": "string",
+    "manufacturer": "string",
+    "capacity_tb": "double",
+    "as_of": "date",
+    "alarm_on": "boolean",
+    "reason": "string",
+    "first_alarm_on": "date",
+    "days_since_first_alarm": "int",
+    "alarm_since": "date",
+    "pending_sectors": "bigint",
+    "offline_uncorrectable_sectors": "bigint",
+    "uncorrectable_errors": "bigint",
+    "reallocated_sectors": "bigint",
+    "command_timeouts": "bigint",
+    "crc_errors": "bigint",
+    "power_on_hours": "bigint",
+    "pending_grew_30_days": "bigint",
+    "pending_grew_90_days": "bigint",
+    "uncorrectable_grew_30_days": "bigint",
+    "uncorrectable_grew_90_days": "bigint",
+    "reallocated_grew_30_days": "bigint",
+    "reallocated_grew_90_days": "bigint",
+    "failed_on": "date"
+   }
+  },
+  "stints": {
+   "key": [
+    "serial_number",
+    "model",
+    "vault_id",
+    "pod_id",
+    "slot"
+   ],
+   "columns": {
+    "serial_number": "string",
+    "model": "string",
+    "vault_id": "int",
+    "pod_id": "int",
+    "slot": "int",
+    "capacity_bytes": "bigint",
+    "datacenter": "string",
+    "cluster_id": "int",
+    "first_day": "date",
+    "last_day": "date",
+    "days": "double",
+    "fail_day": "date",
+    "first_poh": "double"
+   },
+   "may_be_empty": [
+    "slot"
+   ]
+  },
+  "pod_days": {
+   "key": [
+    "date",
+    "datacenter",
+    "vault_id",
+    "pod_id"
+   ],
+   "columns": {
+    "date": "date",
+    "datacenter": "string",
+    "vault_id": "int",
+    "pod_id": "int",
+    "drives": "bigint",
+    "failures": "bigint"
+   },
+   "may_be_empty": [
+    "datacenter"
+   ]
+  }
+ }
+}

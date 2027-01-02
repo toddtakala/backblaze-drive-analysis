@@ -21,8 +21,9 @@ import pandas as pd
 from bbrel import alarms, cm_efficacy, leakage, predict, timeline
 from bbrel import service_model as sm
 from bbrel.plots import NEUTRAL, SERIES, TEXT_2, plain_log_ticks, save, setup
+from bbrel.paths import DATA as PROC
 
-PROC, TABLES = Path("data/processed"), Path("reports/tables")
+TABLES = Path("reports/tables")
 COLS = ["date", "serial_number", "model", "manufacturer"] + sm.BASE + ["label", "fail_date", "weight"]
 FIRST_YEAR = 2019            # as the yearly prediction tests (run_all.PREDICT_FIRST_YEAR)
 

@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from bbrel import spc
+from bbrel.paths import DATA
 
 TABLES = Path("reports/tables")
 
@@ -55,7 +56,7 @@ def main() -> None:
     ly = full["last_year"]
     check("last year is the study's year", ly["dates"] == [lo, hi], f"{ly['dates']} vs {[lo, hi]}")
     sd = pd.read_parquet(a.study_daily)
-    fd = pd.read_parquet("data/processed/daily_counts.parquet")
+    fd = pd.read_parquet(DATA / "daily_counts.parquet")
     kept = set(fd.model)
     gone = sd[~sd.model.isin(kept)].groupby("model").agg(drive_days=("drives", "sum"), failures=("failures", "sum"),
                                                           last_seen=("date", "max"))

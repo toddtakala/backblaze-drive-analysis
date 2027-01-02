@@ -22,8 +22,8 @@ import pandas as pd
 
 from bbrel import service_model as sm
 from bbrel.ingest import SMART_RAW
+from bbrel.paths import DATA as PROC
 
-PROC = Path("data/processed")
 OUT = Path("service/tests/fixtures/skew_cases.json")
 WINDOW = ("2025-10-01", "2026-09-30")
 SEED = 7

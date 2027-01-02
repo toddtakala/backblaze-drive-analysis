@@ -50,8 +50,8 @@ import pandas as pd
 import statsmodels.api as sm
 
 from bbrel import alarms, lse, timeline
+from bbrel.paths import DATA as PROC
 
-PROC = Path("data/processed")
 TABLES = Path("reports/tables")
 OUT = Path("reports/lse_projection.json")
 DEADLINE = Path("reports/pending_deadline.json")

@@ -120,6 +120,11 @@ ONE_YEAR_CLAIMS = [
 
 # The same, for the table that opens README.md. Its sources are the report's.
 README_CLAIMS = [
+    ("backlog", "leaves out the 12,896 drives", [("12,896", "rule.backlog.drives")]),
+    ("alert_budget", "held 62 % of a year's failures in the median of seven test years, against 45 % for alarmed drives in random order",
+     [("62", "100 * budget('boosting, no weights')"), ("45", "100 * budget('alarm rule, random order')"), ("seven", "len(t('alarm_triage_budget').study_year.unique())")]),
+    ("alarm_order", "the riskiest quarter held 55 % of the next year's failures", [("55", "100 * triage.ranking_mean.boosting.first_25pct")]),
+    ("bayes_dropped", "better in 3 of 5 years, where 4 were needed", [("3", "triage.bayes_rule.log_loss_wins"), ("5", "triage.bayes_rule.years")]),
     ("dependence", "drives that share a bad quarter leaves 14, and for drives installed together 12",
      [("14", "dep.verdicts.p_by_quarter.wear_out"), ("12", "dep.verdicts.p_by_install_quarter.wear_out")]),
     ("fleet_years", "widens the interval to 1.25–1.57 %", [("1.25", "dep.fleet_by_year.lo"), ("1.57", "dep.fleet_by_year.hi")]),
@@ -234,6 +239,8 @@ def sources(reports: Path) -> dict:
         "abdesign": json.loads((ROOT / "predictions" / "ab_test_2026-09-30.json").read_text(), object_hook=Dot),
         "ages": pd.Series({band.band_lo: band.afr_pct for band in m.afr_by_age_band_fleet}),
         "base": lambda horizon, name: baseline(t("forecast_baselines_backtest"), horizon, name),
+        "triage": json.loads((reports / "alarm_triage.json").read_text(), object_hook=Dot),
+        "budget": lambda name: t("alarm_triage_budget").query("per_day == 20 and model == @name").new_failures_caught.median(),
         "rule": json.loads((reports / "rule_in_use.json").read_text(), object_hook=Dot), "dep": json.loads((reports / "dependence_checks.json").read_text(), object_hook=Dot),
         "weights": json.loads((reports / "training_weights.json").read_text(), object_hook=Dot), "hidden": t("retirement_hidden_failures"), "lse": t("lse_by_year").set_index("label"),
     }

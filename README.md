@@ -11,7 +11,7 @@ learning and maintenance simulation.
 - **Check the forecasts:** [the scoreboard](predictions/SCOREBOARD.md) lists failure forecasts frozen before the data
   was published, next to simple baselines
 - **Go deeper:** [survival models](docs/survival-model.md), [deep learning on SMART
-  sequences](docs/sequence-model.md), [replacement policy](docs/risk-policy.md), [SSDs](docs/ssd.md) and
+  sequences](docs/sequence-model.md), [replacement policy](docs/risk-policy.md) and
   [drive location](docs/location.md)
 
 **Run the tests** (Python 3.12, no data download needed):
@@ -246,9 +246,28 @@ Each of these issues was found by inspecting the data, and each would have produ
 its figures, tables and caveats. All tables are in [`reports/tables`](reports/tables) and all figures in
 [`reports/figures`](reports/figures).
 
-## Reproduce
+## Where the data come from
+
+New runs read the files that the [data engineering project](https://github.com/toddtakala/backblaze-drive-data-engineering) exports, and only those. `src/bbrel/data_contract.json` is a copy of the contract both projects hold: the
+files, their columns and types, and the rules behind the words. `bbrel.paths.DATA` is the only door to the data, and it stops if the files were made
+under another contract, were changed since, or if this study's alarm rule finds another number of drives in them than the pipeline did:
 
 ```bash
+BBREL_DATA=<export folder> .venv/bin/python scripts/run_all.py
+.venv/bin/python -m bbrel.contract <export folder>      # the check alone, with every file's checksum
+```
+
+Only hard drives of 4 TB or more, from the four makers the contract names, are analyzed. Drives of any other maker are left out and named when the data are opened. So far that is one drive, which reported for 7 days and didn't fail.
+
+The published results were made from an earlier export. The first export under the contract has exactly the same values in its daily readings, drives and daily counts, so nothing had to be run
+again. The forecasts frozen in 2026 and the slot histories came from this study's own loader: to score or repeat those, set `BBREL_BEFORE_CONTRACT=1`.
+
+## Reproduce
+
+The one-year study, from Backblaze's own files:
+
+```bash
+export BBREL_BEFORE_CONTRACT=1          # these files don't come from the data engineering project
 python3.12 -m venv .venv && .venv/bin/pip install -e ".[notebook,test]"   # Python 3.11 to 3.14; pandas 2 crashes on 3.15
 # download the quarterly Drive Stats zips from https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data
 # and unzip each to data/data_Q<n>_<year>/ (this run: Q4 2025, Q1 2026, Q2 2026, Q3 2026)
@@ -269,6 +288,11 @@ Four checks added after the expert reviews of January 2027: `scripts/rule_in_use
 growth in the alarm rule, and the alarms already standing), `scripts/dependence_checks.py` (wear-out, brand and fleet rates
 with grouped drives), `scripts/training_weights.py` (the prediction contest without training weights) and
 `scripts/check_figures.py` (figures 96 and 97, from the saved tables). Each file's first lines say how to run it.
+
+Two tests borrowed from fraud detection are in `scripts/alarm_triage.py`, with figures 98 and 99 from `scripts/triage_figures.py`. A list of 20 new
+drives a day, ranked by the unweighted boosting model, held 62 % of a year's failures in the median of seven test years, against 45 % for alarmed
+drives in random order. Of the drives whose alarm is already on, the riskiest quarter held 55 % of the next year's failures. A hierarchical Bayesian
+ranking missed the bar set for it beforehand (better in 3 of 5 years, where 4 were needed) and was dropped.
 
 `BBREL_THEME=dark BBREL_FIG_DIR=<dir> python scripts/run_all.py` renders the figures for a dark page.
 
@@ -327,7 +351,7 @@ the 6–12-month post-alarm hazard constant for up to five years; the warning ti
 extrapolated up to five years past the oldest observed drive.
 The replacement-interval economics depend on an assumed cost ratio Cf/Cp, so the results
 include a sensitivity sweep across ratios. One ratio is used for every capacity, the horizon is five years, and the cost of
-setting a policy up (people, tools, spare capacity) is not counted. The simulation also leaves out the 12,923 drives that
+setting a policy up (people, tools, spare capacity) is not counted. The simulation also leaves out the 12,896 drives that
 already have a standing alarm; `reports/rule_in_use.json` prices them separately.
 Significance tests that treat each drive as independent are too sure of themselves, because drives share purchases and bad
 quarters; `reports/dependence_checks.json` repeats the main ones by group. The prediction service still uses the published

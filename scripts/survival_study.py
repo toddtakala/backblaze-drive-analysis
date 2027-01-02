@@ -33,8 +33,9 @@ from lifelines import CoxTimeVaryingFitter
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from bbrel import survival as sv
+from bbrel.paths import DATA
 
-DAILY, DRIVES = "data/processed/drive_days.parquet", "data/processed/drives.parquet"
+DAILY, DRIVES = str(DATA / "drive_days.parquet"), str(DATA / "drives.parquet")
 CACHE, TABLES = Path("data/survival"), Path("reports/tables")
 TRAIN = ("2022-10-01", "2025-09-30")
 TEST_END = "2026-09-30"

@@ -1,0 +1,660 @@
+{
+ "bayes_rule": {
+  "log_loss_wins": 3,
+  "years": 5,
+  "first_quarter_bayes": 0.5135770878020315,
+  "first_quarter_logistic": 0.5036049235462015,
+  "kept": false
+ },
+ "boosting_beats_logistic_years": 5,
+ "by_year": [
+  {
+   "y": 2021,
+   "tau": 0.4425646902143802,
+   "logistic_minus_bayes": 0.007838951241596398,
+   "lb": [
+    0.004722790033602602,
+    0.011119053064893197
+   ],
+   "logistic_minus_boosting": 0.015870525533341253,
+   "lg": [
+    0.0025410090450436705,
+    0.0291591923672243
+   ],
+   "median_interval_width": 0.09478570967912672,
+   "models": 23
+  },
+  {
+   "y": 2022,
+   "tau": 0.4548788113579499,
+   "logistic_minus_bayes": 0.02426334676749395,
+   "lb": [
+    0.020734655126141036,
+    0.027619366417863372
+   ],
+   "logistic_minus_boosting": 0.0437022481729431,
+   "lg": [
+    0.03369049486416842,
+    0.05403100138462367
+   ],
+   "median_interval_width": 0.08557307571172712,
+   "models": 27
+  },
+  {
+   "y": 2023,
+   "tau": 0.672881614887257,
+   "logistic_minus_bayes": -0.011457957972602042,
+   "lb": [
+    -0.016298087416124575,
+    -0.006829292887413837
+   ],
+   "logistic_minus_boosting": 0.005159322297379494,
+   "lg": [
+    -0.003427724360510576,
+    0.013033987951086264
+   ],
+   "median_interval_width": 0.0850333213806152,
+   "models": 30
+  },
+  {
+   "y": 2024,
+   "tau": 0.48266346570620583,
+   "logistic_minus_bayes": -0.0022440929960179335,
+   "lb": [
+    -0.004268765819027378,
+    -0.00021858118651724555
+   ],
+   "logistic_minus_boosting": 0.0037158272744145853,
+   "lg": [
+    -0.001119555293732807,
+    0.008564877871752613
+   ],
+   "median_interval_width": 0.07302065454423427,
+   "models": 33
+  },
+  {
+   "y": 2025,
+   "tau": 0.3754072722466121,
+   "logistic_minus_bayes": 0.0023298237426949853,
+   "lb": [
+    0.0010343262123008166,
+    0.0036394982343698544
+   ],
+   "logistic_minus_boosting": 0.017020038473999438,
+   "lg": [
+    0.013490774205413215,
+    0.020611989064958928
+   ],
+   "median_interval_width": 0.04944838695228097,
+   "models": 36
+  }
+ ],
+ "ranking_mean": {
+  "Bayesian, by drive model": {
+   "drives": 5466.2,
+   "failed": 1106.2,
+   "roc_auc": 0.7353941361242103,
+   "first_10pct": 0.26055447344075794,
+   "first_25pct": 0.5135770878020315,
+   "first_50pct": 0.7723188752939585,
+   "log_loss": 0.4632131040096283,
+   "expected_over_observed": 0.9922648193368664
+  },
+  "boosting": {
+   "drives": 5466.2,
+   "failed": 1106.2,
+   "roc_auc": 0.7659568851589722,
+   "first_10pct": 0.2627806510298888,
+   "first_25pct": 0.5450560404931478,
+   "first_50pct": 0.8019787438317403,
+   "log_loss": 0.4502655159322891,
+   "expected_over_observed": 0.9680360281132107
+  },
+  "largest pending count first": {
+   "drives": 5466.2,
+   "failed": 1106.2,
+   "roc_auc": 0.6040420673301382,
+   "first_10pct": 0.20334548713444361,
+   "first_25pct": 0.36609357567236095,
+   "first_50pct": 0.6098236538593733,
+   "log_loss": NaN,
+   "expected_over_observed": NaN
+  },
+  "logistic": {
+   "drives": 5466.2,
+   "failed": 1106.2,
+   "roc_auc": 0.735031664487969,
+   "first_10pct": 0.25728626215166567,
+   "first_25pct": 0.5036049235462015,
+   "first_50pct": 0.7746965173949304,
+   "log_loss": 0.46735910828270466,
+   "expected_over_observed": 0.9496623845082233
+  },
+  "newest alarm first": {
+   "drives": 5466.2,
+   "failed": 1106.2,
+   "roc_auc": 0.634577776480261,
+   "first_10pct": 0.16481187654310925,
+   "first_25pct": 0.3711052649224967,
+   "first_50pct": 0.6610910056428846,
+   "log_loss": NaN,
+   "expected_over_observed": NaN
+  },
+  "the 7-day model's score": {
+   "drives": 5466.2,
+   "failed": 1106.2,
+   "roc_auc": 0.7496499125417753,
+   "first_10pct": 0.27883972061838647,
+   "first_25pct": 0.5234012530016582,
+   "first_50pct": 0.7752390211895273,
+   "log_loss": NaN,
+   "expected_over_observed": NaN
+  },
+  "the drive model's past rate": {
+   "drives": 5466.2,
+   "failed": 1106.2,
+   "roc_auc": 0.5804149799002964,
+   "first_10pct": 0.12904552496485397,
+   "first_25pct": 0.3170459417232253,
+   "first_50pct": 0.6138181738100407,
+   "log_loss": 0.5081344627462244,
+   "expected_over_observed": 0.9877844471002838
+  }
+ },
+ "money_total": [
+  {
+   "ranking": "Bayesian, by drive model",
+   "ratio": 3,
+   "swapped": 5065,
+   "saving": 1749.049999999999,
+   "saving_swap_all": -11557.93,
+   "drives": 27331
+  },
+  {
+   "ranking": "Bayesian, by drive model",
+   "ratio": 5,
+   "swapped": 11164,
+   "saving": 7402.799999999998,
+   "saving_swap_all": -1042.5500000000009,
+   "drives": 27331
+  },
+  {
+   "ranking": "Bayesian, by drive model",
+   "ratio": 10,
+   "swapped": 19281,
+   "saving": 27560.899999999998,
+   "saving_swap_all": 25245.9,
+   "drives": 27331
+  },
+  {
+   "ranking": "Bayesian, by drive model",
+   "ratio": 20,
+   "swapped": 24564,
+   "saving": 77263.2,
+   "saving_swap_all": 77822.79999999999,
+   "drives": 27331
+  },
+  {
+   "ranking": "boosting",
+   "ratio": 3,
+   "swapped": 6328,
+   "saving": 1927.159999999999,
+   "saving_swap_all": -11557.93,
+   "drives": 27331
+  },
+  {
+   "ranking": "boosting",
+   "ratio": 5,
+   "swapped": 10335,
+   "saving": 8473.25,
+   "saving_swap_all": -1042.5500000000009,
+   "drives": 27331
+  },
+  {
+   "ranking": "boosting",
+   "ratio": 10,
+   "swapped": 15174,
+   "saving": 29898.599999999995,
+   "saving_swap_all": 25245.9,
+   "drives": 27331
+  },
+  {
+   "ranking": "boosting",
+   "ratio": 20,
+   "swapped": 19893,
+   "saving": 78688.4,
+   "saving_swap_all": 77822.79999999999,
+   "drives": 27331
+  },
+  {
+   "ranking": "logistic",
+   "ratio": 3,
+   "swapped": 4569,
+   "saving": 1635.9299999999992,
+   "saving_swap_all": -11557.93,
+   "drives": 27331
+  },
+  {
+   "ranking": "logistic",
+   "ratio": 5,
+   "swapped": 10737,
+   "saving": 7471.149999999999,
+   "saving_swap_all": -1042.5500000000009,
+   "drives": 27331
+  },
+  {
+   "ranking": "logistic",
+   "ratio": 10,
+   "swapped": 19294,
+   "saving": 27226.6,
+   "saving_swap_all": 25245.9,
+   "drives": 27331
+  },
+  {
+   "ranking": "logistic",
+   "ratio": 20,
+   "swapped": 24217,
+   "saving": 76899.59999999999,
+   "saving_swap_all": 77822.79999999999,
+   "drives": 27331
+  },
+  {
+   "ranking": "no ranking",
+   "ratio": 3,
+   "swapped": 0,
+   "saving": 0.0,
+   "saving_swap_all": -11557.93,
+   "drives": 27331
+  },
+  {
+   "ranking": "no ranking",
+   "ratio": 5,
+   "swapped": 7276,
+   "saving": -394.8000000000005,
+   "saving_swap_all": -1042.5500000000009,
+   "drives": 27331
+  },
+  {
+   "ranking": "no ranking",
+   "ratio": 10,
+   "swapped": 27331,
+   "saving": 25245.9,
+   "saving_swap_all": 25245.9,
+   "drives": 27331
+  },
+  {
+   "ranking": "no ranking",
+   "ratio": 20,
+   "swapped": 27331,
+   "saving": 77822.79999999999,
+   "saving_swap_all": 77822.79999999999,
+   "drives": 27331
+  },
+  {
+   "ranking": "the drive model's past rate",
+   "ratio": 3,
+   "swapped": 194,
+   "saving": -70.82000000000002,
+   "saving_swap_all": -11557.93,
+   "drives": 27331
+  },
+  {
+   "ranking": "the drive model's past rate",
+   "ratio": 5,
+   "swapped": 12987,
+   "saving": 3153.649999999999,
+   "saving_swap_all": -1042.5500000000009,
+   "drives": 27331
+  },
+  {
+   "ranking": "the drive model's past rate",
+   "ratio": 10,
+   "swapped": 26514,
+   "saving": 24094.600000000002,
+   "saving_swap_all": 25245.9,
+   "drives": 27331
+  },
+  {
+   "ranking": "the drive model's past rate",
+   "ratio": 20,
+   "swapped": 27331,
+   "saving": 77822.79999999999,
+   "saving_swap_all": 77822.79999999999,
+   "drives": 27331
+  }
+ ],
+ "now": {
+  "drives": 12896,
+  "ranked_by": "boosting",
+  "expected_failures": 2599.2051964617535,
+  "worth_swapping": {
+   "3": 2541,
+   "5": 4533,
+   "10": 7220,
+   "20": 9784
+  },
+  "first_quarter_share_expected": 0.5858543896216332
+ },
+ "budget_median": [
+  {
+   "model": "alarm rule, random order",
+   "per_day": 5,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.005952380952380952,
+   "list_hit_30d": 0.017857142857142856,
+   "list_distinct_drives": 10.0,
+   "new_alerts": 1825.0,
+   "new_hit_7d": 0.027976190476190477,
+   "new_hit_30d": 0.07880597014925374,
+   "new_failures_caught": 0.12515762925598992,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "alarm rule, random order",
+   "per_day": 10,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.009253731343283582,
+   "list_hit_30d": 0.041791044776119404,
+   "list_distinct_drives": 25.0,
+   "new_alerts": 3650.0,
+   "new_hit_7d": 0.02447761194029851,
+   "new_hit_30d": 0.07232142857142858,
+   "new_failures_caught": 0.2512610340479193,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "alarm rule, random order",
+   "per_day": 20,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.007142857142857143,
+   "list_hit_30d": 0.02782738095238095,
+   "list_distinct_drives": 45.0,
+   "new_alerts": 7300.0,
+   "new_hit_7d": 0.021279761904761905,
+   "new_hit_30d": 0.04686567164179104,
+   "new_failures_caught": 0.44612794612794615,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "alarm rule, random order",
+   "per_day": 50,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.006526946107784431,
+   "list_hit_30d": 0.028597014925373133,
+   "list_distinct_drives": 110.0,
+   "new_alerts": 18250.0,
+   "new_hit_7d": 0.010626865671641792,
+   "new_hit_30d": 0.030208955223880597,
+   "new_failures_caught": 0.5497129735935706,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "alarm rule, random order",
+   "per_day": 100,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.007701492537313433,
+   "list_hit_30d": 0.029970149253731343,
+   "list_distinct_drives": 226.0,
+   "new_alerts": 36500.0,
+   "new_hit_7d": 0.005074626865671642,
+   "new_hit_30d": 0.016059701492537312,
+   "new_failures_caught": 0.6341694273544723,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "boosting, no weights",
+   "per_day": 5,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.21014925373134327,
+   "list_hit_30d": 0.5534328358208955,
+   "list_distinct_drives": 346.0,
+   "new_alerts": 1825.0,
+   "new_hit_7d": 0.11582089552238806,
+   "new_hit_30d": 0.3074626865671642,
+   "new_failures_caught": 0.387452711223203,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "boosting, no weights",
+   "per_day": 10,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.20716417910447762,
+   "list_hit_30d": 0.5029850746268657,
+   "list_distinct_drives": 560.0,
+   "new_alerts": 3650.0,
+   "new_hit_7d": 0.07492537313432836,
+   "new_hit_30d": 0.22298507462686568,
+   "new_failures_caught": 0.5293197810789679,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "boosting, no weights",
+   "per_day": 20,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.16492537313432837,
+   "list_hit_30d": 0.438955223880597,
+   "list_distinct_drives": 852.0,
+   "new_alerts": 7300.0,
+   "new_hit_7d": 0.04149253731343284,
+   "new_hit_30d": 0.11826347305389222,
+   "new_failures_caught": 0.6228624970719138,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "boosting, no weights",
+   "per_day": 50,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.12895522388059702,
+   "list_hit_30d": 0.34459701492537315,
+   "list_distinct_drives": 1446.0,
+   "new_alerts": 18250.0,
+   "new_hit_7d": 0.014328358208955224,
+   "new_hit_30d": 0.041916167664670656,
+   "new_failures_caught": 0.717575494242885,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "boosting, no weights",
+   "per_day": 100,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.09797014925373135,
+   "list_hit_30d": 0.2842388059701493,
+   "list_distinct_drives": 2240.0,
+   "new_alerts": 36500.0,
+   "new_hit_7d": 0.006716417910447761,
+   "new_hit_30d": 0.01907185628742515,
+   "new_failures_caught": 0.768846404518792,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic (published)",
+   "per_day": 5,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.30833333333333335,
+   "list_hit_30d": 0.5839285714285715,
+   "list_distinct_drives": 269.0,
+   "new_alerts": 1825.0,
+   "new_hit_7d": 0.11880597014925373,
+   "new_hit_30d": 0.30208955223880596,
+   "new_failures_caught": 0.37168978562421184,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic (published)",
+   "per_day": 10,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.25970149253731345,
+   "list_hit_30d": 0.5426865671641791,
+   "list_distinct_drives": 407.0,
+   "new_alerts": 3650.0,
+   "new_hit_7d": 0.07462686567164178,
+   "new_hit_30d": 0.20388059701492536,
+   "new_failures_caught": 0.4761532447224394,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic (published)",
+   "per_day": 20,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.20611940298507464,
+   "list_hit_30d": 0.4565671641791045,
+   "list_distinct_drives": 632.0,
+   "new_alerts": 7300.0,
+   "new_hit_7d": 0.03731343283582089,
+   "new_hit_30d": 0.10538922155688622,
+   "new_failures_caught": 0.5343283582089552,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic (published)",
+   "per_day": 50,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.13008955223880597,
+   "list_hit_30d": 0.32465671641791044,
+   "list_distinct_drives": 1070.0,
+   "new_alerts": 18250.0,
+   "new_hit_7d": 0.013611940298507463,
+   "new_hit_30d": 0.03802395209580838,
+   "new_failures_caught": 0.6678253313056702,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic (published)",
+   "per_day": 100,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.09113432835820895,
+   "list_hit_30d": 0.2485671641791045,
+   "list_distinct_drives": 1496.0,
+   "new_alerts": 36500.0,
+   "new_hit_7d": 0.0059402985074626866,
+   "new_hit_30d": 0.018173652694610777,
+   "new_failures_caught": 0.7303932218118618,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic, no weights",
+   "per_day": 5,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.30833333333333335,
+   "list_hit_30d": 0.608955223880597,
+   "list_distinct_drives": 275.0,
+   "new_alerts": 1825.0,
+   "new_hit_7d": 0.1182089552238806,
+   "new_hit_30d": 0.29313432835820896,
+   "new_failures_caught": 0.3776796973518285,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic, no weights",
+   "per_day": 10,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.26865671641791045,
+   "list_hit_30d": 0.5447761194029851,
+   "list_distinct_drives": 422.0,
+   "new_alerts": 3650.0,
+   "new_hit_7d": 0.06746268656716418,
+   "new_hit_30d": 0.19671641791044775,
+   "new_failures_caught": 0.4910086004691165,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic, no weights",
+   "per_day": 20,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.21671641791044777,
+   "list_hit_30d": 0.4685074626865672,
+   "list_distinct_drives": 683.0,
+   "new_alerts": 7300.0,
+   "new_hit_7d": 0.037761194029850745,
+   "new_hit_30d": 0.10808383233532934,
+   "new_failures_caught": 0.5512118842845973,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic, no weights",
+   "per_day": 50,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.1431044776119403,
+   "list_hit_30d": 0.355044776119403,
+   "list_distinct_drives": 1147.0,
+   "new_alerts": 18250.0,
+   "new_hit_7d": 0.01408955223880597,
+   "new_hit_30d": 0.039161676646706584,
+   "new_failures_caught": 0.6826636050516648,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  },
+  {
+   "model": "logistic, no weights",
+   "per_day": 100,
+   "days": 365.0,
+   "drives_in_service": 202985.54945054944,
+   "failures": 3172.0,
+   "list_hit_7d": 0.09486567164179105,
+   "list_hit_30d": 0.26077611940298506,
+   "list_distinct_drives": 1730.0,
+   "new_alerts": 36500.0,
+   "new_hit_7d": 0.006626865671641791,
+   "new_hit_30d": 0.018922155688622756,
+   "new_failures_caught": 0.742341950901586,
+   "base_30d": 0.0010028131095360159,
+   "trees": 163.0
+  }
+ ]
+}

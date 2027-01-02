@@ -17,7 +17,6 @@ Writes reports/dependence_checks.json and reports/tables/dependence_wearout.csv.
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 
 import numpy as np
@@ -27,8 +26,8 @@ import statsmodels.formula.api as smf
 from scipy import stats
 
 from bbrel import afr, apc
+from bbrel.paths import DATA as PROC
 
-PROC = Path(os.environ.get("BBREL_DATA", "data/processed"))
 TABLES, OUT = Path("reports/tables"), Path("reports/dependence_checks.json")
 QUARTERS = [pd.Timestamp(x) for x in pd.date_range("2014-10-01", "2026-10-01", freq="QS")]
 AGES = np.r_[0, 0.1, 0.25, 0.5, np.arange(1, 12.5, 0.5)]

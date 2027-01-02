@@ -23,6 +23,9 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+bbrel = ["data_contract.json"]
+
 [tool.pytest.ini_options]
 # the study's tests; the service's run in their own environment: see docs/service/README.md
 testpaths = ["tests"]

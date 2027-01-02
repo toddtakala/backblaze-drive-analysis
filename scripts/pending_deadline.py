@@ -40,10 +40,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 import location_study as ls  # noqa: E402
 
 from bbrel import alarms, lse  # noqa: E402
+from bbrel.paths import DATA as PROC  # noqa: E402
 
 TABLES = ls.TABLES
 OUT = Path("reports/pending_deadline.json")
-PROC = Path("data/processed")
 READ = 17
 GRID = list(range(1, 366))
 B = 500

@@ -18,7 +18,6 @@ Writes reports/rule_in_use.json and reports/tables/rule_in_use_*.csv.
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 
 import duckdb
@@ -28,8 +27,9 @@ import pandas as pd
 from bbrel import DUCKDB_MEMORY, DUCKDB_THREADS, warranty
 from bbrel import forecast as fc
 from bbrel import policy_sim as ps
+from bbrel.alarms import RULE_IN_USE
+from bbrel.paths import DATA as PROC
 
-PROC = Path(os.environ.get("BBREL_DATA", "data/processed"))
 TABLES, OUT = Path("reports/tables"), Path("reports/rule_in_use.json")
 FREEZE, H, SEEDS, LINK_D, CP = "2026-09-30", 5.0, 3, 365, 10
 RATIOS = (2, 3, 5, 10, 20)
@@ -60,14 +60,14 @@ def simulate(fd, drives, first) -> tuple[pd.DataFrame, dict]:
 
 
 def backlog(con) -> pd.DataFrame:
-    """Drives in service each 30 September with the rule in use already met, and what they did in the next year."""
-    firing = "(coalesce(pending_sectors,0)+coalesce(offline_uncorrectable,0)>0 OR coalesce(reported_uncorrectable,0)>0)"
+    """Drives in service each 30 September with the rule in use already met, and what they did in the next year.
+    Some drives go on reporting after their failure; they are no longer in service and don't count."""
     days = ", ".join(f"DATE '{y}-09-30'" for y in range(2018, 2027))
     return con.execute(f"""
-        SELECT year(d.date) AS y, f.model, {firing} AS standing, count(*) AS drives,
+        SELECT year(d.date) AS y, f.model, {RULE_IN_USE} AS standing, count(*) AS drives,
                sum((f.event AND f.last_date > d.date AND f.last_date <= d.date + 365)::INT) AS failed_1y
         FROM '{PROC / 'drive_days.parquet'}' d JOIN '{PROC / 'drives.parquet'}' f USING (serial_number)
-        WHERE d.date IN ({days}) AND NOT (f.event AND f.last_date = d.date) GROUP BY ALL""").df()
+        WHERE d.date IN ({days}) AND NOT (f.event AND f.last_date <= d.date) GROUP BY ALL""").df()
 
 
 def huh(first: pd.DataFrame) -> dict:

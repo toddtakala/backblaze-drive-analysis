@@ -25,6 +25,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
+from .alarms import RULE_IN_USE
 from .prep import MIN_DATA_HDD_BYTES, connect
 
 MEDIA = ["reallocated_sectors", "pending_sectors", "reported_uncorrectable", "offline_uncorrectable"]
@@ -334,8 +335,7 @@ def first_alarms(daily: str, drives: str, params: dict, beta: np.ndarray, start:
                    AND date BETWEEN DATE '{start}' - INTERVAL {35 + back} DAY AND DATE '{end}'
                    AND serial_number IN (SELECT serial_number FROM d)),
       x AS (SELECT serial_number, date, {lp} AS lp{lmk_x},
-                   (coalesce(pending_sectors, 0) + coalesce(offline_uncorrectable, 0) > 0)
-                   OR (coalesce(reported_uncorrectable, 0) > 0)
+                   {RULE_IN_USE}
                    OR (coalesce(reallocated_sectors, 0) > min(coalesce(reallocated_sectors, 0)) OVER w7) AS rule
             FROM r
             WINDOW w28 AS (PARTITION BY serial_number ORDER BY date RANGE BETWEEN INTERVAL 28 DAYS PRECEDING AND CURRENT ROW),

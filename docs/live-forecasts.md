@@ -43,7 +43,8 @@ Backblaze publishes each quarter some weeks after it ends: Q4 2026 should arrive
 curl -sI https://f001.backblazeb2.com/file/Backblaze-Hard-Drive-Data/data_Q4_2026.zip | head -1   # 404 until then
 ```
 
-Then, in the conda env `bbrel`, with `PYTHONPATH=src BBREL_DUCKDB_MEMORY=64GB BBREL_DUCKDB_THREADS=16`:
+Then, in the conda env `bbrel`, with `PYTHONPATH=src BBREL_DUCKDB_MEMORY=64GB BBREL_DUCKDB_THREADS=16 BBREL_BEFORE_CONTRACT=1`. These forecasts were frozen before
+the data contract, so they are scored with the loader they were made with:
 
 ```sh
 bash scripts/download_history.sh 2026                     # fetches the new archive, skips the ones it has
@@ -79,18 +80,18 @@ the published study's reports stay as they are:
 
 ```sh
 F=2026-12-31
-python -m bbrel.history --combine data/processed_$F/drive_days.parquet --models-from data_Q4_2026
-python -m bbrel.prep --daily data/processed_$F/drive_days.parquet --out data/processed_$F
-BBREL_DATA=data/processed_$F BBREL_REPORTS=reports_$F python scripts/run_all.py      # about 25 minutes
-BBREL_DATA=data/processed_$F BBREL_REPORTS=reports_$F python scripts/freeze_predictions.py --freeze $F
-BBREL_DATA=data/processed_$F BBREL_REPORTS=reports_$F python scripts/freeze_baselines.py --freeze $F
+# in the data engineering project, once its workflow has loaded Q4 2026: docker compose run --rm pipeline export
+unset BBREL_BEFORE_CONTRACT; export BBREL_DATA=<its export folder>/$F      # checked against the data contract
+BBREL_REPORTS=reports_$F python scripts/run_all.py      # about 25 minutes
+BBREL_REPORTS=reports_$F python scripts/freeze_predictions.py --freeze $F
+BBREL_REPORTS=reports_$F python scripts/freeze_baselines.py --freeze $F
 ```
 
 `--freeze` sets the data's last day and the horizons, the four quarter-ends after it (Q1 to Q4 2027). The scripts
 check that `metrics.json` and `drives.parquet` end on that day, and refuse to overwrite a frozen file. Commit the
-two `predictions/frozen_2026-12-31_*.json` files and their `.sha256` the same day. `--models-from data_Q4_2026`
+two `predictions/frozen_2026-12-31_*.json` files and their `.sha256` the same day. The export
 takes the models in service at the new freeze date, so a model new in Q4 enters this set; the 2026-09-30 set is
-scored on its own models as before. `reports_$F/` and `data/processed_$F/` are working folders, not committed.
+scored on its own models as before. `reports_$F/` is a working folder, not committed.
 
 ## Still to do
 

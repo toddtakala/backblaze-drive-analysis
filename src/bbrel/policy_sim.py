@@ -38,6 +38,7 @@ import numpy as np
 import pandas as pd
 
 from . import forecast as fc
+from .alarms import RULE_IN_USE
 
 Y = 365.25
 GRID_STEP = 1 / 365.25
@@ -68,8 +69,7 @@ def first_alarms(drive_days, drives, growth: bool = True) -> pd.DataFrame:
                           (last_date - DATE '1970-01-01')::INT AS ld, drive_days FROM '{drives}'),
         x AS (
           SELECT d.serial_number, (d.date - DATE '1970-01-01')::INT AS day,
-                 (coalesce(d.pending_sectors, 0) + coalesce(d.offline_uncorrectable, 0) > 0)
-                 OR (coalesce(d.reported_uncorrectable, 0) > 0)
+                 {RULE_IN_USE}
                  OR ({str(growth).lower()} AND coalesce(d.reallocated_sectors, 0) > min(coalesce(d.reallocated_sectors, 0)) OVER w) AS alarm
           FROM '{drive_days}' d JOIN f USING (serial_number)
           WHERE d.date <= f.last_date

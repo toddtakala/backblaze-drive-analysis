@@ -21,9 +21,10 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 import location_study as ls  # noqa: E402
+from bbrel.paths import DATA  # noqa: E402
 
 REPORTS = Path("reports")
-DAILY = Path("data/processed/drive_days.parquet")      # the cleaned daily data: its model names match the slots'; the raw archives' don't
+DAILY = DATA / "drive_days.parquet"      # the cleaned daily data: its model names match the slots'; the raw archives' don't
 FIRST_DAYS = Path("data/location/repeat_first_days.parquet")
 FAILED, LEFT, NEW = ls.TYPES
 DRAWS = 500

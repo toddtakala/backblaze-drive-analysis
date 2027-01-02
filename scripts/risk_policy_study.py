@@ -46,8 +46,9 @@ from bbrel import forecast as fc
 from bbrel import landmark as lmk
 from bbrel import policy_sim as ps
 from bbrel import survival as sv
+from bbrel.paths import DATA
 
-DAILY, DRIVES = "data/processed/drive_days.parquet", "data/processed/drives.parquet"
+DAILY, DRIVES = str(DATA / "drive_days.parquet"), str(DATA / "drives.parquet")
 CACHE, TABLES = Path("data/survival"), Path("reports/tables")
 DESIGNS = {   # name: (training window or None for survival_study's fit, alarm window, follow-up days)
     "3-year test, 365-day link": (("2019-10-01", "2022-09-30"), ("2022-10-01", "2025-09-30"), 365),

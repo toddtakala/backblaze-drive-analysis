@@ -29,8 +29,9 @@ import pandas as pd
 import sklearn
 
 from bbrel import predict, service_model as sm
+from bbrel.paths import DATA as PROC
 
-PROC, MODELS = Path("data/processed"), Path("models")
+MODELS = Path("models")
 FEATURES = PROC / "features_all.parquet"
 DAILY = PROC / "drive_days.parquet"
 MANIFEST = Path("data/history/manifest.json")

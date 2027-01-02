@@ -21,6 +21,7 @@ import pandas as pd
 
 from bbrel import DUCKDB_MEMORY, DUCKDB_THREADS, afr, apc, timeline, warranty
 from bbrel.weibull import fit_weibull_ltrc, retruncate
+from bbrel.paths import DATA
 
 warnings.filterwarnings("ignore")
 TABLES = Path("reports/tables")
@@ -105,7 +106,7 @@ def run(proc: Path, name: str) -> tuple[dict, dict]:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--current", type=Path, default=Path("data/processed"))
+    p.add_argument("--current", type=Path, default=DATA)
     p.add_argument("--all", type=Path, default=Path("data/processed_all"))
     a = p.parse_args()
     res, tabs = {}, {}

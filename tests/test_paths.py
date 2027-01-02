@@ -20,9 +20,9 @@ def _paths(env: dict) -> list[str]:
 
 
 def test_default_paths_are_the_published_study():
-    assert _paths({}) == ["data/processed", "reports/tables", "reports/metrics.json", "reports/figures"]
+    assert _paths({"BBREL_BEFORE_CONTRACT": "1"}) == ["data/processed", "reports/tables", "reports/metrics.json", "reports/figures"]
 
 
 def test_a_run_can_go_to_its_own_folders():
     assert _paths({"BBREL_DATA": "d", "BBREL_REPORTS": "r"}) == ["d", "r/tables", "r/metrics.json", "r/figures"]
-    assert _paths({"BBREL_REPORTS": "r", "BBREL_FIG_DIR": "f"})[-1] == "f"
+    assert _paths({"BBREL_DATA": "d", "BBREL_REPORTS": "r", "BBREL_FIG_DIR": "f"})[-1] == "f"

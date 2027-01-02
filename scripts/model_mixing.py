@@ -55,11 +55,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 import location_study as ls  # noqa: E402
 
 from bbrel import alarms, lse, redundancy  # noqa: E402
+from bbrel.paths import DATA as PROC  # noqa: E402
 
 TABLES = Path("reports/tables")
 OUT = Path("reports/model_mixing.json")
 METRICS = Path("reports/metrics.json")
-PROC = Path("data/processed")
 N, M_PAR = 20, 3
 K = N - M_PAR
 DRAWS = 20

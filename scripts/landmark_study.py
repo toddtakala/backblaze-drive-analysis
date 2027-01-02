@@ -39,8 +39,9 @@ from sksurv.util import Surv
 
 from bbrel import landmark as lmk
 from bbrel import survival as sv
+from bbrel.paths import DATA
 
-DAILY, DRIVES = "data/processed/drive_days.parquet", "data/processed/drives.parquet"
+DAILY, DRIVES = str(DATA / "drive_days.parquet"), str(DATA / "drives.parquet")
 CACHE, TABLES = Path("data/survival"), Path("reports/tables")
 TRAIN_END = "2025-09-30"
 TRAIN_LM = [f"{y}-{m:02d}-01" for y in range(2022, 2026) for m in range(1, 13)
