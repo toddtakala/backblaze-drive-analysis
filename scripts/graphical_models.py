@@ -97,6 +97,8 @@ def figures(result: dict, table: pd.DataFrame) -> None:
 
     floor = 0.02
     for r in table.itertuples():
+        if abs(np.log(r.eb_mean / max(r.raw_ratio, floor))) < 0.12:   # shorter than an arrowhead
+            continue
         right.annotate("", xy=(r.expected, r.eb_mean), xytext=(r.expected, max(r.raw_ratio, floor)),
                        arrowprops={"arrowstyle": "-|>", "color": plots.SERIES[0], "lw": 1.2, "shrinkA": 0, "shrinkB": 0})
     right.scatter(table.expected, table.raw_ratio.clip(lower=floor), s=14, color=plots.NEUTRAL, zorder=3, label="raw ratio: failures ÷ expected\n(no failures yet: drawn at the bottom)")
@@ -106,8 +108,8 @@ def figures(result: dict, table: pd.DataFrame) -> None:
     right.set_yscale("log")
     right.set_xlabel("failures expected for the model's ages (more data to the right)")
     right.set_ylabel("failure ratio (1 = as its age peers)")
-    right.set_title("Arrows: where the graph moves each model")
-    right.legend(loc="lower right", fontsize=8.5)
+    right.set_title("Arrows: where the graph moves each model (none: under 12%)")
+    right.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), fontsize=8.5, frameon=False)
     FIGURES.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIGURES / "90_shrinkage_graph.png")
     plt.close(fig)

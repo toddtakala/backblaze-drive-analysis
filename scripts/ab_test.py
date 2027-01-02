@@ -325,8 +325,8 @@ def figure(win: pd.DataFrame, aat: pd.DataFrame) -> None:
     for i, m in enumerate(order):
         left.scatter([i] * len(aat), 100 * aat[m], color=plots.TEXT, s=10, zorder=3)
         left.text(i, max(100 * aat[m].max(), means[i]) + 2, f"{means[i]:.0f} %" if means[i] >= 10 else f"{means[i]:.1f} %", ha="center", color=plots.TEXT)
-    left.axhline(5, color=plots.NEUTRAL, linestyle="--", linewidth=1.2)
-    left.text(len(order) - 0.55, 6.5, "5 % allowed", color=plots.TEXT_2, ha="right", fontsize=9)
+    left.axhline(5, color=plots.NEUTRAL, linestyle="--", linewidth=1.2, label="5 % allowed")
+    left.legend(loc="upper left", fontsize=9)
     left.set_xticks(range(len(order)), labels, fontsize=8.5)
     left.set_ylabel("random splits that found a difference (%)")
     left.set_title("A/A tests: both halves got the same rule")

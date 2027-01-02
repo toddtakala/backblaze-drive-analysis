@@ -164,7 +164,7 @@ def figure() -> None:
     a.plot(rd.deadline_d, 1e6 * rd.whole_group, color=pal[1], lw=1.5, label="of which whole group lost (no pending needed)")
     for d in (7, 30, 90):
         r_ = rd[rd.deadline_d == d].iloc[0]
-        a.annotate(f"{d} d: {1e6 * r_.top:.1f}\n1 in {r_.fleet_years:.0f} y", (d, 1e6 * r_.top),
+        a.annotate(f"{d} d: {1e6 * r_.top:.{2 if r_.top < 1e-6 else 1}f}\n1 in {r_.fleet_years:.0f} y", (d, 1e6 * r_.top),
                    xytext=(d * 0.45, 1e6 * r_.top * 2.1), fontsize=8.5, arrowprops=dict(arrowstyle="-", lw=0.6, color=TEXT_2))
     a.set_xscale("log")
     a.set_yscale("log")
@@ -172,7 +172,7 @@ def figure() -> None:
     a.set(xlabel="repair deadline, days (log)", ylabel="data-loss events per million tome-years (log)",
           title=f"The top event under a repair deadline\nback to the tree's earlier 1.2 at {tg['deadline_for_before_check']} d,"
                 f" to 1 in a million at {tg['deadline_for_1e-6']} d")
-    a.legend(fontsize=8.5, loc="lower right")
+    a.legend(fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, frameon=False)
     fig.tight_layout()
     save(fig, "72_pending_deadline")
 

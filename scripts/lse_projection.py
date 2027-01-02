@@ -325,7 +325,7 @@ def main() -> None:
 
 def figure() -> None:
     import matplotlib.pyplot as plt
-    from bbrel.plots import NEUTRAL, SERIES, TEXT_2, save, setup
+    from bbrel.plots import NEUTRAL, SERIES, TEXT, TEXT_2, save, setup
     setup()
     res = json.loads(OUT.read_text())
     by = pd.DataFrame(res["by_year"])
@@ -382,7 +382,7 @@ def figure() -> None:
             a.text(xi, v + 0.8, f"{v:.0f}", ha="center", fontsize=8)
         if len(ft):
             f = ft[ft.scenario == sc]
-            a.scatter(xs, f.deadline_for_1e6, marker="D", color=SERIES[5], zorder=3, s=26,
+            a.scatter(xs, f.deadline_for_1e6, marker="D", color=SERIES[5], edgecolor=TEXT, linewidth=1, zorder=3, s=34,
                       label="fault tree, 1 in a million" if jj == 0 else None)
     a.set_xticks(range(len(yrs)), yrs)
     a.set(ylabel="longest repair deadline, days", ylim=(0, full + 22),

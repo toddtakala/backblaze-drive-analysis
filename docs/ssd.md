@@ -93,7 +93,7 @@ usable ages.
    failures or more.
 3. Wear, for the four models whose SMART carries the share of rated endurance used: 202 raw for the Crucial MX500
    (unwrapped past 255% with 173, below), 100 minus 231 raw for the BarraCuda 120 and IronWolf 110, and 100 minus
-   202 normalised for the Micron 1300. The
+   202 normalised for the Micron 5100 PRO. The
    failure rate before and after a drive first reaches 100% uses an exact conditional rate-ratio test.
 4. SMART alarms, first alarm per drive. The hard-drive rule is any pending, offline-uncorrectable or
    reported-uncorrectable sector, or growth in reallocated sectors within a week. The flash-error rule is any
@@ -127,7 +127,7 @@ mortality (0.46).
 | Crucial MX500 | 755 | 41% | ~2 years | 305 | 0.63%, 8 | 2.26%, 6 |
 | Seagate BarraCuda 120 | 1,163 | 22% | ~3 years | 734 | 0.63%, 21 | 0.34%, 3 |
 | Seagate IronWolf 110 | 139 | 10% | ~10 years at this pace | 0 | 0, 0 | — |
-| Micron 1300 | 97 | 2% | ~50 years at this pace | 0 | 2.80%, 10 | — |
+| Micron 5100 PRO | 97 | 2% | ~50 years at this pace | 0 | 2.80%, 10 | — |
 
 \* A straight-line fit to the median by age; the counters stop at 100%, so it understates the early pace of the
 first two models.

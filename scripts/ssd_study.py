@@ -359,7 +359,7 @@ def figure() -> None:
     # c: wear
     ax = ax_c
     names = {"CT250MX500SSD1": "Crucial MX500", "Seagate BarraCuda 120 SSD ZA250CM10003": "Seagate BarraCuda 120",
-             "Seagate IronWolf ZA250NM10002": "Seagate IronWolf 110", "MTFDDAV240TCB": "Micron 1300"}
+             "Seagate IronWolf ZA250NM10002": "Seagate IronWolf 110", "MTFDDAV240TCB": "Micron 5100 PRO"}
     for k, (m, nm) in enumerate(names.items()):
         c = wc[wc.model == m].sort_values("age_y")
         col = [SERIES[4], SERIES[0], SERIES[5], SERIES[2]][k]

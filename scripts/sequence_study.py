@@ -41,7 +41,7 @@ def label(name: str) -> str:
 def figure(year: int) -> None:
     """45: does reading the drive's history beat the one-day model?"""
     import matplotlib.pyplot as plt
-    from bbrel.plots import NEUTRAL, SERIES, TEXT_2, save, setup
+    from bbrel.plots import NEUTRAL, SERIES, SURFACE, TEXT_2, save, setup
     setup()
     r = json.loads(Path(f"reports/sequence_{year}.json").read_text())
     res = {d["model"]: d for d in r["results"]}
@@ -67,7 +67,7 @@ def figure(year: int) -> None:
     a1.set_xlim(-0.6, len(names) - 0.4)
     a1.set_ylabel("PR-AUC (%), 95% interval by drive")
     a1.set_title(f"Ranking drive-days, test year {year}–{str(year + 1)[2:]}", fontsize=10)
-    a1.legend(fontsize=8, loc="lower right")
+    a1.legend(fontsize=8, loc="lower right", frameon=True, facecolor=SURFACE, edgecolor="none", framealpha=1)
 
     # b: paired difference from the logistic model
     xs = np.arange(len(nets))

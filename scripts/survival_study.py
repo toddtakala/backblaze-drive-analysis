@@ -166,7 +166,7 @@ def figure() -> None:
     a2.set_ylim(0.45, 1)
     a2.set_ylabel("ROC-AUC, failure within the horizon")
     a2.set_title("Ranking live drives at monthly landmarks, 2025–26", fontsize=10)
-    a2.legend(fontsize=8, loc="center left")
+    a2.legend(fontsize=8, loc="lower left", bbox_to_anchor=(0, 0.12))
     a2.grid(False, axis="x")
 
     # c: calibration, 90 days with the first week skipped

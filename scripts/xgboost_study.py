@@ -193,7 +193,7 @@ def figure() -> None:
     plt = plots.plt
     plots.setup()
     c, s = pd.read_csv(TABLES / "xgboost_contest.csv"), pd.read_csv(TABLES / "xgboost_survival.csv")
-    fig, (left, right) = plt.subplots(1, 2, figsize=(12.5, 4.8), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig, (left, right) = plt.subplots(1, 2, figsize=(13.5, 4.8), gridspec_kw={"width_ratios": [1.15, 1], "wspace": 0.38})
     for col, name, color, style in (("logistic_pr_auc", "logistic regression", plots.SERIES[0], "-"), ("gbm_pr_auc", "scikit-learn boosting", plots.NEUTRAL, "-"),
                                     ("xgboost_pr_auc", "XGBoost", plots.SERIES[1], "-"), ("xgboost_monotone_pr_auc", "XGBoost, monotone", plots.SERIES[1], "--")):
         left.plot(c.label, c[col], marker="o", markersize=4, color=color, linestyle=style, label=name)

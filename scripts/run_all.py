@@ -1056,7 +1056,7 @@ def fig_probability_plots(fits: dict, wb: pd.DataFrame) -> None:
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.legend(h, l, loc="lower left", bbox_to_anchor=(0.01, 0.0), ncol=2, fontsize=9, frameon=False)
     fig.text(0.99, 0.012, "Conditional on survival to t₀, the first age with ≥ 10 % of the model's drives at risk.\n"
-             "Points above the line at young ages are early-life failures a single Weibull does not capture (figure 37).",
+             "Points above the line at young ages are early-life failures a single Weibull does not capture.",
              ha="right", va="bottom", fontsize=8, color=TEXT_2)
     save(fig, "06_weibull_probability_plots")
 
@@ -1196,7 +1196,7 @@ def fig_prediction_years(pby: pd.DataFrame) -> None:
     a1.set_xticks(x, pby.label, rotation=45)
     a1.set_ylabel("PR-AUC (log scale)")
     a1.set_title("Test year by test year", fontsize=10)
-    a1.legend(fontsize=8)
+    a1.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, frameon=False)
     a2.plot(x, 100 * pby.gbm_recall_at_rule_budget, "-o", color=SERIES[0], ms=5, label="gradient boosting, same flag rate as the rule")
     a2.plot(x, 100 * pby.rule_recall, "-o", color=NEUTRAL, ms=5, label="SMART rule of thumb")
     a2.plot(x, 100 * pby["drive_share_caught_at_0.5pct"], "-o", color=SERIES[2], ms=5,
@@ -1544,7 +1544,7 @@ def fig_policy(pol: pd.DataFrame, sc: pd.DataFrame) -> None:
     handles = [plt.Line2D([], [], color=col[k], marker="o", lw=2, label=l) for k, l in
                (("rule", "single rule"), ("policy", "rule-based policy"), ("percentile", "percentile limit (for comparison)"))]
     fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(0.5, -0.01))
-    fig.suptitle("A recommended drive-monitoring policy, scored against 30-day failures (20 models)",
+    fig.suptitle("A recommended drive-monitoring policy, scored against 30-day failures",
                  x=0.01, ha="left", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     save(fig, "19_monitoring_policy_scores")
@@ -1586,7 +1586,7 @@ def fig_batches(tab: pd.DataFrame, timing: dict) -> None:
     a2.set_ylabel(f"same-batch failure pairs within {cohorts.WINDOW_DAYS} days\n(observed ÷ shuffled mean)")
     sig = [timing[n]["excess_ratio"] for n in names if timing[n]["p_value"] < 0.05]
     a2.set_title("…but they don't fail together in time" if not sig else
-                 f"…and fail together only slightly more ({100 * (max(sig) - 1):.0f}% at most)" if max(sig) < 1.1
+                 f"…and fail together only slightly more ({100 * (max(sig) - 1):.1f}% at most)" if max(sig) < 1.1
                  else "…and they fail together in time")
     a2.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.13))
     fig.tight_layout()
@@ -1674,7 +1674,7 @@ def fig_warranty(hz: pd.DataFrame, ny: dict, cl: pd.DataFrame, spec_claims: floa
     ax.set_ylabel("annualized failure rate (%)")
     ax.set_xlim(0, hz.age_y.max() + 1)
     ax.set_ylim(0, float(hz.afr_hi.max()) * 1.45)   # headroom for the legend
-    ax.legend(fontsize=8, loc="upper left", ncol=2)
+    ax.legend(fontsize=8, loc="upper left")
     ax.set_title("Fleet failure rate by age, with the 5-year warranty", loc="left")
     # (b) next year's failures by who pays, for three clock-start assumptions
     ax = fig.add_subplot(gs[0, 1])
@@ -1725,7 +1725,7 @@ def fig_warranty(hz: pd.DataFrame, ny: dict, cl: pd.DataFrame, spec_claims: floa
     handles.append(plt.Line2D([], [], color=NEUTRAL, marker="o", mfc=SURFACE, lw=0,
                               label="hollow: not every age-year observed"))
     ax.legend(handles=handles, fontsize=8, loc="upper left", ncol=5)
-    ax.set_title("Warranty claims per drive sold, from the observed hazard at each age (95% CI, log scale)", loc="left")
+    ax.set_title("Warranty claims per 100 drives sold, from the observed hazard at each age (95% CI, log scale)", loc="left")
     fig.tight_layout()
     save(fig, "23_warranty")
 
@@ -1745,7 +1745,10 @@ def fig_workload(wm: pd.DataFrame, wf: pd.DataFrame, wtr: dict) -> None:
     a.set_yticks(range(len(d)), [_short(m) for m in d.model], fontsize=8)
     a.set_xlabel("TB read + written per year (dot: median; line: 10th–99th percentile)")
     a.plot([], [], color=TEXT, lw=2, label="warranty workload rating")
-    a.legend(fontsize=8, loc="lower right")
+    for m in ("HGST", "Seagate", "Toshiba", "WDC"):
+        if m in set(d.manufacturer):
+            a.plot([], [], color=MFR_COLOR[m], marker="o", lw=2, label=m)
+    a.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=5, frameon=False)
     a.set_title("Workload vs the rating the warranty assumes", loc="left")
     w = wf[wf.view == "within_model"].reset_index(drop=True)
     xs = np.arange(len(w))
@@ -2332,8 +2335,8 @@ def fig_component_importance(comp: pd.DataFrame, deg: pd.DataFrame, asg: pd.Data
                        linewidth=1.2, zorder=3, label=f"{s_} ({100 * c.loc[s_, 'afr']:.1f} %/yr)" if i == 0 else None)
     ax.axvline(1, color=TEXT_2, lw=1.2, ls="--")
     ax.set_xscale("log")
-    ax.set_xlim(0.15, 8)
-    plain_log_ticks(ax, [0.2, 0.5, 1, 2, 5], "x")
+    ax.set_xlim(0.1, 13)
+    plain_log_ticks(ax, [0.1, 0.2, 0.5, 1, 2, 5, 10], "x")
     ax.set_yticks(range(len(meas)), [lab for _, lab in meas], fontsize=8)
     ax.invert_yaxis()
     ax.set_xlabel("measure for that drive ÷ measure for an ordinary drive (log)")
@@ -3881,7 +3884,7 @@ def fig_model_level(eff: pd.DataFrame, meta: pd.DataFrame, g: pd.DataFrame) -> N
                    s=12 + 60 * np.sqrt(d.failures / eff.failures.max()), color=MFR_COLOR.get(mf, NEUTRAL),
                    alpha=0.8, label=mf, edgecolor="none")
     a1.set_yscale("log")
-    plain_log_ticks(a1, [0.25, 0.5, 1, 2, 4, 8], axis="y")
+    plain_log_ticks(a1, [0.25, 0.5, 1, 2, 4, 8, 16], axis="y")
     a1.set_xlabel("year the model first appears in the fleet")
     a1.set_ylabel("AFR %, age 3-4, 2025–26 (model effect)")
     v = meta[meta.vintage & (meta.term == "vintage_per_year")].iloc[0]

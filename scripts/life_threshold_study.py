@@ -201,8 +201,8 @@ def figure() -> None:
     ax.set_xscale("log")
     ax.set_yscale("log")
     plain_log_ticks(ax, list(rp.COST_RATIOS))
-    ax.set_yticks([0.05, 0.1, 0.2, 0.5, 1.0], ["0.05", "0.1", "0.2", "0.5", "1"])
-    ax.set_ylim(0.04, 1.2)
+    ax.set_yticks([0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0], ["0.01", "0.02", "0.05", "0.1", "0.2", "0.5", "1"])
+    ax.set_ylim(0.008, 1.2)
     ax.set_xlabel("Cost of an unplanned failure ÷ cost of a planned swap")
     ax.set_ylabel("Threshold on the risk of failing within the link")
     ax.set_title("Where the rule puts the threshold, and where it should be", fontsize=10)
@@ -215,7 +215,7 @@ def figure() -> None:
                                          (al30, "risk", "survival model, 30-day risk", SERIES[0], ":")):
         g = tab[(tab.design == main_d) & (tab.alarm == alarm)].sort_values("threshold", ascending=False)
         g = g[g.prevalent_alarms <= PREVALENT_MAX * info[main_d]["drives_measured"]]   # most drives alarm on day 1
-        ax.plot(g.false_alarm_rate, 100 * g.catch, ls, color=color, lw=2, label=label)
+        ax.plot(g.false_alarm_rate, 100 * g.catch, ls, color=color, lw=2, label=label, marker="." if ls == "-" else None, ms=7)
     for m, color in (("landmark", SERIES[2]), ("survival", SERIES[0])):
         k = picks[(picks.design == main_d) & (picks.alarm == m) & (picks.pick == "life rule")
                   & (picks.cost_ratio == rp.BASE_COST_RATIO)].iloc[0]
@@ -229,7 +229,7 @@ def figure() -> None:
     ax.set_xlabel("False alarms per drive-year (healthy drives replaced)")
     ax.set_ylabel("% of failures caught in time")
     ax.set_title(f"Ranking: the alarms, {main_d}", fontsize=10)
-    ax.text(0.98, 0.03, "thresholds where under 1% of drives alarm on their first day", transform=ax.transAxes,
+    ax.text(0.98, 0.03, "a dot is one threshold; drives alarming on their first day\nare left out of false alarms, so a curve can step back", transform=ax.transAxes,
             ha="right", fontsize=7, color=TEXT_2)
     ax.legend(fontsize=7.5, loc="upper left")
     for a_, tag in zip(axes.flat, "abcd"):

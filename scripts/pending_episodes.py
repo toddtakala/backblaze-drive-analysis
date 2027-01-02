@@ -213,7 +213,7 @@ def figure() -> None:
     r = json.loads(OUT.read_text())
     by = pd.DataFrame(r["by_year"])
     st = pd.DataFrame(r["standardized"])
-    wm = pd.DataFrame(r["within_model"]).head(8)
+    wm = pd.DataFrame(r["within_model"])
     ct = pd.DataFrame(r["cost"]["table"])
     fig, ax = plt.subplots(1, 3, figsize=(15.5, 5.3), gridspec_kw={"width_ratios": [1.15, 1.0, 1.1]})
 

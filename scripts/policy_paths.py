@@ -223,12 +223,12 @@ def figure() -> None:
             ax.plot(x[sel], y[sel], mk, ms=6, color=color, mfc=color if filled else "none", ls="none",
                     label=f"{'landmark Cox' if name == 'landmark' else 'recalibrated'}, "
                           f"{'the two designs' if src == 'wait_memory' else 'single test years 2022-25'}")
-    lim = [-13, 13]
+    lim, top = [-13, 13], 24   # the recalibrated risk's waits reach +22 on the drives
     ax.plot(lim, lim, ":", color=TEXT_2, lw=1)
     ax.axhline(0, color=TEXT_2, lw=0.8)
     ax.axvline(0, color=TEXT_2, lw=0.8)
     ax.set_xlim(lim)
-    ax.set_ylim(lim)
+    ax.set_ylim(lim[0], top)
     ax.set_xlabel("In the simulation: option to wait − life rule (points)")
     ax.set_ylabel("On the drives' histories: option to wait − life rule (points)")
     ax.set_title("The simulation's gains from waiting mostly don't appear on the drives", fontsize=10)

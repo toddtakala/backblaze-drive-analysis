@@ -299,13 +299,14 @@ def figures() -> None:
     fig, axes = plt.subplots(3, 4, figsize=(13, 7.2), sharex=True)
     for ax, name in zip(axes.ravel(), pick):
         g = mw[mw.series == name]
-        ax.plot(g.date, g.afr_pct.rolling(13, min_periods=4, center=True).mean(), color=plots.NEUTRAL, linewidth=1)
+        seen = g.afr_pct.rolling(13, min_periods=4, center=True).mean()
+        ax.plot(g.date, seen, color=plots.NEUTRAL, linewidth=1)
         ax.plot(g.date, g.trend_afr_pct, color=plots.SERIES[0], linewidth=1.8)
         ax.set_title(name, fontsize=9.5)
-        ax.set_ylim(0, max(4.0, float(g.trend_afr_pct.max()) * 1.25))
+        ax.set_ylim(0, max(4.0, float(g.trend_afr_pct.max()) * 1.1, float(seen[g.date >= g.date.min() + pd.Timedelta(730, "D")].max()) * 1.1))   # early weeks: few drives
         ax.xaxis.set_major_locator(plt.matplotlib.dates.YearLocator(3))
         ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%Y"))
-    fig.suptitle("A trend for each drive model, the seasons shared (blue: trend; grey: 13-week average rate), AFR %", x=0.01, ha="left", fontsize=12, fontweight="bold")
+    fig.suptitle("A trend for each drive model, the seasons shared (blue: trend; grey: 13-week average rate), AFR %, each on its own scale", x=0.01, ha="left", fontsize=12, fontweight="bold")
     fig.tight_layout()
     fig.savefig(FIGURES / "94_rate_trends_by_model.png")
     plt.close(fig)

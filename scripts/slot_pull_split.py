@@ -173,7 +173,7 @@ def figure() -> None:
                        fontsize=8.3)
         a.axvline(1, color=TEXT_2, lw=0.8)
         a.set_xscale("log")
-        a.set_xlim(0.3, 120)
+        a.set_xlim(0.2, 120)
         a.set_yticks(np.arange(len(types))[::-1], [s.replace("after a failure: ", "after a failure,\n") for s in types])
         pv = res[name]["all follow-up"]["pulled_vs_died"]
         title = f"Previous drive warned: {name.replace('warning ', '')}\npulled / died {pv['rr']:.2f} ({pv['lo']:.2f}-{pv['hi']:.2f})"
